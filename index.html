@@ -164,7 +164,7 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 // adm：[班內第幾分鐘, 收症類型]；seiz／det：每 10 分鐘出現抽搐／意識下降嘅機率
 const SHIFTS = {
   day:   { name: '早班', start: 420, len: 480, f: 1.0, medN: 3, meds: [30, 240], hgtAt: [15], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
-    ev: [[150, 'round'], [420, 'lab'], [450, 'hand']], adm: [[60, 'emboli'], [120, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [300, 'stroke'], [310, 'trache']],
+    ev: [[150, 'round'], [420, 'labrep'], [450, 'hand']], adm: [[60, 'emboli'], [120, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [300, 'stroke'], [310, 'trache']],
     desc: '07:00–15:00｜07:00 全病房 GCS、07:30 派藥、08:00 送手術室、09:00 入院、09:30 巡房、10:00 GCS、11:00 派藥＋LP、12:00 急症／HDU 轉入、14:00 異常血報告、14:30 準備交班' },
   eve:   { name: '午班 (P)', start: 780, len: 480, f: 1.1, medN: 2, meds: [120, 300], hgtAt: [105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
     klab: true, medKR: [300], ev: [[125, 'labrep:kcl'], [175, 'labrep:res'], [215, 'labdoc'], [245, 'family'], [320, 'family'], [390, 'family'], [420, 'deterio'], [450, 'hand']], adm: [[60, 'emboli2'], [180, 'stroke'], [360, 'postop'], [385, 'emerg']],
@@ -341,13 +341,13 @@ const ADMP = {
 };
 const ADM = {
   tumour: { clin: true, name: '腦腫瘤入院', win: 150, pats: 'tumour', cost: 30, fx: { lvl: 1, ment: 4, phys: 3, inc: 4, surg: 0, iv: false, dx2: false },
-    q: '一位腦腫瘤病人入院準備手術。先揀出收症重點，之後做跌倒、DVT、壓瘡評估：', items: [
+    q: '一位腦腫瘤病人入院準備手術。先揀出收症重點：', items: [
     ['核對身份同入院資料，確認同意書同手術安排', 1], ['評估基線 GCS、瞳孔、肢力同言語', 1], ['核對 Dexamethasone 同抗癲癇藥，並監測血糖', 1], ['查凝血、血小板同抗凝／抗血小板藥，按醫囑安排停藥', 1], ['按指引禁食，準備皮膚、除飾物同假牙', 1], ['抽血配血，按醫囑安排 MRI／CT', 1], ['評估癲癇風險，床邊備好氧氣同吸痰設備', 1],
     ['類固醇入院後先停', 0], ['基線神經檢查等術後先做', 0], ['有癲癇風險都唔使特別留意', 0], ['抗凝藥照常服用', 0]] },
   dsa: { clin: true, pats: 'dsa', cost: 30, fx: { lvl: 0, ment: 4, phys: 4, inc: 4, surg: 0, iv: false, dx2: false }, name: 'DSA 腦血管造影入院', q: '早更：預約入院做 DSA（懷疑腦動脈瘤）。揀出入院準備應做嘅事：', items: [
     ['核對身份同確認同意書已簽', 1], ['按指引禁食', 1], ['查腎功能同造影劑／碘過敏史', 1], ['查抗凝／抗血小板藥同凝血、血小板', 1], ['建立靜脈通路，記錄基線 GCS、瞳孔、肢力', 1], ['腹股溝備皮，記錄雙側足背脈搏', 1],
     ['同意書術後先補', 0], ['基線神經觀察等術後先做', 0], ['唔使問過敏史，反正得一次', 0], ['所有口服藥一律停，包括抗癲癇藥', 0]] },
-  ctp: { clin: true, pats: 'ctp', cost: 30, fx: { lvl: 1, ment: 4, phys: 3, inc: 4, surg: 0, iv: true, dx2: true }, tag: '收症', win: 150, name: 'CT perfusion 入院', q: '病人入院做 CT perfusion。先揀出收症同造影前準備，之後做跌倒、DVT、壓瘡評估：', items: [
+  ctp: { clin: true, pats: 'ctp', cost: 30, fx: { lvl: 1, ment: 4, phys: 3, inc: 4, surg: 0, iv: true, dx2: true }, tag: '收症', win: 150, name: 'CT perfusion 入院', q: '病人入院做 CT perfusion。先揀出收症同造影前準備：', items: [
     ['確認大靜脈通路（適合高壓注射造影劑）', 1], ['查腎功能同造影劑過敏史', 1], ['按指引處理 metformin', 1], ['按放射科要求禁食', 1], ['記錄基線 GCS／瞳孔，安排護送同監測', 1], ['確認同意書同交接資料', 1],
     ['有條 24G 細 IV 都夠', 0], ['唔使通知放射科', 0], ['腎功能唔使查', 0], ['病人不合作都照送，唔使陪同', 0]] },
   stentpre: { tag: '術前準備', name: 'Stenting 術前', q: '下午 stenting 手術：病人返病房做術前準備。揀出應做嘅事：', items: [
@@ -356,7 +356,7 @@ const ADM = {
   lp: { exist: true, tag: '準備', name: '腰椎穿刺 (LP)', win: 120, q: '醫生要為病人做 LP。揀出準備工作：', items: [
     ['確認同意書同適應症，核對身份', 1], ['確認已睇過腦部影像（CT），排除顱內壓過高或占位性病變（按醫生決定）', 1], ['查凝血、血小板，並確認抗凝藥（如 enoxaparin）停藥時間', 1], ['預備 LP 包、測壓管、無菌手套、局麻藥、已貼標籤嘅樣本瓶', 1], ['同時抽血糖，配對腦脊液糖', 1], ['記錄基線 GCS、瞳孔、肢力同生命表徵，協助側臥屈身', 1], ['術後按指引臥床及神經觀察，留意頭痛、腳麻同穿刺位', 1],
     ['唔使睇 CT，直接做', 0], ['標籤術後先貼', 0], ['抗凝藥照原有劑量繼續用', 0], ['唔使同病人解釋', 0]] },
-  trache: { clin: true, pats: 'trache', fx: { lvl: 4, ment: 3, phys: 2, inc: 2, surg: 3, iv: true, dx2: true }, tag: '收症', name: 'HDU 轉入：氣管造口 (tracheostomy)', cost: 30, win: 120, q: 'ICU 轉入一位氣管造口病人。先揀出收症重點，之後做跌倒、DVT 同壓瘡風險評估：', items: [
+  trache: { clin: true, pats: 'trache', fx: { lvl: 4, ment: 3, phys: 2, inc: 2, surg: 3, iv: true, dx2: true }, tag: '收症', name: 'HDU 轉入：氣管造口 (tracheostomy)', cost: 30, win: 120, q: 'ICU 轉入一位氣管造口病人。先揀出收症重點：', items: [
     ['同 ICU 交班：造口原因、日期、喉管類型同尺寸、最近換管日期', 1], ['床邊預備備用同細一號喉管、擴張器同氣管切開包', 1], ['預備吸痰設備、氧氣同 Ambu bag，確認氣囊壓力（如有氣囊）', 1], ['檢查造口傷口同固定帶鬆緊，確認加濕', 1], ['建立溝通方法（寫板、圖卡），呼叫鐘伸手可及', 1], ['確認 ICU 交接嘅藥物、管路（如鼻胃喉）同護理計劃', 1],
     ['備用喉管留喺護士站就得', 0], ['唔使吸痰，等病人自己咳', 0], ['固定帶越緊越安全', 0], ['溝通方法等病人康復先處理', 0]] },
   emboli: { exist: true, ot: true, back: 90, tag: '術前準備', name: '腦血管栓塞手術 (embolisation)', win: 150, q: '下午要做血管內栓塞手術：病人返病房做術前準備。揀出應做嘅事：', items: [
@@ -468,7 +468,7 @@ const labDoc = q => {
 function doLabrep(t) {
   const p = P(t.bed), L = t.lab, sc = t.scn;
   const rowsD = [['血鈉 Na', L.Na, '135–145 mmol/L', L.Na < 135], ['血紅素 Hb', L.Hb, '12–16 g/dL', L.Hb < 10]].concat(L.K != null ? [['血鉀 K', L.K, '3.5–5.0 mmol/L', L.K < 3.5 || L.K > 5.0]] : []).concat([['肌酐 Cr', L.Cr, '50–100 µmol/L', false]]);
-  const tx = h('table', { style: 'width:100%;border-collapse:collapse;font-size:14px' }, h('tr', {}, ['項目', '結果', '參考'].map(x => h('th', { style: 'text-align:left;padding:3px 4px;color:var(--mute)' }, x))),
+  const tx = h('table', { style: 'width:100%;border-collapse:collapse;font-size:14px' }, h('tr', {}, ['項目', '結果', '參考範圍'].map(x => h('th', { style: 'text-align:left;padding:3px 4px;color:var(--mute)' }, x))),
     rowsD.map(r => h('tr', { class: r[3] ? 'badl' : '' }, [r[0], String(r[1]) + (r[3] ? ' ⚠' : ''), r[2]].map(x => h('td', { style: 'padding:3px 4px' }, x)))));
   const kclDrug = p.drugs.some(d => /Syr KCl/.test(d)), resDrug = p.drugs.some(d => /Resonium/.test(d));
   const prevK = p.chart && p.lab ? '' : '';
@@ -484,7 +484,7 @@ function doLabrep(t) {
   const opts = shuffle(O.map(o => o.slice()));
   modal(`🧪 化驗報告｜${p.bed} 床 ${p.name}`, h('div', {},
     h('p', { class: 'mute' }, `${p.name}（${p.age} 歲）${p.dx}。${kclDrug ? '正使用 Syr KCl。' : ''}${resDrug ? '正使用 Resonium A。' : ''}報告時間 ${hhmm(S.shift.start + t.born)}。`),
-    h('div', { class: 'ws' }, tx), h('p', {}, h('b', {}, '睇完報告，你會點做？')),
+    h('div', { class: 'ws' }, tx), h('p', { class: rowsD.some(r => r[3]) ? 'badl' : '', style: 'font-weight:700' }, rowsD.some(r => r[3]) ? '⚠ 結果：有異常項目（標 ⚠）' : '✅ 結果：全部喺正常範圍'), h('p', {}, h('b', {}, '睇完報告，你會點做？')),
     opts.map(o => h('button', { class: 'opt', onclick: () => {
       o[1] ? finish(t, 20, o[2] || '處理適當。', 8, true, L.flag === 'ok' ? null : `${p.bed} 床 化驗報告異常，已跟進`) : finish(t, -20, '處理唔恰當。正確做法係：' + O.find(x => x[1])[0] + '。', 8, false, `${p.bed} 床 化驗報告處理不當，需補救`);
     } }, o[0]))));
@@ -648,6 +648,7 @@ function addTask(type, bed, extra) {
     if (q) q.cool = S.min + (['fetch', 'admit'].includes(type) ? 240 : 100);
   }
   S.tasks.push(Object.assign({ id: S.seq++, type, bed, born: S.min, due: S.min + TASKS[type].win, status: 'pending' }, extra || {}));
+  if (type === 'labrep') { beep(); toast('🧪 新化驗報告已出，去交班電腦睇結果', 'warn'); }
   if (type === 'phone') { beep(); toast('📞 電話響呀！', 'warn'); }
   if (type === 'seizure' || type === 'deterio') { beep(); toast(TASKS[type].icon + ' ' + bed + ' 床' + TASKS[type].label, 'bad'); }
   dirty = true;
@@ -1108,7 +1109,7 @@ function doGCS(t) {
   const holder = h('div', {});
   const lv = p.chart[p.chart.length - 1];
   modal(`🧠 ${p.bed} 床 ${p.name}｜GCS`, h('div', {},
-    lv ? h('div', { class: 'order' }, h('div', {}, `維生指數（${lv.time}，自動記錄）：`), h('div', { class: lv.abn ? 'badl' : '' }, `血壓 ${lv.bp}　心跳 ${lv.hr}　呼吸 ${lv.rr}　SpO₂ ${lv.spo2}%　體溫 ${lv.temp}°C`)) : null,
+    lv ? h('div', { class: 'order' }, h('div', {}, `維生指數（${lv.time}，自動記錄）：`), h('div', { class: lv.abn ? 'badl' : '' }, `血壓 ${lv.bp}　心跳 ${lv.hr}　呼吸 ${lv.rr}　SpO₂ ${lv.spo2}%　體溫 ${lv.temp}°C${lv.hgt ? '　血糖 ' + lv.hgt : ''}　${lv.abn ? '⚠ 數值有異常，自己判斷是否要通知醫生' : '✅ 大致正常範圍'}`)) : null,
     h('div', { class: 'order' }, h('div', {}, '觀察：'), h('div', {}, '👁 ' + GCS.E[g.E][1]), h('div', {}, '🗣 ' + GCS.V[g.V][1]), h('div', {}, '✋ ' + GCS.M[g.M][1])),
     grp('E', '睜眼 (E)'), grp('V', '言語 (V)'), grp('M', '運動 (M)'), submit));
 }
