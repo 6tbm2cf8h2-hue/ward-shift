@@ -451,7 +451,7 @@ const newCall = (pat, src, A) => ({ from: src + '來電', q: `「有一位 ${pat
   ['「好。」然後唔記錄', 0, '應覆述同記錄，並提前準備。']] });
 function pitFollow(pt) {
   const na = rnd(147, 153);
-  pt.na = na;
+  pt.na = na; pt.naTrack = true;
   addTask('phone', 0, { pp: pt, label: '醫生來電：已睇化驗結果（垂體瘤病人）', sc: {
     from: '醫生來電：已睇化驗結果', q: `「{b} 床 {n}：我睇咗你抽嘅血同尿液結果，血鈉 ${na}、尿比重 1.003、尿滲透壓偏低，係尿崩症。加 DDAVP（desmopressin）4 mcg 皮下注射 stat，6 小時後覆檢血鈉，繼續監測出入量。」`,
     iss: '{b} 床 垂體瘤病人尿崩症，已加 DDAVP，需覆檢血鈉同出入量',
@@ -644,7 +644,7 @@ let moving = false;
 function newGame(key) {
   const sh = SHIFTS[key];
   LEN = sh.len || 480;
-  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(300000 / LEN); TICK_MS = tk;
+  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(480000 / LEN); TICK_MS = tk;
   const need = [];
   sh.adm.forEach(a => { const k0 = a[1].split('|')[0]; if (ADM[k0].exist) need.push(pick(POOL.filter(x => x.tags && x.tags.includes(k0) && !need.includes(x)))); });
   if (sh.pit) need.push(POOL.find(x => x.tags && x.tags.includes('pit')));
@@ -658,6 +658,7 @@ function newGame(key) {
     p.gs = { e: 4, v, m: 6, t: 10 + v };
     p.tag = (p.gcs || p.gs.t < 15) ? '需注意' : '穩定';
     p.npo = /吞嚥|術前/.test(p.trait);
+    if ((p.tags || []).includes('pit')) { p.na0 = 140; p.na = 140; p.naTrack = true; }
     p.chart = [-360, -240, -120].map(o => Object.assign({ time: hhmm(sh.start + o) }, normalVitals(), { gcs: p.gs.t, hgt: p.drugs.some(d => /Insulin/.test(d)) ? (5 + Math.random() * 4).toFixed(1) : null }));
     if (p.drugs.some(d => /Syr KCl/.test(d))) p.lab = { time: hhmm(sh.start - 180), K: 3.0 };
     if (p.drugs.some(d => /Resonium/.test(d))) p.lab = { time: hhmm(sh.start - 180), K: 5.8 };
@@ -698,7 +699,7 @@ function takePat(kind) {
 }
 function autoVit(p, abn) {
   const v = abn ? Object.assign(normalVitals(), pick(ABN).v) : normalVitals();
-  return Object.assign({ time: hhmm(S.shift.start + S.min), abn: !!abn }, v, { gcs: p.gs.t, hgt: hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null });
+  return Object.assign({ time: hhmm(S.shift.start + S.min), abn: !!abn }, v, { gcs: p.gs.t, hgt: hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null, na: p.na != null ? p.na : null });
 }
 const occupied = n => PATIENTS.some(q => q.bed === n) || S.tasks.some(t => t.type === 'admit' && t.pat && t.bed === n && t.status !== 'cancelled');
 function freeBed() {
@@ -995,7 +996,7 @@ function showIntro() {
     h('p', {}, h('b', {}, `${sh.name}：${WARD} 1–6 床有病人，7–8 床空床`)),
     bedRows(true),
     h('div', { class: 'br' }, h('b', { class: 'bn' }, '7–8床'), h('div', {}, '空床。預計收症：' + adm.join('；'))),
-    h('p', {}, h('b', {}, '流程：'), '全程約 5 分鐘（即時計時，做任務時間照走，答錯唔會額外扣時間）。點床邊標記處理任務；派藥前會先去治療室推藥車。電話響要去護士站接聽，響太耐會斷線。廁所、便當、沙發可以補充膀胱、飢餓同體力，但要行路同用時間。體力用完會透支。'),
+    h('p', {}, h('b', {}, '流程：'), '全程約 8 分鐘（即時計時，做任務時間照走，答錯唔會額外扣時間）。點床邊標記處理任務；派藥前會先去治療室推藥車。電話響要去護士站接聽，響太耐會斷線。廁所、便當、沙發可以補充膀胱、飢餓同體力，但要行路同用時間。體力用完會透支。'),
     h('button', { class: 'btn', onclick: closeModal }, '開始上班 ▶'),
     h('button', { class: 'btn ghost', onclick: showStart }, '換班別')), { closable: false, hold: true });
 }
@@ -1040,10 +1041,11 @@ function openTask(id) {
 
 /* ===== 派藥 ===== */
 function vsChart(p, row) {
-  const rows = p.chart.concat([row]), ins = p.drugs.some(d => /Insulin/.test(d));
+  const rows = p.chart.concat([row]), ins = p.drugs.some(d => /Insulin/.test(d)), naOn = p.naTrack || p.na != null;
+  const naOf = (r, i) => i === rows.length - 1 ? (p.na != null ? p.na : '-') : (r.na != null ? r.na : (p.na0 != null ? p.na0 : '-'));
   return h('div', { class: 'ws', style: 'overflow-x:auto' }, h('table', { style: 'width:100%;border-collapse:collapse;font-size:13px;text-align:center' },
-    h('tr', {}, ['時間', '血壓', '心跳', '呼吸', 'SpO2', '體溫', 'GCS'].concat(ins ? ['血糖'] : []).concat(p.lab ? ['血鉀'] : []).map(x => h('th', { style: 'padding:3px 4px;color:var(--mute)' }, x))),
-    rows.map((r, i) => h('tr', { style: i === rows.length - 1 ? 'font-weight:700' : '' }, [r.time, r.bp, r.hr, r.rr, r.spo2, r.temp, r.gcs].concat(ins ? [r.hgt || '-'] : []).concat(p.lab ? [r.k != null ? r.k : '-'] : []).map(x => h('td', { style: 'padding:3px 4px' }, String(x)))))));
+    h('tr', {}, ['時間', '血壓', '心跳', '呼吸', 'SpO2', '體溫', 'GCS'].concat(ins ? ['血糖'] : []).concat(p.lab ? ['血鉀'] : []).concat(naOn ? ['血鈉 Na'] : []).map(x => h('th', { style: 'padding:3px 4px;color:var(--mute)' }, x))),
+    rows.map((r, i) => h('tr', { style: i === rows.length - 1 ? 'font-weight:700' : '' }, [r.time, r.bp, r.hr, r.rr, r.spo2, r.temp, r.gcs].concat(ins ? [r.hgt || '-'] : []).concat(p.lab ? [r.k != null ? r.k : '-'] : []).concat(naOn ? [naOf(r, i)] : []).map(x => h('td', { style: 'padding:3px 4px' }, String(x)))))));
 }
 function doMeds(t) {
   const p = P(t.bed);
@@ -1332,7 +1334,10 @@ function doDeterio(t) {
 /* ===== Mannitol ===== */
 function doMannitol(t) {
   const p = P(t.bed);
-  checklist(`🧪 ${p.bed} 床 ${p.name}｜Mannitol`, h('p', { class: 'mute' }, '醫生已通知：GCS 下降，開緊急 CT 腦（CTB）同 Mannitol IV（按醫囑劑量）。揀出給 Mannitol 之前要做嘅事：'), [
+  if (p.na == null) { p.na0 = rnd(136, 142); p.na = p.na0; } p.naTrack = true;
+  const lastR = Object.assign({}, p.chart[p.chart.length - 1] || {}, { time: hhmm(S.shift.start + S.min), gcs: t.g1 || p.gs.t });
+  const mbox = h('div', { id: 'mChart', style: 'display:none' }, vsChart(p, lastR));
+  checklist(`🧪 ${p.bed} 床 ${p.name}｜Mannitol`, h('div', {}, h('button', { class: 'btn ghost', onclick: () => { mbox.style.display = mbox.style.display === 'none' ? 'block' : 'none'; } }, '📊 查看維生指數同血鈉（化驗結果）'), mbox, h('p', { class: 'mute' }, '醫生已通知：GCS 下降，開緊急 CT 腦（CTB）同 Mannitol IV（按醫囑劑量）。揀出給 Mannitol 之前要做嘅事：')), [
     { tx: '記錄給藥前基線：GCS、瞳孔、血壓，同最新血鈉／血滲透壓', ok: true },
     { tx: '核對醫囑：藥物、濃度、劑量（按體重）、途徑、速度', ok: true },
     { tx: '檢查藥液有冇結晶，按指引用過濾器輸液', ok: true },
@@ -1449,7 +1454,7 @@ function showStart() {
   const best = (() => { try { return localStorage.getItem('wardshift_best'); } catch (e) { return null; } })();
   modal('🧠 神經外科病房一班通', h('div', {},
     h('div', { class: 'big' }, '👩‍⚕️'),
-    h('p', {}, '你係' + WARD + '嘅護士。派藥、神經觀察、處理抽搐同意識下降、俾 Mannitol、收 DSA／stenting／stroke／ICH 新症，仲要記得體力、去廁所同食飯。每班約 5 分鐘即時計時，做任務時間照走。'),
+    h('p', {}, '你係' + WARD + '嘅護士。派藥、神經觀察、處理抽搐同意識下降、俾 Mannitol、收 DSA／stenting／stroke／ICH 新症，仲要記得體力、去廁所同食飯。每班約 8 分鐘即時計時，做任務時間照走。'),
     best ? h('p', { class: 'mute' }, '最佳分數：' + best) : null,
     h('p', { class: 'mute' }, '選擇班別開始：'),
     Object.keys(SHIFTS).map(k => h('button', { class: 'btn ghost', onclick: () => newGame(k) }, h('b', {}, SHIFTS[k].name), '　' + SHIFTS[k].desc)),
