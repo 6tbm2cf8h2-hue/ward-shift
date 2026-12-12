@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #moreMenu.show{display:flex}
 #moreMenu button{text-align:left}
 #mapwrap{flex:1;min-height:0;overflow-y:auto;padding:8px 0 10px}
-#map{position:relative;width:100%;max-width:460px;aspect-ratio:100/165;margin:0 auto;background:#c3cdcc;border-radius:14px}
+#map{position:relative;width:100%;max-width:460px;aspect-ratio:100/190;margin:0 auto;background:#c3cdcc;border-radius:14px}
 .room{position:absolute;border:3px solid #2a3640;border-radius:4px;background:#eef0ee}
 .room.brk{background:#f2ede3}.room.ns{background:#e6ebf0}.room.lift{background:#dfe2e4}
 .corr{position:absolute;left:49%;top:1%;height:98%;border-left:2px dashed #97a3a5}
@@ -166,13 +166,13 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 // adm：[班內第幾分鐘, 收症類型]；seiz／det：每 10 分鐘出現抽搐／意識下降嘅機率
 const SHIFTS = {
   day:   { name: '早班', start: 420, len: 480, f: 1.0, medN: 3, meds: [30, 240], hgtAt: [15], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
-    ev: [[150, 'round'], [100, 'sdd'], [270, 'dc:trauma'], [350, 'tubeout'], [180, 'hv'], [290, 'labrep:trop'], [380, 'labrep:na'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [110, 'labrep:trop'], [300, 'labrep:na'], [450, 'hand']], adm: [[60, 'emboli'], [30, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [210, 'pitpost'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
+    ev: [[150, 'round'], [100, 'sdd'], [270, 'dc:trauma'], [350, 'tubeout'], [380, 'vdesat'], [180, 'hv'], [290, 'labrep:trop'], [380, 'labrep:na'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [110, 'labrep:trop'], [300, 'labrep:na'], [450, 'hand']], adm: [[60, 'emboli'], [30, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
     desc: '07:00–15:00｜07:00 定時 GCS（約半數病人）、07:30 派藥、08:00 送手術室、09:00 入院、09:30 巡房、10:00 GCS、11:00 派藥＋LP、12:00 急症／HDU 轉入、14:00 異常血報告、14:30 準備交班' },
   eve:   { name: '午班 (P)', start: 780, len: 480, f: 1.1, medN: 2, meds: [120, 300], hgtAt: [105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[335, 'tubeout'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [175, 'labrep:res'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [390, 'family'], [420, 'deterio'], [450, 'hand']], adm: [[60, 'emboli2'], [180, 'stroke'], [150, 'pitpost'], [240, 'intub'], [360, 'postop'], [385, 'emerg']],
+    klab: true, pit: 330, medKR: [300], ev: [[335, 'tubeout'], [160, 'vdesat'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [245, 'dc:hi'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [390, 'family'], [420, 'deterio'], [450, 'hand']], adm: [[60, 'emboli2'], [255, 'stroke'], [270, 'pitpost'], [240, 'intub'], [360, 'postop'], [385, 'emerg']],
     desc: '13:00–21:00｜13:00 GCS、14:00 明日手術準備、15:00 派藥、16:00 急症、17–19:00 家屬查詢、18:00 派藥、19:00 術後病人＋緊急手術、20:00 緊急情況、21:00 交班' },
   night: { name: '夜班 (N)', start: 1260, len: 600, f: 1.2, medN: 2, meds: [120], hgtAt: [105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
-    ev: [[100, 'labrep:trop'], [330, 'labrep:na'], [180, 'turn'], [260, 'seizure'], [300, 'tubeout'], [150, 'hv'], [400, 'labrep:trop'], [330, 'csf'], [215, 'deterio'], [360, 'arrest'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [570, 'hand']], adm: [[150, 'emerg'], [240, 'trauma'], [365, 'intub'], [470, 'ich']],
+    ev: [[100, 'labrep:trop'], [330, 'labrep:na'], [180, 'turn'], [260, 'seizure'], [300, 'tubeout'], [230, 'vdesat'], [150, 'hv'], [400, 'labrep:trop'], [330, 'csf'], [215, 'deterio'], [360, 'arrest'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [570, 'hand']], adm: [[150, 'emerg'], [240, 'trauma'], [365, 'intub'], [470, 'ich']],
     desc: '21:00–07:00｜22:00 GCS、23:00 派藥、00:00 轉身、01:00 急症、02:00 手術病人返病房、03:00 心跳停頓＋插喉、04–06:00 緊急情況同新症、07:00 交班' }
 };
 const TASKS = {
@@ -194,6 +194,7 @@ const TASKS = {
   csf:      { icon: '💧', label: '懷疑 CSF 漏',     win: 30 },
   hv:       { icon: '🔔', label: '病人頭痛嘔吐撳鐘', win: 60 },
   hvmed:    { icon: '💊', label: '頭痛嘔吐：止痛止嘔藥', win: 30 },
+  vdesat:   { icon: '🫁', label: '插喉病人血氧下降',   win: 20 },
   tubeout:  { icon: '🫁', label: '氣管造口管脫出',   win: 20 },
   sdd:      { icon: '🩹', label: '準備移除 subdural drain', win: 60 },
   ctb:      { icon: '🩻', label: '緊急 CT 腦 (CTB)',    win: 30 },
@@ -206,20 +207,20 @@ const TASKS = {
   round:    { icon: '👨‍⚕️', label: '醫生巡房',           win: 90 },
   turn:     { icon: '🔄', label: '病人轉身',           win: 90 }
 };
-const URGENT = ['seizure', 'deterio', 'mannitol', 'arrest', 'tubeout', 'csf'];
+const URGENT = ['seizure', 'deterio', 'mannitol', 'arrest', 'tubeout', 'vdesat', 'csf'];
 // 病人池：每次開班隨機抽 6 位入住 1–6 床（trait = 護理上要留意嘅特點；gcs = 需要定時神經觀察）
 const POOL = [
-  { name: '陳大文', shifts: ['day', 'eve', 'night'], age: 78, dx: '腦出血術後 (ICH)', trait: '入院前服 warfarin；血壓偏高但心跳偏慢', gcs: true, bedbound: true, fix: { bp: "172/96", hr: 48 }, tags: ['emerg', 'intub'], drugs: ['Levetiracetam 500mg PO', 'Labetalol 10mg IV stat'] },
+  { name: '陳大文', shifts: ['day', 'eve', 'night'], age: 78, dx: '腦出血術後 (ICH)，subdural drain 引流中', trait: '入院前服 warfarin；血壓偏高但心跳偏慢', gcs: true, bedbound: true, fix: { bp: "172/96", hr: 48 }, tags: ['emerg', 'intub', 'sjd'], drugs: ['Levetiracetam 500mg PO', 'Labetalol 10mg IV stat'] },
   { name: '李美珍', shifts: ['day', 'eve', 'night'], age: 82, dx: '慢性硬腦膜下血腫術後', trait: '認知障礙，要防跌', gcs: false, allergy: "Penicillin", tags: ['emerg'], drugs: ['Rocephin 1g IV Q12H', 'Levetiracetam 500mg PO'] },
   { name: '黃志強', shifts: ['day', 'eve', 'night'], age: 56, dx: '蛛網膜下腔出血（動脈瘤已 coiling）', trait: 'Nimodipine 期間注意血壓；留意血氧', gcs: true, tags: ['intub', 'bp'], drugs: ['Nimodipine 60mg PO', 'IVF 1/2 + 1/2 Q8H'] },
   { name: '張嘉怡', shifts: ['day', 'eve', 'night'], age: 47, dx: '腦膜瘤切除術後', trait: '用 Dexamethasone，留意血糖', gcs: false, tags: ['hgt', 'kcl'], drugs: ['Dexamethasone 4mg IV', 'Paracetamol 1g PO', 'Syr KCl 15mL PO'] },
   { name: '何國偉', shifts: ['day', 'eve'], age: 69, dx: '缺血性中風，頸動脈 stenting 後', trait: '雙重抗血小板治療；對水楊酸過敏', gcs: true, allergy: "Salicylic acid（水楊酸）", tags: ['bp'], drugs: ['Aspirin 80 mg PO', 'Clopidogrel 75mg PO', 'Amlodipine 5mg PO'] },
-  { name: '林秀英', shifts: ['day', 'eve'], age: 61, dx: '慢性硬腦膜下血腫鑽孔術後，subdural drain 引流中', trait: 'Drain 袋要低過頭部，記錄引流量', gcs: false, tags: ['emerg'], drugs: ['Paracetamol 1g PO', 'Pantaloc 40mg IV'] },
+  { name: '林秀英', shifts: ['day', 'eve'], age: 61, dx: '慢性硬腦膜下血腫鑽孔術後，subdural drain 引流中', trait: 'Drain 袋要低過頭部，記錄引流量', gcs: false, tags: ['sjd', 'emerg'], drugs: ['Paracetamol 1g PO', 'Pantaloc 40mg IV'] },
   { name: '劉俊傑', shifts: ['day', 'eve', 'night'], age: 24, dx: '頭部外傷，硬腦膜外血腫術後', trait: '年輕、情緒激動，不太合作', gcs: true, tags: ['emerg', 'seiz', 'hv'], drugs: ['Levetiracetam 500mg PO', 'Paracetamol 1g PO'] },
   { name: 'Maya Gurung', shifts: ['day', 'eve', 'night'], age: 35, dx: '動脈瘤破裂（clipping 後）', trait: '尼泊爾語為主，需傳譯服務；要留意出入量', gcs: true, tags: ['bp', 'io'], drugs: ['Nimodipine 60mg PO', 'Paracetamol 1g PO'] },
   { name: '周玉蘭', shifts: ['day', 'eve', 'night'], age: 74, dx: '左側大腦中動脈中風', trait: '失語；AF，INR 目標 2–3', gcs: true, bedbound: true, inr: { v: 4.0, lo: 2, hi: 3 }, tags: ['inr'], drugs: ['Aspirin 100mg PO', 'Warfarin 2mg PO', 'Atorvastatin 40mg PO'] },
   { name: '吳家輝', shifts: ['day', 'eve', 'night'], age: 52, dx: '腦膠質瘤切除術後', trait: '糖尿病，類固醇令血糖偏高', gcs: false, tags: ['hgt', 'res'], drugs: ['Dexamethasone 4mg IV', 'Insulin Actrapid 6U SC', 'Resonium A 15g PO', 'Metformin 500mg PO'] },
-  { name: '鄭炳坤', shifts: ['day', 'eve', 'night'], age: 83, dx: '頸椎手術後，JP drain 引流中', trait: '吞嚥困難，鼻胃喉餵食；術後 DVT，用 enoxaparin，INR 目標 1.8–2.5', gcs: false, bedbound: true, inr: { v: 3.2, lo: 1.8, hi: 2.5 }, tags: ['inr'], drugs: ['Paracetamol 1g PO', 'Enoxaparin 40mg SC'] },
+  { name: '鄭炳坤', shifts: ['day', 'eve', 'night'], age: 83, dx: '頸椎手術後，JP drain 引流中', trait: '吞嚥困難，鼻胃喉餵食；術後 DVT，用 enoxaparin，INR 目標 1.8–2.5', gcs: false, bedbound: true, inr: { v: 3.2, lo: 1.8, hi: 2.5 }, tags: ['sjd', 'inr'], drugs: ['Paracetamol 1g PO', 'Enoxaparin 40mg SC'] },
   { name: '蘇慧玲', shifts: ['day'], age: 66, dx: '頸動脈狹窄（待 stenting）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli2'], preop: true, drugs: ['Aspirin 100mg PO', 'Clopidogrel 75mg PO', 'Metformin 500mg PO', 'Diamicron 80mg PO'] },
   { name: '陳淑芬', shifts: ['day'], age: 55, dx: '腦動脈瘤（待 coil embolisation）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli', 'emboli2'], preop: true, drugs: ['Aspirin 100mg PO', 'Clopidogrel 75mg PO', 'Empagliflozin 10mg PO', 'Diamicron 80mg PO'] },
   { name: '姚志明', shifts: ['day', 'eve', 'night'], age: 51, dx: '腦垂體瘤經鼻蝶竇切除術後', trait: '術後要密切記錄出入量，留意多尿同血鈉 (懷疑尿崩症)', gcs: false, pit: true, tags: ['pit'], drugs: ['Hydrocortisone 50mg IV', 'Paracetamol 1g PO'] },
@@ -227,8 +228,13 @@ const POOL = [
   { name: '譚偉雄', shifts: ['day', 'eve', 'night'], age: 70, dx: '腦膿瘍引流術後', trait: '靜脈抗生素，留意發燒', gcs: true, tags: ['arrest'], drugs: ['Ceftriaxone 2g IV', 'Paracetamol 1g PO'] },
   { name: '馮玉珍', shifts: ['day', 'eve'], age: 77, dx: '腦積水 VP shunt 術後', trait: '留意頭痛嘔吐同 shunt 功能（programmable shunt）', gcs: true, tags: ['shunt'], drugs: ['Paracetamol 1g PO', 'Omeprazole 40mg IV'] },
   { name: 'Ali Khan', shifts: ['day', 'eve', 'night'], age: 39, dx: '外傷性蛛網膜下腔出血（保守治療）', trait: '英語溝通，要定時神經觀察', gcs: true, tags: [], drugs: ['Levetiracetam 500mg PO', 'Paracetamol 1g PO'] },
-  { name: '司徒美娟', shifts: ['day', 'eve'], age: 64, dx: '腰椎管狹窄手術後，JP drain 引流中', trait: '術後要平卧轉身，記錄引流量', gcs: false, tags: [], drugs: ['Paracetamol 1g PO', 'Enoxaparin 40mg SC'] },
+  { name: '司徒美娟', shifts: ['day', 'eve'], age: 64, dx: '腰椎管狹窄手術後，JP drain 引流中', trait: '術後要平卧轉身，記錄引流量', gcs: false, tags: ['sjd'], drugs: ['Paracetamol 1g PO', 'Enoxaparin 40mg SC'] },
   { name: '梁耀祖', shifts: ['day'], age: 62, dx: '正常壓力腦積水（待腰椎穿刺 tap test）', trait: '步態不穩，要防跌', gcs: false, tags: ['lp'], drugs: ['Paracetamol 1g PO', 'Omeprazole 40mg IV'] },
+  { name: '郭永康', shifts: ['eve'], age: 54, dx: 'DSA 腦血管造影後（今早入院檢查，準備出院）', trait: '檢查後穩定，穿刺位置已止血', gcs: false, tags: ['dcdsa'], drugs: ['Paracetamol 1g PO', 'Omeprazole 20mg PO'] },
+  { name: '曾美華', shifts: ['eve'], age: 67, dx: 'CT perfusion 後（短暫腦缺血發作 TIA，準備出院）', trait: '檢查後穩定，已完成造影', gcs: false, tags: ['dcctp'], drugs: ['Aspirin 100mg PO', 'Atorvastatin 40mg PO'] },
+  { name: '韓子軒', shifts: ['eve'], age: 27, dx: '輕微頭部創傷（GCS 15），留院觀察後準備出院', trait: '清醒，無嘔吐，CT 腦無異常', gcs: false, tags: ['dchi'], drugs: ['Paracetamol 1g PO'] },
+  { name: '莫錦華', shifts: ['day', 'eve', 'night'], age: 58, dx: '腦積水，外置腦室引流（EVD drain）引流中', trait: 'EVD 要按醫囑高度，記錄引流量同顏色，留意阻塞或過度引流', gcs: true, bedbound: false, tags: ['drain'], drugs: ['Paracetamol 1g PO', 'Pantaloc 40mg IV'] },
+  { name: '麥志雄', shifts: ['day', 'eve', 'night'], age: 63, dx: '腦出血術後，經口氣管插管，呼吸機支援', trait: '插喉＋呼吸機，鎮靜中；要管理氣道同吸痰', gcs: true, bedbound: true, tags: ['vent'], drugs: ['Pantaloc 40mg IV', 'Levetiracetam 500mg IV'] },
   { name: '陳柏林', shifts: ['day'], age: 31, dx: '急性腦硬膜下血腫，術後兩天', trait: 'Subdural drain 準備移除，之後出院', gcs: false, tags: ['sdd'], drugs: ['Paracetamol 500mg PO', 'Atorvastatin 40mg PO'] },
   { name: '韋國榮', shifts: ['day', 'eve', 'night'], age: 59, dx: '嚴重腦創傷後，氣管造口', trait: '氣管造口，要吸痰；備用喉管放床邊', gcs: true, bedbound: true, tags: ['trach'], drugs: ['Levetiracetam 500mg PO', 'Paracetamol 1g PO'] }
 ];
@@ -246,8 +252,8 @@ const ABN = [
 const normalVitals = () => ({ bp: rnd(105, 135) + '/' + rnd(65, 85), hr: rnd(62, 92), rr: rnd(14, 19), spo2: rnd(96, 99), temp: (36.4 + Math.random() * 0.9).toFixed(1) });
 
 const GCS = {
-  E: { 4: ['自發張眼', '自己眼睛張得開，望住你'], 3: ['呼喚張眼', '要大聲叫佢個名先張眼'], 2: ['痛刺激張眼', '只有按壓指甲床先張眼'], 1: ['不張眼', '點樣刺激都冇張眼'] },
-  V: { 5: ['定向正常', '知道自己喺邊、今日幾號'], 4: ['混亂對答', '答問題，但係搞錯日子同地點'], 3: ['不適當字詞', '只講到零碎字詞，答非所問'], 2: ['只有聲音', '只發出呻吟聲'], 1: ['無聲音', '完全冇出聲'] },
+  E: { 4: ['自發張眼', '自己眼睛張得開，望住你'], 3: ['呼喚張眼', '要大聲叫佢個名先張眼'], 2: ['痛刺激張眼', '只有按壓指甲床先張眼'], 1: ['不張眼', '點樣刺激都冇張眼'], 0: ['NT 無法測試', '眼腫、眼部創傷等原因，無法評估張眼反應'] },
+  V: { 5: ['定向正常', '知道自己喺邊、今日幾號'], 4: ['混亂對答', '答問題，但係搞錯日子同地點'], 3: ['不適當字詞', '只講到零碎字詞，答非所問'], 2: ['只有聲音', '只發出呻吟聲'], 1: ['無聲音', '完全冇出聲'], 0: ['NT 無法測試', '病人插咗喉管或做咗氣管造口，無法評估言語'] },
   M: { 6: ['遵從指令', '叫佢舉手就舉手'], 5: ['定位痛處', '痛刺激時手會推向痛處'], 4: ['痛時縮回', '痛刺激時手縮開'], 3: ['異常屈曲', '痛刺激時手臂向內屈曲'], 2: ['異常伸直', '痛刺激時手臂向外伸直'], 1: ['無反應', '冇任何反應'] }
 };
 // 電話／家屬：[選項文字, 是否正確(1/0), 回饋]；{n}=病人名、{b}=床號；iss=答啱後記入交班單；pf=只喺有合適病人時出現
@@ -256,7 +262,7 @@ const PHONE = [
   { from: '醫生來電：加醫囑', q: '「{b} 床 {n}：加 Labetalol 10mg IV，SBP 高過 160 先俾，你記低啦。」', iss: '{b} 床 新醫囑：Labetalol IV（SBP>160 才給），已覆述核對', o: [
     ['覆述藥名、劑量、途徑同給藥條件，給藥前核對血壓同心跳，請醫生補開醫囑', 1, '覆述核對 (read-back) 同確認給藥條件，係安全做法。'],
     ['「好，我記低。」', 0, '口頭醫囑要覆述核對藥名、劑量、途徑，同埋給藥條件。'],
-    ['「SBP 高少少就即刻推。」', 0, '要按醫囑條件，並留意心跳，唔可以自行放寬。']] },
+    ['「SBP 高少少就即刻推。」', 0, '要按醫囑條件，並留意心跳，唔可以自行放寬。']], 0: ['NT 無法測試', '肌肉鬆弛劑或癱瘓等原因，無法評估運動反應'] },
   { from: '醫生來電：加醫囑', q: '「{b} 床 {n}：Nimodipine 60mg 即刻用 IV 快推。」', pf: p => p.drugs.some(d => d.startsWith('Nimodipine')), iss: '{b} 床 Nimodipine 醫囑已向醫生澄清給藥途徑同速度', o: [
     ['覆述後質疑醫囑，按本院指引確認途徑同速度，釐清後先執行', 1, '劑型、途徑或速度有疑問，要先澄清先執行。'],
     ['「好，馬上推。」', 0, '照單執行有風險，疑問醫囑一定要先澄清。'],
@@ -494,7 +500,7 @@ function makeLab(q, scn) {
   if (scn === 'inr') { base.inr = q.inr ? q.inr.v : 4.0; base.flag = (q.inr ? q.inr.v > q.inr.hi : true) ? 'inrHigh' : 'ok'; return base; }
   if (scn === 'kcl') { if (Math.random() < .7) { base.K = +(4.4 + Math.random() * .6).toFixed(1); base.flag = 'kclHigh'; } else { base.K = +(2.9 + Math.random() * .3).toFixed(1); base.flag = 'kclLow'; } }
   else if (scn === 'res') { if (Math.random() < .7) { base.K = +(2.8 + Math.random() * .4).toFixed(1); base.flag = 'resLow'; } else { base.K = +(5.8 + Math.random() * .5).toFixed(1); base.flag = 'resHigh'; } }
-  else { const k = pick(['na', 'hb', 'trop', 'ok', 'ok']); if (k === 'trop') { base.Tn = rnd(40, 300); base.flag = 'tropHigh'; } else if (k === 'na') { base.Na = rnd(126, 130); base.flag = 'na'; } else if (k === 'hb') { base.Hb = +(6.8 + Math.random() * 1.2).toFixed(1); base.flag = 'hb'; } else base.flag = 'ok'; }
+  else { const k = pick(['na', 'hb', 'trop', 'ok', 'ok'].filter(x => x === 'ok' || !(S.labUsed || []).includes(x))); if (k === 'trop') { base.Tn = rnd(40, 300); base.flag = 'tropHigh'; } else if (k === 'na') { base.Na = rnd(126, 130); base.flag = 'na'; } else if (k === 'hb') { base.Hb = +(6.8 + Math.random() * 1.2).toFixed(1); base.flag = 'hb'; } else base.flag = 'ok'; }
   return base;
 }
 const labDoc = q => {
@@ -560,6 +566,9 @@ const LABQ = [
     ['等醫生巡房先講', 0, '危急值要即時通知。']] }
 ];
 const CHK = {
+  vdesat: { title: '🫁 插喉病人血氧下降 (SpO₂ drop)', cost: 15, q: '插喉病人（接呼吸機）SpO₂ 突然下降同報警。揀出護士應即時做嘅事：', items: [
+    ['即時到床邊評估氣道同呼吸（胸口起伏、呼吸音、有冇分泌物或咬喉管），按鈴求救並通知醫生', 1], ['檢查氣管插管套囊壓力（cuff pressure），確保喺指引範圍內', 1], ['檢查病人體位同插管位置（頭頸居中、喉管冇打摺或被壓、深度刻度）', 1], ['檢查 SpO₂ 監測儀（探頭位置、波形是否可靠、病人末梢循環）', 1], ['檢查 EtCO₂ 數值同波形，確認通氣是否足夠', 1], ['確認氣管插管位置（兩邊呼吸音、插管深度、必要時按醫囑照 X 光）', 1], ['進行吸痰，確保氣道暢通（patency），必要時斷開呼吸機用 Ambu bag 手動通氣並提高氧濃度', 1],
+    ['只係將呼吸機報警聲關咗，等 SpO₂ 自己回升', 0], ['即刻拔走喉管再重新插入', 0], ['SpO₂ 探頭唔使查，相信數值就得', 0], ['唔使吸痰，直接調低氧濃度', 0], ['等交班先同醫生講', 0]] },
   hvmed: { title: '💊 頭痛嘔吐：止痛同止嘔藥', cost: 10, q: '醫生已知道病人頭痛嘔吐，並開咗止痛同止嘔藥。揀出派藥時應做嘅事：', items: [
     ['核對醫囑、病人身份、藥名、劑量、途徑同過敏史（三讀五對）', 1], ['止痛藥按醫囑（例如 Paracetamol），避免未經醫生同意自行用 NSAID／aspirin（有出血風險）', 1], ['止嘔藥按醫囑（例如 Metoclopramide 或 Ondansetron），嘔吐頻密就用靜脈注射', 1], ['病人側臥、床頭按醫囑抬高，預備嘔吐盆同吸痰，防嘔吐物吸入', 1], ['派藥後 30–60 分鐘覆檢頭痛、噁心程度同 GCS，有加劇即刻再通知醫生，並記錄', 1],
     ['派咗藥就唔使再觀察', 0], ['自行加大止痛藥劑量', 0], ['冇醫囑都先俾 aspirin 止痛', 0], ['叫病人平卧仰臥，唔使預備嘔吐盆', 0]] },
@@ -689,8 +698,8 @@ const P = bed => PATIENTS.find(p => p.bed === bed);
 /* ===== 平面圖座標（百分比）===== */
 let WALK_SPEED = 55, WALK_MIN = 120;      // 步行速度（地圖% / 秒）、每段最短毫秒
 const CX = 49;                            // 走廊中線
-const ROOM_Y = [1, 25.5, 50, 74.5], ROOM_H = 23.5;
-const bedPos = n => { const r = Math.floor((n - 1) / 2); return { x: 60.5, y: ROOM_Y[r] + ((n - 1) % 2 ? 17.5 : 6.5), room: 'r' + r }; };
+const ROOM_Y = [1, 20.3, 39.6, 58.9, 78.2], ROOM_H = 19;
+const bedPos = n => { const r = Math.floor((n - 1) / 2); return { x: 60.5, y: ROOM_Y[r] + ((n - 1) % 2 ? 13.8 : 5), room: 'r' + r }; };
 const ST = {
   wc:    { x: 13, y: 6.5,  room: 'wc' },
   eat:   { x: 28, y: 18,   room: 'brk' },
@@ -700,8 +709,8 @@ const ST = {
   cart:  { x: 20, y: 67,   room: 'tx' },
   lift:  { x: 20, y: 89,   room: 'lift' }
 };
-const BEDC = ['#a9c7df', '#b9d3ae', '#e0b9c9', '#c6bde0', '#e8d6a4', '#abd0c8', '#d9c5b0', '#c9ced3'];
-const BADGE = { meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['鈴', '#d6a02b'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], sdd: ['拔', '#8a5bbf'], tubeout: ['管', '#d64545'], hvmed: ['藥', '#3a9d6b'], csf: ['漏', '#2a9db5'], ctb: ['CT', '#5b6bbf'], bloods: ['抽', '#c0392b'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
+const BEDC = ['#a9c7df', '#b9d3ae', '#e0b9c9', '#c6bde0', '#e8d6a4', '#abd0c8', '#d9c5b0', '#c9ced3', '#d8b8b0', '#b8d0d8'];
+const BADGE = { meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['鈴', '#d6a02b'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], sdd: ['拔', '#8a5bbf'], tubeout: ['管', '#d64545'], vdesat: ['氧', '#d64545'], hvmed: ['藥', '#3a9d6b'], csf: ['漏', '#2a9db5'], ctb: ['CT', '#5b6bbf'], bloods: ['抽', '#c0392b'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
 const nurse = { x: 22, y: 44, room: 'ns' };
 let moving = false;
 
@@ -710,18 +719,22 @@ function newGame(key) {
   LEN = sh.len || 480;
   const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(630000 / LEN); TICK_MS = tk;
   const need = [], ELIG = POOL.filter(x => !x.shifts || x.shifts.includes(key));
-  sh.adm.forEach(a => { const k0 = a[1].split('|')[0]; if (ADM[k0].exist) need.push(pick(ELIG.filter(x => x.tags && x.tags.includes(k0) && !need.includes(x)))); });
-  { const tp = ELIG.find(x => x.tags && x.tags.includes('trach')); if (tp) need.push(tp); }
+  const NP2 = key === 'night' ? 8 : key === 'day' ? 6 : 10;
+  sh.adm.forEach(a => { const k0 = a[1].split('|')[0]; if (ADM[k0].exist && !need.some(x => x && x.tags && x.tags.includes(k0))) { const c0 = ELIG.filter(x => x.tags && x.tags.includes(k0) && !need.includes(x)), c1 = k0 === 'intub' ? c0.filter(x => x.tags.includes('sjd')) : []; need.push(pick(c1.length ? c1 : c0)); } });
+  { const tp = ELIG.find(x => x.tags && x.tags.includes('trach')); if (tp) need.push(tp); const vp = ELIG.find(x => x.tags && x.tags.includes('vent')); if (vp) need.push(vp);
+    const sj = pick(ELIG.filter(x => x.tags && x.tags.includes('sjd') && !need.includes(x))); if (sj && !need.some(x => x.tags && x.tags.includes('sjd'))) need.push(sj); }
   if (sh.pit) { const pp = ELIG.find(x => x.tags && x.tags.includes('pit')); if (pp) need.push(pp); }
-  if (sh.klab) ['kcl', 'res', 'inr'].forEach(tg => { if (need.length < 6 && !need.some(x => x.tags && x.tags.includes(tg))) need.push(ELIG.find(x => x.tags && x.tags.includes(tg))); });
+  ['dcdsa', 'dcctp'].forEach(tg => { const pp = ELIG.find(x => x.tags && x.tags.includes(tg)); if (pp && !need.includes(pp)) need.push(pp); });
+  if (key === 'eve') { const tg = pick(['dchi', 'shunt']), pp = ELIG.find(x => x.tags && x.tags.includes(tg)); if (pp && !need.includes(pp) && need.length < NP2) need.push(pp); }
+  if (sh.klab) ['kcl', 'inr'].forEach(tg => { if (need.length < NP2 && !need.some(x => x.tags && x.tags.includes(tg))) need.push(ELIG.find(x => x.tags && x.tags.includes(tg))); });
   for (let i = need.length - 1; i >= 0; i--) if (!need[i]) need.splice(i, 1);
-  ['hgt', 'bp'].forEach(tg => { if (!need.some(x => x.tags && x.tags.includes(tg)) && need.length < 6) { const c = ELIG.filter(x => x.tags && x.tags.includes(tg) && !need.includes(x)); if (c.length) need.push(pick(c)); } });
+  ['hgt', 'bp'].forEach(tg => { if (!need.some(x => x.tags && x.tags.includes(tg)) && need.length < NP2) { const c = ELIG.filter(x => x.tags && x.tags.includes(tg) && !need.includes(x)); if (c.length) need.push(pick(c)); } });
   for (let i = need.length - 1; i >= 0; i--) if (!need[i]) need.splice(i, 1);
   const rest = shuffle(ELIG.filter(x => !need.includes(x)));
-  PATIENTS = shuffle(need.concat(rest.slice(0, 6 - need.length))).map((p, i) => Object.assign({}, p, { bed: i + 1, away: false }));
+  PATIENTS = shuffle(need.concat(rest.slice(0, Math.max(0, NP2 - need.length)))).map((p, i) => Object.assign({}, p, { bed: i + 1, away: false }));
   if (!PATIENTS.some(p => p.gcs)) PATIENTS[0].gcs = true;
   PATIENTS.forEach(p => {
-    const v = p.gcs ? rnd(3, 5) : rnd(4, 5);
+    const nt = (p.tags || []).some(g => g === 'trach' || g === 'vent'), v = nt ? 0 : p.gcs ? rnd(3, 5) : rnd(4, 5);
     p.gs = { e: 4, v, m: 6, t: 10 + v };
     p.tag = (p.gcs || p.gs.t < 15) ? '需注意' : '穩定';
     p.npo = /吞嚥|術前/.test(p.trait);
@@ -749,7 +762,7 @@ function addTask(type, bed, extra) {
     if (ROUTINE.includes(type) && S.tasks.filter(t => t.status === 'pending').length >= 16) return;
     if (S.tasks.some(t => t.status === 'pending' && t.type === type && t.bed === bed)) return;
   }
-  if (bed && ['seizure', 'deterio', 'mannitol', 'bell', 'family', 'io', 'arrest', 'tubeout', 'csf', 'fetch', 'admit', 'labrep'].includes(type)) {
+  if (bed && ['seizure', 'deterio', 'mannitol', 'bell', 'family', 'io', 'arrest', 'tubeout', 'vdesat', 'csf', 'fetch', 'admit', 'labrep'].includes(type)) {
     const q = (extra && extra.pat) || PATIENTS.find(x => x.bed === bed);
     if (q) q.cool = S.min + (['fetch', 'admit'].includes(type) ? 240 : 100);
   }
@@ -771,19 +784,22 @@ function autoVit(p, abn) {
   if (p.fix) Object.assign(v, p.fix);
   return Object.assign({ time: hhmm(S.shift.start + S.min), abn: !!abn || !!p.fix }, v, { gcs: p.gs.t, hgt: hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null, na: p.na != null ? p.na : null });
 }
-const occupied = n => PATIENTS.some(q => q.bed === n) || S.tasks.some(t => t.type === 'admit' && t.pat && t.bed === n && t.status !== 'cancelled');
+const occupied = n => PATIENTS.some(q => q.bed === n) || S.tasks.some(t => t.type === 'admit' && t.pat && t.bed === n && t.status !== 'cancelled' && !t.dischd);
 function freeBed() {
-  for (let n = 1; n <= 8; n++) if (!occupied(n)) return n;
-  return S.tasks.some(t => t.type === 'admit' && t.status === 'pending' && t.bed === 7) ? 8 : 7;
+  for (let n = 1; n <= 10; n++) if (!occupied(n)) return n;
+  return S.tasks.some(t => t.type === 'admit' && t.status === 'pending' && t.bed === 9) ? 10 : 9;
 }
 function runAdm(kind) {
   const L = live(), A = ADM[kind], ex = { kind, label: (A.tag || '收症') + '：' + A.name };
   if (A.exist) {
-    const q = L.find(x => x.tags && x.tags.includes(kind)); if (!q) return;
+    S.exUsed = S.exUsed || [];
+    const cand = L.filter(x => x.tags && x.tags.includes(kind)), q = cand.find(x => !S.exUsed.includes(x.name)) || cand[0]; if (!q) return;
+    S.exUsed.push(q.name);
     const go = () => { addTask('admit', q.bed, Object.assign({}, ex, { due: S.min + (A.win || 150) })); toast('📋 ' + A.name + '：' + q.name, 'warn'); };
     if (A.ot) addTask('phone', 0, { sc: otCall(q, A), pp: q, label: '手術室來電：送病人去手術室', then: go }); else go();
   } else {
-    const pat = takePat(kind);
+    if (bedsFull()) return makeRoom(() => runAdm(kind));
+    const pat = takePat(kind); (S.admKinds = S.admKinds || []).push(kind);
     addTask('phone', 0, { sc: newCall(pat, SRC[kind] || '病房管理', A), pp: pat, label: (SRC[kind] || '病房管理') + '來電：新症', then: () => {
       const bed = freeBed();
       if (/^(dsa|ctp)$/.test(kind) && S.shift.name.includes('早')) (S.dsaPend = S.dsaPend || []).push({ pat, bed, kind, out: 0, back: rnd(270, 330) });
@@ -791,17 +807,40 @@ function runAdm(kind) {
     } });
   }
 }
-function dischargePt(q) {
+const DC_BAD = ['pit', 'kcl', 'res', 'emboli', 'lp', 'intub', 'trach', 'emerg', 'hv', 'inr', 'sdd', 'shunt', 'arrest', 'seiz', 'io', 'vent', 'drain', 'sjd', 'dcdsa', 'dcctp', 'dchi'];
+const bedsFull = () => { for (let n = 1; n <= 10; n++) if (!occupied(n)) return false; return true; };
+const dcKind = q => /外傷|創傷/.test(q.dx) ? 'dc_trauma' : /coiling|clipping|stenting/.test(q.dx) ? 'dc_dsa' : /中風|缺血/.test(q.dx) ? 'dc_str' : 'dc_gen';
+// 病房已滿：先安排一位穩定病人出院，再收新症
+function makeRoom(cb) {
+  const clin = (S.shift.name.includes('早') && S.min < 330) ? [] : S.tasks.filter(t => t.type === 'admit' && t.status === 'done' && t.pat && !t.dischd && ['dsa', 'ctp', 'emboli2', 'tumour'].includes(t.kind) && !S.tasks.some(x => x.status === 'pending' && x.bed === t.bed));
+  if (clin.length) {
+    const a = pick(clin);
+    toast('🛏️ 病房爆滿，要先安排 ' + a.pat.name + ' 完成檢查後出院', 'warn');
+    return addTask('dc', a.bed, { pat: a.pat, ck: a.kind === 'dsa' ? 'dc_dsa' : a.kind === 'ctp' ? 'dc_str' : 'dc_gen', label: '出院衛教（病房已滿）：' + a.pat.name, then: () => { a.dischd = true; toast('🏠 ' + a.pat.name + ' 出院，床位空出', 'ok'); Q(cb); } });
+  }
+  const L = live().filter(x => !(x.tags || []).some(g => DC_BAD.includes(g)) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed));
+  if (!L.length) return;
+  const post = L.filter(x => /術後|後/.test(x.dx)), q = pick(post.length ? post : L);
+  toast('🛏️ 病房爆滿，要先安排 ' + q.name + ' 出院', 'warn');
+  addTask('dc', q.bed, { ck: dcKind(q), label: '出院衛教（病房已滿）：' + q.name, then: () => { dischargePt(q, true); Q(cb); } });
+}
+function dischargePt(q, noRepl) {
   PATIENTS = PATIENTS.filter(x => x !== q);
   S.tasks.forEach(t => { if (t.status === 'pending' && t.bed === q.bed && t.type !== 'dc') t.status = 'cancelled'; });
   toast('🏠 ' + q.name + ' 出院，' + q.bed + ' 床空出', 'ok');
-  const ks = ['stroke', 'ich', 'trauma'].filter(k => k !== S.lastEm), k2 = pick(ks); S.lastEm = k2;
-  Q(() => runAdm(k2));
+  const all = ['stroke', 'ich', 'trauma'], k1 = all.filter(k => k !== S.lastEm && !(S.admKinds || []).includes(k)), k0 = all.filter(k => k !== S.lastEm), ks = k1.length ? k1 : k0, k2 = pick(ks); S.lastEm = k2;
+  if (!noRepl) Q(() => runAdm(k2));
   dirty = true;
 }
 const Q = fn => S.queue.push(fn);
 const GATE_ROUT = ['meds', 'gcs', 'hgt'];
-const pickPt = L => { const ok = L.filter(q => !(q.cool > S.min)); return pick(ok.length ? ok : L.filter(q => !(q.cool > S.min + 60)).length ? L.filter(q => !(q.cool > S.min + 60)) : L); };
+const pickPt = L => {
+  let ok = L.filter(q => !(q.cool > S.min));
+  if (!ok.length) ok = L.filter(q => !(q.cool > S.min + 60));
+  if (!ok.length) ok = L;
+  const mn = Math.min(...ok.map(q => q.evN || 0)), c = pick(ok.filter(q => (q.evN || 0) === mn));
+  c.evN = (c.evN || 0) + 1; return c;
+};
 function release() {
   S.tasks.forEach(t => { if (t.status === 'pending' && t.bed && !t.pat && !t.atLift && !['admit', 'fetch', 'phone'].includes(t.type) && !PATIENTS.some(x => x.bed === t.bed)) t.status = 'cancelled'; });
   if (!S.queue.length) return;
@@ -828,7 +867,7 @@ function spawn() {
     toast('🧠 定時 GCS 時間（今次輪到部分病人），維生指數已自動記錄', 'warn');
   }
   if ((sh.bloodAt || []).includes(m)) shuffle(L).slice(0, 3).forEach(q => addTask('bloods', q.bed, { ck: 'bloods', label: '早上抽血：' + q.name }));
-  if (sh.meds.includes(m)) shuffle(L).slice(0, sh.medN).forEach(q => addTask('meds', q.bed));
+  if (sh.meds.includes(m)) shuffle(L.slice()).sort((a, b) => (a.medN || 0) - (b.medN || 0)).slice(0, sh.medN).forEach(q => { q.medN = (q.medN || 0) + 1; addTask('meds', q.bed); });
   if ((sh.medKR || []).includes(m)) L.forEach(q => { const dd = q.drugs.find(d => /Syr KCl|Resonium/.test(d)); if (dd) addTask('meds', q.bed, { force: dd }); });
   sh.adm.forEach(a => { if (a[0] === m) Q(() => runAdm(a[1].includes('|') ? pick(a[1].split('|')) : a[1])); });
   sh.ev.forEach(e => {
@@ -837,7 +876,10 @@ function spawn() {
     const L = live();
     if (e[1].startsWith('dc')) {
       const kd = e[1].split(':')[1], re = { trauma: /外傷|創傷/, dsa: /coiling 後|clipping 後|stenting 後/, ctp: /中風|缺血|TIA|狹窄/, crani: /切除術後|鑽孔|clipping/ }[kd];
-      const bad = ['pit', 'kcl', 'res', 'emboli', 'lp', 'intub', 'trach', 'emerg', 'hv', 'inr', 'sdd', 'shunt', 'arrest', 'seiz', 'io'], safe = L.filter(x => !(x.tags || []).some(g => bad.includes(g)));
+      const bad = ['pit', 'kcl', 'res', 'emboli', 'lp', 'intub', 'trach', 'emerg', 'hv', 'inr', 'sdd', 'shunt', 'arrest', 'seiz', 'io', 'vent', 'drain', 'sjd', 'dcdsa', 'dcctp', 'dchi'], safe = L.filter(x => !(x.tags || []).some(g => bad.includes(g)));
+      const tgq = { dsa: 'dcdsa', ctp: 'dcctp', hi: 'dchi' }[kd], qt = tgq && L.find(x => (x.tags || []).includes(tgq));
+      if (qt) return addTask('dc', qt.bed, { ck: kd === 'dsa' ? 'dc_dsa' : kd === 'ctp' ? 'dc_str' : 'dc_trauma', label: '出院衛教：' + qt.name + (kd === 'hi' ? '（輕微頭部創傷）' : kd === 'dsa' ? '（DSA 後）' : '（CT perfusion 後）'), then: () => dischargePt(qt) });
+      if (kd === 'dsa' || kd === 'ctp' || kd === 'hi') return;
       if (!safe.length) return;
       const pool = safe.filter(x => !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && t.type === 'dc')), q0 = pool.length ? pool : null;
       if (!q0) return;
@@ -852,15 +894,18 @@ function spawn() {
     if (e[1] === 'hand') return addTask('hand', 0);
     if (e[1].startsWith('labrep')) {
       const scn = e[1].split(':')[1] || 'gen', tg = { kcl: 'kcl', res: 'res', inr: 'inr' }[scn], sp = ['trop', 'na'].includes(scn);
-      const q = (tg && L.find(x => x.tags && x.tags.includes(tg))) || (scn === 'trop' && L.filter(x => x.age >= 60 && !(x.cool > S.min)).length ? pick(L.filter(x => x.age >= 60 && !(x.cool > S.min))) : pickPt(L)), lab = makeLab(q, tg || sp ? scn : 'gen');
-      q.naLab = lab.Na; if (lab.flag === 'tropHigh') q.tn = lab.Tn;
+      S.labUsed = S.labUsed || [];
+      if ((sp || tg) && S.labUsed.includes(scn)) return;
+      const LF = L.filter(x => !x.labN), LP = LF.length ? LF : L, q = (tg && L.find(x => x.tags && x.tags.includes(tg))) || (scn === 'trop' && LP.filter(x => x.age >= 60 && !(x.cool > S.min)).length ? pick(LP.filter(x => x.age >= 60 && !(x.cool > S.min))) : pickPt(LP)), lab = makeLab(q, tg || sp ? scn : 'gen');
+      S.labUsed.push(({ tropHigh: 'trop', na: 'na', hb: 'hb' })[lab.flag] || scn);
+      q.labN = (q.labN || 0) + 1; q.naLab = lab.Na; if (lab.flag === 'tropHigh') q.tn = lab.Tn;
       if (lab.K != null) q.lab = { time: hhmm(S.shift.start + S.min), K: lab.K };
       return addTask('labrep', q.bed, { atPc: true, lab, scn: tg || sp ? scn : 'gen', label: '新化驗報告' });
     }
     if (e[1] === 'labdoc') { const q = L.find(x => x.lab && x.drugs.some(d => /Syr KCl/.test(d)) && x.lab.K > 4) || pickPt(L); return addTask('phone', 0, { sc: labDoc(q), pp: q, label: '醫生來電：已睇化驗報告，有新醫囑' }); }
     if (e[1] === 'lab') { const q = pickPt(L), pool = LABQ.filter(x => !x.pf || x.pf(q)); return addTask('phone', 0, { sc: pick(pool), pp: q, label: '化驗室來電：異常血報告' }); }
     if (e[1] === 'turn') { const bb = L.filter(x => x.bedbound); return (bb.length ? bb : shuffle(L.slice()).slice(0, 2)).forEach(x => addTask('turn', x.bed)); }
-    const pref = { arrest: 'arrest', seizure: 'seiz', io: 'io', tubeout: 'trach', csf: 'pit' }[e[1]], pq = pref && L.find(x => (x.tags || []).includes(pref));
+    const pref = { arrest: 'arrest', seizure: 'seiz', io: 'io', tubeout: 'trach', vdesat: 'vent', csf: 'pit' }[e[1]], pq = pref && L.find(x => (x.tags || []).includes(pref));
     addTask(e[1], (pq || pickPt(L)).bed);
     });
   });
@@ -932,7 +977,7 @@ function buildMap() {
   const st = (k, emoji, label) => h('button', { class: 'st', id: 'st-' + k, style: `left:${ST[k].x}%;top:${ST[k].y}%`, onclick: () => stationTap(k) },
     h('span', { class: 'em' }, emoji), h('span', { class: 'pill' }, label), (k === 'phone' || k === 'lift' || k === 'pc') ? h('span', { class: 'bds', id: 'bds-' + k }) : null);
   m.append(st('wc', '🚽', '廁所'), st('eat', '🍱', '便當'), st('sofa', '🛋️', '沙發'), st('phone', '☎️', '電話'), st('pc', '💻', '交班電腦'), st('cart', '🗄️', '藥車'), st('lift', '🛗', '電梯／手術室'));
-  for (let n = 1; n <= 8; n++) {
+  for (let n = 1; n <= 10; n++) {
     const b = bedPos(n);
     m.append(h('button', { class: 'bed', id: 'bed-' + n, style: `left:62%;top:${b.y - 4.5}%`, onclick: () => tapBed(n) },
       h('i', { class: 'dot' }), h('span', { class: 'bl' }, h('b', {}, n + '床'), h('small', { id: 'bn-' + n })),
@@ -947,7 +992,7 @@ const badge = t => h('span', { class: 'bd', 'data-id': t.id, style: `--c:${BADGE
 function render() {
   dirty = false;
   if (!S) return;
-  for (let n = 1; n <= 8; n++) {
+  for (let n = 1; n <= 10; n++) {
     const p = P(n), ts = pend(n), bed = $('#bed-' + n);
     const adm = !p && S.tasks.filter(t => t.type === 'admit' && t.bed === n && t.status !== 'cancelled' && t.pat).pop();
     const kids = ts.map(badge);
@@ -1004,7 +1049,8 @@ function moveTo(st, cb) {
     if (i >= pts.length) { nurse.room = st.room; moving = false; return cb && cb(); }
     const [x, y] = pts[i++], d = Math.hypot(x - nurse.x, (y - nurse.y) * 1.65);
     if (d < 0.5) return go();
-    const ms = Math.max(WALK_MIN, d / WALK_SPEED * 1000);
+    const slow = (S && S.trolley) || el.textContent === '🛏️';   // 推藥車／推病床：行得慢啲
+    const ms = Math.max(WALK_MIN, d / (WALK_SPEED * (slow ? .5 : 1)) * 1000);
     el.style.transition = `left ${ms}ms linear, top ${ms}ms linear`; el.style.left = x + '%'; el.style.top = y + '%';
     if (S && S.trolley) { const tr = $('#trolley'); tr.style.transition = el.style.transition; tr.style.left = x + '%'; tr.style.top = y + '%'; }
     nurse.x = x; nurse.y = y;
@@ -1049,7 +1095,7 @@ function startTask(t) {
   if (t.atPc) { dropCart(); return moveTo(ST.pc, () => openTask(t.id)); }
   const dest = t.type === 'hand' ? ST.pc : t.bed === 0 ? ST.phone : bedSt(t.bed);
   const arrive = () => moveTo(dest, () => { if (t.bed === 0) dropCart(); openTask(t.id); });
-  if (['meds', 'mannitol'].includes(t.type) && !S.trolley) moveTo(S.cartPos || ST.cart, () => { pickCart(); toast('🗄️ 推藥車（輕點藥車圖案可放低）', 'ok'); arrive(); });
+  if (['meds', 'mannitol'].includes(t.type) && !S.trolley) moveTo(S.cartPos || ST.cart, () => { pickCart(); toast('🗄️ 推藥車，行得慢啲（輕點藥車圖案可放低）', 'ok'); arrive(); });
   else arrive();
 }
 function stationTap(k) {
@@ -1085,9 +1131,9 @@ function showIntro() {
   const sh = S.shift, prev = { day: '夜班學姊', eve: '早班同事', night: '午班同事' }[S.key];
   const adm = sh.adm.map(a => `${hhmm(sh.start + a[0])} ${admTag(a[1])}：${admLabel(a[1])}`);
   modal(`🔄 ${prev} → 你　${hhmm(sh.start)} 交班`, h('div', {},
-    h('p', {}, h('b', {}, `${sh.name}：${WARD} 1–6 床有病人，7–8 床空床`)),
+    h('p', {}, h('b', {}, `${sh.name}：${WARD} ` + (S.key === 'night' ? '1–8 床有病人，9–10 床空床' : S.key === 'day' ? '1–6 床有病人，7–10 床空床，預留俾 clinical admission 同新症' : '1–10 床全部有病人（滿床），病人出院後先有空床收症'))),
     bedRows(true),
-    h('div', { class: 'br' }, h('b', { class: 'bn' }, '7–8床'), h('div', {}, '空床。預計收症：' + adm.join('；'))),
+    h('div', { class: 'br' }, h('b', { class: 'bn' }, '預計收症'), h('div', {}, adm.join('；'))),
     h('p', {}, h('b', {}, '流程：'), '每更約 10.5 分鐘（即時計時，做任務時間照走，答錯唔會額外扣時間）。點床邊標記處理任務；派藥前會先去治療室推藥車。電話響要去護士站接聽，響太耐會斷線。廁所、便當、沙發可以補充膀胱、飢餓同體力，但要行路同用時間。體力用完會透支。'),
     h('button', { class: 'btn', onclick: closeModal }, '開始上班 ▶'),
     h('button', { class: 'btn ghost', onclick: showStart }, '換班別')), { closable: false, hold: true });
@@ -1139,7 +1185,7 @@ function finish(t, delta, text, cost, good, issue, after) {
 function openTask(id) {
   const t = S.tasks.find(x => x.id === id);
   if (!t || t.status !== 'pending' || S.phase !== 'play') return;
-  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, dc: doCheck, labrep: doLabrep, bell: doQuiz, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
+  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, vdesat: doCheck, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, dc: doCheck, labrep: doLabrep, bell: doQuiz, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
 }
 
 /* ===== 派藥 ===== */
@@ -1166,7 +1212,10 @@ function alerts(p) {
 function doMeds(t) {
   const p = t.pat ? ensurePat(t.pat, t.bed, 'stroke') : P(t.bed);
   if (!t.drug) {
-    t.drug = t.force || ((p.inr || p.fix || p.preop) && Math.random() < .7 ? (p.drugs.find(d => /Warfarin|Labetalol|Enoxaparin|Metformin|Diamicron|Empagliflozin/.test(d)) || pick(p.drugs)) : pick(p.drugs)); t.mismatch = Math.random() < 0.2;
+    p.given = p.given || [];
+    const fresh = p.drugs.filter(d => !p.given.includes(d)), dp0 = fresh.length ? fresh : p.drugs, dp = dp0.filter(d => !/IVF/.test(d)).length ? dp0.filter(d => !/IVF/.test(d)) : dp0;
+    t.drug = t.force || ((p.inr || p.fix || p.preop) && Math.random() < .7 ? (dp.find(d => /Warfarin|Labetalol|Enoxaparin|Metformin|Diamicron|Empagliflozin/.test(d)) || pick(dp)) : pick(dp));
+    p.given.push(t.drug); t.mismatch = Math.random() < 0.2;
     t.band = t.mismatch ? pick(PATIENTS.filter(x => x.bed !== p.bed)).name : p.name;
     t.opts = shuffle([t.drug, pick(ALL_DRUGS.filter(d => !p.drugs.includes(d))), tenfold(t.drug)]);
     const recent = o => o && S.min - o.at <= 90;
@@ -1294,11 +1343,11 @@ function reportStep(t, p, tot, base, txt, good) {
   const why = need ? (lv && lv.abn ? '維生指數有異常（' + lv.bp + '、心跳 ' + lv.hr + '、SpO₂ ' + lv.spo2 + '%、體溫 ' + lv.temp + '）' : `GCS ${tot} 比交班時 ${p.gs.t} 低`) : '維生指數同 GCS 都冇明顯轉變';
   modal(`📣 ${p.bed} 床 ${p.name}｜要唔要向醫生回報？`, h('div', {},
     sheetBox(),
-    h('p', {}, `GCS ${tot} 分（E${t.g.E}V${t.g.V}M${t.g.M}）。` + (lv ? `最新維生指數：血壓 ${lv.bp}、心跳 ${lv.hr}、呼吸 ${lv.rr}、SpO₂ ${lv.spo2}%、體溫 ${lv.temp}°C。` : '')),
-    h('button', { class: 'btn', onclick: () => callDoctor(t, p, { S: `GCS ${tot} 分（E${t.g.E}V${t.g.V}M${t.g.M}）` + (lv ? `，血壓 ${lv.bp}、心跳 ${lv.hr}、呼吸 ${lv.rr}、SpO₂ ${lv.spo2}%、體溫 ${lv.temp}°C` : ''), A: need ? '我擔心病人情況有變：' + why : '我擔心病人情況有變，想同你確認，暫時未見明顯惡化', R: '請你睇一睇病人，需要加檢查或者醫囑嗎？' }, errs => { const pen = errs * 3; need ? finish(t, base + 10 - pen, txt + `已致電向醫生回報，${why}，處理適當。` + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, good, `${p.bed} 床 已向醫生回報：${why}`) : finish(t, Math.max(0, base - 3 - pen), txt + '其實 ' + why + '，唔使特別回報，不過謹慎都OK。', 10, good); }) }, '向醫生回報（去電話匯報）'),
+    h('p', {}, `GCS ${tot} 分（E${t.g.E}V${t.g.V === 0 ? 'NT' : t.g.V}M${t.g.M}）。` + (lv ? `最新維生指數：血壓 ${lv.bp}、心跳 ${lv.hr}、呼吸 ${lv.rr}、SpO₂ ${lv.spo2}%、體溫 ${lv.temp}°C。` : '')),
+    h('button', { class: 'btn', onclick: () => callDoctor(t, p, { S: `GCS ${tot} 分（E${t.g.E}V${t.g.V === 0 ? 'NT' : t.g.V}M${t.g.M}）` + (lv ? `，血壓 ${lv.bp}、心跳 ${lv.hr}、呼吸 ${lv.rr}、SpO₂ ${lv.spo2}%、體溫 ${lv.temp}°C` : ''), A: need ? '我擔心病人情況有變：' + why : '我擔心病人情況有變，想同你確認，暫時未見明顯惡化', R: '請你睇一睇病人，需要加檢查或者醫囑嗎？' }, errs => { const pen = errs * 3; need ? finish(t, base + 10 - pen, txt + `已致電向醫生回報，${why}，處理適當。` + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, good, `${p.bed} 床 已向醫生回報：${why}`) : finish(t, Math.max(0, base - 3 - pen), txt + '其實 ' + why + '，唔使特別回報，不過謹慎都OK。', 10, good); }) }, '向醫生回報（去電話匯報）'),
     h('button', { class: 'btn ghost', onclick: () => { closeModal(); need ? finish(t, -15, txt + `但 ${why}，應該向醫生回報！`, 10, false, `${p.bed} 床 ${why}，未回報，需跟進`) : finish(t, base + 5, txt + `${why}，記錄並繼續監測，判斷正確。`, 10, good); } }, '暫時唔使，記錄並繼續監測')), { closable: false });
 }
-const ADMGS = { stroke: [3, 4, 5], ich: [2, 3, 5], trauma: [3, 4, 6], tumour: [4, 5, 6], dsa: [4, 5, 6], ctp: [4, 5, 6], emboli2: [4, 5, 6], trache: [4, 1, 5], pitpost: [4, 5, 6], postop: [3, 4, 6] };
+const ADMGS = { stroke: [3, 4, 5], ich: [2, 3, 5], trauma: [3, 4, 6], tumour: [4, 5, 6], dsa: [4, 5, 6], ctp: [4, 5, 6], emboli2: [4, 5, 6], trache: [4, 0, 5], pitpost: [4, 5, 6], postop: [3, 4, 6] };
 function ensurePat(pat, bed, kind) {
   if (!pat.gs) { const g = ADMGS[kind] || [4, 5, 6]; pat.gs = { e: g[0], v: g[1], m: g[2], t: g[0] + g[1] + g[2] }; }
   if (!pat.lp) pat.lp = baseLimb(pat, kind);
@@ -1319,37 +1368,60 @@ function baseLimb(p, kind) {
 }
 function doGCS(t) {
   const p = t.pat ? ensurePat(t.pat, t.bed, t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind) : P(t.bed);
-  if (!t.g) t.g = { E: p.gs.e, V: Math.max(1, p.gs.v - (p.gcs && Math.random() < .15 ? 1 : 0)), M: p.gs.m };
-  if (t.abnG && !t.dropped) { t.dropped = true; t.g.V = Math.max(1, t.g.V - 1); t.g.M = Math.max(1, t.g.M - 1); if (t.g.E > 2 && t.g.E + t.g.V + t.g.M > 10) t.g.E--; }
+  if (!t.g) t.g = { E: p.gs.e, V: p.gs.v === 0 ? 0 : Math.max(1, p.gs.v - (p.gcs && Math.random() < .15 ? 1 : 0)), M: p.gs.m };
+  if (t.abnG && !t.dropped) { t.dropped = true; t.g.V = t.g.V === 0 ? 0 : Math.max(1, t.g.V - 1); t.g.M = Math.max(1, t.g.M - 1); if (t.g.E > 2 && t.g.E + t.g.V + t.g.M > 10) t.g.E--; }
   if (!p.lp) p.lp = baseLimb(p, t.kind);
   if (!t.lp) { t.lp = Object.assign({}, p.lp); if (t.abnG) { const sd = pick(['R', 'L']), d = rnd(1, 2); ['A', 'L'].forEach(x => { t.lp[sd + x] = Math.max(0, t.lp[sd + x] - d); }); t.limbDrop = LIMBS.some(([k]) => t.lp[k] < p.lp[k]); } }
   const lpTxt = LIMBS.filter(([k]) => t.lp[k] < 5).map(([k, n]) => n + ' ' + t.lp[k] + '/5').join('、') || '四肢肌力 5/5';
   const selL = {};
   const g = t.g, sel = {};
   const submit = h('button', { class: 'btn', disabled: 'disabled', onclick: () => {
-    const c = ['E', 'V', 'M'].filter(k => sel[k] === g[k]).length, tot = g.E + g.V + g.M;
-    const ans = `正確：E${g.E} V${g.V} M${g.M} = ${tot}`;
+    const c = ['E', 'V', 'M'].filter(k => sel[k] === g[k]).length, tot = g.E + g.V + g.M, LT = g.V === 0 ? 5 : 8;
+    const ans = `正確：E${g.E} V${g.V === 0 ? 'NT' : g.V} M${g.M} = ${tot}` + (g.V === 0 ? '（V 為 NT 無法測試，總分只計 E＋M）' : '');
     const iss = `${p.bed} 床 GCS ${tot}`;
     const cL = LIMBS.filter(([k]) => selL[k] === t.lp[k]).length, lpAns = `肢體肌力：${LIMBS.map(([k, n]) => n + ' ' + t.lp[k]).join('、')}`;
     const cAll = c + Math.round(cL / 2) * 0;
     if (t.hv) {
-      return callDoctor(t, p, { S: `病人頭痛同嘔吐，GCS ${tot} 分（E${g.E}V${g.V}M${g.M}），` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: tot < p.gs.t || tot <= 8 ? '我擔心顱內壓上升或有再出血' : '我擔心術後併發症，例如顱內壓升高', R: '請你盡快覆診，並開止痛同止嘔藥，需要影像檢查嗎？' },
+      return callDoctor(t, p, { S: `病人頭痛同嘔吐，GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: tot < p.gs.t || tot <= LT ? '我擔心顱內壓上升或有再出血' : '我擔心術後併發症，例如顱內壓升高', R: '請你盡快覆診，並開止痛同止嘔藥，需要影像檢查嗎？' },
         errs => finish(t, Math.max(8, 20 + c * 2 + cL - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項 GCS 偏差。`) + ans + '；' + lpAns + '。已向醫生匯報頭痛嘔吐，醫生開咗止痛同止嘔藥。', 10, true, null, () => { addTask('hvmed', t.bed, { label: '派止痛／止嘔藥', due: S.min + 30 }); const nt = S.tasks[S.tasks.length - 1]; if (nt && nt.type === 'hvmed') openTask(nt.id); }));
     }
+    const trIn = t.admGcs && ['trache', 'pitpost', 'postop'].includes(t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind);
+    if (trIn && !(tot <= LT || tot < p.gs.t || t.limbDrop)) {
+      return finish(t, c * 5 + cL + 5, (c === 3 ? '評估準確！' : `有 ${3 - c} 項 GCS 偏差。`) + ans + '；' + lpAns + '。轉入病人神經狀態同交接時一致，冇異常，無需通知醫生，繼續護理。', 10, c === 3 && cL === 4);
+    }
+    if (t.admGcs && ['trache', 'pitpost', 'postop'].includes(t.kind)) {
+      const chg = tot <= p.gs.t - 2 || tot <= LT, lv0 = p.chart[p.chart.length - 1];
+      const inform = () => callDoctor(t, p, { S: `轉入病人 GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + (chg ? `比交班時 ${p.gs.t} 分低` : '同交班時大致一樣') + (lv0 ? `，血壓 ${lv0.bp}、心跳 ${lv0.hr}、SpO₂ ${lv0.spo2}%` : ''), B: `病人 ${p.age} 歲，${p.dx}，剛轉入病房。`, A: chg ? '我擔心病人意識水平下降，有顱內壓升高或再出血嘅風險' : '我想確認病人轉入後嘅監測同醫囑', R: chg ? '請你盡快覆診，需要加檢查或藥物嗎？' : '請你確認入院醫囑。' },
+        errs => finish(t, Math.max(-5, (chg ? 22 : 8) + c * 3 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + (chg ? '。GCS 比交班低，通知醫生係正確。' : '。今次 GCS 同交班一致，通知醫生唔算錯，不過其實可以記錄並繼續觀察。') + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, true, null));
+      return modal(`🧠 ${p.bed} 床 ${p.name}｜轉入 GCS`, h('div', {}, h('p', {}, ans + '（交班時 GCS ' + p.gs.t + ' 分）。'), h('p', {}, h('b', {}, '需唔需要通知醫生？')),
+        h('button', { class: 'opt', onclick: inform }, '通知醫生（去電話 SBAR 匯報）'),
+        h('button', { class: 'opt', onclick: () => chg ? finish(t, -20, ans + '。GCS 比交班時低 ' + (p.gs.t - tot) + ' 分，應該通知醫生，今次遲咗處理。', 10, false, `${p.bed} 床 ${p.name} 轉入後 GCS 下降，未即時通知醫生`) : finish(t, 8 + c * 3, (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '。GCS 同交班一致，記錄並繼續觀察，判斷正確。', 10, c === 3, null) }, '情況穩定，記錄並繼續觀察，唔使通知')), { closable: false });
+    }
     if (t.admGcs) {
-      const lv0 = p.chart[p.chart.length - 1], low = tot <= 8;
-      return callDoctor(t, p, { S: `新症入院，入院 GCS ${tot} 分（E${g.E}V${g.V}M${g.M}）` + (lv0 ? `，血壓 ${lv0.bp}、心跳 ${lv0.hr}、呼吸 ${lv0.rr}、SpO₂ ${lv0.spo2}%、體溫 ${lv0.temp}°C` : ''), B: `病人 ${p.age} 歲，${p.dx}，剛由${S.shift.name}接收入病房，已完成收症準備。`, A: low ? '我擔心顱內壓升高或者再出血' : '我擔心病人入院初期情況可能有變，目前 GCS 同維生指數' + (lv0 && lv0.abn ? '有異常' : '大致穩定'), R: '請你覆診同開入院醫囑，需要加檢查或監測嗎？' },
+      const lv0 = p.chart[p.chart.length - 1], low = tot <= LT;
+      const kd0 = (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind;
+      if (['trache', 'pitpost', 'postop'].includes(kd0) && !t.asked) {
+        t.asked = true;
+        const needInf = low || tot <= p.gs.t - 2 || !!t.limbDrop;
+        const sumTx = `GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + lpTxt + (lv0 ? `；血壓 ${lv0.bp}、心跳 ${lv0.hr}、SpO₂ ${lv0.spo2}%` : '') + `。交班時 GCS 係 ${p.gs.t} 分。`;
+        return modal(`📞 ${p.bed} 床 ${p.name}｜要唔要通知醫生？`, h('div', {},
+          h('p', {}, h('b', {}, '轉入病人已完成 GCS：')), h('p', {}, sumTx),
+          h('p', { class: 'mute' }, '轉入病人唔係一定要打電話，要你自己判斷。'),
+          h('button', { class: 'opt', onclick: () => callDoctor(t, p, { S: `轉入病人 GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，剛由 HDU／手術室轉入，交班時 GCS ${p.gs.t} 分。`, A: needInf ? '我擔心意識水平或肢力有變，可能有顱內壓升高' : '目前情況大致穩定，想同你確認入院醫囑', R: '請你覆診同開入院醫囑，需要加檢查或監測嗎？' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '；' + lpAns + '。已致電醫生匯報。', 10, c === 3, `${p.bed} 床 轉入 ${p.name} GCS ${tot}，已匯報`)) }, '☎ 通知醫生（SBAR）'),
+          h('button', { class: 'opt', onclick: () => needInf ? finish(t, -20, `GCS／肌力有變化（${sumTx}），應該即時通知醫生。` + ans + '。', 10, false, `${p.bed} 床 轉入 ${p.name} 情況有變未通知醫生，需跟進`) : finish(t, Math.max(0, c * 5 + 10), '評估：病人情況穩定，同交班一致，唔使特別通知醫生，已記錄並繼續觀察。' + ans + '。', 10, c === 3) }, '✅ 情況穩定，暫時唔使通知，記錄並繼續觀察')), { closable: false });
+      }
+      return callDoctor(t, p, { S: `新症入院，入院 GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）` + (lv0 ? `，血壓 ${lv0.bp}、心跳 ${lv0.hr}、呼吸 ${lv0.rr}、SpO₂ ${lv0.spo2}%、體溫 ${lv0.temp}°C` : ''), B: `病人 ${p.age} 歲，${p.dx}，剛由${S.shift.name}接收入病房，已完成收症準備。`, A: low ? '我擔心顱內壓升高或者再出血' : '我擔心病人入院初期情況可能有變，目前 GCS 同維生指數' + (lv0 && lv0.abn ? '有異常' : '大致穩定'), R: '請你覆診同開入院醫囑，需要加檢查或監測嗎？' },
         errs => { const d = c * 5 + (c === 3 ? 5 : 0) - errs * 3; finish(t, Math.max(-10, d), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '，已致電向醫生匯報新症。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} 入院 GCS ${tot}，已匯報`); });
     }
-    if (t.admGcs) return callDoctor(t, p, { S: `新症入院，現時 GCS ${tot} 分（E${g.E}V${g.V}M${g.M}）`, B: `病人 ${p.age} 歲，${p.dx}，剛入到病房。`, A: tot <= 8 ? '我擔心病人意識水平低，有顱內壓升高嘅風險' : '我擔心病人入院初期神經狀況有變，需要持續監測', R: '請你盡快覆診，需要加醫囑或者檢查嗎？' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + ' 已致電醫生匯報新症情況。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} GCS ${tot}`));
-    const change = !!t.limbDrop || tot <= (p.gs.t - 2) || tot <= 8;
+    if (t.admGcs) return callDoctor(t, p, { S: `新症入院，現時 GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）`, B: `病人 ${p.age} 歲，${p.dx}，剛入到病房。`, A: tot <= LT ? '我擔心病人意識水平低，有顱內壓升高嘅風險' : '我擔心病人入院初期神經狀況有變，需要持續監測', R: '請你盡快覆診，需要加醫囑或者檢查嗎？' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + ' 已致電醫生匯報新症情況。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} GCS ${tot}`));
+    const change = !!t.limbDrop || tot <= (p.gs.t - 2) || tot <= LT;
     if (change && t.rd) {
       toast('⚠ 病人情況有變，要即刻去電話匯報', 'bad');
-      return callDoctor(t, p, { S: `GCS ${tot} 分（E${g.E}V${g.V}M${g.M}）${tot < p.gs.t ? '，比交班時 ' + p.gs.t + ' 分低' : ''}，` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: '我擔心神經狀況惡化，可能顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描同醫囑嗎？' },
+      return callDoctor(t, p, { S: `GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）${tot < p.gs.t ? '，比交班時 ' + p.gs.t + ' 分低' : ''}，` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: '我擔心神經狀況惡化，可能顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描同醫囑嗎？' },
         errs => finish(t, Math.max(10, 25 + (c === 3 ? 5 : 0) + cL - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項 GCS 偏差。`) + ans + '；' + lpAns + '。病人情況有變，已即時致電醫生。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 12, true, iss + (t.limbDrop ? '、肢體肌力下降' : '') + '，已通知醫生'));
     }
-    if (tot <= 8) {
-      if (c === 3) sbar(t, { S: `GCS 跌到 ${tot} 分（E${g.E}V${g.V}M${g.M}）`, A: '我擔心顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描嗎？' }, errs => finish(t, Math.max(10, 25 - errs * 5), `評估準確，及時通知醫生。${ans}`, 12, true, iss + '，已通知醫生'));
+    if (tot <= LT) {
+      if (c === 3) sbar(t, { S: `GCS 跌到 ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）`, A: '我擔心顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描嗎？' }, errs => finish(t, Math.max(10, 25 - errs * 5), `評估準確，及時通知醫生。${ans}`, 12, true, iss + '，已通知醫生'));
       else finish(t, -20, `GCS 其實低至 ${tot}。${ans}。評估偏差，錯過通知醫生時機！`, 10, false, iss + '，需即時跟進');
     } else if (t.rd) reportStep(t, p, tot, c * 5 + cL, (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '；' + lpAns + `（肌力答啱 ${cL}/4）。`, c === 3 && cL === 4);
     else finish(t, c * 5 + cL, (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '；' + lpAns, 10, c === 3 && cL === 4);
@@ -1358,7 +1430,7 @@ function doGCS(t) {
     Object.keys(GCS[k]).sort((a, b) => b - a).map(n => {
       const b = h('button', { class: 'opt', onclick: () => {
         sel[k] = +n; b.parentNode.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
-        if (sel.E && sel.V && sel.M && LIMBS.every(([x]) => selL[x] != null)) submit.removeAttribute('disabled');
+        if (sel.E != null && sel.V != null && sel.M != null && LIMBS.every(([x]) => selL[x] != null)) submit.removeAttribute('disabled');
       } }, GCS[k][n][0]);
       return b;
     }));
@@ -1366,7 +1438,7 @@ function doGCS(t) {
     [5, 4, 3, 2, 1, 0].map(n => {
       const b = h('button', { class: 'opt', style: 'display:inline-block;width:auto;min-width:46px;margin:2px', onclick: () => {
         selL[k] = n; b.parentNode.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
-        if (sel.E && sel.V && sel.M && LIMBS.every(([x]) => selL[x] != null)) submit.removeAttribute('disabled');
+        if (sel.E != null && sel.V != null && sel.M != null && LIMBS.every(([x]) => selL[x] != null)) submit.removeAttribute('disabled');
       } }, String(n));
       return b;
     }));
@@ -1560,7 +1632,7 @@ function doAdmit(t) {
     let d = r.good * 3 - r.wrong * 4 - r.missed * 3 + (r.wrong === 0 && r.missed === 0 ? 5 : 0);
     const txt = `做啱 ${r.good}/${r.total} 項。` + (r.missedList.length ? ' 漏咗：' + r.missedList.join('；') + '。' : '') + (r.wrongList.length ? ' 唔應該：' + r.wrongList.join('；') + '。' : '');
     const issue = a.exist ? `${who.name}（${t.bed} 床）${a.name}已準備，需交班跟進` + (r.missed ? '（準備有遺漏）' : '') : `新症 ${who.name}「${a.name}」已收，需交班跟進` + (r.missed ? '（準備有遺漏）' : '');
-    const after = () => { if (t.kind === 'stroke' && t.pat) addTask('meds', t.bed, { pat: t.pat, force: 'Aspirin 300mg PO stat', label: '新症醫囑：Aspirin', due: S.min + 90 }); if (!a.exist) addTask('gcs', t.bed, Object.assign({ pat: t.pat, admGcs: true, rd: true, label: '新症入院 GCS：' + t.pat.name, due: S.min + 45 }, t.kind === 'pitpost' ? { then: () => addTask('postcare', t.bed, { pat: t.pat, ck: 'postcare_pit', label: '垂體瘤術後護理：' + t.pat.name, due: S.min + 45 }) } : {})); if (a.ot) pushToOT(who, a); };
+    const after = () => { if (t.kind === 'stroke' && t.pat) addTask('meds', t.bed, { pat: t.pat, force: 'Aspirin 300mg PO stat', label: '新症醫囑：Aspirin', due: S.min + 90 }); if (!a.exist) addTask('gcs', t.bed, Object.assign({ pat: t.pat, admGcs: true, rd: true, abnG: ['trache', 'pitpost', 'postop'].includes(t.kind) && Math.random() < .3, kind: t.kind, abnG: ['trache', 'pitpost', 'postop'].includes(t.kind) && Math.random() < .25, label: '新症入院 GCS：' + t.pat.name, due: S.min + 45 }, t.kind === 'pitpost' ? { then: () => addTask('postcare', t.bed, { pat: t.pat, ck: 'postcare_pit', label: '垂體瘤術後護理：' + t.pat.name, due: S.min + 45 }) } : {})); if (a.ot) pushToOT(who, a); };
     if (!a.scales) return finish(t, Math.max(-25, d), txt, cost, d >= 12, issue, after);
     t.f = t.f || genFacts(Object.assign({}, a.fx, { age: who.age }, who.fall != null ? { fall: who.fall } : { fall: false }));
     modal('📊 風險評估', h('div', {},
