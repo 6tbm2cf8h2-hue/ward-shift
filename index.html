@@ -666,7 +666,7 @@ function newGame(key) {
   S = { queue: [], key, shift: sh, min: 0, score: 0, stamina: 90, bladder: 20, hunger: 20, tasks: [], issues: [], seq: 1, phase: 'play', mistakes: 0, done: 0, missed: 0, trolley: false, cartPos: null, usedPat: [], popups: [] };
   nurse.x = 22; nurse.y = 44; nurse.room = 'ns'; moving = false;
   buildMap(); closeModal();
-  hud(); render();
+  spawn(); hud(); render();
   clearInterval(timer);
   timer = setInterval(() => { if (S && S.phase === 'play' && !clockHold) { step(); if (dirty) render(); } }, tk);
   showIntro();
