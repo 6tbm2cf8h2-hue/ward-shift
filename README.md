@@ -162,3 +162,7 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - 禁食病人要停糖尿藥（metformin、Diamicron）；手術前病人要停 SGLT2 抑制劑（empagliflozin）：派藥時揀啱 hold。Clinical admission（DSA、CTP、腫瘤、stenting／栓塞）嘅收症清單都加咗呢兩項。
 
 - 聲音：電話響起有電話鈴聲；紅燈亮起會讀「你有一個急症等待」（用瀏覽器語音，需要裝置有粵語／中文語音）；病人到電梯有叮叮聲。
+
+- 修正：出院後空床仍有任務、令之後任務全部卡住嘅 bug（出院只會揀冇進行中任務嘅病人；空床嘅任務會自動取消，唔會再擋住後面嘅事件）。
+
+- 新事件：懷疑 CSF 漏（鼻蝶手術後鼻流清液）：要平卧、用 plain bottle 收集、用試紙驗含糖量、通知 MO、觀察；三更各一次，優先出現喺垂體瘤病人身上。

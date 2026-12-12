@@ -166,13 +166,13 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 // adm：[班內第幾分鐘, 收症類型]；seiz／det：每 10 分鐘出現抽搐／意識下降嘅機率
 const SHIFTS = {
   day:   { name: '早班', start: 420, len: 480, f: 1.0, medN: 3, meds: [30, 240], hgtAt: [15], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
-    ev: [[150, 'round'], [200, 'sdd'], [270, 'dc:trauma'], [350, 'tubeout'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [450, 'hand']], adm: [[60, 'emboli'], [120, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
+    ev: [[150, 'round'], [200, 'sdd'], [270, 'dc:trauma'], [350, 'tubeout'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [450, 'hand']], adm: [[60, 'emboli'], [120, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
     desc: '07:00–15:00｜07:00 全病房 GCS、07:30 派藥、08:00 送手術室、09:00 入院、09:30 巡房、10:00 GCS、11:00 派藥＋LP、12:00 急症／HDU 轉入、14:00 異常血報告、14:30 準備交班' },
   eve:   { name: '午班 (P)', start: 780, len: 480, f: 1.1, medN: 2, meds: [120, 300], hgtAt: [105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[90, 'sdd'], [335, 'tubeout'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [175, 'labrep:res'], [215, 'labdoc'], [150, 'dc:dsa'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [390, 'family'], [420, 'deterio'], [450, 'hand']], adm: [[60, 'emboli2'], [180, 'stroke'], [240, 'intub'], [360, 'postop'], [385, 'emerg']],
+    klab: true, pit: 330, medKR: [300], ev: [[90, 'sdd'], [335, 'tubeout'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [175, 'labrep:res'], [215, 'labdoc'], [150, 'dc:dsa'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [390, 'family'], [420, 'deterio'], [450, 'hand']], adm: [[60, 'emboli2'], [180, 'stroke'], [240, 'intub'], [360, 'postop'], [385, 'emerg']],
     desc: '13:00–21:00｜13:00 GCS、14:00 明日手術準備、15:00 派藥、16:00 急症、17–19:00 家屬查詢、18:00 派藥、19:00 術後病人＋緊急手術、20:00 緊急情況、21:00 交班' },
   night: { name: '夜班 (N)', start: 1260, len: 600, f: 1.2, medN: 2, meds: [120], hgtAt: [105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
-    ev: [[100, 'labrep'], [180, 'turn'], [260, 'seizure'], [300, 'tubeout'], [215, 'deterio'], [360, 'arrest'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [570, 'hand']], adm: [[150, 'emerg'], [240, 'trauma'], [365, 'intub'], [470, 'ich']],
+    ev: [[100, 'labrep'], [180, 'turn'], [260, 'seizure'], [300, 'tubeout'], [330, 'csf'], [215, 'deterio'], [360, 'arrest'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [570, 'hand']], adm: [[150, 'emerg'], [240, 'trauma'], [365, 'intub'], [470, 'ich']],
     desc: '21:00–07:00｜22:00 GCS、23:00 派藥、00:00 轉身、01:00 急症、02:00 手術病人返病房、03:00 心跳停頓＋插喉、04–06:00 緊急情況同新症、07:00 交班' }
 };
 const TASKS = {
@@ -191,6 +191,7 @@ const TASKS = {
   bpchk:    { icon: '💓', label: '量血壓（藥物監測）', win: 60 },
   assess:   { icon: '📊', label: '補做風險評估',       win: 120 },
   hand:     { icon: '📝', label: '準備交班',           win: 60 },
+  csf:      { icon: '💧', label: '懷疑 CSF 漏',     win: 30 },
   tubeout:  { icon: '🫁', label: '氣管造口管脫出',   win: 20 },
   sdd:      { icon: '🩹', label: '準備移除 subdural drain', win: 60 },
   ctb:      { icon: '🩻', label: '緊急 CT 腦 (CTB)',    win: 30 },
@@ -203,7 +204,7 @@ const TASKS = {
   round:    { icon: '👨‍⚕️', label: '醫生巡房',           win: 90 },
   turn:     { icon: '🔄', label: '病人轉身',           win: 90 }
 };
-const URGENT = ['seizure', 'deterio', 'mannitol', 'arrest', 'tubeout'];
+const URGENT = ['seizure', 'deterio', 'mannitol', 'arrest', 'tubeout', 'csf'];
 // 病人池：每次開班隨機抽 6 位入住 1–6 床（trait = 護理上要留意嘅特點；gcs = 需要定時神經觀察）
 const POOL = [
   { name: '陳大文', shifts: ['day', 'eve', 'night'], age: 78, dx: '腦出血術後 (ICH)', trait: '入院前服 warfarin；血壓偏高但心跳偏慢', gcs: true, bedbound: true, fix: { bp: "172/96", hr: 48 }, tags: ['emerg', 'intub'], drugs: ['Levetiracetam 500mg PO', 'Labetalol 10mg IV stat'] },
@@ -535,6 +536,9 @@ const LABQ = [
     ['等醫生巡房先講', 0, '危急值要即時通知。']] }
 ];
 const CHK = {
+  csf: { title: '💧 懷疑腦脊液漏 (CSF leakage)', cost: 15, q: '病人（鼻蝶手術／顱底手術後）鼻或耳流出清澈液體，懷疑 CSF leakage。揀出護士應做嘅事：', items: [
+    ['叫病人平卧（lie flat）或按醫生指示擺好體位，避免咳嗽、擤鼻同用力', 1], ['用乾淨無菌嘅 plain bottle（普通樣本瓶）收集流出嘅液體，保存樣本', 1], ['用 Dextrostix／血糖試紙驗體液含糖量（陽性提示 CSF），並記錄結果', 1], ['即時通知當值醫生 (MO)，報告量、顏色同試紙結果，跟醫囑送檢', 1], ['密切觀察 GCS、體溫、頭痛、頸強直同流液量，記錄並準備跟進', 1],
+    ['用紙巾或棉花塞住鼻孔止流', 0], ['叫病人坐直並用力擤鼻，將液體擤乾淨', 0], ['等到下一更交班先報告', 0], ['用鼻胃喉或鼻吸痰清理鼻腔', 0]] },
   tubeout: { title: '🫁 氣管造口管脫出', cost: 15, q: '氣管造口病人突然咳嗽、血氧下降，發現造口管脫出。揀出應即時做嘅事：', items: [
     ['即時求救，按鈴叫醫生／麻醉科／急救隊同拎急救車', 1], ['保持氣道：頭頸稍後仰，必要時用 Ambu bag 蓋住造口（或口鼻）給氧', 1], ['拎備用同細一號造口管、擴張器同吸痰設備，按醫生指示或院內指引重新置入', 1], ['接駁 SpO2、ECG 監測並給高流量氧氣，持續觀察血氧同呼吸', 1], ['置入後確認位置（呼吸音、CO2、胸部起伏），固定帶鬆緊適中並記錄', 1],
     ['自己用力將管硬推返入造口，唔使等', 0], ['留低病人去搵備用管', 0], ['造口嘅位置唔使理，改為只給氧', 0], ['冇急救用物都唔使通知醫生', 0]] },
@@ -658,7 +662,7 @@ const ST = {
   lift:  { x: 20, y: 89,   room: 'lift' }
 };
 const BEDC = ['#a9c7df', '#b9d3ae', '#e0b9c9', '#c6bde0', '#e8d6a4', '#abd0c8', '#d9c5b0', '#c9ced3'];
-const BADGE = { meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['鈴', '#d6a02b'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], sdd: ['拔', '#8a5bbf'], tubeout: ['管', '#d64545'], ctb: ['CT', '#5b6bbf'], bloods: ['抽', '#c0392b'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
+const BADGE = { meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['鈴', '#d6a02b'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], sdd: ['拔', '#8a5bbf'], tubeout: ['管', '#d64545'], csf: ['漏', '#2a9db5'], ctb: ['CT', '#5b6bbf'], bloods: ['抽', '#c0392b'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
 const nurse = { x: 22, y: 44, room: 'ns' };
 let moving = false;
 
@@ -700,12 +704,13 @@ function newGame(key) {
 const tl = t => t.label || TASKS[t.type].label;
 const ROUTINE = ['meds', 'vitals', 'gcs', 'family', 'bell', 'hgt', 'bpchk'];
 function addTask(type, bed, extra) {
+  if (bed && !(extra && extra.pat) && !['admit', 'fetch', 'phone'].includes(type) && !PATIENTS.some(x => x.bed === bed)) return null;
   const scripted = extra && (extra.sc || extra.then);
   if (type !== 'admit' && !scripted) {
     if (ROUTINE.includes(type) && S.tasks.filter(t => t.status === 'pending').length >= 16) return;
     if (S.tasks.some(t => t.status === 'pending' && t.type === type && t.bed === bed)) return;
   }
-  if (bed && ['seizure', 'deterio', 'mannitol', 'bell', 'family', 'io', 'arrest', 'tubeout', 'fetch', 'admit', 'labrep'].includes(type)) {
+  if (bed && ['seizure', 'deterio', 'mannitol', 'bell', 'family', 'io', 'arrest', 'tubeout', 'csf', 'fetch', 'admit', 'labrep'].includes(type)) {
     const q = (extra && extra.pat) || PATIENTS.find(x => x.bed === bed);
     if (q) q.cool = S.min + (['fetch', 'admit'].includes(type) ? 240 : 100);
   }
@@ -759,6 +764,7 @@ const Q = fn => S.queue.push(fn);
 const GATE_ROUT = ['meds', 'gcs', 'hgt'];
 const pickPt = L => { const ok = L.filter(q => !(q.cool > S.min)); return pick(ok.length ? ok : L.filter(q => !(q.cool > S.min + 60)).length ? L.filter(q => !(q.cool > S.min + 60)) : L); };
 function release() {
+  S.tasks.forEach(t => { if (t.status === 'pending' && t.bed && !t.pat && !t.atLift && !['admit', 'fetch', 'phone'].includes(t.type) && !PATIENTS.some(x => x.bed === t.bed)) t.status = 'cancelled'; });
   if (!S.queue.length) return;
   const blocking = S.tasks.some(t => t.status === 'pending' && !t.late && t.type !== 'assess');
   if (blocking) return;
@@ -789,7 +795,10 @@ function spawn() {
     if (e[1].startsWith('dc')) {
       const kd = e[1].split(':')[1], re = { trauma: /外傷|創傷/, dsa: /coiling 後|clipping 後|stenting 後/, crani: /切除術後|鑽孔|clipping/ }[kd];
       const bad = ['pit', 'kcl', 'res', 'emboli', 'lp', 'intub', 'trach', 'emerg', 'inr', 'sdd', 'shunt', 'arrest', 'seiz', 'io'], safe = L.filter(x => !(x.tags || []).some(g => bad.includes(g)));
-      const pool = safe.length ? safe : L, q = (re && pool.find(x => re.test(x.dx))) || pick(pool);
+      if (!safe.length) return;
+      const pool = safe.filter(x => !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && t.type === 'dc')), q0 = pool.length ? pool : null;
+      if (!q0) return;
+      const q = (re && q0.find(x => re.test(x.dx))) || pick(q0);
       const ck = kd === 'trauma' ? 'dc_trauma' : kd === 'dsa' ? 'dc_dsa' : kd === 'crani' ? 'dc_gen' : /中風|缺血/.test(q.dx) ? 'dc_str' : 'dc_gen';
       return addTask('dc', q.bed, { ck, label: '出院衛教：' + q.name, then: () => dischargePt(q) });
     }
@@ -806,7 +815,7 @@ function spawn() {
     if (e[1] === 'labdoc') { const q = L.find(x => x.lab && x.drugs.some(d => /Syr KCl/.test(d)) && x.lab.K > 4) || pickPt(L); return addTask('phone', 0, { sc: labDoc(q), pp: q, label: '醫生來電：已睇化驗報告，有新醫囑' }); }
     if (e[1] === 'lab') { const q = pickPt(L), pool = LABQ.filter(x => !x.pf || x.pf(q)); return addTask('phone', 0, { sc: pick(pool), pp: q, label: '化驗室來電：異常血報告' }); }
     if (e[1] === 'turn') { const bb = L.filter(x => x.bedbound); return (bb.length ? bb : shuffle(L.slice()).slice(0, 2)).forEach(x => addTask('turn', x.bed)); }
-    const pref = { arrest: 'arrest', seizure: 'seiz', io: 'io', tubeout: 'trach' }[e[1]], pq = pref && L.find(x => (x.tags || []).includes(pref));
+    const pref = { arrest: 'arrest', seizure: 'seiz', io: 'io', tubeout: 'trach', csf: 'pit' }[e[1]], pq = pref && L.find(x => (x.tags || []).includes(pref));
     addTask(e[1], (pq || pickPt(L)).bed);
     });
   });
@@ -1085,7 +1094,7 @@ function finish(t, delta, text, cost, good, issue, after) {
 function openTask(id) {
   const t = S.tasks.find(x => x.id === id);
   if (!t || t.status !== 'pending' || S.phase !== 'play') return;
-  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, ctb: doCheck, bloods: doCheck, dc: doCheck, labrep: doLabrep, bell: doQuiz, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
+  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, dc: doCheck, labrep: doLabrep, bell: doQuiz, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
 }
 
 /* ===== 派藥 ===== */
