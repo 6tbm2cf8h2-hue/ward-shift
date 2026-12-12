@@ -12,38 +12,62 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 #app{max-width:760px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)}
-#hud{padding:8px 4px 4px}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-#clock{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
-#shiftName{color:var(--mute);font-size:13px;margin-left:6px}
-.scorebox{text-align:right;font-size:12px;color:var(--mute)}
-.scorebox b{display:block;font-size:22px;color:var(--ink)}
-.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#hud{background:#1f2b33;border-radius:14px;padding:10px 12px;margin:6px 0 0}
+.hrow{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+#clock{font-size:36px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+#remain{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.bars{flex:1;display:grid;grid-template-columns:1fr 1fr auto;gap:10px;max-width:300px}
 .bi{font-size:12px;color:var(--mute)}
-.bi .top{display:flex;justify-content:space-between}
-.meter{height:8px;background:#1a252b;border-radius:99px;overflow:hidden;margin-top:3px}
+.bi .top{display:flex;justify-content:space-between;gap:6px}
+.bi.hun{text-align:right}.bi.hun b{display:block;color:var(--ink);font-size:14px;margin-top:2px}
+.meter{height:8px;background:#0f171c;border-radius:99px;overflow:hidden;margin-top:5px}
 .meter b{display:block;height:100%;width:0;background:var(--ok);transition:width .3s,background .3s}
 .meter b.warn{background:var(--warn)}.meter b.bad{background:var(--bad)}
-#ward{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:6px 0;align-content:start}
-.card{background:var(--panel);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.card h3{margin:0;font-size:15px}
-.card small{color:var(--mute)}
-.card small.trait{color:var(--warn)}
-.card.desk{grid-column:1/-1;background:#33505c}
-.tasks{display:flex;flex-direction:column;gap:6px}
-.none{color:var(--mute);font-size:12px;padding:4px 0}
-.task{position:relative;text-align:left;border:0;border-radius:10px;background:var(--panel2);padding:9px 10px 14px;font-size:14px;overflow:hidden}
-.task:active{transform:scale(.98)}
-.task .bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:#1a252b}
-.task .bar b{display:block;height:100%;background:var(--acc);width:100%}
-.task.urgent .bar b{background:var(--bad)}
-.task.urgent{animation:pulse .8s infinite}
-.task.t-phone,.task.t-family{background:#5a4a2c}
-@keyframes pulse{50%{background:#5b3a3a}}
-#foot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 0}
-#foot button{background:var(--panel);border:0;border-radius:10px;padding:8px 2px;font-size:11px;line-height:1.3}
-#foot button span{display:block;font-size:20px}
-#foot button:active{background:var(--panel2)}
+.hrow2{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.scorebox{font-size:13px;color:var(--mute)}
+.scorebox b{font-size:24px;color:var(--ink);margin-left:6px}
+.hbtns{display:flex;gap:6px;position:relative}
+.hbtns button{background:#35454f;border:0;border-radius:10px;padding:9px 12px;font-size:15px}
+#moreMenu{display:none;position:absolute;right:0;top:46px;background:#1f2b33;border:1px solid #ffffff22;border-radius:12px;padding:8px;z-index:10;flex-direction:column;gap:6px;min-width:150px;box-shadow:0 8px 24px #0008}
+#moreMenu.show{display:flex}
+#moreMenu button{text-align:left}
+#mapwrap{flex:1;min-height:0;overflow-y:auto;padding:8px 0 10px}
+#map{position:relative;width:100%;max-width:460px;aspect-ratio:100/165;margin:0 auto;background:#c3cdcc;border-radius:14px}
+.room{position:absolute;border:3px solid #2a3640;border-radius:4px;background:#eef0ee}
+.room.brk{background:#f2ede3}.room.ns{background:#e6ebf0}.room.lift{background:#dfe2e4}
+.corr{position:absolute;left:49%;top:1%;height:98%;border-left:2px dashed #97a3a5}
+.lab{position:absolute;font-size:12px;color:#66777f;font-weight:700;pointer-events:none}
+.st{position:absolute;transform:translate(-50%,-50%);background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px;z-index:2}
+.st .em{font-size:26px;line-height:1;background:#fff;border-radius:10px;padding:5px 7px;box-shadow:0 1px 3px #0004}
+.st .pill{background:#2b3a44;color:#fff;font-size:11px;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.st:active .em{transform:scale(.94)}
+.bed{position:absolute;width:36%;height:9%;background:none;border:0;padding:0;display:flex;align-items:center;gap:6px;z-index:2;color:#2b3a44}
+.bed .bl{display:flex;flex-direction:column;line-height:1.15;min-width:34px}
+.bed .bl b{font-size:14px}.bed .bl small{font-size:10px;color:#5d6d75;white-space:nowrap}
+.bed .mat{position:relative;flex:1;height:100%;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 2px #9aa6ab inset,0 1px 3px #0003}
+.bed .mat s{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:26%;height:56%;border-radius:8px;background:#fffc;text-decoration:none}
+.bed.empty .mat{background:#f4f5f4!important}
+.bed .dot{position:absolute;left:0;top:-7px;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.bed .dot.warn{background:var(--warn)}.bed .dot.bad{background:var(--bad)}.bed .dot.none{display:none}
+.bed:active .mat{transform:scale(.97)}
+.bds{position:absolute;right:-8px;bottom:-12px;display:flex;flex-direction:row-reverse}
+.st .bds{right:-12px;bottom:14px}
+.bd{--p:100;--c:#3a9d6b;width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p) * 1%),#26323a 0);display:grid;place-items:center;margin-left:-7px;box-shadow:0 1px 3px #0006}
+.bd b{width:23px;height:23px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;display:grid;place-items:center}
+.bd.urgent{animation:blink .7s infinite}
+.bd.fix{background:#26323a}.bd.fix b{background:#4a5962}
+@keyframes blink{50%{transform:scale(1.18)}}
+#nurse{position:absolute;transform:translate(-50%,-50%);font-size:30px;line-height:1;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 2px #0006)}
+#alert{display:none;position:absolute;top:5px;left:50%;transform:translateX(-50%);background:#f8e1e4;border:2px solid #d98a95;color:#8b2c3b;border-radius:12px;padding:7px 12px;font-weight:700;font-size:13px;z-index:5;pointer-events:none;white-space:nowrap}
+.br{display:grid;grid-template-columns:50px 1fr;gap:6px;padding:10px 0;border-bottom:1px solid #ffffff18;line-height:1.5}
+.br .bn{font-size:16px}
+.tag{border-radius:99px;padding:1px 10px;font-size:12px;border:1.5px solid;white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{background:var(--warn);color:#2b1d00;border-color:var(--warn)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.tl div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff14;font-size:14px}
+.pc{border:2px solid var(--mute);border-radius:99px;padding:1px 10px;font-size:12px;white-space:nowrap;color:var(--mute)}
+.pc.ing{color:var(--warn);border-color:var(--warn)}.pc.ok{color:var(--ok);border-color:var(--ok)}.pc.bad{color:var(--bad);border-color:var(--bad)}
+.tl .badl{color:var(--bad)}
 #modal{position:fixed;inset:0;background:rgba(10,16,20,.7);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
 #modal.show{display:flex}
 #modalBox{background:#2b3c46;border-radius:16px;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;box-shadow:0 10px 40px #0008}
@@ -88,27 +112,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <div id="app">
   <div id="hud">
-    <div class="row">
-      <div><span id="clock">--:--</span><span id="shiftName"></span></div>
+    <div class="hrow">
+      <div><span id="clock">--:--</span><span id="remain"></span></div>
+      <div class="bars">
+        <div class="bi"><div class="top"><span>體力</span><span id="tSta"></span></div><div class="meter"><b id="mSta"></b></div></div>
+        <div class="bi"><div class="top"><span>膀胱</span><span id="tBla"></span></div><div class="meter"><b id="mBla"></b></div></div>
+        <div class="bi hun"><span>飢餓</span><b id="tHun"></b></div>
+      </div>
+    </div>
+    <div class="hrow2">
       <div class="scorebox">分數<b id="score">0</b></div>
-    </div>
-    <div class="bars">
-      <div class="bi"><div class="top"><span>體力</span><span id="tSta"></span></div><div class="meter"><b id="mSta"></b></div></div>
-      <div class="bi"><div class="top"><span>膀胱</span><span id="tBla"></span></div><div class="meter"><b id="mBla"></b></div></div>
-      <div class="bi"><div class="top"><span>飢餓</span><span id="tHun"></span></div><div class="meter"><b id="mHun"></b></div></div>
+      <div class="hbtns">
+        <button id="bSheet">工作單</button>
+        <button id="bMore">更多</button>
+        <button id="bPause">暫停</button>
+        <div id="moreMenu"><button data-m="handover">交班單</button><button data-m="abbr">縮寫小卡</button><button data-m="full">全螢幕</button></div>
+      </div>
     </div>
   </div>
-  <div id="ward"></div>
-  <div id="foot">
-    <button data-a="wc"><span>🚻</span>去廁所</button>
-    <button data-a="eat"><span>🍙</span>食嘢</button>
-    <button data-a="rest"><span>💧</span>飲水休息</button>
-    <button data-a="pause"><span>⏸</span>暫停</button>
-    <button data-a="sheet"><span>📋</span>工作單</button>
-    <button data-a="handover"><span>🔄</span>交班單</button>
-    <button data-a="abbr"><span>🔤</span>縮寫小卡</button>
-    <button data-a="full"><span>⛶</span>全螢幕</button>
-  </div>
+  <div id="mapwrap"><div id="map"></div></div>
 </div>
 <div id="modal"><div id="modalBox"></div></div>
 <div id="toasts"></div>
@@ -361,17 +383,45 @@ const SCALES = {
 let S = null, timer = null, dirty = false, modalOpen = false;
 const P = bed => PATIENTS.find(p => p.bed === bed);
 
+/* ===== 平面圖座標（百分比）===== */
+let WALK_SPEED = 55, WALK_MIN = 120;      // 步行速度（地圖% / 秒）、每段最短毫秒
+const CX = 49;                            // 走廊中線
+const ROOM_Y = [1, 25.5, 50, 74.5], ROOM_H = 23.5;
+const bedPos = n => { const r = Math.floor((n - 1) / 2); return { x: 60.5, y: ROOM_Y[r] + ((n - 1) % 2 ? 17.5 : 6.5), room: 'r' + r }; };
+const ST = {
+  wc:    { x: 13, y: 6.5,  room: 'wc' },
+  eat:   { x: 28, y: 18,   room: 'brk' },
+  sofa:  { x: 12, y: 23,   room: 'brk' },
+  phone: { x: 31, y: 38,   room: 'ns' },
+  pc:    { x: 31, y: 50,   room: 'ns' },
+  cart:  { x: 20, y: 67,   room: 'tx' },
+  lift:  { x: 20, y: 89,   room: 'lift' }
+};
+const BEDC = ['#a9c7df', '#b9d3ae', '#e0b9c9', '#c6bde0', '#e8d6a4', '#abd0c8', '#d9c5b0', '#c9ced3'];
+const BADGE = { meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'] };
+const nurse = { x: 22, y: 44, room: 'ns' };
+let moving = false;
+
 function newGame(key) {
   const sh = SHIFTS[key];
   PATIENTS = shuffle(POOL).slice(0, 6).map((p, i) => Object.assign({}, p, { bed: i + 1 }));
   if (!PATIENTS.some(p => p.gcs)) PATIENTS[0].gcs = true;
-  S = { key, shift: sh, min: 0, score: 0, stamina: 90, bladder: 20, hunger: 20, tasks: [], issues: [], seq: 1, phase: 'play', mistakes: 0, done: 0, missed: 0 };
-  closeModal();
+  PATIENTS.forEach(p => {
+    const v = p.gcs ? rnd(3, 5) : rnd(4, 5);
+    p.gs = { e: 4, v, m: 6, t: 10 + v };
+    p.tag = (p.gcs || p.gs.t < 15) ? '需注意' : '穩定';
+    p.npo = /吞嚥|術前/.test(p.trait);
+    p.ord = p.drugs.map(d => ({ t: hhmm(sh.start + 120), d, f: pick(['QD', 'BD', 'Q12H']) }));
+  });
+  S = { key, shift: sh, min: 0, score: 0, stamina: 90, bladder: 20, hunger: 20, tasks: [], issues: [], seq: 1, phase: 'play', mistakes: 0, done: 0, missed: 0, trolley: false };
+  nurse.x = 22; nurse.y = 44; nurse.room = 'ns'; moving = false;
+  buildMap(); closeModal();
   shuffle(PATIENTS).slice(0, 2).forEach(p => addTask('vitals', p.bed));
   addTask('meds', pick(PATIENTS).bed);
   hud(); render();
   clearInterval(timer);
   timer = setInterval(() => { if (S && S.phase === 'play' && !modalOpen) { step(); if (dirty) render(); } }, TICK_MS);
+  showIntro();
 }
 
 const tl = t => t.label || TASKS[t.type].label;
@@ -391,10 +441,16 @@ function spawn() {
   if ([30, 150, 270, 390].includes(m)) shuffle(PATIENTS).slice(0, sh.medN).forEach(p => addTask('meds', p.bed));
   if (m % 60 === 15) shuffle(PATIENTS).slice(0, 2).forEach(p => addTask('vitals', p.bed));
   if (m % 120 === 45) PATIENTS.filter(p => p.gcs).forEach(p => addTask('gcs', p.bed));
-  sh.adm.forEach(a => { if (a[0] === m) addTask('admit', 0, { kind: a[1], label: (ADM[a[1]].tag || '收症') + '：' + ADM[a[1]].name, due: S.min + (ADM[a[1]].win || 90) }); });
+  sh.adm.forEach(a => {
+    if (a[0] === m) {
+      const bed = S.tasks.some(t => t.type === 'admit' && t.status === 'pending' && t.bed === 7) ? 8 : 7;   // 新症上空床 7／8
+      addTask('admit', bed, { kind: a[1], label: (ADM[a[1]].tag || '收症') + '：' + ADM[a[1]].name, due: S.min + (ADM[a[1]].win || 90) });
+      toast('🛗 有新症上嚟：' + ADM[a[1]].name, 'warn');
+    }
+  });
   if (m % 10 === 5) {
     if (Math.random() < sh.phone) addTask('phone', 0);
-    if (Math.random() < sh.family) addTask('family', 0);
+    if (Math.random() < sh.family) addTask('family', pick(PATIENTS).bed);
     if (Math.random() < sh.seiz) addTask('seizure', pick(PATIENTS).bed);
     if (Math.random() < sh.det && !S.tasks.some(t => t.status === 'pending' && t.type === 'deterio')) addTask('deterio', pick(PATIENTS).bed);
   }
@@ -437,43 +493,138 @@ function meter(id, pct, goodHigh) {
 function hud() {
   if (!S) return;
   $('#clock').textContent = hhmm(S.shift.start + S.min);
-  $('#shiftName').textContent = S.shift.name;
+  const rem = Math.max(0, LEN - S.min);
+  $('#remain').textContent = `${S.shift.name}｜下班倒數 ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
   $('#score').textContent = S.score;
-  meter('Sta', S.stamina, true); meter('Bla', S.bladder, false); meter('Hun', S.hunger, false);
+  meter('Sta', S.stamina, true); meter('Bla', S.bladder, false);
   $('#tSta').textContent = Math.round(S.stamina) + '%';
   const b = S.bladder, hg = S.hunger;
-  $('#tBla').textContent = b < 40 ? '輕鬆' : b < 65 ? '有感覺' : b < 85 ? '要去喇' : '極限！';
+  $('#tBla').textContent = Math.round(b) + '%';
   $('#tHun').textContent = hg < 40 ? '還好' : hg < 65 ? '有啲餓' : hg < 85 ? '好餓' : '餓到手震';
 }
-function taskBtn(t) {
-  const d = TASKS[t.type];
-  return h('button', { class: 'task t-' + t.type, 'data-id': t.id, onclick: () => openTask(t.id) },
-    d.icon + ' ' + tl(t), h('span', { class: 'bar' }, h('b', {})));
+
+/* ===== 平面圖 ===== */
+function buildMap() {
+  const m = $('#map'); m.replaceChildren();
+  const R = (cls, l, t, w, hh) => h('div', { class: 'room ' + cls, style: `left:${l}%;top:${t}%;width:${w}%;height:${hh}%` });
+  m.append(R('wc', 2, 1, 38, 10), R('brk', 2, 12.5, 38, 17), R('ns', 2, 31, 38, 24), R('tx', 2, 56.5, 38, 20.5), R('lift', 2, 78.5, 38, 20.5));
+  ROOM_Y.forEach(y => m.append(R('bedroom', 58, y, 40, ROOM_H)));
+  m.append(h('div', { class: 'corr' }), h('div', { class: 'lab', style: 'left:41%;top:42%' }, '護理站'), h('div', { class: 'lab', style: 'left:41%;top:66%' }, '治療室'));
+  const st = (k, emoji, label) => h('button', { class: 'st', id: 'st-' + k, style: `left:${ST[k].x}%;top:${ST[k].y}%`, onclick: () => stationTap(k) },
+    h('span', { class: 'em' }, emoji), h('span', { class: 'pill' }, label), k === 'phone' ? h('span', { class: 'bds', id: 'bds-phone' }) : null);
+  m.append(st('wc', '🚽', '廁所'), st('eat', '🍱', '便當'), st('sofa', '🛋️', '沙發'), st('phone', '☎️', '電話'), st('pc', '💻', '交班電腦'), st('cart', '🛒', '治療車'), st('lift', '🛗', '電梯'));
+  for (let n = 1; n <= 8; n++) {
+    const b = bedPos(n);
+    m.append(h('button', { class: 'bed', id: 'bed-' + n, style: `left:62%;top:${b.y - 4.5}%`, onclick: () => tapBed(n) },
+      h('i', { class: 'dot' }), h('span', { class: 'bl' }, h('b', {}, n + '床'), h('small', { id: 'bn-' + n })),
+      h('span', { class: 'mat', style: `background:${BEDC[n - 1]}` }, h('s', {})), h('span', { class: 'bds', id: 'bds-' + n })));
+  }
+  m.append(h('div', { id: 'nurse', style: `left:${nurse.x}%;top:${nurse.y}%` }, '👩‍⚕️'), h('div', { id: 'alert' }, '⚠ 病房有緊急事項，請查看紅色標記'));
 }
+const pend = bed => S.tasks.filter(t => t.status === 'pending' && t.bed === bed).sort((a, b) => a.due - b.due);
+const badge = t => h('span', { class: 'bd', 'data-id': t.id, style: `--c:${BADGE[t.type][1]}` }, h('b', {}, BADGE[t.type][0]));
 function render() {
   dirty = false;
   if (!S) return;
-  const ward = $('#ward');
-  const pend = bed => S.tasks.filter(t => t.status === 'pending' && t.bed === bed);
-  const desk = pend(0);
-  ward.replaceChildren(
-    h('div', { class: 'card desk' }, h('h3', {}, '🏥 護士站 ', h('small', {}, WARD)),
-      desk.length ? h('div', { class: 'tasks' }, desk.map(taskBtn)) : h('div', { class: 'none' }, '暫時冇電話或家屬')),
-    ...PATIENTS.map(p => {
-      const ts = pend(p.bed);
-      return h('div', { class: 'card' }, h('h3', {}, `${p.bed} 床 ${p.name}`, h('small', {}, `（${p.age}）`)), h('small', {}, p.dx), h('small', { class: 'trait' }, '⚑ ' + p.trait),
-        ts.length ? h('div', { class: 'tasks' }, ts.map(taskBtn)) : h('div', { class: 'none' }, '暫時冇事 ☕'));
-    }));
+  for (let n = 1; n <= 8; n++) {
+    const p = P(n), ts = pend(n), bed = $('#bed-' + n);
+    const adm = !p && S.tasks.filter(t => t.type === 'admit' && t.bed === n && t.status === 'done').pop();
+    const kids = ts.map(badge);
+    if (p && p.npo) kids.push(h('span', { class: 'bd fix' }, h('b', {}, '禁')));
+    $('#bds-' + n).replaceChildren(...kids);
+    $('#bn-' + n).textContent = p ? p.name : (adm ? ADM[adm.kind].name.slice(0, 6) : (ts.length ? '新症' : '空床'));
+    bed.classList.toggle('empty', !p && !adm && !ts.length);
+    const dot = bed.querySelector('.dot');
+    dot.className = 'dot ' + (!p ? 'none' : ts.some(t => URGENT.includes(t.type)) ? 'bad' : p.tag === '需注意' ? 'warn' : '');
+  }
+  $('#bds-phone').replaceChildren(...pend(0).map(badge));
   refreshBars();
 }
 function refreshBars() {
-  document.querySelectorAll('.task').forEach(b => {
+  document.querySelectorAll('.bd[data-id]').forEach(b => {
     const t = S.tasks.find(x => x.id == b.dataset.id); if (!t) return;
-    const pct = Math.max(0, (t.due - S.min) / TASKS[t.type].win * 100);
-    b.querySelector('.bar b').style.width = pct + '%';
+    const pct = Math.max(0, (t.due - S.min) / Math.max(1, t.due - t.born) * 100);
+    b.style.setProperty('--p', pct);
     b.classList.toggle('urgent', pct < 30);
   });
+  const al = $('#alert'); if (al) al.style.display = S.tasks.some(t => t.status === 'pending' && URGENT.includes(t.type)) ? 'block' : 'none';
 }
+
+/* ===== 護士移動同互動 ===== */
+function moveTo(st, cb) {
+  moving = true;
+  const el = $('#nurse'), pts = [];
+  if (st.room === nurse.room) pts.push([st.x, st.y]);
+  else pts.push([CX, nurse.y], [CX, st.y], [st.x, st.y]);
+  let i = 0;
+  const go = () => {
+    if (i >= pts.length) { nurse.room = st.room; moving = false; return cb && cb(); }
+    const [x, y] = pts[i++], d = Math.hypot(x - nurse.x, (y - nurse.y) * 1.65);
+    if (d < 0.5) return go();
+    const ms = Math.max(WALK_MIN, d / WALK_SPEED * 1000);
+    el.style.transition = `left ${ms}ms linear, top ${ms}ms linear`; el.style.left = x + '%'; el.style.top = y + '%';
+    nurse.x = x; nurse.y = y;
+    setTimeout(go, ms + 15);
+  };
+  go();
+}
+const bedSt = n => bedPos(n);
+function canAct() { return S && S.phase === 'play' && !modalOpen && !moving; }
+function tapBed(n) {
+  if (!canAct()) return;
+  const ts = pend(n);
+  if (!ts.length) return showBedInfo(n);
+  ts.length === 1 ? startTask(ts[0]) : pickTask(ts);
+}
+function pickTask(ts) {
+  modal('請選擇處理', h('div', {}, ts.map(t => h('button', { class: 'opt', onclick: () => { closeModal(); startTask(t); } },
+    `${TASKS[t.type].icon} ${tl(t)}（尚餘 ${Math.max(0, t.due - S.min)} 分鐘）`))));
+}
+function startTask(t) {
+  if (moving || !S || S.phase !== 'play') return;
+  const dest = t.type === 'phone' ? ST.phone : bedSt(t.bed);
+  const arrive = () => moveTo(dest, () => { if (t.type === 'phone') S.trolley = false; openTask(t.id); });
+  if (['meds', 'mannitol'].includes(t.type) && !S.trolley) moveTo(ST.cart, () => { S.trolley = true; toast('🛒 推治療車', 'ok'); arrive(); });
+  else arrive();
+}
+function stationTap(k) {
+  if (!canAct()) return;
+  if (k === 'wc') { if (S.bladder < 15) return toast('未有感覺，唔使去', 'warn'); S.trolley = false; return moveTo(ST.wc, () => need('wc')); }
+  if (k === 'eat') { if (S.hunger < 15) return toast('仲未餓', 'warn'); S.trolley = false; return moveTo(ST.eat, () => need('eat')); }
+  if (k === 'sofa') { S.trolley = false; return moveTo(ST.sofa, () => need('rest')); }
+  if (k === 'pc') { S.trolley = false; return moveTo(ST.pc, showHandoverSheet); }
+  if (k === 'cart') return moveTo(ST.cart, () => { S.trolley = true; toast('🛒 已預備治療車', 'ok'); });
+  if (k === 'lift') return toast('🛗 新症會經電梯上來，床邊會出現「新」標記', 'warn');
+  if (k === 'phone') {
+    const ts = pend(0); if (!ts.length) return toast('電話冇響', 'warn');
+    ts.length === 1 ? startTask(ts[0]) : pickTask(ts);
+  }
+}
+function bedRows(withOrders) {
+  return PATIENTS.map(p => h('div', { class: 'br' }, h('b', { class: 'bn' }, p.bed + '床'),
+    h('div', {}, h('div', {}, `${p.name} ${p.age}歲，${p.dx}　GCS ${p.gs.t} `, h('span', { class: 'tag ' + (p.tag === '穩定' ? 'ok' : 'warn') }, p.tag)),
+      h('div', { class: 'mute' }, `交班 GCS E${p.gs.e}V${p.gs.v}M${p.gs.m} = ${p.gs.t}；${p.trait}${p.npo ? '；禁食' : ''}`),
+      withOrders ? p.ord.map(o => h('div', { class: 'mono' }, `${o.t}  ${o.d} ${o.f}`)) : null)));
+}
+function showBedInfo(n) {
+  const p = P(n);
+  if (!p) return modal(n + ' 床', h('p', {}, '空床。新症會經電梯上嚟，床邊會出現「新」標記。'));
+  modal(`${n} 床 ${p.name}`, h('div', {}, bedRows(true)[n - 1].children[1]));
+}
+
+/* ===== 開班交班畫面 ===== */
+function showIntro() {
+  const sh = S.shift, prev = { day: '夜班學姊', eve: '早班同事', night: '午班同事' }[S.key];
+  const adm = sh.adm.map(a => `${hhmm(sh.start + a[0])} ${ADM[a[1]].tag || '收症'}：${ADM[a[1]].name}`);
+  modal(`🔄 ${prev} → 你　${hhmm(sh.start)} 交班`, h('div', {},
+    h('p', {}, h('b', {}, `${sh.name}：${WARD} 1–6 床有病人，7–8 床空床`)),
+    bedRows(true),
+    h('div', { class: 'br' }, h('b', { class: 'bn' }, '7–8床'), h('div', {}, '空床。預計收症：' + adm.join('；'))),
+    h('p', {}, h('b', {}, '流程：'), '點床邊標記處理任務；派藥前會先去治療室推治療車。電話響要去護士站接聽，響太耐會斷線。廁所、便當、沙發可以補充膀胱、飢餓同體力，但要行路同用時間。體力用完會透支。'),
+    h('button', { class: 'btn', onclick: closeModal }, '開始上班 ▶'),
+    h('button', { class: 'btn ghost', onclick: showStart }, '換班別')), { closable: false });
+}
+
 function toast(msg, cls) {
   const e = h('div', { class: 'toast ' + (cls || '') }, msg); $('#toasts').append(e);
   setTimeout(() => e.remove(), 1700);
@@ -731,7 +882,7 @@ function doAdmit(t) {
 function doQuiz(t) {
   if (!t.sc) {
     const pool = (t.type === 'phone' ? PHONE : FAMILY).filter(s => !s.pf || PATIENTS.some(s.pf));
-    t.sc = pick(pool); t.pp = (t.sc.pf && PATIENTS.find(t.sc.pf)) || pick(PATIENTS); t.opts = shuffle(t.sc.o);
+    t.sc = pick(pool); t.pp = (t.type === 'family' && P(t.bed)) || (t.sc.pf && PATIENTS.find(t.sc.pf)) || pick(PATIENTS); t.opts = shuffle(t.sc.o);
   }
   const sub = s => s.replace(/\{n\}/g, t.pp.name).replace(/\{b\}/g, t.pp.bed);
   modal(`${TASKS[t.type].icon} ${t.sc.from}`, h('div', {},
@@ -763,13 +914,25 @@ function showStart() {
     h('p', { class: 'mute' }, '純屬教育及娛樂，情境已簡化，不可作臨床指引。')), { closable: false });
 }
 function showSheet() {
-  const rows = S.tasks.map(t => h('div', { class: t.status }, `${hhmm(S.shift.start + t.born)}　${TASKS[t.type].icon} ${t.bed ? t.bed + ' 床 ' : ''}${tl(t)}　`, t.status === 'done' ? '✔' : t.status === 'missed' ? '✘ 逾時' : '…'));
-  modal('📋 今日工作單', h('div', {}, h('div', { class: 'grp' }, '病房動態'),
-    h('div', { class: 'ws' }, PATIENTS.map(p => h('div', {}, `${p.bed} 床 ${p.name}（${p.age}）${p.dx}`))),
-    h('div', { class: 'grp' }, '任務記錄'), h('div', { class: 'ws' }, rows.length ? rows : '暫時冇')));
+  const grouped = {};
+  S.tasks.filter(t => ['meds', 'vitals', 'gcs'].includes(t.type)).forEach(t => { const k = t.type + '@' + t.born; (grouped[k] = grouped[k] || { type: t.type, born: t.born, list: [] }).list.push(t); });
+  const rows = Object.values(grouped).map(g => ({ m: g.born, label: `${TASKS[g.type].icon} ${TASKS[g.type].label} ${g.list.filter(t => t.status === 'done').length}/${g.list.length}`, st: g.list.some(t => t.status === 'pending') ? 'ing' : g.list.some(t => t.status === 'missed') ? 'bad' : 'ok' }));
+  S.tasks.filter(t => t.type === 'admit').forEach(t => rows.push({ m: t.born, label: `🛏️ ${t.bed} 床 ${tl(t)}`, st: t.status === 'pending' ? 'ing' : t.status === 'missed' ? 'bad' : 'ok' }));
+  [30, 150, 270, 390].forEach(m => { if (m > S.min) rows.push({ m, label: '💊 常規給藥', st: 'wait' }); });
+  for (let m = 15; m < LEN; m += 60) if (m > S.min) rows.push({ m, label: '🩺 量生命表徵', st: 'wait' });
+  for (let m = 45; m < LEN; m += 120) if (m > S.min) rows.push({ m, label: '🧠 神經觀察 GCS', st: 'wait' });
+  S.shift.adm.forEach(a => { if (a[0] > S.min) rows.push({ m: a[0], label: '🛏️ 預計' + (ADM[a[1]].tag || '收症') + '：' + ADM[a[1]].name, st: 'wait' }); });
+  const lab = { ing: '進行中', ok: '完成', bad: '逾時', wait: '還沒' };
+  rows.sort((a, b) => a.m - b.m);
+  const log = S.tasks.filter(t => ['phone', 'family', 'seizure', 'deterio', 'mannitol'].includes(t.type)).map(t =>
+    h('div', { class: t.status === 'missed' ? 'badl' : '' }, `${hhmm(S.shift.start + t.born)}　${TASKS[t.type].icon} ${t.bed ? t.bed + ' 床 ' : ''}${tl(t)}`, h('span', { class: 'pc ' + (t.status === 'missed' ? 'bad' : t.status === 'done' ? 'ok' : 'ing') }, t.status === 'missed' ? '沒處理' : t.status === 'done' ? '已處理' : '處理中')));
+  modal('📋 今日工作單', h('div', {},
+    h('div', { class: 'tl' }, rows.map(r => h('div', {}, `${hhmm(S.shift.start + r.m)}　${r.label}`, h('span', { class: 'pc ' + r.st }, lab[r.st])))),
+    h('div', { class: 'grp' }, '病房動態'), h('div', { class: 'tl' }, log.length ? log : h('div', {}, '暫時冇事發生'))));
 }
 function showHandoverSheet() {
-  modal('🔄 交班單（暫存）', h('div', {}, h('p', { class: 'mute' }, '遊戲期間累積嘅跟進事項，收工前要揀返啱嘅交畀下一班。'),
+  modal('🔄 交班單', h('div', {}, bedRows(true),
+    h('div', { class: 'grp' }, '遊戲期間累積嘅跟進事項'), h('p', { class: 'mute' }, '收工前要揀返啱嘅事項交畀下一班。'),
     h('div', { class: 'ws' }, S.issues.length ? S.issues.map(i => h('div', {}, '• ' + i.text)) : '暫時冇需要跟進嘅事項')));
 }
 function showAbbr() { modal('🔤 縮寫小卡', h('div', { class: 'abbr' }, ABBR.map(r => [h('b', {}, r[0]), h('span', {}, r[1])]))); }
@@ -791,7 +954,7 @@ function startHandover() {
 function endShift(reason) {
   S.phase = 'end'; hud();
   const sc = S.score;
-  const grade = sc >= 800 ? ['S', '神外之星 🌟'] : sc >= 600 ? ['A', '穩陣好手'] : sc >= 400 ? ['B', '勉強捱過'] : sc >= 200 ? ['C', '有啲狼狽'] : ['D', '今晚要檢討'];
+  const grade = sc >= 1100 ? ['S', '神外之星 🌟'] : sc >= 850 ? ['A', '穩陣好手'] : sc >= 550 ? ['B', '勉強捱過'] : sc >= 250 ? ['C', '有啲狼狽'] : ['D', '今晚要檢討'];
   let best = null;
   try { best = +localStorage.getItem('wardshift_best') || 0; if (sc > best) { localStorage.setItem('wardshift_best', sc); best = sc; } } catch (e) { }
   modal('🏁 收工', h('div', { class: 'center' },
@@ -802,13 +965,14 @@ function endShift(reason) {
 }
 
 /* ===== 按鈕 ===== */
-$('#foot').addEventListener('click', e => {
+$('#bSheet').onclick = () => { if (S && S.phase === 'play' && !modalOpen) showSheet(); };
+$('#bPause').onclick = () => { if (S && S.phase === 'play' && !modalOpen) modal('⏸ 已暫停', h('button', { class: 'btn', onclick: closeModal }, '繼續'), { closable: false }); };
+$('#bMore').onclick = e => { e.stopPropagation(); $('#moreMenu').classList.toggle('show'); };
+document.addEventListener('click', () => $('#moreMenu').classList.remove('show'));
+$('#moreMenu').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !S || S.phase !== 'play' || modalOpen) return;
-  const a = b.dataset.a;
-  if (a === 'wc' || a === 'eat' || a === 'rest') need(a);
-  else if (a === 'pause') modal('⏸ 已暫停', h('button', { class: 'btn', onclick: closeModal }, '繼續'), { closable: false });
-  else if (a === 'sheet') showSheet();
-  else if (a === 'handover') showHandoverSheet();
+  const a = b.dataset.m;
+  if (a === 'handover') showHandoverSheet();
   else if (a === 'abbr') showAbbr();
   else if (a === 'full') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (err) { toast('呢部裝置唔支援全螢幕', 'warn'); } }
 });
