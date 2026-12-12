@@ -165,14 +165,14 @@ let LEN = 480;                 // 一班 8 小時 = 480 遊戲分鐘
 let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 // adm：[班內第幾分鐘, 收症類型]；seiz／det：每 10 分鐘出現抽搐／意識下降嘅機率
 const SHIFTS = {
-  day:   { name: '早班', start: 420, len: 480, f: 1.0, medN: 3, meds: [30, 240], bloodAt: [10], hgtAt: [15], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
+  day:   { name: '早班', start: 420, len: 480, f: 1.0, medN: 3, meds: [30, 240], hgtAt: [15], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
     ev: [[150, 'round'], [270, 'dc:trauma'], [395, 'dc:crani'], [420, 'labrep'], [450, 'hand']], adm: [[60, 'emboli'], [120, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [300, 'stroke'], [310, 'trache']],
     desc: '07:00–15:00｜07:00 全病房 GCS、07:30 派藥、08:00 送手術室、09:00 入院、09:30 巡房、10:00 GCS、11:00 派藥＋LP、12:00 急症／HDU 轉入、14:00 異常血報告、14:30 準備交班' },
   eve:   { name: '午班 (P)', start: 780, len: 480, f: 1.1, medN: 2, meds: [120, 300], hgtAt: [105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
     klab: true, pit: 330, medKR: [300], ev: [[125, 'labrep:kcl'], [175, 'labrep:res'], [215, 'labdoc'], [150, 'dc:dsa'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [390, 'family'], [420, 'deterio'], [450, 'hand']], adm: [[60, 'emboli2'], [180, 'stroke'], [360, 'postop'], [385, 'emerg']],
     desc: '13:00–21:00｜13:00 GCS、14:00 明日手術準備、15:00 派藥、16:00 急症、17–19:00 家屬查詢、18:00 派藥、19:00 術後病人＋緊急手術、20:00 緊急情況、21:00 交班' },
   night: { name: '夜班 (N)', start: 1260, len: 600, f: 1.2, medN: 2, meds: [120], hgtAt: [105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
-    ev: [[100, 'labrep'], [180, 'turn'], [360, 'arrest'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [570, 'hand']], adm: [[150, 'emerg'], [240, 'trauma'], [365, 'intub'], [470, 'ich']],
+    ev: [[100, 'labrep'], [180, 'turn'], [215, 'deterio'], [360, 'arrest'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [570, 'hand']], adm: [[150, 'emerg'], [240, 'trauma'], [365, 'intub'], [470, 'ich']],
     desc: '21:00–07:00｜22:00 GCS、23:00 派藥、00:00 轉身、01:00 急症、02:00 手術病人返病房、03:00 心跳停頓＋插喉、04–06:00 緊急情況同新症、07:00 交班' }
 };
 const TASKS = {
@@ -191,6 +191,7 @@ const TASKS = {
   bpchk:    { icon: '💓', label: '量血壓（藥物監測）', win: 60 },
   assess:   { icon: '📊', label: '補做風險評估',       win: 120 },
   hand:     { icon: '📝', label: '準備交班',           win: 60 },
+  ctb:      { icon: '🩻', label: '緊急 CT 腦 (CTB)',    win: 30 },
   bloods:   { icon: '💉', label: '抽血',               win: 60 },
   dc:       { icon: '🏠', label: '出院衛教',           win: 90 },
   postcare: { icon: '🏥', label: '術後護理',           win: 60 },
@@ -523,6 +524,9 @@ const LABQ = [
     ['等醫生巡房先講', 0, '危急值要即時通知。']] }
 ];
 const CHK = {
+  ctb: { title: '🩻 緊急 CT 腦 (CTB)', cost: 15, q: '病人 GCS 下降，醫生要求即時做緊急 CT 腦。揀出送病人去 CT 前後要做嘅事：', items: [
+    ['致電 CT 室確認即時可做，交代病人情況同到達時間', 1], ['確保靜脈通路暢順，帶備病歷、同意及相關資料', 1], ['帶備監測儀、氧氣、抽痰同急救物品，由護士陪同', 1], ['送去前穩定病人：維持氣道同氧合，持續監測 GCS、瞳孔同生命表徵', 1], ['做完返病房後重新評估 GCS、瞳孔，並跟進 CT 結果同醫囑', 1],
+    ['等病人穩定好先送去，唔使趕', 0], ['冇護士陪同，由運送員獨自推去', 0], ['唔使帶氧氣同監測儀，CT 室自會預備', 0]] },
   bloods: { title: '💉 早上抽血', cost: 12, q: '按醫囑為病人抽血（FBC、腎功能、電解質等），揀出正確做法：', items: [
     ['核對病人身份（姓名、手帶）同抽血醫囑', 1], ['喺病人床邊即時貼標籤，確認樣本管同檢驗項目相符', 1], ['避開有輸液嘅手臂抽血，戴手套並用正確消毒', 1], ['抽完妥善棄置針頭，按壓止血，盡快送檢並記錄抽血時間', 1],
     ['先貼好一批標籤放喺托盤，方便之後使用', 0], ['喺滴注輸液嘅手臂抽血', 0], ['抽完返護士站先貼標籤', 0]] },
@@ -633,7 +637,7 @@ const ST = {
   lift:  { x: 20, y: 89,   room: 'lift' }
 };
 const BEDC = ['#a9c7df', '#b9d3ae', '#e0b9c9', '#c6bde0', '#e8d6a4', '#abd0c8', '#d9c5b0', '#c9ced3'];
-const BADGE = { meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['鈴', '#d6a02b'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], bloods: ['抽', '#c0392b'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
+const BADGE = { meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['鈴', '#d6a02b'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], ctb: ['CT', '#5b6bbf'], bloods: ['抽', '#c0392b'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
 const nurse = { x: 22, y: 44, room: 'ns' };
 let moving = false;
 
@@ -1031,7 +1035,7 @@ function finish(t, delta, text, cost, good, issue, after) {
 function openTask(id) {
   const t = S.tasks.find(x => x.id === id);
   if (!t || t.status !== 'pending' || S.phase !== 'play') return;
-  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, bloods: doCheck, dc: doCheck, labrep: doLabrep, bell: doQuiz, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
+  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, ctb: doCheck, bloods: doCheck, dc: doCheck, labrep: doLabrep, bell: doQuiz, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
 }
 
 /* ===== 派藥 ===== */
@@ -1131,7 +1135,7 @@ function sbar(t, abn, done, who) {
   const p = who || t.pat || P(t.bed);
   const parts = [
     { k: 'S', txt: `我係${WARD}護士，${p.bed} 床${p.name}，${abn.S}。` },
-    { k: 'B', txt: `病人 ${p.age} 歲，${p.dx}，今日已跟藥單處理。` },
+    { k: 'B', txt: abn.B || `病人 ${p.age} 歲，${p.dx}，今日已跟藥單處理。` },
     { k: 'A', txt: abn.A + '。' },
     { k: 'R', txt: abn.R }];
   const order = ['S', 'B', 'A', 'R']; let next = 0, errs = 0;
@@ -1179,6 +1183,12 @@ function doGCS(t) {
     const c = ['E', 'V', 'M'].filter(k => sel[k] === g[k]).length, tot = g.E + g.V + g.M;
     const ans = `正確：E${g.E} V${g.V} M${g.M} = ${tot}`;
     const iss = `${p.bed} 床 GCS ${tot}`;
+    if (t.admGcs) {
+      const lv0 = p.chart[p.chart.length - 1], low = tot <= 8;
+      return callDoctor(t, p, { S: `新症入院，入院 GCS ${tot} 分（E${g.E}V${g.V}M${g.M}）` + (lv0 ? `，血壓 ${lv0.bp}、心跳 ${lv0.hr}、呼吸 ${lv0.rr}、SpO₂ ${lv0.spo2}%、體溫 ${lv0.temp}°C` : ''), B: `病人 ${p.age} 歲，${p.dx}，剛由${S.shift.name}接收入病房，已完成收症準備。`, A: low ? '我擔心顱內壓升高或者再出血' : '我擔心病人入院初期情況可能有變，目前 GCS 同維生指數' + (lv0 && lv0.abn ? '有異常' : '大致穩定'), R: '請你覆診同開入院醫囑，需要加檢查或監測嗎？' },
+        errs => { const d = c * 5 + (c === 3 ? 5 : 0) - errs * 3; finish(t, Math.max(-10, d), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '，已致電向醫生匯報新症。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} 入院 GCS ${tot}，已匯報`); });
+    }
+    if (t.admGcs) return callDoctor(t, p, { S: `新症入院，現時 GCS ${tot} 分（E${g.E}V${g.V}M${g.M}）`, B: `病人 ${p.age} 歲，${p.dx}，剛入到病房。`, A: tot <= 8 ? '我擔心病人意識水平低，有顱內壓升高嘅風險' : '我擔心病人入院初期神經狀況有變，需要持續監測', R: '請你盡快覆診，需要加醫囑或者檢查嗎？' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + ' 已致電醫生匯報新症情況。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} GCS ${tot}`));
     if (tot <= 8) {
       if (c === 3) sbar(t, { S: `GCS 跌到 ${tot} 分（E${g.E}V${g.V}M${g.M}）`, A: '我擔心顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描嗎？' }, errs => finish(t, Math.max(10, 25 - errs * 5), `評估準確，及時通知醫生。${ans}`, 12, true, iss + '，已通知醫生'));
       else finish(t, -20, `GCS 其實低至 ${tot}。${ans}。評估偏差，錯過通知醫生時機！`, 10, false, iss + '，需即時跟進');
@@ -1306,8 +1316,8 @@ function doDeterio(t) {
     '下一步：致電醫生', false, r => {
       pen += r.wrong * 4 + r.missed * 3;
       sbar(t, { S: `GCS 由 ${t.g0} 跌到 ${t.g1}，${t.side}側瞳孔放大 5mm、對光反應遲鈍`, A: '我擔心顱內壓升高或腦疝', R: '請你即時覆診，需要緊急 CT 同降顱壓醫囑（例如 Mannitol）嗎？' },
-        errs => { pen += errs * 3; addTask('mannitol', t.bed);
-          finish(t, Math.max(5, 30 - pen), '處理及時，醫生已開降顱壓醫囑，請盡快核對並給 Mannitol。' + (r.missedList.length ? ' 漏咗：' + r.missedList.join('；') + '。' : ''), 12, true, `${p.bed} 床 GCS ${t.g0}→${t.g1}、${t.side}瞳孔放大，已通知醫生`); });
+        errs => { pen += errs * 3; addTask('mannitol', t.bed, { then: () => addTask('ctb', t.bed) });
+          finish(t, Math.max(5, 30 - pen), '處理及時，醫生已開緊急 CT 腦（CTB）同降顱壓醫囑：先為 Mannitol 做給藥前準備，之後安排送去做 CT。' + (r.missedList.length ? ' 漏咗：' + r.missedList.join('；') + '。' : ''), 12, true, `${p.bed} 床 GCS ${t.g0}→${t.g1}、${t.side}瞳孔放大，已通知醫生`); });
     });
   const opts = shuffle([
     [`${t.side}側瞳孔放大，懷疑顱內壓升高／腦疝，要即時處理`, 1],
@@ -1322,7 +1332,8 @@ function doDeterio(t) {
 /* ===== Mannitol ===== */
 function doMannitol(t) {
   const p = P(t.bed);
-  checklist(`🧪 ${p.bed} 床 ${p.name}｜Mannitol`, h('p', { class: 'mute' }, '醫囑：Mannitol IV（按醫囑劑量）。揀出給藥前後應做嘅事：'), [
+  checklist(`🧪 ${p.bed} 床 ${p.name}｜Mannitol`, h('p', { class: 'mute' }, '醫生已通知：GCS 下降，開緊急 CT 腦（CTB）同 Mannitol IV（按醫囑劑量）。揀出給 Mannitol 之前要做嘅事：'), [
+    { tx: '記錄給藥前基線：GCS、瞳孔、血壓，同最新血鈉／血滲透壓', ok: true },
     { tx: '核對醫囑：藥物、濃度、劑量（按體重）、途徑、速度', ok: true },
     { tx: '檢查藥液有冇結晶，按指引用過濾器輸液', ok: true },
     { tx: '確認靜脈通路暢順冇滲漏', ok: true },
