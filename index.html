@@ -1529,19 +1529,23 @@ function rpBlood(t, p) {
   if (!t.bd) {
     const PR = [{ nm: 'PRBC 濃縮紅血球', lab: { Hb: 6.8, PLT: 210, INR: 1.2 } }, { nm: 'Platelet 血小板', lab: { Hb: 10.4, PLT: 12, INR: 1.3 } }, { nm: 'FFP 新鮮冰凍血漿', lab: { Hb: 10.1, PLT: 190, INR: 4.6 } }], pr = pick(PR);
     const grp = pick(['A Rh+', 'B Rh+', 'O Rh+', 'AB Rh+']), r = Math.random(), unit = 'HK' + rnd(10, 99) + '-' + rnd(100000, 999999), n = rnd(1, 4);
-    const others = PATIENTS.filter(x => x !== p), bag = { nm: p.name, grp, prod: pr.nm, unit, exp: '2026-12-' + rnd(20, 31) }; let kind = 'ok', why = null;
+    const others = PATIENTS.filter(x => x !== p), bag = { nm: p.name, grp, prod: pr.nm, unit, exp: '2026-12-' + rnd(20, 31) }; let kind = 'ok', why = null, nmE = p.name, nmL = p.name;
     const vs = normalVitals();
-    if (r < .18) { kind = 'name'; bag.nm = others.length ? pick(others).name : p.name + '（另一人）'; why = '血袋標籤姓名同病人唔符'; }
-    else if (r < .36) { kind = 'abo'; bag.grp = pick(['A Rh+', 'B Rh+', 'O Rh+', 'AB Rh+'].filter(x => x !== grp)); why = '血袋 ABO／Rh 同病人血型唔配'; }
-    else if (r < .5) { kind = 'prod'; bag.prod = pick(PR.filter(x => x.nm !== pr.nm)).nm; why = '血袋製品類型同醫囑唔符'; }
-    else if (r < .75) { kind = 'fever'; vs.temp = (38.2 + Math.random() * 0.9).toFixed(1); vs.hr = rnd(100, 118); why = '輸血前病人發燒（體溫 ' + vs.temp + '°C），要暫停輸血並通知 MO（排除感染或輸血反應）'; }
-    t.bd = { pr, grp, bag, kind, why, n, vs };
+    const other = () => others.length ? pick(others).name : p.name + '（另一人）';
+    if (r < .12) { kind = 'name'; bag.nm = other(); why = '血袋標籤姓名同病人唔符'; }
+    else if (r < .22) { kind = 'edocname'; nmE = other(); why = 'e-doc 輸血醫囑上嘅病人姓名同床邊病人唔符'; }
+    else if (r < .32) { kind = 'labname'; nmL = other(); why = '化驗報告上嘅病人姓名同床邊病人唔符（可能係另一位病人嘅血型／血色素結果）'; }
+    else if (r < .44) { kind = 'abo'; bag.grp = pick(['A Rh+', 'B Rh+', 'O Rh+', 'AB Rh+'].filter(x => x !== grp)); why = '血袋 ABO／Rh 同病人血型唔配'; }
+    else if (r < .54) { kind = 'prod'; bag.prod = pick(PR.filter(x => x.nm !== pr.nm)).nm; why = '血袋製品類型同醫囑唔符'; }
+    else if (r < .76) { kind = 'fever'; vs.temp = (38.2 + Math.random() * 0.9).toFixed(1); vs.hr = rnd(100, 118); why = '輸血前病人發燒（體溫 ' + vs.temp + '°C），要暫停輸血並通知 MO（排除感染或輸血反應）'; }
+    t.bd = { pr, grp, bag, kind, why, n, vs, nmE, nmL };
   }
   const B = t.bd, head = h('p', { class: 'mute' }, `${p.name}（${p.age} 歲）${p.dx}`), vs = B.vs, febrile = +vs.temp >= 38;
   const nIn = h('input', { type: 'number', min: 1, max: 6, placeholder: '輸入醫囑要輸嘅血液製品數量（單位數目，例如 1／2／3／4）', style: INP }), typeSel = h('select', { style: INP }, h('option', { value: '' }, '揀血液製品類型'), ['PRBC 濃縮紅血球', 'Platelet 血小板', 'FFP 新鮮冰凍血漿', 'Cryoprecipitate 冷凍沉澱'].map(x => h('option', { value: x }, x)));
-  const labL = Object.keys(B.pr.lab).map(k => `${k}：${B.pr.lab[k]}`).concat([`血型 (Group & Screen)：${B.grp}`, '交叉配血 (Crossmatch)：相容']);
+  const labL = [`病人：${B.nmL}`].concat(Object.keys(B.pr.lab).map(k => `${k}：${B.pr.lab[k]}`)).concat([`血型 (Group & Screen)：${B.grp}`, '交叉配血 (Crossmatch)：相容']);
   modal(`🩸 ${p.bed} 床｜輸血核對`, h('div', {}, head,
-    edoc('💻 e-doc（MO 輸血醫囑）', [`病人：${p.name}`, `Transfuse ${B.n} unit(s) ${B.pr.nm}`, '輸注速度按指引，輸血期間監測生命表徵']),
+    edoc('💻 e-doc（MO 輸血醫囑）', [`病人：${B.nmE}`, `Transfuse ${B.n} unit(s) ${B.pr.nm}`, '輸注速度按指引，輸血期間監測生命表徵']),
+    h('div', { class: 'order' }, h('b', {}, '🪪 床邊病人手帶'), h('div', { class: 'mono' }, `${p.name}（${p.age} 歲，${p.bed} 床）`)),
     edoc('🧪 最新化驗', labL),
     h('div', { class: 'order' }, h('b', {}, '🩺 輸血前生命表徵'), h('div', { class: febrile ? 'badl' : 'mono' }, `BP ${vs.bp}　HR ${vs.hr}　RR ${vs.rr}　SpO₂ ${vs.spo2}%　Temp ${vs.temp}°C${febrile ? ' ⚠ 發燒' : ''}`)),
     edoc('🏷️ 血袋標籤', [`姓名：${B.bag.nm}`, `血型：${B.bag.grp}`, `製品：${B.bag.prod}`, `血袋編號：${B.bag.unit}`, `有效期：${B.bag.exp}`]),
@@ -1776,15 +1780,14 @@ function alerts(p) {
 }
 function pnl(id) { document.querySelectorAll('#modalBox .pnl').forEach(x => { x.style.display = (x.id === id && x.style.display === 'none') ? 'block' : 'none'; }); }
 function freqOf(d) {
-  if (/PRN|stat\b|IVF/i.test(d)) return null;
   let m = d.match(/Q(\d+)H/i); if (m) return +m[1] >= 24 ? { n: 1, nm: 'daily' } : { h: +m[1], nm: 'Q' + m[1] + 'H' };
   if (/QID/i.test(d)) return { n: 4, nm: 'QID' }; if (/TDS|TID/i.test(d)) return { n: 3, nm: 'TDS' }; if (/\bBD\b|BID/i.test(d)) return { n: 2, nm: 'BD' };
   if (/\bOD\b|daily|nocte|mane/i.test(d)) return { n: 1, nm: 'OD／每日一次' };
   return null;
 }
 function lastDose(t, viol) {
-  const f = freqOf(t.drug); if (!f) return null;
-  const now = S.shift.start + S.min, ago = a => hhmm(now - a) + '（' + (a >= 60 ? Math.floor(a / 60) + ' 小時 ' : '') + (a % 60) + ' 分鐘前）';
+  const f = freqOf(t.drug), now = S.shift.start + S.min, ago = a => hhmm(now - a) + '（' + (a >= 60 ? Math.floor(a / 60) + ' 小時 ' : '') + (a % 60) + ' 分鐘前）';
+  if (!f) return { txt: '最後一次 ' + ago(rnd(420, 1000)) + '（' + (/stat/i.test(t.drug) ? 'stat 單次醫囑' : /PRN/i.test(t.drug) ? 'PRN' : '未有固定間隔限制') + '）', hold: false };
   if (f.h) {
     const half = f.h * 30, a = viol ? rnd(Math.min(20, half - 5), Math.max(25, half - 10)) : rnd(Math.ceil(half * 1.1), f.h * 60);
     return { txt: '最後一次 ' + ago(a), hold: viol, why: `距離上次給藥只有 ${a >= 60 ? Math.floor(a / 60) + ' 小時 ' : ''}${a % 60} 分鐘，${f.nm} 藥未過半個間隔唔應該再俾，` };
@@ -1844,9 +1847,9 @@ function doMeds(t) {
     if (t.pre && /血壓/.test(t.pre[0])) nv.bp = t.pre[1].replace(' mmHg', '');
     t.row = Object.assign({ time: hhmm(S.shift.start + S.min), k: p.lab ? p.lab.K : null }, nv, { gcs: p.gs.t, hgt: t.pre && /血糖/.test(t.pre[0]) ? t.pre[1].replace(' mmol/L', '') : (hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null) });
   }
-  if (!t.dose && !t.force) {
+  if (!t.dose) {
     t.dose = 1;
-    const viol = !t.hold && !t.mismatch && Math.random() < .25, L = lastDose(t, viol);
+    const viol = !t.force && !t.hold && !t.mismatch && Math.random() < .25, L = lastDose(t, viol);
     if (L) { t.last = L.txt; if (L.hold) { t.hold = true; t.dupHold = true; t.pre = ['上次給藥', L.txt]; t.holdWhy = L.why; } }
   }
   if (!t.xor) { t.xor = 1; if (t.mismatch && t.hold) { t.mismatch = false; t.band = p.name; } }
@@ -1867,16 +1870,11 @@ function doMeds(t) {
       else finish(t, 20, '三讀五對完成，藥物已派畢。', 15);
     } }, '✅ 繼續給藥'),
     h('button', { class: 'opt', onclick: () => {
-      if (t.dupHold) finish(t, 22, '正確：' + t.holdWhy + '暫停給藥，記錄原因。通知 MO 係可選。', 12, true, issue('因上次給藥時間／次數暫停給藥'));
-      else if (t.hold || t.mismatch) finish(t, 8, '暫停咗係啱，但呢種情況（' + (t.mismatch ? '手帶／身份唔符' : t.pre[0] + '異常') + '）仲要通知 MO 澄清。', 10, false, issue('暫停給藥但未通知 MO'));
-      else finish(t, -8, '病人身份、生命表徵同化驗其實冇問題，上次給藥時間亦合適，唔需要暫停給藥。', 8, false, null);
-    } }, '⏸ 暫停給藥'),
-    h('button', { class: 'opt', onclick: () => {
       if (t.mismatch) finish(t, 25, '做得好！手帶同醫囑唔符，你暫停給藥並通知 MO 澄清身份。', 15, true, issue('手帶資料不符，已暫停給藥並通知 MO'));
-      else if (t.dupHold) finish(t, 22, '正確：' + t.holdWhy + '暫停給藥並通知 MO。', 12, true, issue('因上次給藥時間／次數暫停給藥，已通知 MO'));
+      else if (t.dupHold) finish(t, 22, '正確：' + t.holdWhy + '暫停給藥，需要時同 MO 澄清。', 12, true, issue('因上次給藥時間／次數暫停給藥'));
       else if (t.hold) finish(t, 25, '做得好！' + t.pre[0] + '係 ' + t.pre[1] + '，你暫停咗給藥並通知 MO 澄清。', 12, true, issue('因' + t.pre[0] + '異常暫停給藥，已通知 MO'));
-      else finish(t, -8, '病人身份、生命表徵同化驗其實冇問題，上次給藥時間亦合適，唔需要暫停給藥。', 8, false, null);
-    } }, '⏸📞 暫停給藥，並通知 MO 澄清')));
+      else finish(t, -8, '病人身份、生命表徵、化驗同上次給藥時間其實都冇問題，唔需要暫停給藥。', 8, false, null);
+    } }, '⏸ 暫停給藥 ／ 通知 MO 澄清')));
 }
 function doVitals(t) {
   const p = P(t.bed);
