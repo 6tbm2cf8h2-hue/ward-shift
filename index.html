@@ -187,15 +187,15 @@ let LEN = 480;                 // 一班 8 小時 = 480 遊戲分鐘
 let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 // adm：[班內第幾分鐘, 收症類型]；seiz／det：每 10 分鐘出現抽搐／意識下降嘅機率
 const SHIFTS = {
-  day:   { name: '早班', start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 240], hgtAt: [15], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
+  day:   { name: '早班', lv: 1, wm: 1.15, start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
     pit: 205,
-    ev: [[230, 'vsalarm'], [310, 'infdrop'], [140, 'ipmoe:wrongpt'], [200, 'ipmoe:lab'], [320, 'ipmoe:dose'], [380, 'ipmoe:indic'], [260, 'ipmoe:ok'], [345, 'ipmoe:allergy'], [120, 'round'], [190, 'phmed'], [160, 'phproc'], [100, 'sdd'], [250, 'ngchg'], [270, 'dc:trauma'], [350, 'tubeout'], [265, 'arrest'], [380, 'vdesat'], [180, 'hv'], [290, 'labrep:trop'], [380, 'labrep:na'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [110, 'labrep:trop'], [300, 'labrep:na'], [450, 'hand']], adm: [[60, 'emboli'], [12, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
+    ev: [[425, 'ipmoe:ok'], [432, 'lab'], [438, 'dc:trauma'], [445, 'phmed'], [230, 'vsalarm'], [310, 'infdrop'], [140, 'ipmoe:wrongpt'], [200, 'ipmoe:lab'], [320, 'ipmoe:dose'], [380, 'ipmoe:indic'], [260, 'ipmoe:ok'], [345, 'ipmoe:allergy'], [120, 'round'], [190, 'phmed'], [160, 'phproc'], [100, 'sdd'], [250, 'ngchg'], [270, 'dc:trauma'], [350, 'tubeout'], [265, 'arrest'], [380, 'vdesat'], [180, 'hv'], [290, 'labrep:trop'], [380, 'labrep:na'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [110, 'labrep:trop'], [300, 'labrep:na'], [450, 'hand']], adm: [[60, 'emboli'], [12, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
     desc: '07:00–15:00｜07:00 定時生命表徵、07:00 派藥、07:12 入院、09:00 入院、09:00–10:30 MO 巡房、11:00–12:00 更換鼻胃喉、11:00 派藥＋LP、12:00 急症／HDU 轉入、14:00 異常血報告、14:30 準備交班' },
-  eve:   { name: '午班 (P)', start: 780, len: 480, f: 1.1, medN: 2, meds: [3, 120, 300], hgtAt: [20, 105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[130, 'vsalarm'], [300, 'infdrop'], [210, 'ipmoe:lft'], [240, 'ipmoe:lab'], [310, 'ipmoe:allergy'], [390, 'ipmoe:wrongpt'], [280, 'ipmoe:dose'], [170, 'ipmoe:ok'], [340, 'ipmoe:inr'], [335, 'tubeout'], [285, 'arrest'], [190, 'phmed'], [230, 'phproc'], [160, 'vdesat'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [245, 'dc:hi'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [390, 'family'], [420, 'deterio'], [370, 'strokecall'], [450, 'hand']], adm: [[15, 'emerg'], [40, 'emboli2'], [255, 'stroke'], [270, 'pitpost'], [240, 'intub'], [360, 'postop']],
+  eve:   { name: '午班 (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.1, medN: 2, meds: [3, 70, 120, 170, 210, 255, 300, 350, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
+    klab: true, pit: 330, medKR: [300], ev: [[30, 'ipmoe:ok'], [45, 'vsalarm'], [100, 'bell'], [140, 'phmed'], [180, 'labrep:na'], [205, 'seizure'], [225, 'bell'], [265, 'lab'], [290, 'phmed'], [325, 'vsalarm'], [355, 'bell'], [380, 'labrep'], [400, 'phmed'], [410, 'ipmoe:ok'], [58, 'phmed'], [66, 'labrep'], [75, 'ipmoe:ok'], [92, 'lab'], [108, 'dc:trauma'], [130, 'vsalarm'], [300, 'infdrop'], [210, 'ipmoe:lft'], [240, 'ipmoe:lab'], [310, 'ipmoe:allergy'], [390, 'ipmoe:wrongpt'], [280, 'ipmoe:dose'], [170, 'ipmoe:ok'], [340, 'ipmoe:inr'], [335, 'tubeout'], [285, 'arrest'], [190, 'phmed'], [230, 'phproc'], [160, 'vdesat'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [245, 'dc:hi'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [20, 'vsalarm'], [85, 'bell'], [115, 'phmed'], [155, 'vsalarm'], [195, 'bell'], [255, 'phmed'], [270, 'vsalarm'], [305, 'bell'], [365, 'phmed'], [395, 'vsalarm'], [430, 'bell'], [445, 'phmed'], [390, 'family'], [420, 'deterio'], [370, 'strokecall'], [450, 'hand']], adm: [[15, 'emerg'], [50, 'emboli2'], [95, 'emboli2'], [255, 'stroke'], [270, 'pitpost'], [240, 'intub'], [360, 'postop']],
     desc: '13:00–21:00｜13:00 定時生命表徵、13:00 派藥、13:15 緊急手術準備、13:20 血糖、13:40 明日手術準備、15:00 派藥、16:00 急症、17–19:00 家屬查詢、18:00 派藥、19:00 術後病人＋緊急手術、20:00 緊急情況、21:00 交班' },
-  night: { name: '夜班 (N)', start: 1260, len: 600, f: 1.2, medN: 2, meds: [3, 120], hgtAt: [20, 105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
-    ev: [[200, 'vsalarm'], [380, 'vsalarm'], [320, 'infdrop'], [120, 'ipmoe:allergy'], [240, 'ipmoe:wrongpt'], [160, 'ipmoe:lab'], [340, 'ipmoe:dose'], [500, 'ipmoe:indic'], [420, 'ipmoe:ok'], [290, 'ipmoe:ok'], [450, 'ipmoe:lft'], [100, 'labrep:trop'], [330, 'labrep:na'], [260, 'seizure'], [300, 'tubeout'], [230, 'vdesat'], [150, 'hv'], [400, 'labrep:trop'], [330, 'csf'], [215, 'deterio'], [270, 'strokecall'], [360, 'arrest'], [190, 'phmed'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [570, 'hand']], adm: [[15, 'emerg'], [240, 'trauma'], [365, 'intub'], [470, 'ich']],
+  night: { name: '夜班 (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.2, medN: 2, meds: [3, 60, 120, 180, 240, 300, 360, 420, 480, 540], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
+    ev: [[60, 'phmed'], [80, 'bell'], [110, 'vsalarm'], [140, 'lab'], [175, 'seizure'], [205, 'ipmoe:ok'], [250, 'phmed'], [280, 'bell'], [310, 'labrep'], [350, 'ipmoe:ok'], [390, 'phmed'], [410, 'vsalarm'], [440, 'lab'], [460, 'seizure'], [520, 'phmed'], [555, 'ipmoe:ok'], [200, 'vsalarm'], [380, 'vsalarm'], [320, 'infdrop'], [120, 'ipmoe:allergy'], [240, 'ipmoe:wrongpt'], [160, 'ipmoe:lab'], [340, 'ipmoe:dose'], [500, 'ipmoe:indic'], [420, 'ipmoe:ok'], [290, 'ipmoe:ok'], [450, 'ipmoe:lft'], [100, 'labrep:trop'], [330, 'labrep:na'], [260, 'seizure'], [300, 'tubeout'], [230, 'vdesat'], [150, 'hv'], [400, 'labrep:trop'], [330, 'csf'], [215, 'deterio'], [270, 'strokecall'], [360, 'arrest'], [190, 'phmed'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [30, 'vsalarm'], [45, 'bell'], [95, 'phmed'], [130, 'bell'], [170, 'vsalarm'], [225, 'bell'], [265, 'phmed'], [305, 'vsalarm'], [345, 'bell'], [375, 'phmed'], [395, 'bell'], [445, 'vsalarm'], [475, 'phmed'], [510, 'bell'], [525, 'vsalarm'], [555, 'phmed'], [565, 'bell'], [570, 'hand']], adm: [[15, 'emerg'], [140, 'stroke'], [240, 'trauma'], [365, 'intub'], [420, 'postop'], [470, 'ich']],
     desc: '21:00–07:00｜21:00 派藥、21:15 緊急手術準備、21:20 血糖、22:00 定時生命表徵、23:00 派藥、01:00 急症、02:00 手術病人返病房、03:00 心跳停頓＋插喉、04–06:00 緊急情況同新症、07:00 交班' }
 };
 const TASKS = {
@@ -313,7 +313,7 @@ const PHONE = [
     ['覆述頻次同通知條件，更新觀察表並提醒下一班', 1, '清楚記錄通知條件，交班時唔會漏。'],
     ['「好。」', 0, '應該覆述同記錄，確保下一班都知。'],
     ['「我哋病房 Q4H 就夠。」', 0, '醫囑同病情需要要跟從。']] },
-  { from: '醫生來電：加醫囑', q: '「{b} 床 {n}：抽 PT／APTT 同 cross-match 2 units，明早手術。」', iss: '{b} 床 已抽 PT／APTT 同 cross-match，待結果', o: [
+  { from: '醫生來電：加醫囑', q: '「{b} 床 {n}：抽 PT／APTT 同 type and screen (T&S)，明早手術。」', iss: '{b} 床 已抽 PT／APTT 同 type and screen，待結果', o: [
     ['覆述後核對病人身份、抽血要求同血庫程序，貼好標籤並盡快送檢', 1, '血液標本標籤同核對係關鍵。'],
     ['「你先抽，名遲啲簽。」', 0, '標本一定要床邊核對、即時貼標籤。'],
     ['「等明早先抽。」', 0, '手術前檢驗要預留時間。']] },
@@ -402,7 +402,7 @@ const ADMP = {
 const ADM = {
   tumour: { clin: true, name: '腦腫瘤入院', win: 150, pats: 'tumour', cost: 30, fx: { lvl: 1, ment: 4, phys: 3, inc: 4, surg: 0, iv: false, dx2: false },
     q: '一位腦腫瘤病人入院準備手術。先揀出收症重點：', items: [
-    ['核對身份同入院資料，確認同意書同手術安排', 1], ['評估基線 GCS、瞳孔、肢力同言語', 1], ['核對 Dexamethasone 同抗癲癇藥，並監測血糖', 1], ['查凝血、血小板同抗凝／抗血小板藥，按醫囑安排停藥', 1], ['按指引禁食，準備皮膚、除飾物同假牙', 1], ['抽血配血，按醫囑安排 MRI／CT', 1], ['評估癲癇風險，床邊備好氧氣同吸痰設備', 1],
+    ['核對身份同入院資料，確認同意書同手術安排', 1], ['評估基線 GCS、瞳孔、肢力同言語', 1], ['核對 Dexamethasone 同抗癲癇藥，並監測血糖', 1], ['查凝血、血小板同抗凝／抗血小板藥，按醫囑安排停藥', 1], ['按指引禁食，準備皮膚、除飾物同假牙', 1], ['抽血做 type and screen，按醫囑安排 MRI／CT', 1], ['評估癲癇風險，床邊備好氧氣同吸痰設備', 1],
     ['類固醇入院後先停', 0], ['基線神經檢查等術後先做', 0], ['有癲癇風險都唔使特別留意', 0], ['抗凝藥照常服用', 0]] },
   dsa: { clin: true, pats: 'dsa', cost: 30, fx: { lvl: 0, ment: 4, phys: 4, inc: 4, surg: 0, iv: false, dx2: false }, name: 'DSA 腦血管造影入院', q: '早更：預約入院做 DSA（懷疑腦動脈瘤）。揀出入院準備應做嘅事：', items: [
     ['核對身份同確認同意書已簽', 1], ['按指引禁食', 1], ['查腎功能同造影劑／碘過敏史', 1], ['查抗凝／抗血小板藥同凝血、血小板', 1], ['建立靜脈通路，記錄基線 GCS、瞳孔、肢力', 1], ['腹股溝備皮，記錄雙側足背脈搏', 1],
@@ -423,19 +423,19 @@ const ADM = {
     ['同 ICU 交班：造口原因、日期、喉管類型同尺寸、最近換管日期', 1], ['床邊預備備用同細一號喉管、擴張器同氣管切開包', 1], ['預備吸痰設備、氧氣同 Ambu bag，確認氣囊壓力（如有氣囊）', 1], ['檢查造口傷口同固定帶鬆緊，確認加濕', 1], ['建立溝通方法（寫板、圖卡），呼叫鐘伸手可及', 1], ['確認 ICU 交接嘅藥物、管路（如鼻胃喉）同護理計劃', 1],
     ['備用喉管留喺護士站就得', 0], ['唔使吸痰，等病人自己咳', 0], ['固定帶越緊越安全', 0], ['溝通方法等病人康復先處理', 0]] },
   emboli: { exist: true, ot: true, back: 90, tag: '術前準備', name: '腦血管栓塞手術 (embolisation)', win: 150, q: '下午要做血管內栓塞手術：病人返病房做術前準備。揀出應做嘅事：', items: [
-    ['核對身份，確認同意書已簽', 1], ['按麻醉／放射科指引禁食', 1], ['查腎功能同造影劑／碘過敏史', 1], ['查凝血、血小板，並確認抗凝／抗血小板藥按醫囑處理', 1], ['建立靜脈通路，記錄基線 GCS、瞳孔、肢力', 1], ['按指引處理腹股溝穿刺位置，記錄雙側足背脈搏作基線', 1], ['確認配血／備血按醫囑，並排尿、除假牙飾物、換手術衣', 1], ['備好病歷、影像同交班資料，確認後推病床送去手術室', 1],
+    ['核對身份，確認同意書已簽', 1], ['按麻醉／放射科指引禁食', 1], ['查腎功能同造影劑／碘過敏史', 1], ['查凝血、血小板，並確認抗凝／抗血小板藥按醫囑處理', 1], ['建立靜脈通路，記錄基線 GCS、瞳孔、肢力', 1], ['按指引處理腹股溝穿刺位置，記錄雙側足背脈搏作基線', 1], ['確認 type and screen／備血按醫囑，並排尿、除假牙飾物、換手術衣', 1], ['備好病歷、影像同交班資料，確認後推病床送去手術室', 1],
     ['同意書入手術室後先補', 0], ['基線神經觀察等術後先做', 0], ['腎功能唔使查', 0], ['所有藥一律停，包括抗癲癇藥', 0]] },
   postop: { pats: 'postop', tag: '收症', name: '接收術後病人（開顱術後）', win: 120, q: '手術室／恢復室送返一位術後病人。揀出接收重點：', items: [
     ['同手術室／恢復室交班：術式、麻醉、出血量、引流同特別醫囑', 1], ['即時量 GCS、瞳孔、生命表徵作基線', 1], ['檢查傷口敷料同引流（量、顏色），引流高度按醫囑', 1], ['床頭抬高同頭部居中（按醫囑）', 1], ['核對輸液、尿管、止痛藥同術後醫囑（CT、抽血）', 1],
     ['病人未完全清醒，GCS 遲啲先量', 0], ['引流管自行夾住方便搬動', 0], ['放平病人方便照顧', 0], ['止痛等病人叫先俾', 0]] },
   trauma: { clin: true, emg: true, pats: 'trauma', cost: 30, fx: { lvl: 4, ment: 2, phys: 3, inc: 3, surg: 0, iv: true, dx2: false }, tag: '收症', name: '頭部創傷入院', win: 120, q: '急症送入一位頭部創傷病人。揀出最先要做嘅事：', items: [
-    ['先評估 ABC，直至排除頸椎傷都做頸椎保護', 1], ['量 GCS、瞳孔、生命表徵同血糖', 1], ['建立靜脈通路並抽血（配血、凝血等，按醫囑）', 1], ['通知神外醫生，確保腦部 CT 通道暢順', 1], ['記錄受傷機制同時間、有冇昏迷／嘔吐／服抗凝藥', 1], ['檢查其他創傷同傷口出血', 1],
+    ['先評估 ABC，直至排除頸椎傷都做頸椎保護', 1], ['量 GCS、瞳孔、生命表徵同血糖', 1], ['建立靜脈通路並抽血（type and screen、凝血等，按醫囑）', 1], ['通知神外醫生，確保腦部 CT 通道暢順', 1], ['記錄受傷機制同時間、有冇昏迷／嘔吐／服抗凝藥', 1], ['檢查其他創傷同傷口出血', 1],
     ['病人清醒就即刻除頸托落床', 0], ['先俾鎮靜藥令病人安靜，唔使觀察', 0], ['受傷時間之後先問', 0], ['先洗傷口，影像遲啲再算', 0]] },
   intub: { exist: true, tag: '準備', name: '準備插喉 (intubation)', win: 60, q: '病人血氧飽和度急跌（desaturation）、呼吸困難或意識下降，醫生決定插喉。揀出你要預備嘅嘢：', items: [
     ['向醫生確認指征同醫囑，通知麻醉科／ICU（按流程）', 1], ['預備喉鏡、合適喉管連備用細一號、導絲、注射器同固定帶', 1], ['預備吸痰設備、氧氣、Ambu bag 同面罩', 1], ['接駁 SpO2、ECG、血壓監測，確保有通暢 IV', 1], ['按醫囑預備同核對鎮靜／肌鬆藥', 1], ['預備呼吸機同 CO2 監測，插喉後確認位置', 1],
     ['吸痰機唔使預備', 0], ['等醫生到先去搵物資', 0], ['拆走監測儀方便操作', 0], ['最後一刻先通知家屬同麻醉科都得', 0]] },
   emerg: { exist: true, ot: true, back: 120, tag: '準備', name: '緊急手術準備', win: 90, q: '病人需要緊急開刀（例如血腫清除）。揀出術前準備：', items: [
-    ['核對身份、手術同意書（緊急情況按機構政策）', 1], ['即時禁食，按醫囑抽血：配血、凝血、基本生化', 1], ['建立 IV，記錄基線 GCS、瞳孔、生命表徵', 1], ['通知手術室、麻醉科同術後 ICU／HDU 床位', 1], ['除假牙飾物，換手術衣，帶齊病歷同影像，確認後推病床送去手術室', 1], ['按醫囑處理抗凝藥、預備抗生素或降顱壓藥', 1], ['通知家屬並按需要交代情況', 1],
+    ['核對身份、手術同意書（緊急情況按機構政策）', 1], ['即時禁食，按醫囑抽血：type and screen、凝血、基本生化', 1], ['建立 IV，記錄基線 GCS、瞳孔、生命表徵', 1], ['通知手術室、麻醉科同術後 ICU／HDU 床位', 1], ['除假牙飾物，換手術衣，帶齊病歷同影像，確認後推病床送去手術室', 1], ['按醫囑處理抗凝藥、預備抗生素或降顱壓藥', 1], ['通知家屬並按需要交代情況', 1],
     ['抗凝藥照常俾', 0], ['等家屬齊人先送去手術室', 0], ['先洗身備皮，慢慢嚟', 0], ['影像唔使一齊帶', 0]] },
   stent: { name: 'Stenting 術後', q: '午班：病人 carotid／腦血管 stenting 後返病房。揀出收症重點：', items: [
     ['核對術式，同確認 aspirin／clopidogrel 等抗血小板藥安排', 1], ['檢查股動脈穿刺部位有冇血腫或出血，跟臥床指引', 1], ['按頻次做神經觀察（GCS、瞳孔、肌力、言語）', 1], ['檢查肢端血運同足背脈搏', 1], ['按醫囑目標控制血壓，避免過高或過低', 1], ['鼓勵飲水，記錄出入量（保護腎功能）', 1],
@@ -640,7 +640,7 @@ const LABQ = [
     ['話可能係溶血，唔使理', 0, '報告已寫明冇溶血，不能假設。'],
     ['自行俾鈣質同胰島素', 0, '治療要按醫囑。']] },
   { from: '化驗室來電：異常血報告', q: '「{b} 床 {n}：血紅素 6.8 g/dL，比昨日下降好多。」', iss: '{b} 床 血紅素偏低已通知醫生，評估出血及輸血準備', o: [
-    ['覆述並記錄，通知醫生，評估出血徵象同生命表徵，按醫囑準備輸血（核對配血）', 1, '血紅素急降要評估出血並準備輸血。'],
+    ['覆述並記錄，通知醫生，評估出血徵象同生命表徵，按醫囑準備輸血（核對 type and screen 結果）', 1, '血紅素急降要評估出血並準備輸血。'],
     ['等明早覆檢先講', 0, '急降要即時跟進。'],
     ['叫病人少啲活動，唔使通知', 0, '未有處理原因。']] },
   { from: '化驗室來電：異常血報告', q: '「{b} 床 {n}：INR 4.6，病人正服用 warfarin。」', pf: p => /warfarin/.test(p.trait), iss: '{b} 床 INR 偏高已通知醫生，留意出血及神經狀況', o: [
@@ -858,7 +858,7 @@ function addTask(type, bed, extra) {
     const q = (extra && extra.pat) || PATIENTS.find(x => x.bed === bed);
     if (q) q.cool = S.min + (['fetch', 'admit'].includes(type) ? 240 : 100);
   }
-  S.tasks.push(Object.assign({ id: S.seq++, type, bed, born: S.min, due: S.min + TASKS[type].win, status: 'pending' }, extra || {}));
+  S.tasks.push(Object.assign({ id: S.seq++, type, bed, born: S.min, due: S.min + Math.round(TASKS[type].win * (S.shift.wm || 1)), status: 'pending' }, extra || {}));
   { const nt = S.tasks[S.tasks.length - 1]; if (!nt.alarm && ALARMDEF[type]) nt.alarm = ALARMDEF[type](); if (nt.alarm) { alarmTone(); toast('🖥️ 中央監察儀警報：' + bed + ' 床 ' + nt.alarm.txt, 'bad'); } }
   if (type === 'ipmoe') { pcChime(); toast('🖥️ IPMOE 有新醫囑，去交班電腦核對', 'warn'); }
   if (type === 'labrep') { pcChime(); toast('🧪 新化驗報告已出，去交班電腦睇結果', 'warn'); }
@@ -1425,7 +1425,7 @@ function roundPlan(p) {
   const FK = ['HbA1c', 'Amylase', 'BNP', 'Ferritin', 'D-dimer', 'TSH／FT4', 'CK-MB', 'Cortisol 空腹'], fk = n => shuffle(FK).slice(0, n);
   let inv;
   if (/膿瘍/.test(dx)) inv = { name: '發燒／感染', good: ['CBC（白血球）', 'CRP', 'ESR', 'Procalcitonin', 'Lactate', '抽血培養 (blood culture)', 'Chest X-ray'], bad: fk(3).concat(['自行安排 MRI 腦（冇醫囑）']) };
-  else if (/warfarin/i.test(p.trait || '') || (p.tags || []).includes('inr')) inv = { name: '抗凝血藥／出血風險', good: ['Clotting profile（PT／INR、APTT）', 'CBC（Hb、血小板）', 'LRFT（肝腎功能）', '配血 (Group & Save)'], bad: fk(3).concat(['Chest X-ray（無呼吸徵狀）']) };
+  else if (/warfarin/i.test(p.trait || '') || (p.tags || []).includes('inr')) inv = { name: '抗凝血藥／出血風險', good: ['Clotting profile（PT／INR、APTT）', 'CBC（Hb、血小板）', 'LRFT（肝腎功能）', 'Type and screen (T&S)'], bad: fk(3).concat(['Chest X-ray（無呼吸徵狀）']) };
   else if (isPit(p)) inv = { name: '垂體瘤（術後／內分泌跟進）', good: ['IGF-1', 'Prolactin', 'LRFT（含血鈉 Na）', '血同尿滲透壓 (osmolality)'], bad: fk(3).concat(['Chest X-ray（無呼吸徵狀）']) };
   else if (/蛛網膜|SAH|動脈瘤|腦出血|ICH/i.test(dx)) inv = { name: '出血性腦血管病（心臟酵素篩查）', good: ['Troponin I', 'CBC', 'LRFT', 'Clotting profile'], bad: fk(3).concat(['Tumour markers']) };
   else if (/膠質|腦膜瘤|腫瘤|腦瘤/.test(dx)) inv = { name: '腦腫瘤術後', good: ['CBC', 'LRFT', 'LDH', 'CRP'], bad: fk(3).concat(['Tumour markers（無醫囑）']) };
@@ -2107,8 +2107,9 @@ function doStrokeCall(t) {
     { tx: '即時通知 MO，啟動 stroke call（評估 rtPA）', ok: true },
     { tx: '安排緊急 CT 腦同 CTA，通知放射科並準備護送', ok: true },
     { tx: '建立靜脈通路（IV access，大口徑）', ok: true },
-    { tx: '抽血（bw）：全血、PT／INR、APTT、腎功能、電解質、血糖同 cross-match', ok: true },
-    { tx: '禁食禁飲、量血壓、做心電圖，核對 rtPA 禁忌（抗凝藥／INR、近期手術出血、血壓、體重）', ok: true },
+    { tx: '抽血 (blood work)：全血、PT／INR、APTT、腎功能、電解質、血糖同 type and screen (T&S)', ok: true },
+    { tx: '確認病人體重 (body weight, BW)，用嚟計算 rtPA 劑量', ok: true },
+    { tx: '禁食禁飲、量血壓、做心電圖，核對 rtPA 禁忌（抗凝藥／INR、近期手術出血、血壓）', ok: true },
     { tx: '先俾 Aspirin 300mg，等 CT 後再算', ok: false }, { tx: '俾啖水試吞嚥，睇有冇嗆到', ok: false }, { tx: '叫病人休息一陣，等下次例行觀察先再睇', ok: false }, { tx: '自行即刻大幅降血壓', ok: false }],
     '下一步：致電醫生（stroke call）', false, r => {
       let pen = r.wrong * 4 + r.missed * 3;
@@ -2222,16 +2223,16 @@ function doCtBack(t) {
     toast('🩻 放射科交接：核對 ' + p.name + ' 身份、CT 檢查同注意事項', 'ok'); el.textContent = '🛏️';
     moveTo(bedSt(t.bed), () => {
       el.replaceChildren(nurseImg()); p.away = false; p.ctOut = false; p.calling = false; t.status = 'done'; S.done++;
-      const d = t.late ? 8 : 15; S.score += d; hud(); toast('🛏️ ' + p.name + ' 做完 CT 返咗病房 +' + d + '，要即時重新評估 GCS', 'ok');
-      addTask('gcs', p.bed, { pat: p, rd: true, abnG: false, ctBack: true, label: 'CT 後返病房 GCS', due: S.min + 20, then: () => { S.ctInform = { bed: p.bed }; } });
+      const d = t.late ? 8 : 15; S.score += d; hud(); toast('🛏️ ' + p.name + ' 做完 CT 返咗病房 +' + d + '，即時致電 MO 睇 CTB', 'ok');
+      S.ctInform = { bed: p.bed };
       dirty = true; render();
     });
   });
 }
 function doCtInform(t) {
   const p = t.pat || P(t.bed);
-  callDoctor(t, p, { S: `${p.name} 做完緊急 CT 腦，已返病房，剛重新評估 GCS 同肢體肌力`, B: `病人 ${p.age} 歲，${p.dx}，之前 GCS 下降，已通知你並安排緊急 CT 腦`, A: '我想確認 CT 結果同下一步處理（例如降顱壓或會診）', R: '請你睇 CT 結果，覆診病人並開醫囑。' },
-    errs => finish(t, Math.max(10, 25 - errs * 3), '已通知 MO 病人做完 CT 返病房，醫生會睇 CT 結果跟進。' + (errs ? `（SBAR 次序出錯 ${errs} 次）` : ''), 10, true, `${p.bed} 床 CT 後返病房，已通知 MO 待睇 CT 結果`));
+  callDoctor(t, p, { S: `${p.name} 做完緊急 CT 腦，已返病房，已返到床邊`, B: `病人 ${p.age} 歲，${p.dx}，之前 GCS 下降，已通知你並安排緊急 CT 腦`, A: '我想確認 CTB 結果同下一步處理（例如降顱壓或會診）', R: '請你即時睇 CTB 結果，覆診病人並開醫囑。' },
+    errs => finish(t, Math.max(10, 25 - errs * 3), '已通知 MO 病人做完 CTB 返病房，請醫生睇 CTB 結果跟進。' + (errs ? `（SBAR 次序出錯 ${errs} 次）` : ''), 10, true, `${p.bed} 床 CT 後返病房，已通知 MO 待睇 CT 結果`));
 }
 function doDeterio(t) {
   const p = P(t.bed);
@@ -2436,6 +2437,15 @@ function need(kind) {
 }
 
 /* ===== 面板 ===== */
+const FULL = { day: 1000, eve: 950, night: 1000 };   // 100% 滿分參考
+const PASS = 0.9, MAXERR = 8, LVK = ['day', 'eve', 'night'], PGK = 'wardshift_prog';
+const pgLoad = () => { try { return JSON.parse(localStorage.getItem(PGK) || '{}'); } catch (e) { return {}; } };
+const pgOpen = () => /[?&]unlock=1/.test(location.search);
+const pgPct = k => pgLoad()[k] || 0;
+const pgErr = k => { const v = pgLoad()[k + '_err']; return v === undefined ? null : v; };
+const pgCleared = k => !!pgLoad()[k + '_ok'];
+const pgUnlocked = k => { const i = LVK.indexOf(k); return i <= 0 || pgOpen() || pgCleared(LVK[i - 1]); };
+function pgSave(k, pct, err) { try { const o = pgLoad(); if (pct > (o[k] || 0)) o[k] = pct; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (pct >= PASS && err < MAXERR) o[k + '_ok'] = 1; localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
 function showStart() {
   const best = (() => { try { return localStorage.getItem('wardshift_best'); } catch (e) { return null; } })();
   modal('🧠 腦力全開！神外護士大作戰', h('div', {},
@@ -2443,8 +2453,11 @@ function showStart() {
     h('p', {}, '你係' + WARD + '嘅護士。派藥、神經觀察、處理抽搐同意識下降、俾 Mannitol、收 DSA／stenting／stroke／ICH 新症，仲要記得體力、去廁所同食飯。每班約 10.5 分鐘即時計時，做任務時間照走。'),
     best ? h('p', { class: 'mute' }, '最佳分數：' + best) : null,
     h('p', { class: 'mute' }, '選擇班別開始：'),
-    Object.keys(SHIFTS).map(k => h('button', { class: 'btn ghost', onclick: () => newGame(k) }, h('b', {}, SHIFTS[k].name), '　' + SHIFTS[k].desc)),
-    h('button', { class: 'btn', onclick: () => showRank(null) }, '🏆 排行榜'),
+    LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = Math.round(pgPct(k) * 100);
+      return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 要先喺' + SHIFTS[pv].name + '拎到 ' + Math.round(PASS * 100) + '% 或以上，而且錯失 + 失誤少於 ' + MAXERR + ' 次', 'warn') },
+        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　最佳 ' + best + '%｜' + SHIFTS[k].desc : '　未解鎖：' + SHIFTS[pv].name + '要 ' + Math.round(PASS * 100) + '% 分數而且錯失 + 失誤 <' + MAXERR + '（最佳 ' + Math.round(pgPct(pv) * 100) + '%／' + (pgErr(pv) === null ? '未玩' : pgErr(pv) + ' 次') + '）'); }),
+    h('p', { class: 'mute' }, '難度：Lv1 早班 → Lv2 午班 → Lv3 夜班。上一班要同時達到 ' + Math.round(PASS * 100) + '% 滿分，而且「錯失 + 失誤」少於 ' + MAXERR + ' 次，先解鎖下一班。'),
+    h('button', { class: 'btn', style: rkOpen() ? '' : 'opacity:.55', onclick: () => rkOpen() ? showRank(null) : toast(rkLockMsg(), 'warn') }, (rkOpen() ? '' : '🔒 ') + '🏆 排行榜' + (rkOpen() ? '' : '（三班過關先開）')),
     h('p', { class: 'mute' }, '純屬教育及娛樂，情境已簡化，不可作臨床指引。')), { closable: false });
 }
 function showSheet() {
@@ -2496,7 +2509,10 @@ function showRank(me) {
     h('p', { class: 'mute' }, '排行榜記錄喺呢部裝置嘅瀏覽器內。'),
     h('button', { class: 'btn', onclick: showStart }, '返回主頁')), { closable: false });
 }
+const rkOpen = () => pgOpen() || LVK.every(pgCleared);
+const rkLockMsg = () => '🔒 排行榜要三班（早班、午班、夜班）全部過關先開放。已過關：' + (LVK.filter(pgCleared).map(k => SHIFTS[k].name).join('、') || '未有');
 function rankBox(grade, sc) {
+  if (!rkOpen()) return h('p', { class: 'mute' }, rkLockMsg() + '（而家 ' + LVK.filter(pgCleared).length + '／3）');
   let last = ''; try { last = localStorage.getItem('wardshift_name') || ''; } catch (e) { }
   const inp = h('input', { id: 'rkName', maxlength: '12', placeholder: '留低你嘅名稱', value: last, style: 'width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111;font-size:15px;box-sizing:border-box' });
   let saved = null;
@@ -2515,14 +2531,17 @@ function gameOver() {
 function endShift(reason) {
   S.phase = 'end'; hud();
   const sc = S.score;
-  const ref = { day: 850, eve: 700, night: 480 }[S.key] || 600, rt = sc / ref;
-  const grade = rt >= .8 ? ['S', '神外之星 🌟'] : rt >= .55 ? ['A', '穩陣好手'] : rt >= .35 ? ['B', '勉強捱過'] : rt >= .15 ? ['C', '有啲狼狽'] : ['D', '今晚要檢討'];
+  const ref = FULL[S.key] || 1000, rt = sc / ref, pct = Math.round(rt * 100);
+  const grade = rt >= PASS ? ['S', '神外之星 🌟'] : rt >= .7 ? ['A', '穩陣好手'] : rt >= .5 ? ['B', '勉強捱過'] : rt >= .3 ? ['C', '有啲狼狽'] : ['D', '今晚要檢討'];
+  pgSave(S.key, rt, S.mistakes);
+  const nk = LVK[LVK.indexOf(S.key) + 1], cleared = rt >= PASS && S.mistakes < MAXERR;
   let best = null;
   try { best = +localStorage.getItem('wardshift_best') || 0; if (sc > best) { localStorage.setItem('wardshift_best', sc); best = sc; } } catch (e) { }
   modal('🏁 收工', h('div', { class: 'center' },
     h('div', { class: 'big' }, grade[0]), h('p', {}, h('b', {}, grade[1])), h('p', { class: 'mute' }, reason),
-    h('p', {}, `最終分數 ${sc}${best !== null ? '｜最佳 ' + best : ''}`),
-    h('p', { class: 'mute' }, `完成 ${S.done} 項｜逾時 ${S.missed} 項｜失誤 ${S.mistakes} 次｜剩餘體力 ${Math.round(S.stamina)}%`),
+    h('p', {}, `最終分數 ${sc}／滿分 ${ref}（${pct}%）${best !== null ? '｜最佳 ' + best : ''}`),
+    h('p', { class: cleared ? '' : 'mute' }, cleared ? (nk ? '🔓 過關！已解鎖 ' + SHIFTS[nk].name + '（分數 ' + pct + '%，錯失 + 失誤 ' + S.mistakes + ' 次）' : '🏅 全部班次通關！') : '未過關：要分數達 ' + Math.round(PASS * 100) + '%（' + Math.ceil(PASS * ref) + ' 分）而且錯失 + 失誤少於 ' + MAXERR + ' 次（今次 ' + pct + '%／' + S.mistakes + ' 次）' + (nk ? '，先解鎖' + SHIFTS[nk].name : '')),
+    h('p', { class: 'mute' }, `完成 ${S.done} 項｜逾時 ${S.missed} 項｜錯失 + 失誤共 ${S.mistakes} 次｜剩餘體力 ${Math.round(S.stamina)}%`),
     rankBox(grade[0], sc), h('button', { class: 'btn ghost', onclick: showStart }, '返回主頁（再來一班）')), { closable: false });
 }
 
