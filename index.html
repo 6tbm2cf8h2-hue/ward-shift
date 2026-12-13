@@ -253,7 +253,7 @@ const POOL = [
   { name: '劉俊傑', shifts: ['day', 'eve', 'night'], age: 24, dx: '頭部外傷，硬腦膜外血腫術後', trait: '年輕、情緒激動，不太合作', gcs: true, tags: ['emerg', 'seiz', 'hv'], drugs: ['Levetiracetam 500mg PO BD', 'Paracetamol 1g PO Q6H', 'Thiamine 50mg po BD'] },
   { name: 'Maya Gurung', shifts: ['day', 'eve', 'night'], age: 35, dx: '動脈瘤破裂（clipping 後）', trait: '尼泊爾語為主，需傳譯服務；要留意出入量', gcs: true, tags: ['bp', 'io'], drugs: ['Nimodipine 60mg PO Q4H', 'Paracetamol 1g PO Q8H'] },
   { name: '周玉蘭', shifts: ['day', 'eve', 'night'], age: 74, dx: '左側大腦中動脈中風', trait: '失語；AF，INR 目標 2–3', gcs: true, bedbound: true, inr: { v: 4.0, lo: 2, hi: 3 }, tags: ['inr'], drugs: ['Digoxin 125mcg po daily', 'Warfarin 2mg PO daily', 'Atorvastatin 40mg PO daily'] },
-  { name: '吳家輝', shifts: ['day', 'eve', 'night'], age: 52, dx: '腦膠質瘤切除術後', trait: '糖尿病，類固醇令血糖偏高; actrapid sliding scale if hstix >= 10.', gcs: false, tags: ['hgt', 'res'], drugs: ['Dexamethasone 4mg IV Q6H', 'Insulin Protaphane 6U SC', 'Resonium A 15g PO stat', 'Metformin 500mg PO', 'actrapid HM SC 4 units if Hstix >=10.'] },
+  { name: '吳家輝', shifts: ['day', 'eve', 'night'], age: 52, dx: '腦膠質瘤切除術後', trait: '糖尿病，類固醇令血糖偏高; actrapid sliding scale if hstix > 14.', gcs: false, tags: ['hgt', 'res'], drugs: ['Dexamethasone 4mg IV Q6H', 'Insulin Protaphane 6U SC', 'Resonium A 15g PO stat', 'Metformin 500mg PO', 'actrapid HM SC 4 units if Hstix >14.'] },
   { name: '鄭炳坤', shifts: ['day', 'eve', 'night'], age: 83, dx: '頸椎手術後，JP drain 引流中', trait: '吞嚥困難，鼻胃喉餵食；術後 USG 下肢 DVT 陽性，用 enoxaparin，INR 目標 1.8–2.5', gcs: false, bedbound: true, inr: { v: 3.2, lo: 1.8, hi: 2.5 }, tags: ['sjd', 'inr'], enoxInd: 'USG 下肢 DVT 陽性', drugs: ['Paracetamol 1g PO Q6H', 'Enoxaparin 60 mg SC Q12H', 'IV Rocephin 2g Q24H'] },
   { name: '蘇慧玲', shifts: ['day'], age: 66, dx: '頸動脈狹窄（待 stenting）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli2'], preop: true, drugs: ['Aspirin 80 mg PO daily', 'Clopidogrel 75mg PO Daily', 'Metformin 500mg PO BD', 'Diamicron 80mg PO daily'] },
   { name: '陳淑芬', shifts: ['day'], age: 55, dx: '腦動脈瘤（待 coil embolisation）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli', 'emboli2'], preop: true, drugs: ['Aspirin 80mg PO daily', 'Clopidogrel 75mg PO daily', 'Empagliflozin 10mg PO daily', 'Actos 15mg PO daily'] },
@@ -1517,16 +1517,14 @@ function rpMed(t, p) {
     h('div', { class: 'order' }, h('b', {}, '🧪 最新化驗／過敏史'), Object.keys(N).map(k => fl(k, abn[k])), h('div', { class: M.allergy !== '冇' ? 'badl' : 'mono' }, '過敏史：' + M.allergy)),
     h('p', {}, h('b', {}, '核對後點處理？')),
     h('button', { class: 'opt', onclick: () => {
-      if (M.kind === 'ok') return finish(t, 12, '正確：e-doc、IPMOE 同化驗／過敏史一致，核實醫囑。', 10, true);
-      finish(t, -25, '你已核實有出入嘅醫囑！' + M.why + '。應該即時通知 MO。', 10, false, `${p.bed} 床 新藥醫囑有出入但已核實（${M.why}）`);
-    } }, '✅ 核實醫囑，簽收'),
+      if (M.kind === 'ok') return finish(t, 12, '正確：e-doc、IPMOE 同化驗／過敏史一致，繼續執行醫囑。', 10, true);
+      finish(t, -25, '你繼續執行有出入嘅醫囑！' + M.why + '。應該暫停並通知 MO 澄清。', 10, false, `${p.bed} 床 新藥醫囑有出入但已繼續（${M.why}）`);
+    } }, '✅ 繼續執行醫囑'),
     h('button', { class: 'opt', onclick: () => {
-      if (M.kind === 'ok') return finish(t, -8, 'e-doc、IPMOE 同化驗其實冇出入，唔需要即時通知 MO，要核對清楚先打擾醫生。', 10, false, null);
-      const O = [{ tx: '劑量不符（e-doc 同 IPMOE 唔同）', k: 'dose' }, { tx: '藥名不符（相似藥名輸入錯）', k: 'drug' }, { tx: '同化驗結果或過敏史衝突', k: 'lab' }, { tx: '其實冇出入，只係想確認', k: 'ok' }];
-      choose(`📞 ${p.bed} 床｜通知 MO：邊度有出入？`, h('div', {}, head, h('p', {}, h('b', {}, '你同 MO 講邊類問題？'))), O.map(o => ({ tx: o.tx, ok: o.k === M.kind })), o => finish(t, o.ok ? 22 : 8, (o.ok ? '正確通知 MO：' : '有通知 MO，但原因講得唔準：') + M.why + '。', 10, true));
-    } }, '📞 即時通知 MO（有出入）')), { closable: false });
+      if (M.kind === 'ok') return finish(t, -8, 'e-doc、IPMOE 同化驗其實冇出入，唔需要打擾 MO，要核對清楚先好暫停。', 10, false, null);
+      finish(t, 22, '正確：' + M.why + '，已暫停並通知 MO 澄清。', 10, true);
+    } }, '⏸ 唔繼續，通知 MO 澄清')), { closable: false });
 }
-/* 3) 輸血：e-doc、化驗、血袋、生命表徵 */
 function rpBlood(t, p) {
   if (!t.bd) {
     const PR = [{ nm: 'PRBC 濃縮紅血球', lab: { Hb: 6.8, PLT: 210, INR: 1.2 } }, { nm: 'Platelet 血小板', lab: { Hb: 10.4, PLT: 12, INR: 1.3 } }, { nm: 'FFP 新鮮冰凍血漿', lab: { Hb: 10.1, PLT: 190, INR: 4.6 } }], pr = pick(PR);
@@ -1554,9 +1552,8 @@ function rpBlood(t, p) {
       if (!nIn.value || !typeSel.value) return toast('請先填數量同揀製品類型', 'warn');
       const u = +nIn.value === B.n, ty = typeSel.value === B.pr.nm;
       finish(t, 10 + (u ? 6 : -6) + (ty ? 6 : -6), (u && ty ? '核對正確，已兩位護士床邊核對後開始輸血，並記錄數量同製品類型。' : '核對無誤，但記錄有出入：' + (u ? '' : `醫囑數量應為 ${B.n} unit(s)；`) + (ty ? '' : `製品類型應為 ${B.pr.nm}。`)), 12, u && ty, u && ty ? null : `${p.bed} 床 輸血記錄數量／製品類型有誤`);
-    } }, '✅ 資料吻合，兩位護士床邊核對後開始輸血'),
-    h('button', { class: 'opt', onclick: () => B.kind === 'ok' ? finish(t, -12, '資料同生命表徵其實全部正常，唔使延誤輸血；要逐項核對清楚先好暫停。', 12, false, null) : finish(t, 22, `正確：${B.why}，暫停輸血並即時通知 MO` + (B.kind === 'fever' ? '。' : '，血袋退回血庫。'), 12, true) }, '⛔ 暫停輸血並通知 MO（血袋退回血庫／病人發燒）'),
-    h('button', { class: 'opt', onclick: () => finish(t, -30, '未完成核對就輸血係嚴重違規，輸血前一定要核對醫囑、病人身份、生命表徵同血袋資料。', 12, false, `${p.bed} 床 輸血前未完成核對`) }, '⏩ 先開始輸血，之後再補核對')), { closable: false });
+    } }, '✅ 繼續輸血（兩位護士床邊核對）'),
+    h('button', { class: 'opt', onclick: () => B.kind === 'ok' ? finish(t, -12, '資料同生命表徵其實全部正常，唔使延誤輸血；要逐項核對清楚先好暫停。', 12, false, null) : finish(t, 22, `正確：${B.why}，暫停輸血並通知 MO 澄清` + (B.kind === 'fever' ? '。' : '，血袋退回血庫。'), 12, true) }, '⏸ 唔繼續輸血，通知 MO 澄清')), { closable: false });
 }
 
 /* ===== 拆線（電話醫囑）：換藥車 → 揀病人 → 核對醫囑 → 揀程序 ===== */
@@ -1778,6 +1775,24 @@ function alerts(p) {
   return a;
 }
 function pnl(id) { document.querySelectorAll('#modalBox .pnl').forEach(x => { x.style.display = (x.id === id && x.style.display === 'none') ? 'block' : 'none'; }); }
+function freqOf(d) {
+  if (/PRN|stat\b|IVF/i.test(d)) return null;
+  let m = d.match(/Q(\d+)H/i); if (m) return +m[1] >= 24 ? { n: 1, nm: 'daily' } : { h: +m[1], nm: 'Q' + m[1] + 'H' };
+  if (/QID/i.test(d)) return { n: 4, nm: 'QID' }; if (/TDS|TID/i.test(d)) return { n: 3, nm: 'TDS' }; if (/\bBD\b|BID/i.test(d)) return { n: 2, nm: 'BD' };
+  if (/\bOD\b|daily|nocte|mane/i.test(d)) return { n: 1, nm: 'OD／每日一次' };
+  return null;
+}
+function lastDose(t, viol) {
+  const f = freqOf(t.drug); if (!f) return null;
+  const now = S.shift.start + S.min, ago = a => hhmm(now - a) + '（' + (a >= 60 ? Math.floor(a / 60) + ' 小時 ' : '') + (a % 60) + ' 分鐘前）';
+  if (f.h) {
+    const half = f.h * 30, a = viol ? rnd(Math.min(20, half - 5), Math.max(25, half - 10)) : rnd(Math.ceil(half * 1.1), f.h * 60);
+    return { txt: '最後一次 ' + ago(a), hold: viol, why: `距離上次給藥只有 ${a >= 60 ? Math.floor(a / 60) + ' 小時 ' : ''}${a % 60} 分鐘，${f.nm} 藥未過半個間隔唔應該再俾，` };
+  }
+  const k = viol ? f.n : rnd(0, f.n - 1);
+  const txt = k === 0 ? '今日未給（上次：昨日 ' + hhmm(now - rnd(600, 900)) + '）' : `今日已給 ${k} 次，最後一次 ${ago(rnd(120, 300))}`;
+  return { txt, hold: viol, why: f.n === 1 ? '今日已經給過一次（' + f.nm + '），不應再俾，' : `今日已經給咗 ${k} 次（${f.nm} 每日最多 ${f.n} 次），不應再俾，` };
+}
 function doMeds(t) {
   const p = t.pat ? ensurePat(t.pat, t.bed, 'stroke') : P(t.bed);
   if (!t.drug) {
@@ -1818,9 +1833,8 @@ function doMeds(t) {
     else if (p.inr && /Enoxaparin/.test(t.drug) && p.inr.v > p.inr.hi) { t.hold = true; t.pre = ['最新 INR', p.inr.v.toFixed(1) + '（目標 ' + p.inr.lo + '–' + p.inr.hi + '）']; t.holdWhy = 'INR 高過目標範圍，再加 enoxaparin 出血風險高，'; }
     else if (p.preop && /Empagliflozin|Dapagliflozin|Canagliflozin/i.test(t.drug)) { t.hold = true; t.pre = ['手術安排', '病人將做手術／造影，要先停 SGLT2 抑制劑']; t.holdWhy = '病人快做手術，SGLT2 抑制劑（' + t.drug + '）要先停，否則有酮症酸中毒風險，'; }
     else if (p.preop && /Metformin|Diamicron|Actos/i.test(t.drug)) { t.hold = true; t.pre = ['進食狀態', '病人今日禁食']; t.holdWhy = '病人禁食，糖尿藥（' + t.drug + '）要停，否則有低血糖風險，'; }
-    else if (/Panadol|Paracetamol/i.test(t.drug) && !t.force && Math.random() < .6) { const fv = Math.random() < .5, tp = +(fv ? 38.1 + Math.random() * 1.3 : 36.4 + Math.random() * 1.4).toFixed(1); t.info = '適應症：發燒（體溫 >38°C 先可以俾）'; t.hold = tp <= 38; t.pre = ['床邊體溫', tp + ' °C']; t.holdWhy = '醫囑適應症係發燒，但體溫得 ' + tp + ' °C（未超過 38°C），唔符合給藥條件，'; }
     else if (/DDAVP|Desmopressin/i.test(t.drug) && p.na != null) { const os = p.osm != null ? p.osm : 0; t.hold = !(p.na > 145 && os > 350); t.pre = ['最新血鈉／滲透壓', p.na + ' mmol/L／' + os + ' mOsm/kg']; t.holdWhy = '未符合醫囑條件（需血鈉 >145 且滲透壓 >350；現時 Na ' + p.na + '、滲透壓 ' + os + '），俾 DDAVP 有低血鈉風險，'; }
-    else if (/actrapid/i.test(t.drug)) { const v = (p.lastHgt && S.min - p.lastHgt.at <= 90) ? p.lastHgt.v : +(Math.random() < .5 ? 6 + Math.random() * 3.5 : 10.5 + Math.random() * 5).toFixed(1); t.hold = v < 10; t.pre = ['床邊血糖', v + ' mmol/L']; t.holdWhy = '血糖只有 ' + v + ' mmol/L，未達 sliding scale 條件（≥10），唔需要俾 actrapid，'; }
+    else if (/actrapid/i.test(t.drug)) { const v = (p.lastHgt && S.min - p.lastHgt.at <= 90) ? p.lastHgt.v : +(Math.random() < .5 ? 6 + Math.random() * 7.5 : 14.5 + Math.random() * 5).toFixed(1); if (!p.lastHgt || S.min - p.lastHgt.at > 90) p.lastHgt = { v, at: S.min }; t.hold = !(v > 14); t.pre = ['床邊血糖', v + ' mmol/L']; t.info = '醫囑：Hstix >14 mmol/L 先俾 actrapid'; t.holdWhy = '血糖只有 ' + v + ' mmol/L，未達醫囑條件（>14），唔需要俾 actrapid，'; }
     else if (p.fix && /Labetalol|Betaloc|Digoxin/.test(t.drug)) { t.hold = true; t.pre = ['心跳', p.fix.hr + ' /min（血壓 ' + p.fix.bp + '）']; t.holdWhy = '心跳只有 ' + p.fix.hr + ' 下，labetalol 會令心跳更慢，雖然血壓高都要先暫停，'; }
   }
   if (!t.row) {
@@ -1830,10 +1844,15 @@ function doMeds(t) {
     if (t.pre && /血壓/.test(t.pre[0])) nv.bp = t.pre[1].replace(' mmHg', '');
     t.row = Object.assign({ time: hhmm(S.shift.start + S.min), k: p.lab ? p.lab.K : null }, nv, { gcs: p.gs.t, hgt: t.pre && /血糖/.test(t.pre[0]) ? t.pre[1].replace(' mmol/L', '') : (hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null) });
   }
+  if (!t.dose && !t.force) {
+    t.dose = 1;
+    const viol = !t.hold && !t.mismatch && Math.random() < .25, L = lastDose(t, viol);
+    if (L) { t.last = L.txt; if (L.hold) { t.hold = true; t.dupHold = true; t.pre = ['上次給藥', L.txt]; t.holdWhy = L.why; } }
+  }
   if (!t.xor) { t.xor = 1; if (t.mismatch && t.hold) { t.mismatch = false; t.band = p.name; } }
   const issue = tx => `${p.bed} 床 ${tx}`;
   modal(`💊 ${p.bed} 床 ${p.name}｜派藥`, h('div', {},
-    h('div', { class: 'order' }, h('div', {}, '醫囑：', h('b', {}, p.name + '（' + p.age + '歲）')), h('div', {}, '藥物：', h('b', {}, t.drug)), t.ind ? h('div', { class: 'mono' }, t.ind === 'fever' ? '適應症：發燒 (PRN)，體溫 >38°C 先可以給' : '適應症：痛楚 (PRN)') : null, t.info ? h('div', { class: 'badl' }, '🧪 ' + t.info) : null, null, h('div', { class: 'band' }, '病人手帶：' + t.band)),
+    h('div', { class: 'order' }, h('div', {}, '醫囑：', h('b', {}, p.name + '（' + p.age + '歲）')), h('div', {}, '藥物：', h('b', {}, t.drug)), t.ind ? h('div', { class: 'mono' }, t.ind === 'fever' ? '適應症：發燒 (PRN)，體溫 >38°C 先可以給' : '適應症：痛楚 (PRN)') : null, t.info ? h('div', { class: 'badl' }, '🧪 ' + t.info) : null, t.last ? h('div', { class: 'mono' }, '🕘 上次給藥 (last dose)：' + t.last) : null, h('div', { class: 'band' }, '病人手帶：' + t.band)),
     h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap;margin:6px 0' },
       h('button', { class: 'btn ghost', onclick: () => { t.alertSeen = true; pnl('alertBox'); } }, alerts(p).some(a => a.red) ? '⚠️🔴 警示' : '⚠️ 警示'),
       h('button', { class: 'btn ghost', onclick: () => { t.viewed = true; pnl('vsBox'); } }, '🩺 生命表徵'),
@@ -1841,25 +1860,24 @@ function doMeds(t) {
     h('div', { id: 'alertBox', class: 'pnl', style: 'display:none' }, alerts(p).map(a => h('div', { class: a.red ? 'badl' : 'mute', style: 'margin:3px 0' }, a.tx))),
     h('div', { id: 'vsBox', class: 'pnl', style: 'display:none' }, vsTable(p, t.row)),
     h('div', { id: 'labBox', class: 'pnl', style: 'display:none' }, labTable(p, t.row)),
-    h('p', { class: 'mute' }, '三讀五對：核對病人、藥物、劑量、途徑、時間。揀返你要拎嘅藥：'),
-    t.opts.map(o => h('button', Object.assign({ class: 'opt' }, {}, { onclick: () => {
+    h('p', { class: 'mute' }, '三讀五對：核對病人、藥物、劑量、途徑、時間，睇埋生命表徵同化驗，然後決定：'),
+    h('button', { class: 'opt', onclick: () => {
       if (t.mismatch) finish(t, -30, `手帶寫住「${t.band}」，同醫囑病人唔符，就派咗藥！要先停低查證身份。`, 15, false, issue('派藥身份核對錯誤，需通報'));
-      else if (o === t.drug && t.hold) finish(t, -25, t.holdWhy + '應先暫停給藥並通知醫生。', 15, false, issue('異常數值下仍給藥，需通報並觀察'));
-      else if (o === t.drug) finish(t, 20, '三讀五對完成，藥物已派畢。', 15);
-      else finish(t, -25, `拎錯藥或者劑量。正確係：${t.drug}。`, 15, false, issue('派藥錯誤，需通報並觀察'));
-    } }), o)),
-    h('button', Object.assign({ class: 'btn warn' }, {}, { onclick: () => {
-      if (t.hold && !t.mismatch) finish(t, 25, '做得好！' + t.pre[0] + '係 ' + t.pre[1] + '，你暫停咗給藥並通知醫生。', 12, true, issue('因' + t.pre[0] + '異常暫停給藥，已通知醫生'));
-      else if (t.mismatch) toast('先核對手帶同病人身份', 'warn');
-      else { add(-3); toast((t.pre ? t.pre[0] : '最新 lab／生命表徵') + '喺安全範圍，可以給藥', 'warn'); }
-    } }), t.pre && t.pre[0] === '過敏史' ? '⏸ 🔴 有過敏史，暫停給藥並通知 MO' : '⏸ 📈 Lab result／Vitals 異常，暫停給藥並通知 MO'),
-    h('button', { class: 'btn warn', onclick: () => {
-      if (t.mismatch) finish(t, 25, '做得好！手帶同醫囑唔符，你停咗低並重新核對身份。', 15, true, issue('手帶資料不符，已查證'));
-      else { add(-3); toast('資料其實冇問題，繼續核對藥物', 'warn'); }
-    } }, '🪪 病人身分不正確（手帶／資料不符），停止並查證')));
+      else if (t.hold) finish(t, -25, t.holdWhy + '應先暫停給藥並通知醫生。', 15, false, issue('異常數值下仍給藥，需通報並觀察'));
+      else finish(t, 20, '三讀五對完成，藥物已派畢。', 15);
+    } }, '✅ 繼續給藥'),
+    h('button', { class: 'opt', onclick: () => {
+      if (t.dupHold) finish(t, 22, '正確：' + t.holdWhy + '暫停給藥，記錄原因。通知 MO 係可選。', 12, true, issue('因上次給藥時間／次數暫停給藥'));
+      else if (t.hold || t.mismatch) finish(t, 8, '暫停咗係啱，但呢種情況（' + (t.mismatch ? '手帶／身份唔符' : t.pre[0] + '異常') + '）仲要通知 MO 澄清。', 10, false, issue('暫停給藥但未通知 MO'));
+      else finish(t, -8, '病人身份、生命表徵同化驗其實冇問題，上次給藥時間亦合適，唔需要暫停給藥。', 8, false, null);
+    } }, '⏸ 暫停給藥'),
+    h('button', { class: 'opt', onclick: () => {
+      if (t.mismatch) finish(t, 25, '做得好！手帶同醫囑唔符，你暫停給藥並通知 MO 澄清身份。', 15, true, issue('手帶資料不符，已暫停給藥並通知 MO'));
+      else if (t.dupHold) finish(t, 22, '正確：' + t.holdWhy + '暫停給藥並通知 MO。', 12, true, issue('因上次給藥時間／次數暫停給藥，已通知 MO'));
+      else if (t.hold) finish(t, 25, '做得好！' + t.pre[0] + '係 ' + t.pre[1] + '，你暫停咗給藥並通知 MO 澄清。', 12, true, issue('因' + t.pre[0] + '異常暫停給藥，已通知 MO'));
+      else finish(t, -8, '病人身份、生命表徵同化驗其實冇問題，上次給藥時間亦合適，唔需要暫停給藥。', 8, false, null);
+    } }, '⏸📞 暫停給藥，並通知 MO 澄清')));
 }
-
-/* ===== 生命表徵 + SBAR ===== */
 function doVitals(t) {
   const p = P(t.bed);
   const ins = p.drugs.some(d => /Insulin/.test(d)), bpm = p.drugs.some(d => /Nimodipine|Labetalol|Amlodipine|Betaloc/.test(d));
