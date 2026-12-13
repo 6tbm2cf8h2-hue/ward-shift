@@ -2301,7 +2301,7 @@ function showRank(me) {
 }
 function rankBox(grade, sc) {
   let last = ''; try { last = localStorage.getItem('wardshift_name') || ''; } catch (e) { }
-  const inp = h('input', { id: 'rkName', maxlength: '12', placeholder: '留低你嘅名稱', value: last, style: 'width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px solid #bbb;font-size:15px;box-sizing:border-box' });
+  const inp = h('input', { id: 'rkName', maxlength: '12', placeholder: '留低你嘅名稱', value: last, style: 'width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111;font-size:15px;box-sizing:border-box' });
   let saved = null;
   return h('div', {}, inp,
     h('button', { class: 'btn', onclick: () => { if (!saved) { saved = { name: (inp.value || '無名氏').trim().slice(0, 12) || '無名氏', score: sc, shift: S.shift.name, grade, at: Date.now() }; rkSave(saved); } showRank(saved); } }, '📝 記錄成績並睇排行榜'),
