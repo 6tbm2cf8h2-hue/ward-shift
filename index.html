@@ -1424,14 +1424,14 @@ function roundPlan(p) {
   else med = { kind: 'dose', order: 'Paracetamol 2g PO Q4H', hint: '一日總量 12g，超出成人上限 4g／日' };
   const FK = ['HbA1c', 'Amylase', 'BNP', 'Ferritin', 'D-dimer', 'TSH／FT4', 'CK-MB', 'Cortisol 空腹'], fk = n => shuffle(FK).slice(0, n);
   let inv;
-  if (/膿瘍/.test(dx)) inv = { name: '發燒／感染', good: ['CBC（白血球）', 'CRP', 'ESR', 'Procalcitonin', 'Lactate', '抽血培養 (blood culture)', 'Chest X-ray'], bad: fk(3).concat(['自行安排 MRI 腦（冇醫囑）']) };
+  if (/膿瘍/.test(dx)) inv = { name: '發燒／感染', good: ['CBC（白血球）', 'CRP', 'ESR', 'Procalcitonin', 'Lactate', '抽血培養 (blood culture)', 'Chest X-ray'], bad: fk(3).concat(['Tumour markers']) };
   else if (/warfarin/i.test(p.trait || '') || (p.tags || []).includes('inr')) inv = { name: '抗凝血藥／出血風險', good: ['Clotting profile（PT／INR、APTT）', 'CBC（Hb、血小板）', 'LRFT（肝腎功能）', 'Type and screen (T&S)'], bad: fk(3).concat(['Chest X-ray（無呼吸徵狀）']) };
   else if (isPit(p)) inv = { name: '垂體瘤（術後／內分泌跟進）', good: ['IGF-1', 'Prolactin', 'LRFT（含血鈉 Na）', '血同尿滲透壓 (osmolality)'], bad: fk(3).concat(['Chest X-ray（無呼吸徵狀）']) };
   else if (/蛛網膜|SAH|動脈瘤|腦出血|ICH/i.test(dx)) inv = { name: '出血性腦血管病（心臟酵素篩查）', good: ['Troponin I', 'CBC', 'LRFT', 'Clotting profile'], bad: fk(3).concat(['Tumour markers']) };
-  else if (/膠質|腦膜瘤|腫瘤|腦瘤/.test(dx)) inv = { name: '腦腫瘤術後', good: ['CBC', 'LRFT', 'LDH', 'CRP'], bad: fk(3).concat(['Tumour markers（無醫囑）']) };
+  else if (/膠質|腦膜瘤|腫瘤|腦瘤/.test(dx)) inv = { name: '腦腫瘤術後', good: ['CBC', 'LRFT', 'LDH', 'CRP'], bad: fk(3).concat(['Tumour markers']) };
   else if (/shunt/i.test(dx) || (p.tags || []).includes('shunt')) inv = { name: 'VP shunt 檢查', good: ['CBC', 'CRP', 'LRFT'], bad: fk(3) };
   else if (/頸椎/.test(dx)) inv = { name: '頸椎術後', good: ['頸椎 X-ray（C-spine AP／lateral）', 'CBC', 'LRFT', 'CRP'], bad: fk(2).concat(['腰椎 X-ray', 'Chest CT 掃描']) };
-  else if (/腰椎/.test(dx)) inv = { name: '腰椎術後', good: ['腰椎 X-ray（L-spine）', 'CBC', 'LRFT', 'CRP'], bad: fk(2).concat(['頸椎 X-ray', '腦部 MRI（冇醫囑）']) };
+  else if (/腰椎/.test(dx)) inv = { name: '腰椎術後', good: ['腰椎 X-ray（L-spine）', 'CBC', 'LRFT', 'CRP'], bad: fk(2).concat(['頸椎 X-ray', 'Chest CT 掃描']) };
   else inv = { name: '術後常規', good: ['CBC', 'LRFT', 'Clotting profile', 'CRP'], bad: fk(3).concat(['Tumour markers']) };
   const XV = {
     shunt: ['Skull 頭顱', 'Tangential view（切線位，對正 shunt 管行徑）', ['PA view', 'AP view', 'AP + lateral']],
@@ -1473,7 +1473,7 @@ function rpInv(t, p) {
   const regSel = h('select', { style: INP }, h('option', { value: '' }, 'X-ray 部位 (site)'), REG.map(x => h('option', { value: x }, x)));
   const viewSel = h('select', { style: INP }, h('option', { value: '' }, 'X-ray 角度 (view)'), X ? shuffle(X.bad.concat([X.good])).map(x => h('option', { value: x }, x)) : null);
   modal(`💻 e-doc 醫囑＋落單｜${p.bed} 床`, h('div', {}, head,
-    edoc('💻 e-doc：MO 新醫囑', [`病人：${p.name}（${p.age} 歲，${p.bed} 床）`, '抽血：' + I.good.join('、'), X ? `X-ray 部位：${X.region}` : '冇 X-ray 醫囑', X ? `X-ray 角度 (view)：${X.good}` : null, X ? '原因：' + X.why.replace(/^醫生話：/, '') : null].filter(Boolean)),
+    edoc('💻 e-doc：MO 新醫囑', [`病人：${p.name}（${p.age} 歲，${p.bed} 床）`, '抽血：' + I.good.join('、'), '其他醫囑（非抽血／X-ray，今次唔使落單）：' + (t.dist || (t.dist = shuffle(['Physiotherapy 會診', '軟餐／糖尿餐', 'OT 評估', '營養師會診', '每 4 小時神經觀察', '醫務社工跟進', '防跌倒措施', '床邊吞嚥評估']).slice(0, 3))).join('、'), X ? `X-ray 部位：${X.region}` : '冇 X-ray 醫囑', X ? `X-ray 角度 (view)：${X.good}` : null, X ? '原因：' + X.why.replace(/^醫生話：/, '') : null].filter(Boolean)),
     h('p', {}, h('b', {}, '🧑‍⚕️ 護士落單（對住上面 e-doc 核對，唔好加醫生冇開嘅，亦唔好漏）：')),
     patSel, h('p', { class: 'mute' }, '抽血項目：'),
     items.map((it, i) => { const b = h('button', { class: 'opt chk', onclick: () => { sel.has(i) ? sel.delete(i) : sel.add(i); b.classList.toggle('sel'); } }, it.tx); return b; }),
@@ -1830,6 +1830,7 @@ function doMeds(t) {
     if (t.pre && /血壓/.test(t.pre[0])) nv.bp = t.pre[1].replace(' mmHg', '');
     t.row = Object.assign({ time: hhmm(S.shift.start + S.min), k: p.lab ? p.lab.K : null }, nv, { gcs: p.gs.t, hgt: t.pre && /血糖/.test(t.pre[0]) ? t.pre[1].replace(' mmol/L', '') : (hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null) });
   }
+  if (!t.xor) { t.xor = 1; if (t.mismatch && t.hold) { t.mismatch = false; t.band = p.name; } }
   const issue = tx => `${p.bed} 床 ${tx}`;
   modal(`💊 ${p.bed} 床 ${p.name}｜派藥`, h('div', {},
     h('div', { class: 'order' }, h('div', {}, '醫囑：', h('b', {}, p.name + '（' + p.age + '歲）')), h('div', {}, '藥物：', h('b', {}, t.drug)), t.ind ? h('div', { class: 'mono' }, t.ind === 'fever' ? '適應症：發燒 (PRN)，體溫 >38°C 先可以給' : '適應症：痛楚 (PRN)') : null, t.info ? h('div', { class: 'badl' }, '🧪 ' + t.info) : null, null, h('div', { class: 'band' }, '病人手帶：' + t.band)),
@@ -2438,14 +2439,14 @@ function need(kind) {
 
 /* ===== 面板 ===== */
 const FULL = { day: 1000, eve: 950, night: 1000 };   // 100% 滿分參考
-const PASSV = { day: 0.8, eve: 0.9, night: 0.9 }, PASS = 0.8, passOf = k => PASSV[k] || PASS, MAXERR = 8, LVK = ['day', 'eve', 'night'], PGK = 'wardshift_prog';
+const PASSM = { day: 750, eve: 850 }, MAXE = { day: 8, eve: 5 }, passOf = k => PASSM[k] || 0, maxErr = k => MAXE[k] || 99, LVK = ['day', 'eve', 'night'], PGK = 'wardshift_prog';
 const pgLoad = () => { try { return JSON.parse(localStorage.getItem(PGK) || '{}'); } catch (e) { return {}; } };
 const pgOpen = () => /[?&]unlock=1/.test(location.search);
-const pgPct = k => pgLoad()[k] || 0;
+const pgBest = k => pgLoad()[k] || 0;
 const pgErr = k => { const v = pgLoad()[k + '_err']; return v === undefined ? null : v; };
 const pgCleared = k => !!pgLoad()[k + '_ok'];
 const pgUnlocked = k => { const i = LVK.indexOf(k); return i <= 0 || pgOpen() || pgCleared(LVK[i - 1]); };
-function pgSave(k, pct, err) { try { const o = pgLoad(); if (pct > (o[k] || 0)) o[k] = pct; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (k === LVK[LVK.length - 1] || (pct >= passOf(k) && err < MAXERR)) o[k + '_ok'] = 1; localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
+function pgSave(k, sc, err) { try { const o = pgLoad(); if (sc > (o[k] || 0)) o[k] = sc; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (k === LVK[LVK.length - 1] || (sc > passOf(k) && err < maxErr(k))) o[k + '_ok'] = 1; localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
 function showStart() {
   const best = (() => { try { return localStorage.getItem('wardshift_best'); } catch (e) { return null; } })();
   modal('🧠 腦力全開！神外護士大作戰', h('div', {},
@@ -2453,10 +2454,10 @@ function showStart() {
     h('p', {}, '你係' + WARD + '嘅護士。派藥、神經觀察、處理抽搐同意識下降、俾 Mannitol、收 DSA／stenting／stroke／ICH 新症，仲要記得體力、去廁所同食飯。每班約 10.5 分鐘即時計時，做任務時間照走。'),
     best ? h('p', { class: 'mute' }, '最佳分數：' + best) : null,
     h('p', { class: 'mute' }, '選擇班別開始：'),
-    LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = Math.round(pgPct(k) * 100);
-      return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 要先喺' + SHIFTS[pv].name + '拎到 ' + Math.round(passOf(pv) * 100) + '% 或以上，而且錯失 + 失誤少於 ' + MAXERR + ' 次', 'warn') },
-        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　最佳 ' + best + '%｜' + SHIFTS[k].desc : '　未解鎖：' + SHIFTS[pv].name + '要 ' + Math.round(passOf(pv) * 100) + '% 分數而且錯失 + 失誤 <' + MAXERR + '（最佳 ' + Math.round(pgPct(pv) * 100) + '%／' + (pgErr(pv) === null ? '未玩' : pgErr(pv) + ' 次') + '）'); }),
-    h('p', { class: 'mute' }, '難度：Lv1 早班 → Lv2 午班 → Lv3 夜班。上一班要同時達到分數（早班 80%、午班 90%）滿分，而且「錯失 + 失誤」少於 ' + MAXERR + ' 次，先解鎖下一班。夜班係最後一關，冇分數要求，完成就計通關。'),
+    LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = pgBest(k);
+      return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 要先喺' + SHIFTS[pv].name + '拎到超過 ' + passOf(pv) + ' 分，而且錯失 + 失誤少於 ' + maxErr(pv) + ' 次', 'warn') },
+        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　最佳 ' + best + ' 分｜' + SHIFTS[k].desc : '　未解鎖：' + SHIFTS[pv].name + '要超過 ' + passOf(pv) + ' 分，而且錯失 + 失誤少於 ' + maxErr(pv) + ' 次（最佳 ' + pgBest(pv) + ' 分／' + (pgErr(pv) === null ? '未玩' : pgErr(pv) + ' 次') + '）'); }),
+    h('p', { class: 'mute' }, '難度：Lv1 早班 → Lv2 午班 → Lv3 夜班。早班要超過 ' + PASSM.day + ' 分而且錯失 + 失誤少於 ' + MAXE.day + ' 次，先解鎖午班；午班要超過 ' + PASSM.eve + ' 分而且錯失 + 失誤少於 ' + MAXE.eve + ' 次，先解鎖夜班。夜班係最後一關，冇分數要求，完成就計通關。'),
     h('button', { class: 'btn', style: rkOpen() ? '' : 'opacity:.55', onclick: () => rkOpen() ? showRank(null) : toast(rkLockMsg(), 'warn') }, (rkOpen() ? '' : '🔒 ') + '🏆 排行榜' + (rkOpen() ? '' : '（三班過關先開）')),
     h('p', { class: 'mute' }, '純屬教育及娛樂，情境已簡化，不可作臨床指引。')), { closable: false });
 }
@@ -2531,16 +2532,16 @@ function gameOver() {
 function endShift(reason) {
   S.phase = 'end'; hud();
   const sc = S.score;
-  const ref = FULL[S.key] || 1000, rt = sc / ref, pct = Math.round(rt * 100);
-  const grade = rt >= passOf(S.key) ? ['S', '神外之星 🌟'] : rt >= .7 ? ['A', '穩陣好手'] : rt >= .5 ? ['B', '勉強捱過'] : rt >= .3 ? ['C', '有啲狼狽'] : ['D', '今晚要檢討'];
-  pgSave(S.key, rt, S.mistakes);
-  const nk = LVK[LVK.indexOf(S.key) + 1], last = !nk, cleared = last || (rt >= passOf(S.key) && S.mistakes < MAXERR);
+  const ref = FULL[S.key] || 1000, rt = sc / ref;
+  const grade = (passOf(S.key) ? sc > passOf(S.key) : rt >= .8) ? ['S', '神外之星 🌟'] : rt >= .7 ? ['A', '穩陣好手'] : rt >= .5 ? ['B', '勉強捱過'] : rt >= .3 ? ['C', '有啲狼狽'] : ['D', '今晚要檢討'];
+  pgSave(S.key, sc, S.mistakes);
+  const nk = LVK[LVK.indexOf(S.key) + 1], last = !nk, cleared = last || (sc > passOf(S.key) && S.mistakes < maxErr(S.key));
   let best = null;
   try { best = +localStorage.getItem('wardshift_best') || 0; if (sc > best) { localStorage.setItem('wardshift_best', sc); best = sc; } } catch (e) { }
   modal('🏁 收工', h('div', { class: 'center' },
     h('div', { class: 'big' }, grade[0]), h('p', {}, h('b', {}, grade[1])), h('p', { class: 'mute' }, reason),
-    h('p', {}, `最終分數 ${sc}／滿分 ${ref}（${pct}%）${best !== null ? '｜最佳 ' + best : ''}`),
-    h('p', { class: cleared ? '' : 'mute' }, last ? '🏁 夜班係最後一關，冇過關分數要求，完成交班就計通關' + (rkOpen() ? '，排行榜已開放' : '，要早班、午班都過關先開放排行榜') : cleared ? (nk ? '🔓 過關！已解鎖 ' + SHIFTS[nk].name + '（分數 ' + pct + '%，錯失 + 失誤 ' + S.mistakes + ' 次）' : '🏅 全部班次通關！') : '未過關：要分數達 ' + Math.round(passOf(S.key) * 100) + '%（' + Math.ceil(passOf(S.key) * ref) + ' 分）而且錯失 + 失誤少於 ' + MAXERR + ' 次（今次 ' + pct + '%／' + S.mistakes + ' 次）' + (nk ? '，先解鎖' + SHIFTS[nk].name : '')),
+    h('p', {}, `最終分數 ${sc}${best !== null ? '｜最佳 ' + best : ''}`),
+    h('p', { class: cleared ? '' : 'mute' }, last ? '🏁 夜班係最後一關，冇過關分數要求，完成交班就計通關' + (rkOpen() ? '，排行榜已開放' : '，要早班、午班都過關先開放排行榜') : cleared ? (nk ? '🔓 過關！已解鎖 ' + SHIFTS[nk].name + '（' + sc + ' 分，錯失 + 失誤 ' + S.mistakes + ' 次）' : '🏅 全部班次通關！') : '未過關：要超過 ' + passOf(S.key) + ' 分而且錯失 + 失誤少於 ' + maxErr(S.key) + ' 次（今次 ' + sc + ' 分／' + S.mistakes + ' 次）' + (nk ? '，先解鎖' + SHIFTS[nk].name : '')),
     h('p', { class: 'mute' }, `完成 ${S.done} 項｜逾時 ${S.missed} 項｜錯失 + 失誤共 ${S.mistakes} 次｜剩餘體力 ${Math.round(S.stamina)}%`),
     rankBox(grade[0], sc), h('button', { class: 'btn ghost', onclick: showStart }, '返回主頁（再來一班）')), { closable: false });
 }
