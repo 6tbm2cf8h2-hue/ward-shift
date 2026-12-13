@@ -227,3 +227,11 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - 尿崩症流程改為：MO 同時開抽血（serum Na／osmolality／urine osm）同 DDAVP；護士揀檢驗項目、核對 DDAVP 新醫囑（eDoc vs IPMOE）；約 30 分鐘後出結果，DDAVP 只限 Na >145 且滲透壓 >350 先俾。
 - Panadol 派藥加入「發燒」適應症：體溫 >38°C 先可以俾。
 - Subdural drain 拔管／拆線：最後一項要用無菌敷料覆蓋傷口（唔用 sterile strip）。
+- Panadol／Paracetamol 派藥加入「發燒」適應症：體溫 >38°C 先可以俾，否則 hold。
+- IPMOE 核對頁：eDoc 同 IPMOE 同一版面顯示（唔再分頁）。
+- 拆線（電話醫囑）只喺早班同午班出現（夜班冇）；LP 只喺早班。LP 準備前要先揀啱病人，揀錯會扣分。
+- 修正：開任務清單時，電話醫囑事件（新藥／拆線）冇標籤引致出錯。
+- 頭痛嘔吐／講嘢含糊：先問要唔要通知 MO，揀通知就直接去電話 SBAR，唔再問通知原因。
+- 電話、病人撳鐘、中央監察儀警報超過 15 分鐘冇人處理，會變成「錯過」任務（扣分並記入交班事項）。
+- 派藥同 GCS 評估延誤超過 15 分鐘，同樣算錯過（扣 15 分並記入交班事項）。
+- GCS 下降通知 MO 後，床號旁出現 CT 圖示：做完準備後推去電梯，床位標示「外出做 CT」；15 分鐘後電梯口接返病人，重新評估 GCS，之後自動彈出 SBAR 通知 MO 病人 CT 後返病房。
