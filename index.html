@@ -191,10 +191,10 @@ const SHIFTS = {
     pit: 205,
     ev: [[425, 'ipmoe:ok'], [432, 'lab'], [438, 'dc:trauma'], [445, 'phmed'], [230, 'vsalarm'], [310, 'infdrop'], [140, 'ipmoe:wrongpt'], [200, 'ipmoe:lab'], [320, 'ipmoe:dose'], [380, 'ipmoe:indic'], [260, 'ipmoe:ok'], [345, 'ipmoe:allergy'], [120, 'round'], [190, 'phmed'], [160, 'phproc'], [100, 'sdd'], [250, 'ngchg'], [270, 'dc:trauma'], [350, 'tubeout'], [265, 'arrest'], [380, 'vdesat'], [180, 'hv'], [290, 'labrep:trop'], [380, 'labrep:na'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [110, 'labrep:trop'], [300, 'labrep:na'], [450, 'hand']], adm: [[60, 'emboli'], [12, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
     desc: '07:00–15:00｜07:00 定時生命表徵、07:00 派藥、07:12 入院、09:00 入院、09:00–10:30 MO 巡房、11:00–12:00 更換鼻胃喉、11:00 派藥＋LP、12:00 急症／HDU 轉入、14:00 異常血報告、14:30 準備交班' },
-  eve:   { name: '午班 (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.1, medN: 2, meds: [3, 70, 120, 170, 210, 255, 300, 350, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[30, 'ipmoe:ok'], [45, 'vsalarm'], [100, 'bell'], [140, 'phmed'], [180, 'labrep:na'], [205, 'seizure'], [225, 'bell'], [265, 'lab'], [290, 'phmed'], [325, 'vsalarm'], [355, 'bell'], [380, 'labrep'], [400, 'phmed'], [410, 'ipmoe:ok'], [58, 'phmed'], [66, 'labrep'], [75, 'ipmoe:ok'], [92, 'lab'], [108, 'dc:trauma'], [130, 'vsalarm'], [300, 'infdrop'], [210, 'ipmoe:lft'], [240, 'ipmoe:lab'], [310, 'ipmoe:allergy'], [390, 'ipmoe:wrongpt'], [280, 'ipmoe:dose'], [170, 'ipmoe:ok'], [340, 'ipmoe:inr'], [335, 'tubeout'], [285, 'arrest'], [190, 'phmed'], [230, 'phproc'], [160, 'vdesat'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [245, 'dc:hi'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [95, 'round'], [275, 'round'], [20, 'vsalarm'], [85, 'bell'], [115, 'phmed'], [155, 'vsalarm'], [195, 'bell'], [255, 'phmed'], [270, 'vsalarm'], [305, 'bell'], [365, 'phmed'], [395, 'vsalarm'], [430, 'bell'], [445, 'phmed'], [390, 'family'], [420, 'deterio'], [370, 'strokecall'], [450, 'hand']], adm: [[15, 'emerg'], [50, 'emboli2'], [95, 'emboli2'], [255, 'stroke'], [270, 'pitpost'], [240, 'intub'], [360, 'postop']],
-    desc: '13:00–21:00｜13:00 定時生命表徵、13:00 派藥、13:15 緊急手術準備、13:20 血糖、13:40 明日手術準備、15:00 派藥、16:00 急症、17–19:00 家屬查詢、18:00 派藥、19:00 術後病人＋緊急手術、20:00 緊急情況、21:00 交班' },
-  night: { name: '夜班 (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.2, medN: 2, meds: [3, 60, 120, 180, 240, 300, 360, 420, 480, 540], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
+  eve:   { name: '午班 (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 2, meds: [3, 70, 120, 170, 210, 255, 300, 350, 420, 436, 458], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
+    klab: true, pit: 330, medKR: [300], ev: [[30, 'ipmoe:ok'], [45, 'vsalarm'], [100, 'bell'], [140, 'phmed'], [180, 'labrep:na'], [205, 'seizure'], [225, 'bell'], [265, 'lab'], [290, 'phmed'], [325, 'vsalarm'], [355, 'bell'], [380, 'labrep'], [400, 'phmed'], [410, 'ipmoe:ok'], [58, 'phmed'], [66, 'labrep'], [75, 'ipmoe:ok'], [92, 'lab'], [108, 'dc:trauma'], [130, 'vsalarm'], [300, 'infdrop'], [210, 'ipmoe:lft'], [240, 'ipmoe:lab'], [310, 'ipmoe:allergy'], [390, 'ipmoe:wrongpt'], [280, 'ipmoe:dose'], [170, 'ipmoe:ok'], [340, 'ipmoe:inr'], [335, 'tubeout'], [285, 'arrest'], [190, 'phmed'], [230, 'phproc'], [160, 'vdesat'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [245, 'dc:hi'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [95, 'round'], [275, 'round'], [20, 'vsalarm'], [85, 'bell'], [115, 'phmed'], [155, 'vsalarm'], [195, 'bell'], [255, 'phmed'], [270, 'vsalarm'], [305, 'bell'], [365, 'phmed'], [395, 'vsalarm'], [430, 'bell'], [445, 'phmed'], [424, 'ipmoe:lab'], [428, 'lab'], [436, 'vsalarm'], [441, 'labrep:na'], [447, 'bell'], [422, 'vsalarm'], [426, 'labrep'], [432, 'ipmoe:ok'], [436, 'lab'], [440, 'bell'], [443, 'phmed'], [447, 'vsalarm'], [390, 'family'], [420, 'deterio'], [455, 'vsalarm'], [460, 'phmed'], [465, 'bell'], [470, 'ipmoe:ok'], [474, 'labrep:trop'], [370, 'strokecall'], [450, 'hand']], adm: [[75, 'emerg'], [65, 'emboli2'], [95, 'emboli2'], [255, 'stroke'], [270, 'pitpost'], [240, 'intub'], [330, 'postop']],
+    desc: '13:00–21:00｜14:00–20:00 入院同手術室返病房、20:00–21:00 加多警報／電話／化驗任務｜13:00 定時生命表徵、13:00 派藥、13:15 緊急手術準備、13:20 血糖、13:40 明日手術準備、15:00 派藥、16:00 急症、17–19:00 家屬查詢、18:00 派藥、19:00 術後病人＋緊急手術、20:00 緊急情況、21:00 交班' },
+  night: { name: '夜班 (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.5, medN: 2, meds: [3, 60, 120, 180, 240, 300, 360, 420, 480, 540], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
     ev: [[60, 'phmed'], [80, 'bell'], [110, 'vsalarm'], [140, 'lab'], [175, 'seizure'], [205, 'ipmoe:ok'], [250, 'phmed'], [280, 'bell'], [310, 'labrep'], [350, 'ipmoe:ok'], [390, 'phmed'], [410, 'vsalarm'], [440, 'lab'], [460, 'seizure'], [520, 'phmed'], [555, 'ipmoe:ok'], [200, 'vsalarm'], [380, 'vsalarm'], [320, 'infdrop'], [120, 'ipmoe:allergy'], [240, 'ipmoe:wrongpt'], [160, 'ipmoe:lab'], [340, 'ipmoe:dose'], [500, 'ipmoe:indic'], [420, 'ipmoe:ok'], [290, 'ipmoe:ok'], [450, 'ipmoe:lft'], [100, 'labrep:trop'], [330, 'labrep:na'], [260, 'seizure'], [300, 'tubeout'], [230, 'vdesat'], [150, 'hv'], [400, 'labrep:trop'], [330, 'csf'], [215, 'deterio'], [270, 'strokecall'], [360, 'arrest'], [190, 'phmed'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [30, 'vsalarm'], [45, 'bell'], [95, 'phmed'], [130, 'bell'], [170, 'vsalarm'], [225, 'bell'], [265, 'phmed'], [305, 'vsalarm'], [345, 'bell'], [375, 'phmed'], [395, 'bell'], [445, 'vsalarm'], [475, 'phmed'], [510, 'bell'], [525, 'vsalarm'], [555, 'phmed'], [565, 'bell'], [570, 'hand']], adm: [[15, 'emerg'], [140, 'stroke'], [240, 'trauma'], [365, 'intub'], [420, 'postop'], [470, 'ich']],
     desc: '21:00–07:00｜21:00 派藥、21:15 緊急手術準備、21:20 血糖、22:00 定時生命表徵、23:00 派藥、01:00 急症、02:00 手術病人返病房、03:00 心跳停頓＋插喉、04–06:00 緊急情況同新症、07:00 交班' }
 };
@@ -1408,11 +1408,11 @@ function startRound() {
   const L = live().filter(x => !(x.tags || []).some(g => ['dcdsa', 'dcctp', 'dchi'].includes(g)));
   let pts = shuffle(L).slice(0, 6); if (!pts.length) return;
   const sh = pts.findIndex(x => (x.tags || []).includes('shunt'));
-  const kinds = shuffle(['inv', 'med', 'blood']);
-  const ks = pts.map((_, i) => kinds[i % 3]); if (sh >= 0) ks[sh] = 'inv';
+  const kinds = shuffle(['med', 'blood']);
+  const ks = pts.map((_, i) => kinds[i % 2]); if (sh >= 0) ks[sh] = 'med';
   if (!ks.includes('blood') && pts.length > 1) ks[ks.findIndex((k, i) => i !== sh)] = 'blood';
   const endAt = Math.max(240, S.min + 90);
-  const KL = { inv: '抽血／X-ray 檢查', med: '核對新藥醫囑', blood: '輸血核對' };
+  const KL = { med: '核對新藥醫囑', blood: '輸血核對' };
   const mk = i => {
     const p = pts[i]; if (!p) return;
     addTask('roundpt', p.bed, { pat: p, rk: ks[i], due: endAt, label: `MO 巡房 ${p.bed} 床：${KL[ks[i]]}`, rpNo: i + 1, rpN: pts.length, then: () => setTimeout(() => mk(i + 1), 0) });
@@ -1464,7 +1464,7 @@ const INP = 'width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px so
 const edoc = (title, lines) => h('div', { class: 'order' }, h('b', {}, title), lines.map(l => h('div', { class: 'mono' }, l)));
 function doRoundPt(t) {
   const p = t.pat || P(t.bed); if (!p) return;
-  const k = t.rk || 'inv';
+  const k = t.rk === 'blood' ? 'blood' : 'med';
   const go = k === 'inv' ? rpInv : k === 'med' ? rpMed : rpBlood;
   modal(`👨‍⚕️ MO 巡房 ${t.rpNo || 1}/${t.rpN || 1}｜${p.bed} 床 ${p.name}`, h('div', {}, h('p', {}, `醫生巡到 ${p.bed} 床，喺 e-doc 開咗新醫囑。` + (k === 'inv' ? '你要先睇 e-doc 嘅抽血／X-ray 醫囑，再跟進處理。' : k === 'med' ? '你要將 e-doc 醫囑同 IPMOE 系統、最新化驗對返，決定核實定通知 MO。' : '醫生開咗輸血醫囑，你要核對 e-doc、化驗同血袋資料先可以輸血。')), h('button', { class: 'btn', onclick: () => go(t, p) }, '💻 打開 e-doc')), { closable: true });
 }
@@ -1796,9 +1796,10 @@ function lastDose(t, viol) {
     const half = f.h * 30, a = viol ? rnd(Math.min(20, half - 5), Math.max(25, half - 10)) : rnd(Math.ceil(half * 1.1), f.h * 60);
     return { txt: '最後一次 ' + ago(a), hold: viol, why: `距離上次給藥只有 ${a >= 60 ? Math.floor(a / 60) + ' 小時 ' : ''}${a % 60} 分鐘，${f.nm} 藥未過半個間隔唔應該再俾，` };
   }
-  const k = viol ? f.n : rnd(0, f.n - 1);
-  const txt = k === 0 ? '今日未給（上次：昨日 ' + hhmm(now - rnd(600, 900)) + '）' : `今日已給 ${k} 次，最後一次 ${ago(rnd(120, 300))}`;
-  return { txt, hold: viol, why: f.n === 1 ? '今日已經給過一次（' + f.nm + '），不應再俾，' : `今日已經給咗 ${k} 次（${f.nm} 每日最多 ${f.n} 次），不應再俾，` };
+  const full = viol && Math.random() < .5, k = full ? f.n : (f.n > 1 && viol ? rnd(1, f.n - 1) : viol ? 1 : rnd(0, f.n - 1));
+  const gap = f.n > 1 ? (viol && !full ? rnd(30, 115) : rnd(130, 300)) : rnd(120, 300);
+  const txt = k === 0 ? '今日未給（上次：昨日 ' + hhmm(now - rnd(600, 900)) + '）' : `今日已給 ${k} 次，最後一次 ${ago(gap)}`;
+  return { txt, hold: viol, why: f.n === 1 ? '今日已經給過一次（' + f.nm + '），不應再俾，' : full ? `今日已經給咗 ${k} 次（${f.nm} 每日最多 ${f.n} 次），不應再俾，` : `上次給藥得 ${gap} 分鐘前（${f.nm} 兩次之間通常要隔多過 2 小時），應先暫停，` };
 }
 function doMeds(t) {
   const p = t.pat ? ensurePat(t.pat, t.bed, 'stroke') : P(t.bed);
@@ -2334,6 +2335,7 @@ function newCasePopup(ex) {
 }
 function pushToOT(p, a) {
   p.away = true; p.calling = false; p.back = S.shift.backAt ? Math.max(S.shift.backAt, S.min + 30) : S.min + (a.back || 90);
+  if (S.key === 'eve' && p.back > 410) p.back = S.min <= 395 ? 410 : 1e9;   // 20:00 後唔再有手術室返病房
   S.tasks.forEach(x => { if (x.status === 'pending' && x.bed === p.bed && x.type !== 'admit') x.status = 'cancelled'; });
   dirty = true; render();
   const el = $('#nurse'); el.textContent = '🛏️'; dropCart();
@@ -2467,7 +2469,7 @@ const pgBest = k => pgLoad()[k] || 0;
 const pgErr = k => { const v = pgLoad()[k + '_err']; return v === undefined ? null : v; };
 const pgCleared = k => !!pgLoad()[k + '_ok'];
 const pgUnlocked = k => { const i = LVK.indexOf(k); return i <= 0 || pgOpen() || pgCleared(LVK[i - 1]); };
-function pgSave(k, sc, err) { try { const o = pgLoad(); if (sc > (o[k] || 0)) o[k] = sc; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (k === LVK[LVK.length - 1] || (sc >= passOf(k) && err < maxErr(k))) o[k + '_ok'] = 1; localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
+function pgSave(k, sc, err) { try { const o = pgLoad(); if (sc > (o[k] || 0)) o[k] = sc; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (k === LVK[LVK.length - 1] || (sc >= passOf(k) && err <= maxErr(k))) o[k + '_ok'] = 1; localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
 function showStart() {
   const best = (() => { try { return localStorage.getItem('wardshift_best'); } catch (e) { return null; } })();
   modal('🧠 腦力全開！神外護士大作戰', h('div', {},
@@ -2476,9 +2478,10 @@ function showStart() {
     best ? h('p', { class: 'mute' }, '最佳分數：' + best) : null,
     h('p', { class: 'mute' }, '選擇班別開始：'),
     LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = pgBest(k);
-      return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 要先喺' + SHIFTS[pv].name + '拎到 ' + passOf(pv) + ' 分或以上，而且錯失 + 失誤少於 ' + maxErr(pv) + ' 次', 'warn') },
-        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　最佳 ' + best + ' 分｜' + SHIFTS[k].desc : '　未解鎖：' + SHIFTS[pv].name + '要 ' + passOf(pv) + ' 分或以上，而且錯失 + 失誤少於 ' + maxErr(pv) + ' 次（最佳 ' + pgBest(pv) + ' 分／' + (pgErr(pv) === null ? '未玩' : pgErr(pv) + ' 次') + '）'); }),
-    h('p', { class: 'mute' }, '難度：Lv1 早班 → Lv2 午班 → Lv3 夜班。早班要 ' + PASSM.day + ' 分或以上而且錯失 + 失誤少於 ' + MAXE.day + ' 次，先解鎖午班；午班要 ' + PASSM.eve + ' 分或以上而且錯失 + 失誤少於 ' + MAXE.eve + ' 次，先解鎖夜班。夜班係最後一關，冇分數要求，完成就計通關。'),
+      return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 要先喺' + SHIFTS[pv].name + '拎到 ' + passOf(pv) + ' 分或以上，而且錯失 + 逾時 + 失誤唔多於 ' + maxErr(pv) + ' 次', 'warn') },
+        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　最佳 ' + best + ' 分｜' + SHIFTS[k].desc : '　未解鎖：' + SHIFTS[pv].name + '要 ' + passOf(pv) + ' 分或以上，而且錯失 + 逾時 + 失誤唔多於 ' + maxErr(pv) + ' 次（最佳 ' + pgBest(pv) + ' 分／' + (pgErr(pv) === null ? '未玩' : pgErr(pv) + ' 次') + '）'); }),
+    h('p', { class: 'mute' }, '體力 (HP) 消耗速度：早班 1.0×、午班 1.35×、夜班 1.7×，記得食飯、飲水同休息。'),
+    h('p', { class: 'mute' }, '難度：Lv1 早班 → Lv2 午班 → Lv3 夜班。早班要 ' + PASSM.day + ' 分或以上而且錯失 + 逾時 + 失誤唔多於 ' + MAXE.day + ' 次，先解鎖午班；午班要 ' + PASSM.eve + ' 分或以上而且錯失 + 逾時 + 失誤唔多於 ' + MAXE.eve + ' 次，先解鎖夜班。夜班係最後一關，冇分數要求，完成就計通關。'),
     h('button', { class: 'btn', style: rkOpen() ? '' : 'opacity:.55', onclick: () => rkOpen() ? showRank(null) : toast(rkLockMsg(), 'warn') }, (rkOpen() ? '' : '🔒 ') + '🏆 排行榜' + (rkOpen() ? '' : '（三班過關先開）')),
     h('p', { class: 'mute' }, '純屬教育及娛樂，情境已簡化，不可作臨床指引。')), { closable: false });
 }
@@ -2556,14 +2559,14 @@ function endShift(reason) {
   const ref = FULL[S.key] || 1000, rt = sc / ref;
   const grade = (passOf(S.key) ? sc >= passOf(S.key) : rt >= .8) ? ['S', '神外之星 🌟'] : rt >= .7 ? ['A', '穩陣好手'] : rt >= .5 ? ['B', '勉強捱過'] : rt >= .3 ? ['C', '有啲狼狽'] : ['D', '今晚要檢討'];
   pgSave(S.key, sc, S.mistakes);
-  const nk = LVK[LVK.indexOf(S.key) + 1], last = !nk, cleared = last || (sc >= passOf(S.key) && S.mistakes < maxErr(S.key));
+  const nk = LVK[LVK.indexOf(S.key) + 1], last = !nk, cleared = last || (sc >= passOf(S.key) && S.mistakes <= maxErr(S.key));
   let best = null;
   try { best = +localStorage.getItem('wardshift_best') || 0; if (sc > best) { localStorage.setItem('wardshift_best', sc); best = sc; } } catch (e) { }
   modal('🏁 收工', h('div', { class: 'center' },
     h('div', { class: 'big' }, grade[0]), h('p', {}, h('b', {}, grade[1])), h('p', { class: 'mute' }, reason),
     h('p', {}, `最終分數 ${sc}${best !== null ? '｜最佳 ' + best : ''}`),
-    h('p', { class: cleared ? '' : 'mute' }, last ? '🏁 夜班係最後一關，冇過關分數要求，完成交班就計通關' + (rkOpen() ? '，排行榜已開放' : '，要早班、午班都過關先開放排行榜') : cleared ? (nk ? '🔓 過關！已解鎖 ' + SHIFTS[nk].name + '（' + sc + ' 分，錯失 + 失誤 ' + S.mistakes + ' 次）' : '🏅 全部班次通關！') : '未過關：要 ' + passOf(S.key) + ' 分或以上而且錯失 + 失誤少於 ' + maxErr(S.key) + ' 次（今次 ' + sc + ' 分／' + S.mistakes + ' 次）' + (nk ? '，先解鎖' + SHIFTS[nk].name : '')),
-    h('p', { class: 'mute' }, `完成 ${S.done} 項｜逾時 ${S.missed} 項｜錯失 + 失誤共 ${S.mistakes} 次｜剩餘體力 ${Math.round(S.stamina)}%`),
+    h('p', { class: cleared ? '' : 'mute' }, last ? '🏁 夜班係最後一關，冇過關分數要求，完成交班就計通關' + (rkOpen() ? '，排行榜已開放' : '，要早班、午班都過關先開放排行榜') : cleared ? (nk ? '🔓 過關！已解鎖 ' + SHIFTS[nk].name + '（' + sc + ' 分，錯失 + 失誤 ' + S.mistakes + ' 次）' : '🏅 全部班次通關！') : '未過關：要 ' + passOf(S.key) + ' 分或以上而且錯失 + 逾時 + 失誤唔多於 ' + maxErr(S.key) + ' 次（今次 ' + sc + ' 分／' + S.mistakes + ' 次）' + (nk ? '，先解鎖' + SHIFTS[nk].name : '')),
+    h('p', { class: 'mute' }, `完成 ${S.done} 項｜逾時 ${S.missed} 項｜錯失 + 逾時 + 失誤共 ${S.mistakes} 次｜剩餘體力 ${Math.round(S.stamina)}%`),
     rankBox(grade[0], sc), h('button', { class: 'btn ghost', onclick: showStart }, '返回主頁（再來一班）')), { closable: false });
 }
 
