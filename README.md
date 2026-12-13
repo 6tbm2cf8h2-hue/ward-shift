@@ -222,3 +222,8 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - 收工後唔再提示下一班；可以留名記錄成績，主頁有排行榜（記錄喺該裝置瀏覽器內）。
 - IPMOE 分兩個介面：eDoc 醫囑記錄（病人姓名、藥名、途徑、劑量、頻率）同 IPMOE 核對頁（含化驗）；新增 eDoc／IPMOE 唔一致情境。
 - Enoxaparin 病人加入適應症（USG 下肢 DVT 陽性或 CTPA PE）；引流病人開 Enoxaparin 冇適應症屬禁忌情境。
+- eDoc 同 IPMOE 同一版面顯示（唔再分頁）。
+- 新增：MO 巡房開 XR（病人姓名＋部位＋View 對 eDoc）、輸血（輸入 unit 數目，發燒要暫停通知 MO）。
+- 尿崩症流程改為：MO 同時開抽血（serum Na／osmolality／urine osm）同 DDAVP；護士揀檢驗項目、核對 DDAVP 新醫囑（eDoc vs IPMOE）；約 30 分鐘後出結果，DDAVP 只限 Na >145 且滲透壓 >350 先俾。
+- Panadol 派藥加入「發燒」適應症：體溫 >38°C 先可以俾。
+- Subdural drain 拔管／拆線：最後一項要用無菌敷料覆蓋傷口（唔用 sterile strip）。
