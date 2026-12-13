@@ -6,6 +6,15 @@
 <title>腦力全開！神外護士大作戰｜護士輪班模擬遊戲</title>
 <meta name="description" content="神經外科護士輪班模擬遊戲：抽搐、GCS 下降、瞳孔不等、Mannitol、DSA／CT perfusion／stenting／stroke／ICH 收症，仲要記得去廁所同食飯。">
 <meta name="theme-color" content="#24323A">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="腦力全開！神外護士大作戰">
+<meta property="og:description" content="神經外科護士輪班模擬遊戲：早、午、夜班，處理 GCS、抽搐、收症同出院。">
+<meta property="og:image" content="https://6tbm2cf8h2-hue.github.io/ward-shift/og-image.png">
+<meta property="og:url" content="https://6tbm2cf8h2-hue.github.io/ward-shift/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://6tbm2cf8h2-hue.github.io/ward-shift/og-image.png">
 <style>
 :root{--bg:#24323A;--panel:#2f414b;--panel2:#3a4f5b;--ink:#eef4f6;--mute:#9fb3bd;--ok:#5ec48a;--warn:#f2b84b;--bad:#ee6b6b;--acc:#4fb6d6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -63,7 +72,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #nurse{position:absolute;transform:translate(-50%,-50%);font-size:30px;line-height:1;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 2px #0006)}
 #nlight{position:absolute;transform:translate(-50%,-50%);font-size:22px;opacity:.25;filter:grayscale(1);z-index:3;pointer-events:none}
 #nlight.on{opacity:1;filter:none;animation:blink .6s infinite}
-#alert{display:none;position:absolute;top:5px;left:50%;transform:translateX(-50%);background:#f8e1e4;border:2px solid #d98a95;color:#8b2c3b;border-radius:12px;padding:7px 12px;font-weight:700;font-size:13px;z-index:5;pointer-events:none;white-space:nowrap}
+#monpop{display:none;position:absolute;top:58px;right:5px;max-width:46%;z-index:5;font-size:11px;line-height:1.35;background:#fde4e7;border:2px solid #d64545;color:#8b2c3b;border-radius:10px;padding:5px 8px;animation:blink .8s infinite;cursor:pointer}
+#monpop.mute{animation:none}
+#alert{display:none;position:absolute;top:5px;right:5px;max-width:44%;white-space:normal!important;text-align:center;font-size:12px!important;background:#f8e1e4;border:2px solid #d98a95;color:#8b2c3b;border-radius:12px;padding:7px 12px;font-weight:700;font-size:13px;z-index:5;pointer-events:none;white-space:nowrap}
 .br{display:grid;grid-template-columns:50px 1fr;gap:6px;padding:10px 0;border-bottom:1px solid #ffffff18;line-height:1.5}
 .br .bn{font-size:16px}
 .tag{border-radius:99px;padding:1px 10px;font-size:12px;border:1.5px solid;white-space:nowrap}
@@ -108,9 +119,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ws div{padding:5px 0;border-bottom:1px solid #ffffff12}
 .ws .done{color:var(--ok)}.ws .missed{color:var(--bad)}
 #toasts{position:fixed;top:10px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:30}
+#todo{position:absolute;top:5px;left:5px;z-index:6;width:46%;max-width:200px;background:#0f1a20ea;color:#eaf1f4;border-radius:10px;font-size:11px;line-height:1.4;box-shadow:0 2px 8px #0007}
+#todo .th{padding:5px 8px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}
+#todo .tl{padding:0 8px 6px;pointer-events:none}
+#todo .tl div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#todo .tl .u{color:#ff9aa6;font-weight:700}
+#mapwrap.needbad #map{outline:4px solid #e5484d;box-shadow:0 0 18px #e5484d;animation:nbl 1s infinite}
+@keyframes nbl{50%{outline-color:#ff9aa6;box-shadow:0 0 5px #e5484d}}
+#needwarn{display:none;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#e5484d;color:#fff;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700;z-index:6;pointer-events:none;white-space:nowrap}
+#mapwrap.needbad #needwarn{display:block}
 .toast{background:#101a20;border-radius:99px;padding:7px 14px;font-size:13px;box-shadow:0 4px 14px #0007}
 .toast.ok{border:1px solid var(--ok)}.toast.bad{border:1px solid var(--bad)}.toast.warn{border:1px solid var(--warn)}
 .big{font-size:56px;text-align:center;margin:4px 0}
+.nimg{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 4px #0007;display:block;background:#bfe9f7}
+.nbig{width:120px;height:120px;border-radius:50%;border:3px solid #4fb6d6;box-shadow:0 4px 10px #0006}
 .center{text-align:center}
 </style>
 </head>
@@ -166,14 +188,15 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 // adm：[班內第幾分鐘, 收症類型]；seiz／det：每 10 分鐘出現抽搐／意識下降嘅機率
 const SHIFTS = {
   day:   { name: '早班', start: 420, len: 480, f: 1.0, medN: 3, meds: [30, 240], hgtAt: [15], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
-    ev: [[150, 'round'], [100, 'sdd'], [270, 'dc:trauma'], [350, 'tubeout'], [380, 'vdesat'], [180, 'hv'], [290, 'labrep:trop'], [380, 'labrep:na'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [110, 'labrep:trop'], [300, 'labrep:na'], [450, 'hand']], adm: [[60, 'emboli'], [30, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
+    pit: 205,
+    ev: [[230, 'vsalarm'], [310, 'infdrop'], [140, 'ipmoe:wrongpt'], [200, 'ipmoe:lab'], [320, 'ipmoe:dose'], [260, 'ipmoe:ok'], [345, 'ipmoe:allergy'], [150, 'round'], [100, 'sdd'], [270, 'dc:trauma'], [350, 'tubeout'], [380, 'vdesat'], [180, 'hv'], [290, 'labrep:trop'], [380, 'labrep:na'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [110, 'labrep:trop'], [300, 'labrep:na'], [450, 'hand']], adm: [[60, 'emboli'], [30, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
     desc: '07:00–15:00｜07:00 定時 GCS（約半數病人）、07:30 派藥、08:00 送手術室、09:00 入院、09:30 巡房、10:00 GCS、11:00 派藥＋LP、12:00 急症／HDU 轉入、14:00 異常血報告、14:30 準備交班' },
   eve:   { name: '午班 (P)', start: 780, len: 480, f: 1.1, medN: 2, meds: [120, 300], hgtAt: [105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[335, 'tubeout'], [160, 'vdesat'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [245, 'dc:hi'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [390, 'family'], [420, 'deterio'], [450, 'hand']], adm: [[60, 'emboli2'], [255, 'stroke'], [270, 'pitpost'], [240, 'intub'], [360, 'postop'], [385, 'emerg']],
+    klab: true, pit: 330, medKR: [300], ev: [[130, 'vsalarm'], [300, 'infdrop'], [210, 'ipmoe:lft'], [240, 'ipmoe:lab'], [310, 'ipmoe:allergy'], [390, 'ipmoe:wrongpt'], [170, 'ipmoe:ok'], [340, 'ipmoe:inr'], [335, 'tubeout'], [160, 'vdesat'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [245, 'dc:hi'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [390, 'family'], [420, 'deterio'], [370, 'strokecall'], [450, 'hand']], adm: [[60, 'emboli2'], [255, 'stroke'], [270, 'pitpost'], [240, 'intub'], [360, 'postop'], [385, 'emerg']],
     desc: '13:00–21:00｜13:00 GCS、14:00 明日手術準備、15:00 派藥、16:00 急症、17–19:00 家屬查詢、18:00 派藥、19:00 術後病人＋緊急手術、20:00 緊急情況、21:00 交班' },
   night: { name: '夜班 (N)', start: 1260, len: 600, f: 1.2, medN: 2, meds: [120], hgtAt: [105], gcsAt: [0], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
-    ev: [[100, 'labrep:trop'], [330, 'labrep:na'], [180, 'turn'], [260, 'seizure'], [300, 'tubeout'], [230, 'vdesat'], [150, 'hv'], [400, 'labrep:trop'], [330, 'csf'], [215, 'deterio'], [360, 'arrest'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [570, 'hand']], adm: [[150, 'emerg'], [240, 'trauma'], [365, 'intub'], [470, 'ich']],
-    desc: '21:00–07:00｜22:00 GCS、23:00 派藥、00:00 轉身、01:00 急症、02:00 手術病人返病房、03:00 心跳停頓＋插喉、04–06:00 緊急情況同新症、07:00 交班' }
+    ev: [[200, 'vsalarm'], [380, 'vsalarm'], [320, 'infdrop'], [120, 'ipmoe:allergy'], [240, 'ipmoe:wrongpt'], [160, 'ipmoe:lab'], [340, 'ipmoe:dose'], [420, 'ipmoe:ok'], [290, 'ipmoe:ok'], [450, 'ipmoe:lft'], [100, 'labrep:trop'], [330, 'labrep:na'], [260, 'seizure'], [300, 'tubeout'], [230, 'vdesat'], [150, 'hv'], [400, 'labrep:trop'], [330, 'csf'], [215, 'deterio'], [270, 'strokecall'], [360, 'arrest'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [570, 'hand']], adm: [[150, 'emerg'], [240, 'trauma'], [365, 'intub'], [470, 'ich']],
+    desc: '21:00–07:00｜22:00 GCS、23:00 派藥、01:00 急症、02:00 手術病人返病房、03:00 心跳停頓＋插喉、04–06:00 緊急情況同新症、07:00 交班' }
 };
 const TASKS = {
   meds:     { icon: '💊', label: '派藥',               win: 120 },
@@ -205,42 +228,47 @@ const TASKS = {
   fetch:    { icon: '🛏️', label: '接返病人返病房',     win: 60 },
   bell:     { icon: '🔔', label: '病人撳鐘',           win: 60 },
   round:    { icon: '👨‍⚕️', label: '醫生巡房',           win: 90 },
-  turn:     { icon: '🔄', label: '病人轉身',           win: 90 }
+  turn:     { icon: '🔄', label: '病人轉身',           win: 90 },
+  strokecall: { icon: '🔔', label: '病人撳鐘：一邊無力／講嘢含糊', win: 25 },
+  vsalarm:  { icon: '🖥️', label: '監察儀警報', win: 30 },
+  infdrop:  { icon: '💉', label: '降壓輸液：血壓跌', win: 25 },
+  ipmoe:    { icon: '🖥️', label: 'IPMOE 新醫囑', win: 90 },
+  deceased: { icon: '🕊️', label: '離世病人：遺體護理同出院手續', win: 90 }
 };
-const URGENT = ['seizure', 'deterio', 'mannitol', 'arrest', 'tubeout', 'vdesat', 'csf'];
+const URGENT = ['seizure', 'deterio', 'mannitol', 'arrest', 'tubeout', 'vdesat', 'csf', 'strokecall', 'vsalarm', 'infdrop'];
 // 病人池：每次開班隨機抽 6 位入住 1–6 床（trait = 護理上要留意嘅特點；gcs = 需要定時神經觀察）
 const POOL = [
-  { name: '陳大文', shifts: ['day', 'eve', 'night'], age: 78, dx: '腦出血術後 (ICH)，subdural drain 引流中', trait: '入院前服 warfarin；血壓偏高但心跳偏慢', gcs: true, bedbound: true, fix: { bp: "172/96", hr: 48 }, tags: ['emerg', 'intub', 'sjd'], drugs: ['Levetiracetam 500mg PO', 'Labetalol 10mg IV stat'] },
-  { name: '李美珍', shifts: ['day', 'eve', 'night'], age: 82, dx: '慢性硬腦膜下血腫術後', trait: '認知障礙，要防跌', gcs: false, allergy: "Penicillin", tags: ['emerg'], drugs: ['Rocephin 1g IV Q12H', 'Levetiracetam 500mg PO'] },
-  { name: '黃志強', shifts: ['day', 'eve', 'night'], age: 56, dx: '蛛網膜下腔出血（動脈瘤已 coiling）', trait: 'Nimodipine 期間注意血壓；留意血氧', gcs: true, tags: ['intub', 'bp'], drugs: ['Nimodipine 60mg PO', 'IVF 1/2 + 1/2 Q8H'] },
-  { name: '張嘉怡', shifts: ['day', 'eve', 'night'], age: 47, dx: '腦膜瘤切除術後', trait: '用 Dexamethasone，留意血糖', gcs: false, tags: ['hgt', 'kcl'], drugs: ['Dexamethasone 4mg IV', 'Paracetamol 1g PO', 'Syr KCl 15mL PO'] },
-  { name: '何國偉', shifts: ['day', 'eve'], age: 69, dx: '缺血性中風，頸動脈 stenting 後', trait: '雙重抗血小板治療；對水楊酸過敏', gcs: true, allergy: "Salicylic acid（水楊酸）", tags: ['bp'], drugs: ['Aspirin 80 mg PO', 'Clopidogrel 75mg PO', 'Amlodipine 5mg PO'] },
-  { name: '林秀英', shifts: ['day', 'eve'], age: 61, dx: '慢性硬腦膜下血腫鑽孔術後，subdural drain 引流中', trait: 'Drain 袋要低過頭部，記錄引流量', gcs: false, tags: ['sjd', 'emerg'], drugs: ['Paracetamol 1g PO', 'Pantaloc 40mg IV'] },
-  { name: '劉俊傑', shifts: ['day', 'eve', 'night'], age: 24, dx: '頭部外傷，硬腦膜外血腫術後', trait: '年輕、情緒激動，不太合作', gcs: true, tags: ['emerg', 'seiz', 'hv'], drugs: ['Levetiracetam 500mg PO', 'Paracetamol 1g PO'] },
-  { name: 'Maya Gurung', shifts: ['day', 'eve', 'night'], age: 35, dx: '動脈瘤破裂（clipping 後）', trait: '尼泊爾語為主，需傳譯服務；要留意出入量', gcs: true, tags: ['bp', 'io'], drugs: ['Nimodipine 60mg PO', 'Paracetamol 1g PO'] },
-  { name: '周玉蘭', shifts: ['day', 'eve', 'night'], age: 74, dx: '左側大腦中動脈中風', trait: '失語；AF，INR 目標 2–3', gcs: true, bedbound: true, inr: { v: 4.0, lo: 2, hi: 3 }, tags: ['inr'], drugs: ['Aspirin 100mg PO', 'Warfarin 2mg PO', 'Atorvastatin 40mg PO'] },
-  { name: '吳家輝', shifts: ['day', 'eve', 'night'], age: 52, dx: '腦膠質瘤切除術後', trait: '糖尿病，類固醇令血糖偏高', gcs: false, tags: ['hgt', 'res'], drugs: ['Dexamethasone 4mg IV', 'Insulin Actrapid 6U SC', 'Resonium A 15g PO', 'Metformin 500mg PO'] },
-  { name: '鄭炳坤', shifts: ['day', 'eve', 'night'], age: 83, dx: '頸椎手術後，JP drain 引流中', trait: '吞嚥困難，鼻胃喉餵食；術後 DVT，用 enoxaparin，INR 目標 1.8–2.5', gcs: false, bedbound: true, inr: { v: 3.2, lo: 1.8, hi: 2.5 }, tags: ['sjd', 'inr'], drugs: ['Paracetamol 1g PO', 'Enoxaparin 40mg SC'] },
-  { name: '蘇慧玲', shifts: ['day'], age: 66, dx: '頸動脈狹窄（待 stenting）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli2'], preop: true, drugs: ['Aspirin 100mg PO', 'Clopidogrel 75mg PO', 'Metformin 500mg PO', 'Diamicron 80mg PO'] },
-  { name: '陳淑芬', shifts: ['day'], age: 55, dx: '腦動脈瘤（待 coil embolisation）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli', 'emboli2'], preop: true, drugs: ['Aspirin 100mg PO', 'Clopidogrel 75mg PO', 'Empagliflozin 10mg PO', 'Diamicron 80mg PO'] },
-  { name: '姚志明', shifts: ['day', 'eve', 'night'], age: 51, dx: '腦垂體瘤經鼻蝶竇切除術後', trait: '術後要密切記錄出入量，留意多尿同血鈉 (懷疑尿崩症)', gcs: false, pit: true, tags: ['pit'], drugs: ['Hydrocortisone 50mg IV', 'Paracetamol 1g PO'] },
-  { name: '何婉儀', shifts: ['day', 'eve'], age: 45, dx: '顱咽管瘤切除術後', trait: '術後留意內分泌同電解質', gcs: false, tags: [], drugs: ['Hydrocortisone 50mg IV', 'Paracetamol 1g PO'] },
-  { name: '譚偉雄', shifts: ['day', 'eve', 'night'], age: 70, dx: '腦膿瘍引流術後', trait: '靜脈抗生素，留意發燒', gcs: true, tags: ['arrest'], drugs: ['Ceftriaxone 2g IV', 'Paracetamol 1g PO'] },
-  { name: '馮玉珍', shifts: ['day', 'eve'], age: 77, dx: '腦積水 VP shunt 術後', trait: '留意頭痛嘔吐同 shunt 功能（programmable shunt）', gcs: true, tags: ['shunt'], drugs: ['Paracetamol 1g PO', 'Omeprazole 40mg IV'] },
+  { name: '陳大文', shifts: ['day', 'eve', 'night'], age: 78, dx: 'Subdural hematoma，subdural drain 引流中', trait: '入院前服 warfarin；血壓偏高但心跳偏慢', gcs: true, bedbound: true, fix: { bp: "172/96", hr: 48 }, tags: ['emerg', 'intub', 'sjd'], drugs: ['Levetiracetam 500mg PO BD', 'Labetalol 10mg IV prn', 'Paracetamol 500mg po PRN', 'Betaloc 25mg po BD'] },
+  { name: '李美珍', shifts: ['day', 'eve', 'night'], age: 82, dx: '慢性硬腦膜下血腫術後; Subdural drainage', trait: '認知障礙', gcs: false, allergy: "Penicillin", tags: ['emerg'], drugs: ['Rocephin 1g IV Q12H', 'Levetiracetam 500mg PO BD'] },
+  { name: '黃志強', shifts: ['day', 'eve', 'night'], age: 56, dx: '蛛網膜下腔出血（動脈瘤已 coiling）', trait: 'Nimodipine 期間注意血壓；留意血氧', gcs: true, tags: ['intub', 'bp'], drugs: ['Nimodipine 60mg PO Q4H', 'Tramadol 50mg po Q6H PRN', 'Paracetamol 500mg PO Q4H'] },
+  { name: '張嘉怡', shifts: ['day', 'eve', 'night'], age: 47, dx: '腦膜瘤切除術後', trait: '用 Dexamethasone，留意血糖', gcs: false, tags: ['hgt', 'kcl'], drugs: ['Dexamethasone 4mg IV', 'Paracetamol 1g PO', 'Vancomycin 500mg IV Q12H', 'Syr KCl 15mL PO stat'] },
+  { name: '何國偉', shifts: ['day', 'eve'], age: 69, dx: '缺血性中風，頸動脈 stenting 後', trait: '雙重抗血小板治療；對水楊酸過敏', gcs: true, allergy: "Salicylic acid（水楊酸）", tags: ['bp'], drugs: ['Aspirin 80 mg PO', 'Clopidogrel 75mg PO', 'Amlodipine 5mg PO daily'] },
+  { name: '林秀英', shifts: ['day', 'eve'], age: 61, dx: '慢性硬腦膜下血腫鑽孔術後，subdural drain 引流中', trait: 'Drain 袋要at ear level，記錄引流量', gcs: false, tags: ['sjd', 'emerg'], drugs: ['Paracetamol 1g PO Q6H', 'Pantaloc 40mg IV Q24H'] },
+  { name: '劉俊傑', shifts: ['day', 'eve', 'night'], age: 24, dx: '頭部外傷，硬腦膜外血腫術後', trait: '年輕、情緒激動，不太合作', gcs: true, tags: ['emerg', 'seiz', 'hv'], drugs: ['Levetiracetam 500mg PO BD', 'Paracetamol 1g PO Q6H', 'Thiamine 50mg po BD'] },
+  { name: 'Maya Gurung', shifts: ['day', 'eve', 'night'], age: 35, dx: '動脈瘤破裂（clipping 後）', trait: '尼泊爾語為主，需傳譯服務；要留意出入量', gcs: true, tags: ['bp', 'io'], drugs: ['Nimodipine 60mg PO Q4H', 'Paracetamol 1g PO Q8H'] },
+  { name: '周玉蘭', shifts: ['day', 'eve', 'night'], age: 74, dx: '左側大腦中動脈中風', trait: '失語；AF，INR 目標 2–3', gcs: true, bedbound: true, inr: { v: 4.0, lo: 2, hi: 3 }, tags: ['inr'], drugs: ['Digoxin 125mcg po daily', 'Warfarin 2mg PO daily', 'Atorvastatin 40mg PO daily'] },
+  { name: '吳家輝', shifts: ['day', 'eve', 'night'], age: 52, dx: '腦膠質瘤切除術後', trait: '糖尿病，類固醇令血糖偏高; actrapid sliding scale if hstix >= 10.', gcs: false, tags: ['hgt', 'res'], drugs: ['Dexamethasone 4mg IV Q6H', 'Insulin Protaphane 6U SC', 'Resonium A 15g PO stat', 'Metformin 500mg PO', 'actrapid HM SC 4 units if Hstix >=10.'] },
+  { name: '鄭炳坤', shifts: ['day', 'eve', 'night'], age: 83, dx: '頸椎手術後，JP drain 引流中', trait: '吞嚥困難，鼻胃喉餵食；術後 DVT，用 enoxaparin，INR 目標 1.8–2.5', gcs: false, bedbound: true, inr: { v: 3.2, lo: 1.8, hi: 2.5 }, tags: ['sjd', 'inr'], drugs: ['Paracetamol 1g PO Q6H', 'Enoxaparin 60 mg SC Q12H', 'IV Rocephin 2g Q24H'] },
+  { name: '蘇慧玲', shifts: ['day'], age: 66, dx: '頸動脈狹窄（待 stenting）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli2'], preop: true, drugs: ['Aspirin 80 mg PO daily', 'Clopidogrel 75mg PO Daily', 'Metformin 500mg PO BD', 'Diamicron 80mg PO daily'] },
+  { name: '陳淑芬', shifts: ['day'], age: 55, dx: '腦動脈瘤（待 coil embolisation）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli', 'emboli2'], preop: true, drugs: ['Aspirin 80mg PO daily', 'Clopidogrel 75mg PO daily', 'Empagliflozin 10mg PO daily', 'Actos 15mg PO daily'] },
+  { name: '姚志明', shifts: ['day', 'eve', 'night'], age: 51, dx: '腦垂體瘤經鼻蝶竇切除術後', trait: '術後要密切記錄出入量，留意多尿同血鈉 (懷疑尿崩症)', gcs: false, pit: true, tags: ['pit'], drugs: ['Hydrocortisone 50mg IV Q8H', 'Paracetamol 1g PO'] },
+  { name: '何婉儀', shifts: ['day', 'eve'], age: 45, dx: '顱咽管瘤切除術後', trait: '術後留意內分泌同電解質', gcs: false, tags: [], drugs: ['Hydrocortisone 100mg IV Q8H', 'Paracetamol 1g PO Q6H'] },
+  { name: '譚偉雄', shifts: ['day', 'eve', 'night'], age: 70, dx: '腦膿瘍引流術後', trait: '靜脈抗生素，留意發燒', gcs: true, tags: ['arrest'], drugs: ['Ceftriaxone 2g IV Q12H', 'Paracetamol 1g PO Q6H'] },
+  { name: '馮玉珍', shifts: ['day', 'eve'], age: 77, dx: '腦積水 VP shunt 術後', trait: '留意頭痛嘔吐同 shunt 功能（programmable shunt）', gcs: true, tags: ['shunt'], drugs: ['Paracetamol 1g PO Q6H', 'Pantaloc 40mg IV Q24H'] },
   { name: 'Ali Khan', shifts: ['day', 'eve', 'night'], age: 39, dx: '外傷性蛛網膜下腔出血（保守治療）', trait: '英語溝通，要定時神經觀察', gcs: true, tags: [], drugs: ['Levetiracetam 500mg PO', 'Paracetamol 1g PO'] },
-  { name: '司徒美娟', shifts: ['day', 'eve'], age: 64, dx: '腰椎管狹窄手術後，JP drain 引流中', trait: '術後要平卧轉身，記錄引流量', gcs: false, tags: ['sjd'], drugs: ['Paracetamol 1g PO', 'Enoxaparin 40mg SC'] },
-  { name: '梁耀祖', shifts: ['day'], age: 62, dx: '正常壓力腦積水（待腰椎穿刺 tap test）', trait: '步態不穩，要防跌', gcs: false, tags: ['lp'], drugs: ['Paracetamol 1g PO', 'Omeprazole 40mg IV'] },
-  { name: '郭永康', shifts: ['eve'], age: 54, dx: 'DSA 腦血管造影後（今早入院檢查，準備出院）', trait: '檢查後穩定，穿刺位置已止血', gcs: false, tags: ['dcdsa'], drugs: ['Paracetamol 1g PO', 'Omeprazole 20mg PO'] },
-  { name: '曾美華', shifts: ['eve'], age: 67, dx: 'CT perfusion 後（短暫腦缺血發作 TIA，準備出院）', trait: '檢查後穩定，已完成造影', gcs: false, tags: ['dcctp'], drugs: ['Aspirin 100mg PO', 'Atorvastatin 40mg PO'] },
-  { name: '韓子軒', shifts: ['eve'], age: 27, dx: '輕微頭部創傷（GCS 15），留院觀察後準備出院', trait: '清醒，無嘔吐，CT 腦無異常', gcs: false, tags: ['dchi'], drugs: ['Paracetamol 1g PO'] },
-  { name: '莫錦華', shifts: ['day', 'eve', 'night'], age: 58, dx: '腦積水，外置腦室引流（EVD drain）引流中', trait: 'EVD 要按醫囑高度，記錄引流量同顏色，留意阻塞或過度引流', gcs: true, bedbound: false, tags: ['drain'], drugs: ['Paracetamol 1g PO', 'Pantaloc 40mg IV'] },
-  { name: '麥志雄', shifts: ['day', 'eve', 'night'], age: 63, dx: '腦出血術後，經口氣管插管，呼吸機支援', trait: '插喉＋呼吸機，鎮靜中；要管理氣道同吸痰', gcs: true, bedbound: true, tags: ['vent'], drugs: ['Pantaloc 40mg IV', 'Levetiracetam 500mg IV'] },
+  { name: '司徒美娟', shifts: ['day', 'eve'], age: 64, dx: '腰椎管狹窄手術後，JP drain 引流中', trait: '術後要平卧轉身，記錄引流量', gcs: false, tags: ['sjd'], drugs: ['Paracetamol 1g PO Q6H', 'Enoxaparin 40mg SC Q12H'] },
+  { name: '梁耀祖', shifts: ['day'], age: 62, dx: '正常壓力腦積水（待腰椎穿刺 tap test）', trait: '步態不穩，要防跌', gcs: false, tags: ['lp'], drugs: ['Paracetamol 1g PO', 'Digoxin 125mcg po daily'] },
+  { name: '郭永康', shifts: ['eve'], age: 54, dx: 'DSA 腦血管造影後（今早入院檢查，準備出院）', trait: '檢查後穩定，穿刺位置已止血', gcs: false, tags: ['dcdsa'], drugs: ['Amlodipine 5 mg po daily', 'Paracetamol 1g PO Q6H', 'Pantaloc 20mg PO daily'] },
+  { name: '曾美華', shifts: ['eve'], age: 67, dx: 'CT perfusion 後（短暫腦缺血發作 TIA，準備出院）', trait: '檢查後穩定，已完成造影', gcs: false, tags: ['dcctp'], drugs: ['Aspirin 80mg PO', 'Atorvastatin 40mg PO'] },
+  { name: '韓子軒', shifts: ['eve'], age: 27, dx: '輕微頭部創傷（GCS 15），留院觀察後準備出院', trait: '清醒，無嘔吐，CT 腦無異常', gcs: false, tags: ['dchi'], drugs: ['Paracetamol 1g PO Q6H', 'po maxalon 10mg po Q8H PRN'] },
+  { name: '莫錦華', shifts: ['day', 'eve', 'night'], age: 58, dx: '頭部創傷（GCS 13）subdural drain引流中', trait: 'SDD 要按醫囑高度，記錄引流量同顏色，留意阻塞或過度引流', gcs: true, bedbound: false, tags: ['drain'], drugs: ['Paracetamol 1g PO', 'Pantaloc 40mg IV', 'Rocephin 2g Q12H IV'] },
+  { name: '麥志雄', shifts: ['day', 'eve', 'night'], age: 63, dx: '腦出血術後，經口氣管插管，呼吸機支援', trait: '插喉＋呼吸機，鎮靜中；要管理氣道同吸痰', gcs: true, bedbound: true, tags: ['vent'], drugs: ['Pantaloc 40mg IV', 'Levetiracetam 500mg IV', 'enoxaparin 60mg Q12H SC'] },
   { name: '陳柏林', shifts: ['day'], age: 31, dx: '急性腦硬膜下血腫，術後兩天', trait: 'Subdural drain 準備移除，之後出院', gcs: false, tags: ['sdd'], drugs: ['Paracetamol 500mg PO', 'Atorvastatin 40mg PO'] },
   { name: '韋國榮', shifts: ['day', 'eve', 'night'], age: 59, dx: '嚴重腦創傷後，氣管造口', trait: '氣管造口，要吸痰；備用喉管放床邊', gcs: true, bedbound: true, tags: ['trach'], drugs: ['Levetiracetam 500mg PO', 'Paracetamol 1g PO'] }
 ];
 let PATIENTS = [];
-const ALL_DRUGS = ['Aspirin 300mg PO stat', 'Metformin 500mg PO', 'Diamicron 80mg PO', 'Empagliflozin 10mg PO', 'Rocephin 1g IV Q12H', 'Labetalol 10mg IV stat', 'Warfarin 2mg PO', 'Aspirin 80 mg PO', 'Pantaloc 40mg IV', 'IVF 1/2 + 1/2 Q8H', 'Desmopressin (DDAVP) 4mcg SC', 'Syr KCl 15mL PO', 'Resonium A 15g PO', 'Hydrocortisone 50mg IV', 'Levetiracetam 500mg PO', 'Dexamethasone 4mg IV', 'Paracetamol 1g PO', 'Nimodipine 60mg PO', 'Omeprazole 40mg IV', 'Aspirin 100mg PO', 'Clopidogrel 75mg PO', 'Phenytoin 100mg IV', 'Enoxaparin 40mg SC', 'Labetalol 10mg IV', 'Atorvastatin 40mg PO', 'Amlodipine 5mg PO', 'Warfarin 3mg PO', 'Insulin Actrapid 6U SC'];
-const tenfold = d => d.replace(/(\d+)(mcg|mg|mL|g|U)/, (m, n, u) => (n * 10) + u);
+const ALL_DRUGS = ['Aspirin 300mg PO stat', 'Metformin 500mg PO', 'Diamicron 80mg PO', 'Empagliflozin 10mg PO', 'Rocephin 1g IV Q12H', 'Labetalol 10mg IV stat', 'Warfarin 2mg PO', 'Aspirin 80 mg PO', 'Pantaloc 40mg IV', 'IVF 1/2 + 1/2 Q8H', 'Desmopressin (DDAVP) 4mcg IV', 'Syr KCl 15mL PO', 'Resonium A 15g PO', 'Hydrocortisone 50mg IV', 'Levetiracetam 500mg PO', 'Dexamethasone 4mg IV', 'Paracetamol 1g PO', 'Nimodipine 60mg PO', 'Omeprazole 40mg IV', 'Aspirin 100mg PO', 'Clopidogrel 75mg PO', 'Phenytoin 100mg IV', 'Enoxaparin 40mg SC', 'Labetalol 10mg IV', 'Atorvastatin 40mg PO', 'Amlodipine 5mg PO', 'Warfarin 3mg PO', 'Insulin Actrapid 6U SC'];
+const tenfold = d => { const r = d.replace(/(\d+)(mcg|mg|mL|g|U)/, (m, n, u) => (n * 10) + u); return r === d ? d.replace(/(\d+) units/, (m, n) => (n * 10) + ' units') .replace(/^(.*)$/, x => x === d ? d + '（劑量×10）' : x) : r; };
 
 const ABN = [
   { t: '低血壓', v: { bp: '84/50', hr: 118, rr: 22, spo2: 94, temp: '36.8' }, S: '血壓 84/50、心跳 118', A: '我擔心腦灌注不足或者有出血', R: '請你盡快覆診，我先平躺病人並準備輸液，需要抽血同 CT 嗎？' },
@@ -254,7 +282,7 @@ const normalVitals = () => ({ bp: rnd(105, 135) + '/' + rnd(65, 85), hr: rnd(62,
 const GCS = {
   E: { 4: ['自發張眼', '自己眼睛張得開，望住你'], 3: ['呼喚張眼', '要大聲叫佢個名先張眼'], 2: ['痛刺激張眼', '只有按壓指甲床先張眼'], 1: ['不張眼', '點樣刺激都冇張眼'], 0: ['NT 無法測試', '眼腫、眼部創傷等原因，無法評估張眼反應'] },
   V: { 5: ['定向正常', '知道自己喺邊、今日幾號'], 4: ['混亂對答', '答問題，但係搞錯日子同地點'], 3: ['不適當字詞', '只講到零碎字詞，答非所問'], 2: ['只有聲音', '只發出呻吟聲'], 1: ['無聲音', '完全冇出聲'], 0: ['NT 無法測試', '病人插咗喉管或做咗氣管造口，無法評估言語'] },
-  M: { 6: ['遵從指令', '叫佢舉手就舉手'], 5: ['定位痛處', '痛刺激時手會推向痛處'], 4: ['痛時縮回', '痛刺激時手縮開'], 3: ['異常屈曲', '痛刺激時手臂向內屈曲'], 2: ['異常伸直', '痛刺激時手臂向外伸直'], 1: ['無反應', '冇任何反應'] }
+  M: { 6: ['遵從指令', '叫佢舉手就舉手'], 5: ['定位痛處', '痛刺激時手會推向痛處'], 4: ['痛時縮回', '痛刺激時手縮開'], 3: ['異常屈曲', '痛刺激時手臂向內屈曲'], 2: ['異常伸直', '痛刺激時手臂向外伸直'], 1: ['無反應', '冇任何反應'], 0: ['NT 無法測試', '肌肉鬆弛劑或癱瘓等原因，無法評估運動反應'] }
 };
 // 電話／家屬：[選項文字, 是否正確(1/0), 回饋]；{n}=病人名、{b}=床號；iss=答啱後記入交班單；pf=只喺有合適病人時出現
 const PHONE = [
@@ -262,7 +290,7 @@ const PHONE = [
   { from: '醫生來電：加醫囑', q: '「{b} 床 {n}：加 Labetalol 10mg IV，SBP 高過 160 先俾，你記低啦。」', iss: '{b} 床 新醫囑：Labetalol IV（SBP>160 才給），已覆述核對', o: [
     ['覆述藥名、劑量、途徑同給藥條件，給藥前核對血壓同心跳，請醫生補開醫囑', 1, '覆述核對 (read-back) 同確認給藥條件，係安全做法。'],
     ['「好，我記低。」', 0, '口頭醫囑要覆述核對藥名、劑量、途徑，同埋給藥條件。'],
-    ['「SBP 高少少就即刻推。」', 0, '要按醫囑條件，並留意心跳，唔可以自行放寬。']], 0: ['NT 無法測試', '肌肉鬆弛劑或癱瘓等原因，無法評估運動反應'] },
+    ['「SBP 高少少就即刻推。」', 0, '要按醫囑條件，並留意心跳，唔可以自行放寬。']] },
   { from: '醫生來電：加醫囑', q: '「{b} 床 {n}：Nimodipine 60mg 即刻用 IV 快推。」', pf: p => p.drugs.some(d => d.startsWith('Nimodipine')), iss: '{b} 床 Nimodipine 醫囑已向醫生澄清給藥途徑同速度', o: [
     ['覆述後質疑醫囑，按本院指引確認途徑同速度，釐清後先執行', 1, '劑型、途徑或速度有疑問，要先澄清先執行。'],
     ['「好，馬上推。」', 0, '照單執行有風險，疑問醫囑一定要先澄清。'],
@@ -447,13 +475,22 @@ const BELL = [
     ['即刻用約束帶綁手', 0, '約束係最後選擇，要按指引同醫囑。'],
     ['話佢「乖啲，唔好嘈」', 0, '唔尊重病人，亦無助解決問題。']] }
 ];
+const isPit = p => !!p && !nvP(p) && ((p.tags || []).includes('pit') || /垂體/.test(p.dx || ''));
 const IOQ = [
-  { from: '出入量異常', q: '{b} 床 {n}（腦垂體瘤術後）：過去 4 小時尿量約 1,200mL（超過 300mL／小時），尿色好淡，病人話好口渴，同期入量只有 400mL。', iss: '{b} 床 多尿（懷疑尿崩症），已通知醫生並加強出入量同血鈉監測', o: [
+  { from: '出入量異常', pf: p => !isPit(p), q: '{b} 床 {n}：過去 4 小時尿量只有約 80mL，尿色深，入量不足，血壓偏低。', iss: '{b} 床 尿量過少，已檢查尿管並通知醫生', o: [
+    ['檢查尿管有冇扭曲／阻塞，準確記錄出入量，評估脫水同血壓，通知醫生並按醫囑補液或抽血查腎功能', 1, '尿量過少要先排除尿管問題，再評估脫水同腎功能並通知醫生。'],
+    ['鼓勵病人多飲水，唔使通知', 0, '要先評估原因（尿管、脫水、腎功能），而且病人未必可以經口飲水。'],
+    ['照常記錄，下一班先睇', 0, '尿量明顯異常要即時處理匯報。']] },
+  { from: '出入量異常', pf: p => (p.tags || []).some(g => ['drain', 'sjd'].includes(g)) || /drain|引流/i.test(p.dx || ''), q: '{b} 床 {n}：引流袋 4 小時內引流量由 30mL 突然增加到 300mL，顏色偏血性。', iss: '{b} 床 引流量突然增多，已評估並通知醫生', o: [
+    ['記錄引流量同顏色，檢查引流管位置同傷口，評估 GCS、瞳孔同生命表徵，即時通知醫生', 1, '引流量突然增多或血性可能係出血或過度引流，要評估神經狀態並匯報。'],
+    ['夾實引流管，等醫生巡房', 0, '未有醫囑唔可以自行夾管，可能令顱內壓上升。'],
+    ['倒走引流袋，唔使記錄', 0, '引流量要準確記錄。']] },
+  { from: '出入量異常', pf: p => isPit(p), q: '{b} 床 {n}（腦垂體瘤術後）：過去 4 小時尿量約 1,200mL（超過 300mL／小時），尿色好淡，病人話好口渴，同期入量只有 400mL。', iss: '{b} 床 多尿（懷疑尿崩症），已通知醫生並加強出入量同血鈉監測', o: [
     ['準確記錄出入量，量尿比重、按醫囑抽血查血鈉同電解質，通知醫生（懷疑尿崩症），並監測血鈉同神經狀態', 1, '垂體術後多尿要考慮尿崩症 (DI)，需查血鈉／尿比重並通知醫生。'],
     ['話病人少啲飲水，尿量自然減少', 0, '病人有脫水同高血鈉風險，唔可以自行限水。'],
     ['照常記錄，等下一班先處理', 0, '出入量大幅異常要即時匯報。'],
     ['自行俾 desmopressin', 0, '未有醫囑唔可以俾藥。']] },
-  { from: '出入量異常', q: '{b} 床 {n}（腦垂體瘤術後）：近 6 小時尿量只有 150mL，入量 1,500mL，病人話頭痛、有啲噁心，剛抽血血鈉 126 mmol/L。', iss: '{b} 床 低血鈉＋尿量少，已通知醫生並按醫囑限水及密切觀察', o: [
+  { from: '出入量異常', pf: p => isPit(p), q: '{b} 床 {n}（腦垂體瘤術後）：近 6 小時尿量只有 150mL，入量 1,500mL，病人話頭痛、有啲噁心，剛抽血血鈉 126 mmol/L。', iss: '{b} 床 低血鈉＋尿量少，已通知醫生並按醫囑限水及密切觀察', o: [
     ['即時通知醫生，按醫囑處理（例如限水），加密神經觀察，留意抽搐風險並複查血鈉', 1, '術後低血鈉可引起頭痛、意識下降同抽搐，要及早處理。'],
     ['鼓勵病人多飲水', 0, '會令低血鈉加重。'],
     ['俾 Paracetamol 止痛，等巡房先講', 0, '血鈉異常加症狀要即時匯報。']] }
@@ -463,6 +500,10 @@ const otCall = (p, A) => ({ from: '手術室來電', q: `「請準備 ${p.bed} �
   ['覆述病人姓名、床號同手術，確認接送時間，然後開始術前準備', 1, '覆述同確認資料，先可以避免接錯病人或延誤。'],
   ['「好。」然後唔記錄', 0, '應覆述同記錄，確保下一班都知。'],
   ['「你哋自己落嚟接，唔使準備。」', 0, '術前準備同核對係病房責任。']] });
+const moCall = (p, detail) => ({ from: '醫生來電：新醫囑', q: `「${p.bed} 床 ${p.name}：${detail}」`, o: [
+  ['覆述病人姓名、床號同醫囑內容，確認時間同要準備嘅事項，記低並安排', 1, '口頭醫囑要覆述核對同記錄，先可以避免出錯。'],
+  ['「好。」然後唔記錄', 0, '應覆述同記錄，確保下一班都知。'],
+  ['「你自己同病人講同準備啦。」', 0, '病房護士要負責準備同協調。']] });
 const otBack = p => ({ from: '手術室來電', q: `「${p.bed} 床 ${p.name} 手術完成，情況穩定，請派人接返病房。」`, o: [
   ['覆述姓名同床號，確認術式、引流、監測要求同特別交代，預備好床位同監測，然後去接', 1, '術後交接要清楚，床位同監測要預先準備。'],
   ['「你哋自己推返上嚟啦。」', 0, '病人要由護士接返，並做好交接。'],
@@ -480,15 +521,32 @@ const newCall = (pat, src, A) => ({ from: src + '來電', q: `「有一位 ${pat
   ['「我哋滿咗，你哋等住。」', 0, '收症由病房管理安排，唔可以單方面拒絕。'],
   ['「好。」然後唔記錄', 0, '應覆述同記錄，並提前準備。']] });
 function pitFollow(pt) {
-  const na = rnd(147, 153);
-  pt.na = na; pt.naTrack = true;
-  addTask('phone', 0, { pp: pt, label: '醫生來電：已睇化驗結果（垂體瘤病人）', sc: {
-    from: '醫生來電：已睇化驗結果', q: `「{b} 床 {n}：我睇咗你抽嘅血同尿液結果，血鈉 ${na}、尿比重 1.003、尿滲透壓偏低，係尿崩症。加 DDAVP（desmopressin）4 mcg 皮下注射 stat，6 小時後覆檢血鈉，繼續監測出入量。」`,
-    iss: '{b} 床 垂體瘤病人尿崩症，已加 DDAVP，需覆檢血鈉同出入量',
-    o: [['覆述醫囑（藥名、劑量、途徑、覆檢血鈉時間）並記錄，準備派 DDAVP，繼續監測出入量同血鈉', 1, '覆述醫囑並跟進藥物同覆檢，做得好。'], ['「好」就掛線，遲啲先派藥', 0, '口頭醫囑要覆述同即時記錄，DDAVP 應盡快派。'], ['叫病人減少飲水，等明早先處理', 0, '尿崩症病人唔可以限水，要按醫囑用藥。']] },
-    then: () => addTask('meds', pt.bed, { force: 'Desmopressin (DDAVP) 4mcg SC', info: `最新血鈉 ${na} mmol/L，尿比重 1.003（醫生已睇結果，診斷尿崩症，醫囑加 DDAVP）` }) });
+  const di = Math.random() < .7;
+  addTask('phone', 0, { pp: pt, label: '醫生來電：垂體瘤病人多尿，新醫囑', sc: {
+    from: '醫生來電：新醫囑', q: '「{b} 床 {n}：多尿，懷疑尿崩症。幫我即時抽血查血鈉同血滲透壓 (serum Na／osmolality)，同埋留尿查尿滲透壓／比重。DDAVP 要按結果先決定，未有結果之前唔好俾。」',
+    iss: '{b} 床 垂體瘤病人多尿，已跟醫囑抽血查血鈉同滲透壓，DDAVP 待結果決定',
+    o: [['覆述醫囑：抽血查血鈉＋血滲透壓、留尿查尿滲透壓／比重，暫時唔俾 DDAVP，等結果通知醫生先決定，並繼續記錄出入量', 1, '覆述醫囑並跟進；DDAVP 要按驗血結果決定。'],
+      ['話醫生「好」，即刻俾 DDAVP 預防', 0, 'DDAVP 要按血鈉同滲透壓結果決定，未確診就俾有低血鈉風險。'],
+      ['叫病人少啲飲水，等結果', 0, '尿崩症病人唔可以限水，會脫水同高血鈉。']] },
+    then: () => addTask('bloods', pt.bed, { ck: 'bloods', label: '抽血：血鈉＋血滲透壓（垂體瘤）', then: () => { S.pitPend = { pt, di, at: S.min + 20 }; toast('🧪 血已送檢，等結果', 'ok'); } }) });
 }
-const PITSC = { from: '病人撳鐘', q: '{b} 床 {n}（垂體瘤經鼻手術後）撳鐘：「我個鼻一直流清水，口好渴，不斷想飲水，幾個鐘去咗十幾次小便。」你睇尿壺同出入量紀錄：近 6 小時尿量超過 2500mL，尿色好淡。', iss: '{b} 床 疑似尿崩症／腦脊液鼻漏，已通知醫生並加強出入量監測', o: [
+function pitResult(pp) {
+  const pt = pp.pt, di = pp.di, na = di ? rnd(147, 153) : rnd(137, 141), so = di ? rnd(300, 315) : rnd(284, 292), uo = di ? rnd(80, 150) : rnd(450, 650);
+  pt.na = na; pt.naTrack = true;
+  addTask('phone', 0, { pp: pt, label: '醫生來電：已睇血鈉同滲透壓結果（垂體瘤病人）', sc: di ? {
+    from: '醫生來電：已睇化驗結果', q: `「{b} 床 {n}：結果出咗，血鈉 ${na}、血滲透壓 ${so}、尿滲透壓 ${uo}（偏低），係尿崩症。按結果加 DDAVP（desmopressin）4 mcg 靜脈注射 (IV) stat，6 小時後覆檢血鈉，繼續監測出入量。」`,
+    iss: '{b} 床 垂體瘤病人尿崩症，已按血鈉結果加 DDAVP，需覆檢血鈉同出入量',
+    o: [['覆述醫囑（藥名、劑量、途徑、覆檢血鈉時間）並記錄，派藥前再核對血鈉，繼續監測出入量', 1, '覆述醫囑並跟進藥物同覆檢，做得好。'], ['「好」就掛線，遲啲先派藥', 0, '口頭醫囑要覆述同即時記錄。'], ['叫病人減少飲水，等明早先處理', 0, '尿崩症病人唔可以限水。']] } : {
+    from: '醫生來電：已睇化驗結果', q: `「{b} 床 {n}：結果出咗，血鈉 ${na}、血滲透壓 ${so}、尿滲透壓 ${uo}，都喺正常範圍，未夠條件確診尿崩症，暫時唔使 DDAVP。繼續監測出入量，4 小時後再抽血覆檢，有變化隨時通知我。」`,
+    iss: '{b} 床 垂體瘤病人血鈉滲透壓正常，暫不用 DDAVP，需覆檢',
+    o: [['覆述醫囑：暫時唔俾 DDAVP，繼續記錄出入量，4 小時後抽血覆檢，有變化即通知醫生', 1, '結果正常唔需要 DDAVP，按結果決定用藥係正確。'], ['都係俾一劑 DDAVP 保險啲', 0, '血鈉正常時俾 DDAVP 會有低血鈉風險，要按結果決定。'], ['唔使再記錄出入量', 0, '術後仍要繼續監測出入量。']] },
+    then: () => { if (di) addTask('meds', pt.bed, { force: 'Desmopressin (DDAVP) 4mcg IV', info: `最新血鈉 ${na} mmol/L，血滲透壓 ${so}，尿滲透壓 ${uo}（醫生已睇結果，診斷尿崩症，醫囑加 DDAVP）` }); } });
+}
+const PITSC_VIS = { from: '病人撳鐘', q: '{b} 床 {n}（垂體瘤經鼻手術後）撳鐘：「我睇嘢突然好模糊，好似一邊視野黑咗，個頭都有啲痛。」', iss: '{b} 床 垂體瘤術後視野模糊，已評估視力視野並通知醫生', o: [
+  ['即時評估視力同視野、瞳孔同 GCS，量生命表徵，通知醫生，留意術後出血／垂體卒中，預備影像檢查', 1, '垂體瘤術後突發視野模糊，可能係術後出血、血腫壓迫視神經或垂體卒中，要即時評估同通知醫生。'],
+  ['叫佢閉埋眼休息，聽日再睇', 0, '視力轉差係警示，拖延可能造成永久視力受損。'],
+  ['話係手術後正常，叫佢多啲飲水', 0, '突發視野變差唔係正常，要即時匯報。']] };
+const PITSC = { from: '病人撳鐘', q: '{b} 床 {n}（垂體瘤經鼻手術後）撳鐘：「我口好乾好渴，不斷想飲水，幾個鐘去咗十幾次小便。」你睇尿壺同出入量紀錄：近 6 小時尿量超過 2500mL，尿色好淡。', iss: '{b} 床 疑似尿崩症／腦脊液鼻漏，已通知醫生並加強出入量監測', o: [
     ['量血壓脈搏，記錄出入量同尿量，通知醫生，按醫囑抽血查血鈉同滲透壓，留意鼻漏（唔好塞鼻、唔好擤鼻），保持頭部抬高，並持續監測', 1, '大量稀尿加極度口渴係尿崩症徵象；清水鼻漏可能係腦脊液漏，要通知醫生並按指引處理，唔好塞鼻。'],
     ['叫佢少啲飲水，免得小便咁多', 0, '尿崩症病人限水會導致脫水同高血鈉，非常危險。'],
     ['用棉花塞住鼻孔，叫病人用力擤鼻', 0, '腦脊液鼻漏嚴禁塞鼻或擤鼻，有逆行感染同氣腦風險。'],
@@ -518,7 +576,7 @@ function doLabrep(t) {
   const p = P(t.bed), L = t.lab, sc = t.scn;
   const rowsD = [['血鈉 Na', L.Na, '135–145 mmol/L', L.Na < 135], ['血紅素 Hb', L.Hb, '12–16 g/dL', L.Hb < 10], ['Troponin I (hs)', L.Tn + ' ng/L', '< 14 ng/L', L.Tn >= 14]].concat(L.K != null ? [['血鉀 K', L.K, '3.5–5.0 mmol/L', L.K < 3.5 || L.K > 5.0]] : []).concat(L.inr != null ? [['INR', L.inr.toFixed(1), '目標 ' + (p.inr ? p.inr.lo + '–' + p.inr.hi : '2–3'), L.flag === 'inrHigh']] : []).concat([['肌酐 Cr', L.Cr, '50–100 µmol/L', false]]);
   const tx = h('table', { style: 'width:100%;border-collapse:collapse;font-size:14px' }, h('tr', {}, ['項目', '結果', '參考範圍'].map(x => h('th', { style: 'text-align:left;padding:3px 4px;color:var(--mute)' }, x))),
-    rowsD.map(r => h('tr', { class: r[3] ? 'badl' : '' }, [r[0], String(r[1]) + (r[3] ? ' ⚠' : ''), r[2]].map(x => h('td', { style: 'padding:3px 4px' }, x)))));
+    rowsD.map(r => h('tr', {}, [r[0], String(r[1]) + (r[3] ? ' ⚠' : ''), r[2]].map(x => h('td', { style: 'padding:3px 4px' }, x)))));
   const kclDrug = p.drugs.some(d => /Syr KCl/.test(d)), resDrug = p.drugs.some(d => /Resonium/.test(d));
   const prevK = p.chart && p.lab ? '' : '';
   const O = {
@@ -534,7 +592,7 @@ function doLabrep(t) {
   if (L.flag === 'tropHigh') {
     const items = [['接駁心電監護（cardiac monitor），持續觀察心律同血氧', 1], ['詢問同評估病人有冇胸口不適、痛楚、氣促、冒冷汗同嘔心', 1], ['即時做 12 導聯心電圖 (ECG)，交醫生過目', 1], ['通知當值醫生，報告 Troponin I 結果、病人症狀同心電圖，跟醫囑（例如覆檢心肌酶）', 1], ['量度並記錄生命表徵，留意血壓同心跳，按醫囑處理', 1],
       ['只係記錄，等明早覆檢先講', 0], ['叫病人落床行下舒緩胸口唔舒服', 0], ['未有醫囑就自行俾 aspirin 同抗凝藥', 0], ['Troponin I 偏高同腦科病人無關，唔使理', 0]].map(([tx, ok]) => ({ tx, ok: !!ok }));
-    return checklist(`🧪 化驗報告｜${p.bed} 床 ${p.name}｜Troponin I 偏高`, h('div', {}, h('p', { class: 'mute' }, `${p.name}（${p.age} 歲）${p.dx}。報告時間 ${hhmm(S.shift.start + t.born)}。`), h('div', { class: 'ws' }, tx), h('p', { class: 'badl', style: 'font-weight:700' }, `⚠ Troponin I ${L.Tn} ng/L（參考 < 14），有可能心肌受損`), h('p', {}, h('b', {}, '揀出你應做嘅處理：'))), items, '完成', true, r => {
+    return checklist(`🧪 化驗報告｜${p.bed} 床 ${p.name}`, h('div', {}, h('p', { class: 'mute' }, `${p.name}（${p.age} 歲）${p.dx}。報告時間 ${hhmm(S.shift.start + t.born)}。`), h('div', { class: 'ws' }, tx), h('p', {}, h('b', {}, '揀出你應做嘅處理：'))), items, '完成', true, r => {
       const d = r.good * 4 - r.wrong * 4 - r.missed * 4 + (r.wrong === 0 && r.missed === 0 ? 5 : 0);
       finish(t, Math.max(-25, d), `做啱 ${r.good}/${r.total} 項。` + (r.missedList.length ? ' 漏咗：' + r.missedList.join('；') + '。' : '') + (r.wrongList.length ? ' 唔應該：' + r.wrongList.join('；') + '。' : ''), 15, d >= 14, `${p.bed} 床 Troponin I 偏高，` + (d >= 14 ? '已加心電監護、評估胸口不適、做 ECG 並通知醫生' : '處理未完整，需跟進'));
     });
@@ -542,7 +600,7 @@ function doLabrep(t) {
   const opts = shuffle(O.map(o => o.slice()));
   modal(`🧪 化驗報告｜${p.bed} 床 ${p.name}`, h('div', {},
     h('p', { class: 'mute' }, `${p.name}（${p.age} 歲）${p.dx}。${kclDrug ? '正使用 Syr KCl。' : ''}${resDrug ? '正使用 Resonium A。' : ''}報告時間 ${hhmm(S.shift.start + t.born)}。`),
-    h('div', { class: 'ws' }, tx), h('p', { class: rowsD.some(r => r[3]) ? 'badl' : '', style: 'font-weight:700' }, rowsD.some(r => r[3]) ? '⚠ 結果：有異常項目（標 ⚠）' : '✅ 結果：全部喺正常範圍'), h('p', {}, h('b', {}, '睇完報告，你會點做？')),
+    h('div', { class: 'ws' }, tx), h('p', {}, h('b', {}, '睇完報告，你會點做？')),
     opts.map(o => h('button', { class: 'opt', onclick: () => {
       o[1] && L.flag !== 'ok' && /通知|暫停|繼續/.test(o[0]) ? callDoctor(t, p, { S: '最新化驗報告：' + (rowsD.filter(r => r[3]).map(r => r[0] + ' ' + r[1]).join('、') || ('血鉀 ' + L.K)), A: '我擔心影響病人而家嘅治療同神經狀況，已經睇過用藥情況', R: '請你覆診，按結果決定藥物同覆檢安排，需要新醫囑嗎？' }, errs => finish(t, 20 - errs * 3, (o[2] || '處理適當。') + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 8, true)) : o[1] ? finish(t, 20, o[2] || '處理適當。', 8, true) : finish(t, -20, '處理唔恰當。正確做法係：' + O.find(x => x[1])[0] + '。', 8, false, `${p.bed} 床 化驗報告處理不當，需補救`);
     } }, o[0]))));
@@ -613,7 +671,7 @@ const CHK = {
     ['造影劑冇事嘅，唔使再觀察', 0], ['限制飲水，減少排尿', 0], ['即刻照常服用 metformin，唔使理腎功能', 0], ['注射位置腫痛都唔使處理', 0]] },
   postcare_emb: { title: '🏥 栓塞手術後返病房護理（冇引流管）', cost: 15, q: '病人做完腦血管栓塞手術返到病房（經股動脈穿刺，冇傷口引流管）。揀出要做嘅護理程序：', items: [
     ['核對病人身份、手術資料同手術室交接事項', 1], ['監察 GCS、瞳孔、肢體肌力同生命表徵', 1], ['檢查股動脈穿刺位置有冇出血、血腫或腫脹，按醫囑加壓或用沙包', 1], ['檢查穿刺側肢體足背脈搏、膚色、溫度同感覺', 1], ['按醫囑穿刺側肢體伸直平卧數小時，唔好屈曲髖關節', 1], ['按醫囑鼓勵飲水（造影劑排出），記錄出入量同血壓控制', 1],
-    ['照開顱術後做法，檢查頭部引流袋嘅引流量並記錄', 0, ''], ['病人坐起 90 度，屈曲雙腳都得', 0], ['唔使量足背脈搏，睇到冇血就算', 0], ['病人未醒就唔使再觀察', 0]] },
+    ['穿刺側大腿要屈曲抬高，病人會舒服啲', 0], ['病人坐起 90 度，屈曲雙腳都得', 0], ['唔使量足背脈搏，睇到冇血就算', 0], ['病人未醒就唔使再觀察', 0]] },
   postcare: { title: '🏥 術後返病房護理', cost: 15, q: '病人開顱術後返到病房，揀出要做嘅護理程序：', items: [
     ['核對病人身份、手術資料同手術室交接事項', 1], ['監察 GCS、瞳孔、肢體肌力同生命表徵', 1], ['檢查傷口敷料同引流（subdural／JP）嘅量同性質', 1], ['床頭抬高約 30 度，維持頭頸中線', 1], ['留意抽搐、頭痛嘔吐，記錄出入量並確認止痛同禁食醫囑', 1],
     ['即刻拔走引流管，方便病人活動', 0], ['病人未醒就唔使再觀察', 0], ['等醫生巡房先開始記錄觀察', 0], ['自行停用抗癲癇藥', 0]] },
@@ -707,10 +765,14 @@ const ST = {
   phone: { x: 31, y: 38,   room: 'ns' },
   pc:    { x: 31, y: 50,   room: 'ns' },
   cart:  { x: 20, y: 67,   room: 'tx' },
-  lift:  { x: 20, y: 89,   room: 'lift' }
+  lift:  { x: 20, y: 89,   room: 'lift' },
+  mon:   { x: 13, y: 45,   room: 'ns' }
 };
 const BEDC = ['#a9c7df', '#b9d3ae', '#e0b9c9', '#c6bde0', '#e8d6a4', '#abd0c8', '#d9c5b0', '#c9ced3', '#d8b8b0', '#b8d0d8'];
-const BADGE = { meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['鈴', '#d6a02b'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], sdd: ['拔', '#8a5bbf'], tubeout: ['管', '#d64545'], vdesat: ['氧', '#d64545'], hvmed: ['藥', '#3a9d6b'], csf: ['漏', '#2a9db5'], ctb: ['CT', '#5b6bbf'], bloods: ['抽', '#c0392b'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
+const BADGE = { meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['🔔', '#d6a02b'], strokecall: ['🔔', '#d64545'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], sdd: ['拔', '#8a5bbf'], tubeout: ['管', '#d64545'], vdesat: ['氧', '#d64545'], hvmed: ['藥', '#3a9d6b'], csf: ['🔔', '#2a9db5'], ctb: ['CT', '#5b6bbf'], bloods: ['抽', '#c0392b'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
+Object.assign(BADGE, { vsalarm: ['警', '#d64545'], infdrop: ['壓', '#d64545'], ipmoe: ['醫', '#6a5acd'], deceased: ['終', '#6b7280'] });
+const NURSE_SRC = 'data:image/png;base64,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';
+const nurseImg = cls => h('img', { class: cls || 'nimg', src: NURSE_SRC, alt: '護士' });
 const nurse = { x: 22, y: 44, room: 'ns' };
 let moving = false;
 
@@ -724,6 +786,7 @@ function newGame(key) {
   { const tp = ELIG.find(x => x.tags && x.tags.includes('trach')); if (tp) need.push(tp); const vp = ELIG.find(x => x.tags && x.tags.includes('vent')); if (vp) need.push(vp);
     const sj = pick(ELIG.filter(x => x.tags && x.tags.includes('sjd') && !need.includes(x))); if (sj && !need.some(x => x.tags && x.tags.includes('sjd'))) need.push(sj); }
   if (sh.pit) { const pp = ELIG.find(x => x.tags && x.tags.includes('pit')); if (pp) need.push(pp); }
+  if (key === 'night') { const ar = ELIG.find(x => x.tags && x.tags.includes('arrest')); if (ar && !need.includes(ar)) need.push(ar); }
   ['dcdsa', 'dcctp'].forEach(tg => { const pp = ELIG.find(x => x.tags && x.tags.includes(tg)); if (pp && !need.includes(pp)) need.push(pp); });
   if (key === 'eve') { const tg = pick(['dchi', 'shunt']), pp = ELIG.find(x => x.tags && x.tags.includes(tg)); if (pp && !need.includes(pp) && need.length < NP2) need.push(pp); }
   if (sh.klab) ['kcl', 'inr'].forEach(tg => { if (need.length < NP2 && !need.some(x => x.tags && x.tags.includes(tg))) need.push(ELIG.find(x => x.tags && x.tags.includes(tg))); });
@@ -733,6 +796,8 @@ function newGame(key) {
   const rest = shuffle(ELIG.filter(x => !need.includes(x)));
   PATIENTS = shuffle(need.concat(rest.slice(0, Math.max(0, NP2 - need.length)))).map((p, i) => Object.assign({}, p, { bed: i + 1, away: false }));
   if (!PATIENTS.some(p => p.gcs)) PATIENTS[0].gcs = true;
+  { const ap = PATIENTS.find(x => (x.tags || []).includes('arrest')); if (ap && Math.random() < .5) ap.dnr = true; }
+  PATIENTS.filter(x => /ICH|腦出血/.test(x.dx || '') && !/垂體/.test(x.dx || '')).forEach(x => { x.inf = x.fix ? 'GTN' : pick(['GTN', 'Labetalol']); });
   PATIENTS.forEach(p => {
     const nt = (p.tags || []).some(g => g === 'trach' || g === 'vent'), v = nt ? 0 : p.gcs ? rnd(3, 5) : rnd(4, 5);
     p.gs = { e: 4, v, m: 6, t: 10 + v };
@@ -762,19 +827,24 @@ function addTask(type, bed, extra) {
     if (ROUTINE.includes(type) && S.tasks.filter(t => t.status === 'pending').length >= 16) return;
     if (S.tasks.some(t => t.status === 'pending' && t.type === type && t.bed === bed)) return;
   }
-  if (bed && ['seizure', 'deterio', 'mannitol', 'bell', 'family', 'io', 'arrest', 'tubeout', 'vdesat', 'csf', 'fetch', 'admit', 'labrep'].includes(type)) {
+  if (bed && ['seizure', 'deterio', 'mannitol', 'bell', 'family', 'io', 'arrest', 'tubeout', 'vdesat', 'csf', 'strokecall', 'fetch', 'admit', 'labrep', 'vsalarm', 'infdrop'].includes(type)) {
     const q = (extra && extra.pat) || PATIENTS.find(x => x.bed === bed);
     if (q) q.cool = S.min + (['fetch', 'admit'].includes(type) ? 240 : 100);
   }
   S.tasks.push(Object.assign({ id: S.seq++, type, bed, born: S.min, due: S.min + TASKS[type].win, status: 'pending' }, extra || {}));
-  if (type === 'labrep') { beep(); toast('🧪 新化驗報告已出，去交班電腦睇結果', 'warn'); }
+  { const nt = S.tasks[S.tasks.length - 1]; if (!nt.alarm && ALARMDEF[type]) nt.alarm = ALARMDEF[type](); if (nt.alarm) { alarmTone(); toast('🖥️ 中央監察儀警報：' + bed + ' 床 ' + nt.alarm.txt, 'bad'); } }
+  if (type === 'ipmoe') { pcChime(); toast('🖥️ IPMOE 有新醫囑，去交班電腦核對', 'warn'); }
+  if (type === 'labrep') { pcChime(); toast('🧪 新化驗報告已出，去交班電腦睇結果', 'warn'); }
   if (type === 'phone') { ringPhone(); toast('📞 電話響呀！', 'warn'); }
+  if (type === 'bell' || type === 'strokecall' || type === 'csf' || (extra && extra.bell)) { bellTone(); toast('🔔 ' + (bed ? bed + ' 床' : '') + '病人撳鐘', 'warn'); }
   if (extra && extra.atLift) ding();
   if (type === 'seizure' || type === 'deterio') { beep(); toast(TASKS[type].icon + ' ' + bed + ' 床' + TASKS[type].label, 'bad'); }
   dirty = true;
 }
 
-const live = () => PATIENTS.filter(p => !p.away);
+const live = () => PATIENTS.filter(p => !p.away && !p.dead);
+// 只有頭部外傷、腦出血(ICH／SAH)、中風、腦腫瘤病人先會 GCS 下降；垂體瘤、DSA、CT perfusion、臨床栓塞唔會
+const canDrop = p => !!p && !(p.tags || []).some(g => ['pit', 'emboli', 'emboli2', 'dcdsa', 'dcctp'].includes(g)) && !/垂體|DSA|CT perfusion|栓塞|膿瘍/i.test(p.dx || '') && /外傷|創傷|頭部|subdural|hematoma|ICH|出血|中風|缺血|腫瘤|腦瘤|膠質|腦膜瘤|SAH|蛛網膜|硬腦膜下/.test(p.dx || '');
 function takePat(kind) {
   const pool = ADMP[kind].filter(x => !S.usedPat.includes(x.name) && !PATIENTS.some(p => p.name === x.name));
   const pat = pick(pool.length ? pool : ADMP[kind]); S.usedPat.push(pat.name); return pat;
@@ -796,7 +866,7 @@ function runAdm(kind) {
     const cand = L.filter(x => x.tags && x.tags.includes(kind)), q = cand.find(x => !S.exUsed.includes(x.name)) || cand[0]; if (!q) return;
     S.exUsed.push(q.name);
     const go = () => { addTask('admit', q.bed, Object.assign({}, ex, { due: S.min + (A.win || 150) })); toast('📋 ' + A.name + '：' + q.name, 'warn'); };
-    if (A.ot) addTask('phone', 0, { sc: otCall(q, A), pp: q, label: '手術室來電：送病人去手術室', then: go }); else go();
+    if (A.ot) addTask('phone', 0, { sc: otCall(q, A), pp: q, label: '手術室來電：送病人去手術室', then: go }); else if (kind === 'lp') addTask('phone', 0, { sc: moCall(q, '今日要為佢做腰椎穿刺 (LP)，請準備 LP 包同同意書，確認凝血功能同有冇抗凝藥，約 30 分鐘後開始。'), pp: q, label: '醫生來電：要做腰椎穿刺 (LP)', then: go }); else go();
   } else {
     if (bedsFull()) return makeRoom(() => runAdm(kind));
     const pat = takePat(kind); (S.admKinds = S.admKinds || []).push(kind);
@@ -857,12 +927,12 @@ function spawn() {
     if (!e.sent && m >= e.out) { e.sent = 1; Q(() => addTask('phone', 0, { sc: radOut(e.pat, nm), pp: e.pat, label: '放射科來電：接病人做 ' + nm, then: () => toast('🚑 ' + e.pat.name + ' 被送去做 ' + nm, 'ok') })); }
     if (e.sent && !e.back2 && m >= e.back) { e.back2 = 1; Q(() => addTask('phone', 0, { sc: radBack(e.pat, nm), pp: e.pat, label: '放射科來電：' + nm + ' 完成，病人返病房', then: () => {
       toast('🛏️ ' + e.pat.name + ' 返咗病房', 'ok');
-      addTask('gcs', e.bed, { pat: e.pat, rd: true, abnG: Math.random() < .25, label: nm + '後返病房 GCS', due: S.min + 30 });
+      addTask('gcs', e.bed, { pat: e.pat, rd: true, abnG: false, label: nm + '後返病房 GCS', due: S.min + 30 });
       addTask('postcare', e.bed, { pat: e.pat, ck: e.kind === 'dsa' ? 'postcare_dsa' : 'postcare_ctp', label: nm + '後護理', due: S.min + 40 });
     } })); }
   });
   if (sh.gcsAt.includes(m)) {
-    const sel = shuffle(L.slice()).slice(0, Math.ceil(L.length / 2)), ab = shuffle(sel.slice()).slice(0, (m === 0 || Math.random() < .6) ? 1 : 0);
+    const sel = shuffle(L.slice()).slice(0, Math.ceil(L.length / 2)), ab = shuffle(sel.filter(canDrop)).slice(0, (m === 0 || Math.random() < .6) ? 1 : 0);
     L.forEach(q => { q.chart.push(autoVit(q, ab.includes(q))); if (sel.includes(q)) addTask('gcs', q.bed, { rd: true, abnG: ab.includes(q), label: '定時 GCS', due: m + (m === 0 ? 30 : 90) }); });
     toast('🧠 定時 GCS 時間（今次輪到部分病人），維生指數已自動記錄', 'warn');
   }
@@ -887,9 +957,9 @@ function spawn() {
       const ck = kd === 'trauma' ? 'dc_trauma' : kd === 'ctp' ? 'dc_str' : kd === 'dsa' ? 'dc_dsa' : kd === 'crani' ? 'dc_gen' : /中風|缺血/.test(q.dx) ? 'dc_str' : 'dc_gen';
       return addTask('dc', q.bed, { ck, label: '出院衛教：' + q.name, then: () => dischargePt(q) });
     }
-    if (e[1] === 'sdd') { const q = L.find(x => (x.tags || []).includes('sdd')); if (!q) return; return addTask('sdd', q.bed, { label: '準備移除 subdural drain：' + q.name, then: () => addTask('dc', q.bed, { ck: 'dc_gen', label: '出院衛教：' + q.name, then: () => dischargePt(q) }) }); }
+    if (e[1] === 'sdd') { const q = L.find(x => (x.tags || []).includes('sdd')); if (!q) return; return addTask('phone', 0, { sc: moCall(q, '今日要移除 subdural drain，請準備縫針包同敷料，等陣醫生落嚟做。'), pp: q, label: '醫生來電：移除 subdural drain', then: () => addTask('sdd', q.bed, { label: '準備移除 subdural drain：' + q.name, then: () => addTask('dc', q.bed, { ck: 'dc_gen', label: '出院衛教：' + q.name, then: () => dischargePt(q) }) }) }); }
     if (e[1] === 'dc:shunt') { const q = L.find(x => (x.tags || []).includes('shunt')); if (!q) return; return addTask('dc', q.bed, { ck: 'dc_shunt', label: '出院衛教：' + q.name, then: () => dischargePt(q) }); }
-    if (e[1] === 'hv') { const q = L.find(x => (x.tags || []).includes('hv')) || pickPt(L); return addTask('bell', q.bed, { sc: BELL[0], label: '頭痛嘔吐', due: S.min + 60 }); }
+    if (e[1] === 'hv') { const V = L.filter(canTalk); if (!V.length) return; const q = V.find(x => (x.tags || []).includes('hv')) || pickPt(V); return addTask('bell', q.bed, { sc: BELL[0], label: '頭痛嘔吐', due: S.min + 60 }); }
     if (e[1] === 'round') return addTask('round', 0);
     if (e[1] === 'hand') return addTask('hand', 0);
     if (e[1].startsWith('labrep')) {
@@ -905,13 +975,30 @@ function spawn() {
     if (e[1] === 'labdoc') { const q = L.find(x => x.lab && x.drugs.some(d => /Syr KCl/.test(d)) && x.lab.K > 4) || pickPt(L); return addTask('phone', 0, { sc: labDoc(q), pp: q, label: '醫生來電：已睇化驗報告，有新醫囑' }); }
     if (e[1] === 'lab') { const q = pickPt(L), pool = LABQ.filter(x => !x.pf || x.pf(q)); return addTask('phone', 0, { sc: pick(pool), pp: q, label: '化驗室來電：異常血報告' }); }
     if (e[1] === 'turn') { const bb = L.filter(x => x.bedbound); return (bb.length ? bb : shuffle(L.slice()).slice(0, 2)).forEach(x => addTask('turn', x.bed)); }
-    const pref = { arrest: 'arrest', seizure: 'seiz', io: 'io', tubeout: 'trach', vdesat: 'vent', csf: 'pit' }[e[1]], pq = pref && L.find(x => (x.tags || []).includes(pref));
-    addTask(e[1], (pq || pickPt(L)).bed);
+    if (e[1] === 'strokecall') { const C = L.filter(x => !(x.tags || []).some(g => ['vent', 'trach'].includes(g)) && !x.away), q = C.find(x => (x.tags || []).includes('bp')) || pickPt(C.length ? C : L); return addTask('strokecall', q.bed, { bell: true }); }
+    if (e[1] === 'vsalarm') { const C = L.filter(x => !x.away), q = pickPt(C.length ? C : L), sv = pick(VSAL); return addTask('vsalarm', q.bed, { sc: sv.sc, pp: q, alarm: sv.al, label: '監察儀警報：' + sv.al.txt }); }
+    if (e[1] === 'infdrop') { const C = L.filter(x => !x.away), Cd = C.filter(canDrop), q = C.find(x => x.inf) || pickPt(Cd.length ? Cd : C); if (!q.inf) q.inf = q.fix ? 'GTN' : 'Labetalol'; const bp = rnd(72, 84) + '/' + rnd(38, 48); return addTask('infdrop', q.bed, { alarm: { txt: '血壓 ' + bp + '（' + q.inf + ' 輸液中，血壓跌）', v: { bp, hr: rnd(96, 118) } }, ck: 'infdrop', label: '降壓輸液（' + q.inf + '）：血壓跌' }); }
+    if (e[1].startsWith('ipmoe')) {
+      const kd = e[1].split(':')[1], C = L.filter(x => !x.away), asp = C.find(x => /水楊酸|aspirin/i.test(x.allergy || ''));
+      const grp = { allergy: ['allergy1', 'allergy2'].concat(asp ? ['allergy3'] : []), wrongpt: ['wrongpt', 'wrongpt2', 'wrongpt3'], lab: ['lab1', 'lft', 'lft2', 'lft3'], dose: ['dose1', 'dose2'], ok: ['ok1', 'ok2', 'ok3', 'ok4', 'ok5', 'ok6', 'ok7'] };
+      const key = grp[kd] ? pick(grp[kd]) : kd, sc = Object.assign({}, IPSC[key]);
+      const C2 = sc.allergy ? C.filter(x => !x.allergy) : C, q = sc.useAllergy ? asp : pickPt(C2.length ? C2 : C);
+      if (!q) return;
+      if (sc.allergy && !q.allergy) q.allergy = sc.allergy; if (sc.lab && sc.lab.ALT > 100) q.alt = sc.lab.ALT;
+      if (/\{o\}/.test(sc.note || '')) { const o2 = PATIENTS.filter(x => x !== q); sc.other = o2.length ? pick(o2).name : '另一位病人'; }
+      return addTask('ipmoe', q.bed, { atPc: true, ip: sc, label: 'IPMOE 新醫囑：' + q.name });
+    }
+    if (e[1] === 'csf') { const V = L.filter(canTalk), q = V.find(x => isPit(x)) || V.find(x => /外傷|創傷|頭部|顱底/.test(x.dx || '')); if (!q) return; return addTask('csf', q.bed, { label: '病人撳鐘：話鼻流清水' }); }
+    if (e[1] === 'lp') return;
+    const pref = { arrest: 'arrest', seizure: 'seiz', io: 'io', tubeout: 'trach', vdesat: 'vent' }[e[1]], pq = pref && L.find(x => (x.tags || []).includes(pref));
+    const basePt = e[1] === 'deterio' ? L.filter(canDrop) : L; if (!basePt.length) return;
+    addTask(e[1], (pq || pickPt(basePt)).bed);
     });
   });
+  if (S.pitPend && m >= S.pitPend.at) { const pp0 = S.pitPend; S.pitPend = null; pitResult(pp0); }
   if (sh.pit) {
     const pt = PATIENTS.find(x => x.tags && x.tags.includes('pit'));
-    if (pt && m === sh.pit) Q(() => addTask('bell', pt.bed, { sc: PITSC, label: '鼻漏／多尿', due: S.min + 60, onOk: () => pitFollow(pt) }));
+    if (pt && canTalk(pt) && m === sh.pit) Q(() => Math.random() < .5 ? addTask('bell', pt.bed, { sc: PITSC, label: '口乾／多尿', due: S.min + 60, onOk: () => pitFollow(pt) }) : addTask('bell', pt.bed, { sc: PITSC_VIS, label: '視野模糊', due: S.min + 60 }));
     if (pt && m === sh.pit + 50) Q(() => addTask('io', pt.bed));
   }
   if (sh.ph.includes(m)) Q(() => addTask('phone', 0));
@@ -934,7 +1021,7 @@ function step() {
   if (S.phase !== 'play') return;
   S.min++;
   const f = S.shift.f;
-  S.stamina = Math.max(0, S.stamina - 0.12 * f);
+  S.stamina = Math.max(0, S.stamina - (0.12 + (S.hunger > 85 ? .1 : S.hunger > 65 ? .04 : 0) + (S.bladder > 85 ? .1 : S.bladder > 65 ? .04 : 0)) * f);
   S.bladder = Math.min(100, S.bladder + 0.28);
   S.hunger = Math.min(100, S.hunger + 0.22);
   if (S.bladder >= 100 && S.min % 15 === 0) { add(-5); S.stamina = Math.max(0, S.stamina - 3); toast('🚻 忍唔住喇！專注力下降', 'bad'); }
@@ -942,8 +1029,8 @@ function step() {
   spawn(); expire();
   if (!modalOpen && S.popups.length) newCasePopup(S.popups.shift());
   hud(); refreshBars();
-  if (S.stamina <= 0) endShift('體力透支，被迫提早收工 😵');
-  else if (S.min >= LEN) startHandover();
+  if (S.min >= LEN) startHandover();
+  else if (S.stamina <= 0) gameOver();
 }
 function advance(n) { for (let i = 0; i < n && S.phase === 'play'; i++) step(); dirty = true; render(); }
 function add(d) { S.score += d; hud(); if (d) toast((d > 0 ? '+' : '') + d, d > 0 ? 'ok' : 'bad'); }
@@ -954,8 +1041,13 @@ function meter(id, pct, goodHigh) {
   const bad = goodHigh ? pct < 25 : pct > 85, warn = goodHigh ? pct < 50 : pct > 60;
   b.className = bad ? 'bad' : warn ? 'warn' : '';
 }
+function needBad() {
+  const r = []; if (!S) return r;
+  if (S.stamina < 25) r.push('太累'); if (S.hunger > 85) r.push('太肚餓'); if (S.bladder > 85) r.push('太急尿'); return r;
+}
 function hud() {
   if (!S) return;
+  { const nb = needBad(), w = $('#mapwrap'); if (w) w.classList.toggle('needbad', nb.length > 0); const nw = $('#needwarn'); if (nw) nw.textContent = '⚠ ' + nb.join('、') + '，行動減慢一半'; }
   $('#clock').textContent = hhmm(S.shift.start + S.min);
   const rem = Math.max(0, LEN - S.min);
   $('#remain').textContent = `${S.shift.name}｜下班倒數 ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
@@ -975,23 +1067,31 @@ function buildMap() {
   ROOM_Y.forEach(y => m.append(R('bedroom', 58, y, 40, ROOM_H)));
   m.append(h('div', { class: 'corr' }), h('div', { class: 'lab', style: 'left:41%;top:42%' }, '護理站'), h('div', { class: 'lab', style: 'left:41%;top:66%' }, '治療室'));
   const st = (k, emoji, label) => h('button', { class: 'st', id: 'st-' + k, style: `left:${ST[k].x}%;top:${ST[k].y}%`, onclick: () => stationTap(k) },
-    h('span', { class: 'em' }, emoji), h('span', { class: 'pill' }, label), (k === 'phone' || k === 'lift' || k === 'pc') ? h('span', { class: 'bds', id: 'bds-' + k }) : null);
-  m.append(st('wc', '🚽', '廁所'), st('eat', '🍱', '便當'), st('sofa', '🛋️', '沙發'), st('phone', '☎️', '電話'), st('pc', '💻', '交班電腦'), st('cart', '🗄️', '藥車'), st('lift', '🛗', '電梯／手術室'));
+    h('span', { class: 'em' }, emoji), h('span', { class: 'pill' }, label), (k === 'phone' || k === 'lift' || k === 'pc' || k === 'mon') ? h('span', { class: 'bds', id: 'bds-' + k }) : null);
+  m.append(st('wc', '🚽', '廁所'), st('eat', '🍱', '便當'), st('sofa', '🛋️', '沙發'), st('phone', '☎️', '電話'), st('pc', '💻', '交班電腦'), st('cart', '🗄️', '藥車'), st('lift', '🛗', '電梯／手術室'), st('mon', '🖥️', '中央監察'));
+  m.append(h('div', { id: 'monpop', onclick: () => stationTap('mon') }));
   for (let n = 1; n <= 10; n++) {
     const b = bedPos(n);
     m.append(h('button', { class: 'bed', id: 'bed-' + n, style: `left:62%;top:${b.y - 4.5}%`, onclick: () => tapBed(n) },
       h('i', { class: 'dot' }), h('span', { class: 'bl' }, h('b', {}, n + '床'), h('small', { id: 'bn-' + n })),
       h('span', { class: 'mat', style: `background:${BEDC[n - 1]}` }, h('s', {})), h('span', { class: 'bds', id: 'bds-' + n })));
   }
-  m.append(h('div', { id: 'nurse', style: `left:${nurse.x}%;top:${nurse.y}%` }, '👩‍⚕️'), h('div', { id: 'trolley', onclick: tapCart }, '🗄️'), h('div', { id: 'nlight', style: 'left:36%;top:35%' }, '🚨'), h('div', { id: 'alert' }, '⚠ 病房有緊急或逾時事項，請查看紅色標記'));
+  m.append(h('div', { id: 'nurse', style: `left:${nurse.x}%;top:${nurse.y}%` }, nurseImg()), h('div', { id: 'trolley', onclick: tapCart }, '🗄️'), h('div', { id: 'nlight', style: 'left:36%;top:35%' }, '🚨'), h('div', { id: 'alert' }, '⚠ 病房有緊急或逾時事項，請查看紅色標記'), h('div', { id: 'needwarn' }), h('div', { id: 'todo' }, h('div', { class: 'th', onclick: () => { if (S) { S.todoClosed = !S.todoClosed; renderTodo(); } } }, h('span', { id: 'todoT' }, '📋 未完成'), h('span', { id: 'todoA' }, '▾')), h('div', { class: 'tl', id: 'todoL' })));
 }
 const pend = bed => S.tasks.filter(t => t.status === 'pending' && t.bed === bed && !t.atLift && !t.atPc).sort((a, b) => a.due - b.due);
 const pcTasks = () => S.tasks.filter(t => t.status === 'pending' && t.atPc).sort((a, b) => a.due - b.due);
 const liftTasks = () => S.tasks.filter(t => t.status === 'pending' && t.atLift).sort((a, b) => a.due - b.due);
 const badge = t => h('span', { class: 'bd', 'data-id': t.id, style: `--c:${BADGE[t.type][1]}` }, h('b', {}, t.type === 'admit' && ADM[t.kind].exist ? '備' : BADGE[t.type][0]));
+function renderTodo() {
+  if (!S) return;
+  const L = S.tasks.filter(t => t.status === 'pending').sort((a, b) => a.due - b.due), T = $('#todoT'); if (!T) return;
+  T.textContent = '📋 未完成 (' + L.length + ')'; $('#todoA').textContent = S.todoClosed ? '▸' : '▾';
+  $('#todoL').replaceChildren(...(S.todoClosed ? [] : L.slice(0, 7).map(t => h('div', { class: (URGENT.includes(t.type) || t.late || S.min > t.due - 15) ? 'u' : '' }, TASKS[t.type].icon + ' ' + (t.bed ? t.bed + '床 ' : '') + tl(t).replace(/^.*?：/, '').slice(0, 14))).concat(L.length > 7 ? [h('div', {}, '…仲有 ' + (L.length - 7) + ' 項')] : [])));
+}
 function render() {
   dirty = false;
   if (!S) return;
+  renderTodo();
   for (let n = 1; n <= 10; n++) {
     const p = P(n), ts = pend(n), bed = $('#bed-' + n);
     const adm = !p && S.tasks.filter(t => t.type === 'admit' && t.bed === n && t.status !== 'cancelled' && t.pat).pop();
@@ -1008,6 +1108,7 @@ function render() {
   $('#bds-lift').replaceChildren(...liftTasks().map(badge));
   { const on = S.tasks.some(t => t.status === 'pending' && t.type === 'admit' && t.atLift && t.emg); if (on && !$('#nlight').classList.contains('on')) setTimeout(emgVoice, 700); $('#nlight').classList.toggle('on', on); }
   $('#bds-pc').replaceChildren(...pcTasks().map(badge));
+  { const al = alarmTasks(), mp = $('#monpop'); $('#bds-mon').replaceChildren(...al.map(badge)); if (mp) { mp.style.display = al.length ? 'block' : 'none'; mp.replaceChildren(h('b', {}, '🖥️ 監察儀警報（撳入去睇）'), ...al.map(t => h('div', {}, '🔴 ' + t.bed + '床 ' + (P(t.bed) ? P(t.bed).name : '') + '：' + t.alarm.txt))); mp.classList.toggle('mute', al.every(t => t.mAck)); } }
   refreshBars();
 }
 function refreshBars() {
@@ -1050,7 +1151,7 @@ function moveTo(st, cb) {
     const [x, y] = pts[i++], d = Math.hypot(x - nurse.x, (y - nurse.y) * 1.65);
     if (d < 0.5) return go();
     const slow = (S && S.trolley) || el.textContent === '🛏️';   // 推藥車／推病床：行得慢啲
-    const ms = Math.max(WALK_MIN, d / (WALK_SPEED * (slow ? .5 : 1)) * 1000);
+    const ms = Math.max(WALK_MIN, d / (WALK_SPEED * (slow ? .5 : 1) * (needBad().length ? .5 : 1)) * 1000);
     el.style.transition = `left ${ms}ms linear, top ${ms}ms linear`; el.style.left = x + '%'; el.style.top = y + '%';
     if (S && S.trolley) { const tr = $('#trolley'); tr.style.transition = el.style.transition; tr.style.left = x + '%'; tr.style.top = y + '%'; }
     nurse.x = x; nurse.y = y;
@@ -1079,9 +1180,9 @@ function startTask(t) {
     return moveTo(ST.lift, () => {
       toast('🏥 手術室交接：核對 ' + p.name + ' 身份、手術同特別交代', 'ok'); el.textContent = '🛏️';
       moveTo(bedSt(t.bed), () => {
-        el.textContent = '👩‍⚕️'; p.away = false; p.calling = false; t.status = 'done'; S.done++;
+        el.replaceChildren(nurseImg()); p.away = false; p.calling = false; t.status = 'done'; S.done++;
         const d = t.late ? 8 : 15; S.score += d; hud(); toast('🏥 ' + p.name + ' 返咗病房 +' + d, 'ok');
-        addTask('gcs', p.bed, { rd: true, abnG: Math.random() < .3, label: '術後返病房 GCS', due: S.min + 45 }); addTask('postcare', p.bed, (p.tags || []).some(g => /^emboli/.test(g)) ? { ck: 'postcare_emb' } : {}); dirty = true; render();
+        addTask('gcs', p.bed, { rd: true, abnG: canDrop(p) && Math.random() < .3, label: '術後返病房 GCS', due: S.min + 45 }); addTask('postcare', p.bed, (p.tags || []).some(g => /^emboli/.test(g)) ? { ck: 'postcare_emb' } : {}); dirty = true; render();
       });
     });
   }
@@ -1089,7 +1190,7 @@ function startTask(t) {
     const el = $('#nurse'); dropCart();
     return moveTo(ST.lift, () => {
       toast('🛗 接收 ' + t.pat.name + '，推返病床', 'ok'); el.textContent = '🛏️';
-      moveTo(bedSt(t.bed), () => { el.textContent = '👩‍⚕️'; t.atLift = false; dirty = true; render(); openTask(t.id); });
+      moveTo(bedSt(t.bed), () => { el.replaceChildren(nurseImg()); t.atLift = false; dirty = true; render(); openTask(t.id); });
     });
   }
   if (t.atPc) { dropCart(); return moveTo(ST.pc, () => openTask(t.id)); }
@@ -1103,6 +1204,7 @@ function stationTap(k) {
   if (k === 'wc') { if (S.bladder < 15) return toast('未有感覺，唔使去', 'warn'); dropCart(); return moveTo(ST.wc, () => need('wc')); }
   if (k === 'eat') { if (S.hunger < 15) return toast('仲未餓', 'warn'); dropCart(); return moveTo(ST.eat, () => need('eat')); }
   if (k === 'sofa') { dropCart(); return moveTo(ST.sofa, () => need('rest')); }
+  if (k === 'mon') { dropCart(); return moveTo(ST.mon, doMonitor); }
   if (k === 'pc') { const ts = pcTasks(); if (ts.length) return ts.length === 1 ? startTask(ts[0]) : pickTask(ts); dropCart(); return moveTo(ST.pc, showHandoverSheet); }
   if (k === 'cart') { if (S.trolley) return toast('已經推住藥車，輕點藥車圖案可放低', 'warn'); return moveTo(S.cartPos || ST.cart, () => { pickCart(); toast('🗄️ 已預備藥車', 'ok'); }); }
   if (k === 'lift') { const ts = liftTasks(); if (!ts.length) return toast('🛗 電梯暫時冇人', 'warn'); return ts.length === 1 ? startTask(ts[0]) : pickTask(ts); }
@@ -1148,17 +1250,34 @@ function tone(f, t0, dur, vol, type) {
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.connect(g); g.connect(AC.destination); o.frequency.value = f; const t = AC.currentTime + t0; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .12, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.start(t); o.stop(t + dur + .02); } catch (e) {}
 }
 // 電話鈴聲：雙音（440+480Hz）響兩輪
-function ringPhone() { [0, 1.2].forEach(b => [0, .4].forEach(o => { tone(440, b + o, .32, .08, 'square'); tone(480, b + o, .32, .08, 'square'); })); }
+function trill(t0, dur, vol) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.connect(g); g.connect(AC.destination);
+    const t = AC.currentTime + t0; for (let k = 0; k * .04 < dur; k++) o.frequency.setValueAtTime(k % 2 ? 1500 : 1180, t + k * .04);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.setValueAtTime(vol, t + dur - .04); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.start(t); o.stop(t + dur + .02); } catch (e) {}
+}
+// 電話鈴聲：傳統「嘟嚕嚕～嘟嚕嚕～」雙響顫音
+function ringPhone() { trill(0, .85, .13); trill(1.05, .85, .13); }
+// 病人撳鐘：「嘟」
+function bellTone() { tone(698, 0, .32, .16, 'sine'); tone(698, .02, .3, .06, 'triangle'); }
 // 電梯叮叮
 function ding() { tone(1319, 0, .5, .14); tone(1319, .35, .6, .14); }
 // 急症語音
 function emgVoice() {
   try { const u = new SpeechSynthesisUtterance('你有一個急症等待'); u.lang = 'zh-HK'; u.rate = .95; u.volume = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
+function alertLoop() {
+  if (!S || S.phase !== 'play') return;
+  if (S.tasks.some(t => t.status === 'pending' && t.type === 'phone' && !t.answered)) ringPhone();
+  if (S.tasks.some(t => t.status === 'pending' && t.atLift)) ding();
+  if (alarmTasks().some(t => !t.mAck)) alarmTone();
+}
+setInterval(alertLoop, 3400);
 function beep() {
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(AC.destination); o.frequency.value = 880; g.gain.value = .05; o.start(); o.stop(AC.currentTime + .15); } catch (e) { }
 }
 function modal(title, body, opt) {
+  if (S && S.phase === 'handover' && !/交班|收工|GAME OVER/.test(title)) return;
   const closable = !(opt && opt.closable === false);
   $('#modalBox').replaceChildren(
     h('div', { class: 'mh' }, h('b', {}, title), closable ? h('button', { class: 'x', onclick: closeModal }, '✕') : ''),
@@ -1185,7 +1304,138 @@ function finish(t, delta, text, cost, good, issue, after) {
 function openTask(id) {
   const t = S.tasks.find(x => x.id === id);
   if (!t || t.status !== 'pending' || S.phase !== 'play') return;
-  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, vdesat: doCheck, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, dc: doCheck, labrep: doLabrep, bell: doQuiz, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
+  if (t.type === 'phone') t.answered = true;
+  if (t.alarm) t.mAck = true;
+  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, vdesat: doCheck, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, dc: doCheck, labrep: doLabrep, bell: doQuiz, strokecall: doStrokeCall, vsalarm: doQuiz, infdrop: doCheck, deceased: doCheck, ipmoe: doIpmoe, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
+}
+
+/* ===== 中央監察儀／降壓輸液／IPMOE 電腦醫囑 ===== */
+const alarmTasks = () => S.tasks.filter(t => t.status === 'pending' && t.alarm);
+const ALARMDEF = {
+  vdesat: () => ({ txt: 'SpO₂ 78%（插喉病人）', v: { spo2: 78, hr: 122 } }),
+  tubeout: () => ({ txt: 'SpO₂ 80%、呼吸急速（氣管造口）', v: { spo2: 80, rr: 30, hr: 118 } })
+};
+function pcChime() { tone(988, 0, .2, .12); tone(1319, .17, .35, .12); }
+function alarmTone() { for (let k = 0; k < 3; k++) tone(1000, k * .2, .12, .09, 'square'); for (let k = 0; k < 3; k++) tone(1250, .8 + k * .2, .12, .09, 'square'); }
+function vsAbn(k, v) {
+  if (v == null || v === '-') return false;
+  if (k === 'bp') { const s = +String(v).split('/')[0]; return s < 100 || s > 160; }
+  if (k === 'hr') return v < 50 || v > 110;
+  if (k === 'spo2') return v < 94;
+  if (k === 'rr') return v < 10 || v > 24;
+  return false;
+}
+function doMonitor() {
+  const al = alarmTasks(); al.forEach(t => { t.mAck = true; });
+  const cols = [['bp', '血壓'], ['hr', '心跳'], ['rr', '呼吸'], ['spo2', 'SpO₂']];
+  const rows = live().map(p => {
+    const a = al.find(t => t.bed === p.bed), lr = p.chart[p.chart.length - 1] || {}, v = Object.assign({}, lr, a ? a.alarm.v : {});
+    return h('tr', { style: a ? 'background:#fde4e7;font-weight:700' : '' }, h('td', {}, p.bed + '床 ' + p.name), cols.map(([k]) => h('td', { style: vsAbn(k, v[k]) ? 'color:#c0182f;font-weight:700' : '' }, v[k] != null ? String(v[k]) : '-')));
+  });
+  modal('🖥️ 中央監察儀', h('div', {},
+    al.length ? h('div', {}, al.map(t => h('div', { class: 'badl', style: 'margin:4px 0' }, '🔴 ' + t.bed + ' 床 ' + (P(t.bed) ? P(t.bed).name : '') + '：' + t.alarm.txt, h('div', {}, h('button', { class: 'btn', onclick: () => { closeModal(); startTask(t); } }, '🏃 去 ' + t.bed + ' 床處理'))))) : h('p', { class: 'mute' }, '暫時冇警報，所有病人數值喺範圍內。'),
+    h('div', { class: 'ws', style: 'overflow-x:auto' }, h('table', { style: 'width:100%;border-collapse:collapse;font-size:13px;text-align:center' }, h('tr', {}, h('th', {}, '病人'), cols.map(c => h('th', {}, c[1]))), rows))));
+}
+const VSAL = [
+  { al: { txt: '血壓 198/112（偏高）', v: { bp: '198/112', hr: 84 } }, sc: { from: '監察儀警報：血壓高', q: '{b} 床 {n} 嘅監察儀響警報：血壓 198/112 mmHg。你應該點做？', iss: '{b} 床監察儀血壓高警報處理不當', o: [
+    ['即時到床邊評估（頭痛、嘔吐、GCS、瞳孔、肢體肌力），手動重新量血壓確認，再通知 MO 跟進血壓目標同降壓醫囑', 1, '做得好！先確認數值真實同評估神經狀況，再匯報 MO。'],
+    ['將警報聲關咗，腦出血病人血壓高係正常', 0, '血壓高有再出血／腦水腫風險，要即時評估同通知 MO，唔可以只關警報。'],
+    ['自行加 Labetalol 靜脈注射，唔使醫囑', 0, '用藥一定要有醫囑，要先評估同通知 MO。'],
+    ['等一個鐘，下次定時量血壓先睇', 0, '警報要即時處理，等一個鐘有風險。']] } },
+  { al: { txt: '血壓 82/46（偏低）', v: { bp: '82/46', hr: 102 } }, sc: { from: '監察儀警報：血壓低', q: '{b} 床 {n} 嘅監察儀響警報：血壓 82/46 mmHg、心跳偏快。你應該點做？', iss: '{b} 床監察儀血壓低警報處理不當', o: [
+    ['即時到床邊評估意識同 GCS，手動重新量血壓，檢查有冇出血、脫水或降壓藥影響，暫停下一劑降壓藥並通知 MO', 1, '正確！低血壓會令腦灌注不足，要即時評估同匯報。'],
+    ['血壓低都冇所謂，病人冇投訴就算', 0, '低血壓會減少腦灌注，要即時處理。'],
+    ['按時間照派 Nimodipine／降壓藥', 0, '血壓低要暫停降壓藥，先通知 MO。'],
+    ['只將警報上限下限調寬，避免再響', 0, '亂調警報範圍係危險做法，要處理病人而唔係處理警報。']] } },
+  { al: { txt: '心跳 148（過快）', v: { hr: 148, bp: '138/84' } }, sc: { from: '監察儀警報：心跳快', q: '{b} 床 {n} 嘅監察儀響警報：心跳 148 /min。你應該點做？', iss: '{b} 床監察儀心跳快警報處理不當', o: [
+    ['到床邊評估病人（意識、胸口不適、SpO₂、血壓），確認探頭有冇鬆脫，按指引做 12-lead ECG 並通知 MO', 1, '做得好！先排除假警報，同時評估病人同做 ECG。'],
+    ['心跳快應該係病人緊張，冇事', 0, '要評估，唔可以直接當緊張。'],
+    ['即時拎 Amiodarone 俾病人，唔使醫囑', 0, '用藥要有醫囑。'],
+    ['將警報暫停 30 分鐘', 0, '暫停警報冇處理到問題。']] } },
+  { al: { txt: '心跳 38（過慢）', v: { hr: 38, bp: '176/98' } }, sc: { from: '監察儀警報：心跳慢', q: '{b} 床 {n} 嘅監察儀響警報：心跳 38 /min、血壓 176/98 mmHg。你應該點做？', iss: '{b} 床心跳慢兼血壓高警報處理不當', o: [
+    ['即時到床邊檢查 GCS、瞳孔同呼吸，懷疑顱內壓升高（Cushing 反應），盡快通知 MO', 1, '正確！血壓高加心跳慢要高度懷疑顱內壓升高。'],
+    ['當心跳慢，按指引拎暫停降壓藥就算', 0, '血壓高加心跳慢要先排除顱內壓升高，要即時通知 MO。'],
+    ['叫病人休息，十五分鐘後再量', 0, '延誤處理有生命危險。'],
+    ['將探頭拎走，因為一定係探頭壞', 0, '不可以假設係假警報。']] } },
+  { al: { txt: 'SpO₂ 84%（血氧低）', v: { spo2: 84, rr: 26, hr: 112 } }, sc: { from: '監察儀警報：血氧低', q: '{b} 床 {n} 嘅監察儀響警報：SpO₂ 84%、呼吸 26 /min。你應該點做？', iss: '{b} 床血氧低警報處理不當', o: [
+    ['即時到床邊評估氣道同呼吸，檢查探頭，吸痰、將病人坐起，按醫囑／指引給氧氣，並通知 MO', 1, '做得好！先評估氣道同呼吸，再給氧同匯報。'],
+    ['將 SpO₂ 警報下限調低到 80%，唔再響', 0, '亂調警報唔係處理病人。'],
+    ['只加氧氣流量，唔使睇病人', 0, '要先評估病因，唔可以只調氧氣。'],
+    ['等 SpO₂ 自己返升', 0, '血氧低要即時處理。']] } }
+];
+CHK.deceased = { title: '🕊️ 離世病人：遺體護理同出院手續', cost: 10, q: '病人已由醫生證實死亡（DNR）。完成遺體護理同離世出院手續，揀出應做嘅事：', items: [
+  ['確認醫生已證實死亡，並完成死亡相關文件', 1],
+  ['按指引做遺體護理（處理喉管導管、清潔、整理儀容），保護私隱，尊重信仰習俗', 1],
+  ['核對遺體手帶，按程序通知運送人員／殮房交接並記錄', 1],
+  ['通知家屬，安排見最後一面，清點同交還個人遺物並記錄', 1],
+  ['清潔消毒床位，更新病房病人名單', 1],
+  ['完成護理記錄同交班', 1],
+  ['唔使核對手帶，直接叫運送人員帶走', 0],
+  ['將個人物品交畀任何自稱親友嘅探訪者，唔使記錄', 0],
+  ['將遺體留喺走廊等家屬', 0],
+  ['床位唔使清潔，即刻留畀新症', 0]] };
+CHK.infdrop = { title: '💉 降壓輸液：血壓突然跌', cost: 15, q: 'ICH 病人用緊 GTN／Labetalol 靜脈輸液降壓，監察儀突然報警，血壓大跌。揀出應即時做嘅事：', items: [
+  ['即時暫停（或按醫囑調低）降壓輸液，唔好等', 1],
+  ['到床邊評估病人：GCS、瞳孔、肢體肌力有冇轉差，有冇頭暈、出汗', 1],
+  ['手動重新量血壓同心跳，確認數值', 1],
+  ['檢查輸液泵設定：藥名、濃度、速度，同有冇多給咗劑量', 1],
+  ['檢查靜脈通路暢順冇滲漏，備好補液或醫囑藥物', 1],
+  ['即時通知 MO，匯報血壓同輸液情況，跟進新血壓目標同輸液醫囑', 1],
+  ['持續監察血壓、心跳，記錄輸液調整同事件', 1],
+  ['將警報靜音，繼續原本輸液速度', 0],
+  ['自行將輸液加快，一定要維持原定血壓目標', 0],
+  ['將病人全平臥、頭低腳高升血壓，唔使理顱內壓', 0],
+  ['先做其他嘢，十分鐘後再睇', 0]] };
+const IPLAB = { Glu: [4, 10], K: [3.5, 5.0], Na: [135, 145], Cr: [0, 110], ALT: [0, 55], INR: [0, 1.5], Hb: [115, 175] };
+const IPSC = {
+  wrongpt: { err: 'wrongpt', drug: 'Syr KCl 2G (30mL) PO', freq: 'Q2H × 2 doses', note: '適應症：低血鉀 (K 2.8)', lab: { K: 4.3 } },
+  allergy1: { err: 'allergy', allergy: 'Penicillin（盤尼西林）', drug: 'Augmentin 625mg PO', freq: 'TDS', note: '泌尿道感染', lab: {} },
+  allergy2: { err: 'allergy', allergy: 'Sulfa（磺胺類藥物）', drug: 'Septrin 960mg PO', freq: 'BD', note: '泌尿道感染', lab: {} },
+  lft2: { err: 'lft', drug: 'Paracetamol 1g PO', freq: 'QID', note: '痛楚', lab: { ALT: 312 }, why: '病人 ALT 312（肝功能嚴重異常），仍開 Paracetamol 1g QID，有肝毒性風險' },
+  lft3: { err: 'lft', drug: 'Panadol 500mg PO', freq: 'Q4H', note: '發燒', lab: { ALT: 205 }, why: '病人 ALT 205（肝功能異常），仍開 Panadol Q4H，要通知 MO 檢視劑量或改藥' },
+  lft: { err: 'lft', drug: 'Panadol 1g PO', freq: 'Q4H', note: '發燒／痛楚', lab: { ALT: 186 } },
+  inr: { err: 'inr', drug: 'Warfarin 3mg PO', freq: 'nocte', note: '房顫抗凝', lab: { INR: 4.2 } },
+  wrongpt2: { err: 'wrongpt', drug: 'Insulin Actrapid 8U SC', freq: 'stat', note: '適應症：高血糖 (Glu 16)', lab: { Glu: 5.1 }, why: '呢位病人血糖正常（5.1），但醫囑寫高血糖打 insulin，應該開錯病人，有低血糖風險' },
+  wrongpt3: { err: 'wrongpt', drug: 'Levetiracetam 500mg PO', freq: 'BD', note: '備註：此醫囑係為 {o} 開（抽搐預防）', lab: {}, why: '醫囑備註寫明係為另一位病人開，同呢位病人唔符' },
+  allergy3: { err: 'allergy', useAllergy: true, drug: 'Aspirin 300mg PO', freq: 'stat', note: '缺血性中風', lab: {}, why: '病人對水楊酸／阿士匹靈過敏，仍開 Aspirin' },
+  lab1: { err: 'labfit', drug: 'Syr KCl 15mL PO', freq: 'TDS', note: '預防低血鉀', lab: { K: 5.6 }, why: '血鉀已經 5.6 偏高，仍開補鉀，會有高血鉀風險' },
+  dose1: { err: 'dose', drug: 'Levetiracetam 5000mg PO', freq: 'BD', note: '預防抽搐', lab: {}, why: 'Levetiracetam 5000mg 係常用劑量（500mg）嘅十倍，劑量錯誤' },
+  dose2: { err: 'dose', drug: 'Paracetamol 1g PO', freq: 'Q2H', note: '發燒／痛楚', lab: {}, why: 'Paracetamol 每 2 小時一次，每日總量遠超 4g 上限，頻率錯誤' },
+  ok5: { err: null, drug: 'Dexamethasone 4mg IV', freq: 'Q6H', note: '腦水腫', lab: { Glu: 7.2 } },
+  ok6: { err: null, drug: 'Ceftriaxone 2g IV', freq: 'Q12H', note: '感染', lab: {} },
+  ok7: { err: null, drug: 'Enoxaparin 40mg SC', freq: 'OD', note: '預防 DVT', lab: { Cr: 74 } },
+  ok1: { err: null, drug: 'Levetiracetam 500mg PO', freq: 'BD', note: '預防抽搐', lab: {} },
+  ok2: { err: null, drug: 'Pantoprazole 40mg IV', freq: 'OD', note: '胃保護', lab: {} },
+  ok3: { err: null, drug: 'Paracetamol 1g PO', freq: 'Q6H PRN', note: '發燒／痛楚', lab: { ALT: 24 } },
+  ok4: { err: null, drug: 'Syr KCl 15mL PO', freq: 'TDS', note: '低血鉀 (K 3.0)', lab: { K: 3.0 } }
+};
+const IPERR = [['wrongpt', '病人身分／適應症不符（開錯病人）'], ['allergy', '藥物過敏'], ['labfit', 'Lab 結果同用藥唔配合（例如血鉀）'], ['lft', '肝功能 (LFT) 異常，藥物或劑量不適合'], ['inr', 'INR 太高，凝血問題'], ['dose', '劑量／頻率錯誤']];
+const IPWHY = { wrongpt: '呢位病人血鉀正常（K 4.3），但醫囑寫低血鉀補鉀，應該開錯病人', allergy: '病人有藥物過敏史，開咗同類藥物', lft: '病人 ALT 好高（肝功能異常），仲開 Panadol 1g Q4H，超出安全劑量', inr: '病人 INR 4.2 太高，仲開 Warfarin，有出血風險', dose: '劑量或頻率不合理' };
+function doIpmoe(t) {
+  const p = P(t.bed), s = t.ip; p.hn = p.hn || 'HN' + rnd(1000000, 9999999);
+  const lab = Object.assign({ Glu: 6.2, K: 4.1, Na: 139, Cr: 78, ALT: 26, INR: 1.0, Hb: 128 }, s.lab);
+  const ab = (k) => lab[k] < IPLAB[k][0] || lab[k] > IPLAB[k][1];
+  const tm = hhmm(S.shift.start + S.min + 10);
+  const whyTxt = s.why || IPWHY[s.err] || '';
+  const noteTx = (s.note || '').replace('{o}', s.other || '另一位病人');
+  modal(`🖥️ IPMOE｜${p.bed} 床 ${p.name}`, h('div', {},
+    h('div', { class: 'order' }, h('div', {}, '病人：', h('b', {}, p.name + '（' + p.age + ' 歲）'), '　床號 ' + p.bed + '　' + p.hn), h('div', {}, '診斷：' + p.dx), h('div', {}, '過敏史：', h('b', {}, p.allergy || '無已知藥物過敏 (NKDA)'))),
+    h('p', { class: 'mute' }, '最新化驗：'),
+    h('div', { class: 'ws', style: 'overflow-x:auto' }, h('table', { style: 'width:100%;border-collapse:collapse;font-size:13px;text-align:center' }, h('tr', {}, ['Glu', 'K', 'Na', 'Cr', 'ALT', 'INR', 'Hb'].map(k => h('th', {}, k))), h('tr', {}, ['Glu', 'K', 'Na', 'Cr', 'ALT', 'INR', 'Hb'].map(k => h('td', {}, String(lab[k]) + (ab(k) ? ' ⚠' : '')))))),
+    h('p', { class: 'mute' }, '新醫囑：'),
+    h('div', { class: 'ws', style: 'overflow-x:auto' }, h('table', { style: 'width:100%;border-collapse:collapse;font-size:13px;text-align:center' }, h('tr', {}, ['藥物', '頻率', '開始時間', '備註／警示'].map(k => h('th', {}, k))), h('tr', {}, h('td', {}, h('b', {}, s.drug)), h('td', {}, s.freq), h('td', {}, tm), h('td', {}, noteTx)))),
+    h('p', { class: 'mute' }, '核對：病人姓名、藥物、頻率、劑量、時間，同過敏史、化驗結果。'),
+    h('button', { class: 'btn', onclick: () => {
+      if (!s.err) return finish(t, 15, '醫囑核對正確，已確認。', 10, true, null, () => addTask('meds', p.bed, { force: s.drug + ' ' + s.freq }));
+      finish(t, -30, `呢張醫囑有問題：${whyTxt}，你確認咗！要小心核對，錯誤醫囑會傷害病人。`, 15, false, `${p.bed} 床 IPMOE 醫囑錯誤未被發現（${s.drug}），需通報`);
+    } }, '✅ 核對正確，確認醫囑'),
+    h('button', { class: 'btn warn', onclick: () => {
+      modal('❌ 醫囑有錯：揀問題類型', h('div', {}, h('p', {}, h('b', {}, s.drug + ' ' + s.freq)), IPERR.map(([k, tx]) => h('button', { class: 'opt', onclick: () => {
+        if (!s.err) return finish(t, -10, '呢張醫囑其實正確（病人、藥物、劑量、化驗都冇問題），唔需要通知 MO。', 5, false, null);
+        if (k !== s.err) return finish(t, 12, `你發現醫囑有問題，但類型揀錯。正確：${whyTxt}。`, 10, true, null);
+        callDoctor(t, p, { S: `IPMOE 新醫囑有問題：${s.drug} ${s.freq}`, B: `病人 ${p.age} 歲，${p.dx}。${whyTxt.replace(/^呢位病人/, '病人')}`, A: `我懷疑呢張醫囑有誤（${tx}）`, R: '請取消或修改醫囑，改好後我會再核對。' }, errs => finish(t, Math.max(15, 30 - errs * 3), `醫囑錯誤已揭發並通知 MO：${whyTxt}。`, 10, true, null));
+      } }, tx)), h('button', { class: 'btn ghost', onclick: () => { closeModal(); doIpmoe(t); } }, '返回醫囑')));
+    } }, '❌ 有錯誤，通知 MO 更改')));
 }
 
 /* ===== 派藥 ===== */
@@ -1203,6 +1453,9 @@ function alerts(p) {
   a.push(p.allergy ? { red: true, tx: '🔴 過敏史：' + p.allergy } : { red: false, tx: '過敏史：無已知藥物過敏（NKDA）' });
   if (p.inr) a.push({ red: p.inr.v > p.inr.hi || p.inr.v < p.inr.lo, tx: (p.inr.v > p.inr.hi || p.inr.v < p.inr.lo ? '🔴 ' : '') + 'INR ' + p.inr.v.toFixed(1) + '（目標 ' + p.inr.lo + '–' + p.inr.hi + '）' });
   if (p.preop) a.push({ red: true, tx: '🔴 手術／造影前：禁食，要停糖尿藥同 SGLT2 抑制劑' });
+  if (p.dnr) a.push({ red: true, tx: '🔴 DNR：已簽「不作心肺復甦」醫囑，心跳停頓時唔做 CPR' });
+  if (p.inf) a.push({ red: true, tx: '💉 正用 ' + p.inf + ' 靜脈輸液降壓（目標收縮壓 <140 mmHg），留意血壓跌' });
+  if (p.alt) a.push({ red: true, tx: '🔴 肝功能 (LFT) 異常：ALT ' + p.alt });
   if (p.fix) a.push({ red: true, tx: '🔴 血壓 ' + p.fix.bp + '、心跳 ' + p.fix.hr + ' /min' });
   if (p.drugs && p.drugs.some(d => /Warfarin|Enoxaparin|Aspirin|Clopidogrel/.test(d))) a.push({ red: false, tx: '用緊抗凝／抗血小板藥：留意出血' });
   if (p.bedbound) a.push({ red: false, tx: '長期卧床：留意壓瘡同轉身' });
@@ -1214,15 +1467,15 @@ function doMeds(t) {
   if (!t.drug) {
     p.given = p.given || [];
     const fresh = p.drugs.filter(d => !p.given.includes(d)), dp0 = fresh.length ? fresh : p.drugs, dp = dp0.filter(d => !/IVF/.test(d)).length ? dp0.filter(d => !/IVF/.test(d)) : dp0;
-    t.drug = t.force || ((p.inr || p.fix || p.preop) && Math.random() < .7 ? (dp.find(d => /Warfarin|Labetalol|Enoxaparin|Metformin|Diamicron|Empagliflozin/.test(d)) || pick(dp)) : pick(dp));
+    t.drug = t.force || ((p.inr || p.fix || p.preop) && Math.random() < .7 ? (dp.find(d => /Warfarin|Labetalol|Betaloc|Digoxin|Enoxaparin|Metformin|Diamicron|Actos|actrapid|Empagliflozin/.test(d)) || pick(dp)) : pick(dp));
     p.given.push(t.drug); t.mismatch = Math.random() < 0.2;
     t.band = t.mismatch ? pick(PATIENTS.filter(x => x.bed !== p.bed)).name : p.name;
     t.opts = shuffle([t.drug, pick(ALL_DRUGS.filter(d => !p.drugs.includes(d))), tenfold(t.drug)]);
     const recent = o => o && S.min - o.at <= 90;
     if (/Insulin/.test(t.drug)) { t.hold = Math.random() < .35; t.pre = ['給藥前血糖', (t.hold ? (2.6 + Math.random() * 1.0) : (6 + Math.random() * 5)).toFixed(1) + ' mmol/L']; t.holdWhy = '血糖偏低，仍給 insulin 有嚴重低血糖風險。'; }
-    else if (/Nimodipine|Labetalol|Amlodipine/.test(t.drug)) { t.hold = Math.random() < .35; t.pre = ['給藥前血壓', t.hold ? rnd(82, 92) + '/' + rnd(48, 56) + ' mmHg' : rnd(115, 140) + '/' + rnd(68, 84) + ' mmHg']; t.holdWhy = '血壓偏低，仍給降壓／Nimodipine 會令腦灌注不足。'; }
+    else if (/Nimodipine|Labetalol|Amlodipine|Betaloc/.test(t.drug)) { t.hold = Math.random() < .35; t.pre = ['給藥前血壓', t.hold ? rnd(82, 92) + '/' + rnd(48, 56) + ' mmHg' : rnd(115, 140) + '/' + rnd(68, 84) + ' mmHg']; t.holdWhy = '血壓偏低，仍給降壓／Nimodipine 會令腦灌注不足。'; }
     if (/Insulin/.test(t.drug) && recent(p.lastHgt)) { t.hold = p.lastHgt.v < 4; t.pre = ['給藥前血糖', p.lastHgt.v.toFixed(1) + ' mmol/L']; t.holdWhy = '血糖偏低，仍給 insulin 有嚴重低血糖風險，'; }
-    if (/Nimodipine|Labetalol|Amlodipine/.test(t.drug) && recent(p.lastBp)) { t.hold = p.lastBp.sbp < 100; t.pre = ['給藥前血壓', p.lastBp.sbp + '/' + p.lastBp.dbp + ' mmHg']; t.holdWhy = '血壓偏低，會令腦灌注更差，'; }
+    if (/Nimodipine|Labetalol|Amlodipine|Betaloc/.test(t.drug) && recent(p.lastBp)) { t.hold = p.lastBp.sbp < 100; t.pre = ['給藥前血壓', p.lastBp.sbp + '/' + p.lastBp.dbp + ' mmHg']; t.holdWhy = '血壓偏低，會令腦灌注更差，'; }
   }
   if (!t.row0 && p.lab && /Syr KCl|Resonium/.test(t.drug)) {
     const K = p.lab.K;
@@ -1234,17 +1487,19 @@ function doMeds(t) {
   if (!t.row0) {
     t.row0 = true;
     const lr = p.chart[p.chart.length - 1];
-    if (/Nimodipine|Labetalol|Amlodipine/.test(t.drug) && lr && lr.abn && S.min - (S.shift.gcsAt.concat(0).filter(x => x <= S.min).pop() || 0) < 120) { const sb = +lr.bp.split('/')[0]; t.hold = sb < 100; t.pre = ['給藥前血壓', lr.bp + ' mmHg']; t.holdWhy = '血壓偏低，會令腦灌注更差，'; }
+    if (/Nimodipine|Labetalol|Amlodipine|Betaloc/.test(t.drug) && lr && lr.abn && S.min - (S.shift.gcsAt.concat(0).filter(x => x <= S.min).pop() || 0) < 120) { const sb = +lr.bp.split('/')[0]; t.hold = sb < 100; t.pre = ['給藥前血壓', lr.bp + ' mmHg']; t.holdWhy = '血壓偏低，會令腦灌注更差，'; }
   }
   if (!t.rules) {
     t.rules = true;
     const al = p.allergy || '';
-    if (al && ((/penicillin/i.test(al) && /Rocephin|Ceftriaxone|Amoxi|Augmentin/i.test(t.drug)) || (/salicylic|水楊酸|aspirin|NSAID/i.test(al) && /Aspirin|Ibuprofen|Diclofenac|Voltaren/i.test(t.drug)))) { t.hold = true; t.pre = ['過敏史', al]; t.holdWhy = `病人對 ${al} 過敏，`; }
+    if (al && ((/penicillin/i.test(al) && /Rocephin|Ceftriaxone|Amoxi|Augmentin/i.test(t.drug)) || (/salicylic|水楊酸|aspirin|NSAID/i.test(al) && /Aspirin|Ibuprofen|Diclofenac|Voltaren/i.test(t.drug)) || (/sulfa|磺胺/i.test(al) && /Septrin|Bactrim|Cotrimoxazole/i.test(t.drug)))) { t.hold = true; t.pre = ['過敏史', al]; t.holdWhy = `病人對 ${al} 過敏，`; }
     else if (p.inr && /Warfarin/.test(t.drug)) { const bad = p.inr.v > p.inr.hi; t.hold = bad; t.pre = ['最新 INR', p.inr.v.toFixed(1) + '（目標 ' + p.inr.lo + '–' + p.inr.hi + '）']; t.holdWhy = 'INR ' + p.inr.v.toFixed(1) + ' 高過目標範圍，繼續 warfarin 有出血風險，'; }
     else if (p.inr && /Enoxaparin/.test(t.drug) && p.inr.v > p.inr.hi) { t.hold = true; t.pre = ['最新 INR', p.inr.v.toFixed(1) + '（目標 ' + p.inr.lo + '–' + p.inr.hi + '）']; t.holdWhy = 'INR 高過目標範圍，再加 enoxaparin 出血風險高，'; }
     else if (p.preop && /Empagliflozin|Dapagliflozin|Canagliflozin/i.test(t.drug)) { t.hold = true; t.pre = ['手術安排', '病人將做手術／造影，要先停 SGLT2 抑制劑']; t.holdWhy = '病人快做手術，SGLT2 抑制劑（' + t.drug + '）要先停，否則有酮症酸中毒風險，'; }
-    else if (p.preop && /Metformin|Diamicron/i.test(t.drug)) { t.hold = true; t.pre = ['進食狀態', '病人今日禁食']; t.holdWhy = '病人禁食，糖尿藥（' + t.drug + '）要停，否則有低血糖風險，'; }
-    else if (p.fix && /Labetalol/.test(t.drug)) { t.hold = true; t.pre = ['心跳', p.fix.hr + ' /min（血壓 ' + p.fix.bp + '）']; t.holdWhy = '心跳只有 ' + p.fix.hr + ' 下，labetalol 會令心跳更慢，雖然血壓高都要先暫停，'; }
+    else if (p.preop && /Metformin|Diamicron|Actos/i.test(t.drug)) { t.hold = true; t.pre = ['進食狀態', '病人今日禁食']; t.holdWhy = '病人禁食，糖尿藥（' + t.drug + '）要停，否則有低血糖風險，'; }
+    else if (/DDAVP|Desmopressin/i.test(t.drug) && p.na != null) { t.hold = p.na <= 145; t.pre = ['最新血鈉', p.na + ' mmol/L']; t.holdWhy = '血鈉已 ' + p.na + '（≤145），按血鈉結果唔需要 DDAVP，會有低血鈉風險，'; }
+    else if (/actrapid/i.test(t.drug)) { const v = (p.lastHgt && S.min - p.lastHgt.at <= 90) ? p.lastHgt.v : +(Math.random() < .5 ? 6 + Math.random() * 3.5 : 10.5 + Math.random() * 5).toFixed(1); t.hold = v < 10; t.pre = ['床邊血糖', v + ' mmol/L']; t.holdWhy = '血糖只有 ' + v + ' mmol/L，未達 sliding scale 條件（≥10），唔需要俾 actrapid，'; }
+    else if (p.fix && /Labetalol|Betaloc|Digoxin/.test(t.drug)) { t.hold = true; t.pre = ['心跳', p.fix.hr + ' /min（血壓 ' + p.fix.bp + '）']; t.holdWhy = '心跳只有 ' + p.fix.hr + ' 下，labetalol 會令心跳更慢，雖然血壓高都要先暫停，'; }
   }
   if (!t.row) {
     const nv = normalVitals();
@@ -1266,21 +1521,21 @@ function doMeds(t) {
       else if (o === t.drug) finish(t, 20, '三讀五對完成，藥物已派畢。', 15);
       else finish(t, -25, `拎錯藥或者劑量。正確係：${t.drug}。`, 15, false, issue('派藥錯誤，需通報並觀察'));
     } }), o)),
-    t.pre ? h('button', Object.assign({ class: 'btn warn' }, {}, { onclick: () => {
+    h('button', Object.assign({ class: 'btn warn' }, {}, { onclick: () => {
       if (t.hold && !t.mismatch) finish(t, 25, '做得好！' + t.pre[0] + '係 ' + t.pre[1] + '，你暫停咗給藥並通知醫生。', 12, true, issue('因' + t.pre[0] + '異常暫停給藥，已通知醫生'));
       else if (t.mismatch) toast('先核對手帶同病人身份', 'warn');
-      else { add(-3); toast(t.pre[0] + '喺安全範圍，可以給藥', 'warn'); }
-    } }), t.pre && t.pre[0] === '過敏史' ? '⏸ 有過敏史，暫停給藥並通知醫生' : '⏸ 數值異常，暫停給藥並通知醫生') : null,
+      else { add(-3); toast((t.pre ? t.pre[0] : '最新 lab／生命表徵') + '喺安全範圍，可以給藥', 'warn'); }
+    } }), t.pre && t.pre[0] === '過敏史' ? '⏸ 🔴 有過敏史，暫停給藥並通知 MO' : '⏸ 📈 Lab result／Vitals 異常，暫停給藥並通知 MO'),
     h('button', { class: 'btn warn', onclick: () => {
       if (t.mismatch) finish(t, 25, '做得好！手帶同醫囑唔符，你停咗低並重新核對身份。', 15, true, issue('手帶資料不符，已查證'));
       else { add(-3); toast('資料其實冇問題，繼續核對藥物', 'warn'); }
-    } }, '⛔ 手帶／資料不符，停止並查證')));
+    } }, '🪪 病人身分不正確（手帶／資料不符），停止並查證')));
 }
 
 /* ===== 生命表徵 + SBAR ===== */
 function doVitals(t) {
   const p = P(t.bed);
-  const ins = p.drugs.some(d => /Insulin/.test(d)), bpm = p.drugs.some(d => /Nimodipine|Labetalol|Amlodipine/.test(d));
+  const ins = p.drugs.some(d => /Insulin/.test(d)), bpm = p.drugs.some(d => /Nimodipine|Labetalol|Amlodipine|Betaloc/.test(d));
   if (!t.v) {
     t.abn = Math.random() < (bpm ? 0.45 : 0.3) ? pick(bpm ? [ABN[0], ABN[3], ABN[0], pick(ABN)] : ABN) : null;
     t.v = t.abn ? Object.assign({}, t.abn.v) : normalVitals();
@@ -1306,7 +1561,43 @@ function doVitals(t) {
         else sbar(t, t.abn, errs => finish(t, Math.max(10, 25 - errs * 5), '匯報清晰，醫生會盡快覆診。' + (errs ? `（次序錯誤 ${errs} 次）` : ''), 12, true, `${p.bed} 床${t.abn.t}已通知醫生，等候醫囑／覆診`));
       } }, '☎ 通知醫生 (SBAR)'))));
 }
+function informDecide(t, p, sum, yes, no) {
+  const lv = p.chart[p.chart.length - 1];
+  modal(`📣 ${p.bed} 床 ${p.name}｜要唔要通知 MO？`, h('div', {},
+    sheetBox(),
+    h('div', { class: 'order' }, h('div', {}, '你嘅評估：'), h('div', {}, sum), lv ? h('div', {}, `血壓 ${lv.bp}　心跳 ${lv.hr}　呼吸 ${lv.rr}　SpO₂ ${lv.spo2}%`) : null, t.scn === 'seizure' ? h('div', {}, '同房病人話：「頭先好似見到佢抽咗一陣。」') : null),
+    h('p', {}, h('b', {}, '要唔要通知醫生（MO）？由你判斷。')),
+    h('button', { class: 'opt', onclick: yes }, '☎ 通知 MO（之後要講出點解通知）'),
+    h('button', { class: 'opt', onclick: () => { closeModal(); no(); } }, '暫時唔通知，記錄並繼續觀察')), { closable: false });
+}
+function reasonItems(t, p) {
+  if (!t.g) return null;
+  const g = t.g, tot = g.E + g.V + g.M, lv = p.chart[p.chart.length - 1], ok = [], sys = lv ? parseInt(lv.bp) : 0, hr = lv ? +lv.hr : 70;
+  if (tot < p.gs.t) ok.push(`GCS 由 ${p.gs.t} 跌到 ${tot}（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），意識水平下降`);
+  if (sys >= 170) ok.push(`血壓偏高（${lv.bp}）` + (hr <= 58 ? '，加上心跳慢、呼吸不規則：Cushing triad，提示顱壓急升' : '，要排除顱壓上升或再出血'));
+  if (t.limbDrop) ok.push('肢體肌力比之前下降，疑似新發神經缺損（中風／血腫擴大）');
+  if (t.hv) ok.push('突發頭痛加嘔吐，懷疑顱內壓上升或再出血');
+  if (t.scn === 'seizure') ok.push('剛抽搐過，發作後意識未回復，要排除顱內出血或電解質問題');
+  if (ok.length < 1) return null;
+  ok.push('需要醫生決定緊急 CT 腦、降顱壓或藥物醫囑，護士唔可以自行處理');
+  const bad = shuffle(['病人只係太瞓，等佢瞓醒就好', '記錄喺觀察表就夠，唔使打擾醫生', '想早啲交班，所以先通知醫生', '自行加降壓藥就得，唔使通知', '家屬問起先通知醫生']).slice(0, 3);
+  return ok.map(tx => ({ tx, ok: true })).concat(bad.map(tx => ({ tx, ok: false })));
+}
+function askReasons(t, p, items, cont) {
+  checklist(`📣 ${p.bed} 床 ${p.name}｜點解要通知 MO？`, h('div', {}, h('p', { class: 'mute' }, '你決定通知醫生。揀出所有合理嘅通知原因（可多選）：')), items, '確定，去打電話', false, r => {
+    const d = r.good * 2 - r.wrong * 3 - r.missed; S.score += d; hud();
+    modal('📋 通知原因', h('div', {},
+      h('p', {}, r.wrong || r.missed ? `答啱 ${r.good}／${r.total} 項。` : '全部啱！通知原因清晰。'),
+      r.missedList.length ? h('p', {}, '漏咗：' + r.missedList.join('；') + '。') : null,
+      r.wrongList.length ? h('p', {}, '唔應該係原因：' + r.wrongList.join('；') + '。') : null,
+      h('p', { class: 'sc ' + (d >= 0 ? 'g' : 'b') }, (d >= 0 ? '+' : '') + d + ' 分'),
+      h('button', { class: 'btn', onclick: cont }, '☎ 去電話匯報')), { closable: false });
+  });
+}
 function callDoctor(t, who, abn, done) {
+  if (t && t.type === 'gcs' && !t.reasoned && !(t.admGcs && !['trache', 'pitpost', 'postop'].includes(t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind))) {
+    const its = reasonItems(t, who || t.pat || P(t.bed)); if (its) { t.reasoned = true; return askReasons(t, who || t.pat || P(t.bed), its, () => callDoctor(t, who, abn, done)); }
+  }
   closeModal(); dropCart();
   toast('☎ 去電話度向醫生匯報', 'warn');
   moveTo(ST.phone, () => sbar(t, abn, done, who));
@@ -1368,8 +1659,8 @@ function baseLimb(p, kind) {
 }
 function doGCS(t) {
   const p = t.pat ? ensurePat(t.pat, t.bed, t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind) : P(t.bed);
-  if (!t.g) t.g = { E: p.gs.e, V: p.gs.v === 0 ? 0 : Math.max(1, p.gs.v - (p.gcs && Math.random() < .15 ? 1 : 0)), M: p.gs.m };
-  if (t.abnG && !t.dropped) { t.dropped = true; t.g.V = t.g.V === 0 ? 0 : Math.max(1, t.g.V - 1); t.g.M = Math.max(1, t.g.M - 1); if (t.g.E > 2 && t.g.E + t.g.V + t.g.M > 10) t.g.E--; }
+  if (!t.g) t.g = { E: p.gs.e, V: p.gs.v === 0 ? 0 : Math.max(1, p.gs.v - (p.gcs && canDrop(p) && Math.random() < .15 ? 1 : 0)), M: p.gs.m };
+  if (t.abnG && !t.dropped) { t.dropped = true; t.scn = pick(['icp', 'cushing', 'limb', 'seizure']); { const lv1 = p.chart[p.chart.length - 1]; if (lv1 && t.scn === 'cushing') { lv1.bp = rnd(182, 204) + '/' + rnd(98, 114); lv1.hr = rnd(46, 54); lv1.rr = rnd(8, 10); lv1.abn = true; } } t.g.V = t.g.V === 0 ? 0 : Math.max(1, t.g.V - 1); t.g.M = Math.max(1, t.g.M - 1); if (t.g.E > 2 && t.g.E + t.g.V + t.g.M > 10) t.g.E--; }
   if (!p.lp) p.lp = baseLimb(p, t.kind);
   if (!t.lp) { t.lp = Object.assign({}, p.lp); if (t.abnG) { const sd = pick(['R', 'L']), d = rnd(1, 2); ['A', 'L'].forEach(x => { t.lp[sd + x] = Math.max(0, t.lp[sd + x] - d); }); t.limbDrop = LIMBS.some(([k]) => t.lp[k] < p.lp[k]); } }
   const lpTxt = LIMBS.filter(([k]) => t.lp[k] < 5).map(([k, n]) => n + ' ' + t.lp[k] + '/5').join('、') || '四肢肌力 5/5';
@@ -1382,8 +1673,8 @@ function doGCS(t) {
     const cL = LIMBS.filter(([k]) => selL[k] === t.lp[k]).length, lpAns = `肢體肌力：${LIMBS.map(([k, n]) => n + ' ' + t.lp[k]).join('、')}`;
     const cAll = c + Math.round(cL / 2) * 0;
     if (t.hv) {
-      return callDoctor(t, p, { S: `病人頭痛同嘔吐，GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: tot < p.gs.t || tot <= LT ? '我擔心顱內壓上升或有再出血' : '我擔心術後併發症，例如顱內壓升高', R: '請你盡快覆診，並開止痛同止嘔藥，需要影像檢查嗎？' },
-        errs => finish(t, Math.max(8, 20 + c * 2 + cL - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項 GCS 偏差。`) + ans + '；' + lpAns + '。已向醫生匯報頭痛嘔吐，醫生開咗止痛同止嘔藥。', 10, true, null, () => { addTask('hvmed', t.bed, { label: '派止痛／止嘔藥', due: S.min + 30 }); const nt = S.tasks[S.tasks.length - 1]; if (nt && nt.type === 'hvmed') openTask(nt.id); }));
+      return informDecide(t, p, `病人頭痛同嘔吐，GCS ${tot} 分。`, () => callDoctor(t, p, { S: `病人頭痛同嘔吐，GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: tot < p.gs.t || tot <= LT ? '我擔心顱內壓上升或有再出血' : '我擔心術後併發症，例如顱內壓升高', R: '請你盡快覆診，並開止痛同止嘔藥，需要影像檢查嗎？' },
+        errs => finish(t, Math.max(8, 20 + c * 2 + cL - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項 GCS 偏差。`) + ans + '；' + lpAns + '。已向醫生匯報頭痛嘔吐，醫生開咗止痛同止嘔藥。', 10, true, null, () => { addTask('hvmed', t.bed, { label: '派止痛／止嘔藥', due: S.min + 30 }); const nt = S.tasks[S.tasks.length - 1]; if (nt && nt.type === 'hvmed') openTask(nt.id); })), () => finish(t, -20, '病人頭痛加嘔吐，但你選擇唔通知 MO，錯過處理時機。', 10, false, `${p.bed} 床 頭痛嘔吐未通知醫生，需即時跟進`));
     }
     const trIn = t.admGcs && ['trache', 'pitpost', 'postop'].includes(t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind);
     if (trIn && !(tot <= LT || tot < p.gs.t || t.limbDrop)) {
@@ -1416,9 +1707,8 @@ function doGCS(t) {
     if (t.admGcs) return callDoctor(t, p, { S: `新症入院，現時 GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）`, B: `病人 ${p.age} 歲，${p.dx}，剛入到病房。`, A: tot <= LT ? '我擔心病人意識水平低，有顱內壓升高嘅風險' : '我擔心病人入院初期神經狀況有變，需要持續監測', R: '請你盡快覆診，需要加醫囑或者檢查嗎？' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + ' 已致電醫生匯報新症情況。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} GCS ${tot}`));
     const change = !!t.limbDrop || tot <= (p.gs.t - 2) || tot <= LT;
     if (change && t.rd) {
-      toast('⚠ 病人情況有變，要即刻去電話匯報', 'bad');
-      return callDoctor(t, p, { S: `GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）${tot < p.gs.t ? '，比交班時 ' + p.gs.t + ' 分低' : ''}，` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: '我擔心神經狀況惡化，可能顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描同醫囑嗎？' },
-        errs => finish(t, Math.max(10, 25 + (c === 3 ? 5 : 0) + cL - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項 GCS 偏差。`) + ans + '；' + lpAns + '。病人情況有變，已即時致電醫生。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 12, true, iss + (t.limbDrop ? '、肢體肌力下降' : '') + '，已通知醫生'));
+      return informDecide(t, p, `GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）${tot < p.gs.t ? '，比交班時 ' + p.gs.t + ' 分低' : ''}；` + lpTxt, () => callDoctor(t, p, { S: `GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）${tot < p.gs.t ? '，比交班時 ' + p.gs.t + ' 分低' : ''}，` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: '我擔心神經狀況惡化，可能顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描同醫囑嗎？' },
+        errs => finish(t, Math.max(10, 25 + (c === 3 ? 5 : 0) + cL - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項 GCS 偏差。`) + ans + '；' + lpAns + '。病人情況有變，已即時致電醫生。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 12, true, iss + (t.limbDrop ? '、肢體肌力下降' : '') + '，已通知醫生')), () => finish(t, -25, ans + '；' + lpAns + '。病人 GCS／肌力有變，但你選擇唔通知 MO，錯過處理時機！', 10, false, iss + '，未通知醫生，需即時跟進'));
     }
     if (tot <= LT) {
       if (c === 3) sbar(t, { S: `GCS 跌到 ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）`, A: '我擔心顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描嗎？' }, errs => finish(t, Math.max(10, 25 - errs * 5), `評估準確，及時通知醫生。${ans}`, 12, true, iss + '，已通知醫生'));
@@ -1477,6 +1767,27 @@ function checklist(title, head, items, btnText, closable, onDone) {
     } }, btnText)), { closable });
 }
 
+/* ===== 中風 call（rtPA）===== */
+function doStrokeCall(t) {
+  const p = P(t.bed); if (!t.side) { t.side = pick(['右', '左']); t.hh = hhmm(S.shift.start + S.min - rnd(8, 20)); t.bp = rnd(168, 196) + '/' + rnd(92, 108); t.bg = (5 + Math.random() * 3).toFixed(1); }
+  const gz = t.side === '右' ? '左' : '右';
+  checklist(`🔔 ${p.bed} 床 ${p.name}｜疑似急性中風`, h('div', {},
+    h('div', { class: 'order' }, h('div', {}, `病人撳鐘：「我隻${t.side}手好似冇力，講嘢都含糊咗。」`), h('div', {}, `你到床邊：${t.side}邊面垂、口角歪，${t.side}手腳抬唔起；講嘢含糊；雙眼向${gz}邊凝視（gaze deviation）。`), h('div', {}, `最後正常時間（last known well）：約 ${t.hh}`), h('div', {}, `床邊血壓 ${t.bp}　血糖 ${t.bg} mmol/L`)),
+    h('p', {}, '疑似急性中風，時間就係腦。揀出你要即時做嘅事：')), [
+    { tx: '記低發病／最後正常時間，做 BE-FAST 同 GCS 評估', ok: true },
+    { tx: '即時通知 MO，啟動 stroke call（評估 rtPA）', ok: true },
+    { tx: '安排緊急 CT 腦同 CTA，通知放射科並準備護送', ok: true },
+    { tx: '建立靜脈通路（IV access，大口徑）', ok: true },
+    { tx: '抽血（bw）：全血、PT／INR、APTT、腎功能、電解質、血糖同 cross-match', ok: true },
+    { tx: '禁食禁飲、量血壓、做心電圖，核對 rtPA 禁忌（抗凝藥／INR、近期手術出血、血壓、體重）', ok: true },
+    { tx: '先俾 Aspirin 300mg，等 CT 後再算', ok: false }, { tx: '俾啖水試吞嚥，睇有冇嗆到', ok: false }, { tx: '叫病人休息一陣，等下次例行觀察先再睇', ok: false }, { tx: '自行即刻大幅降血壓', ok: false }],
+    '下一步：致電醫生（stroke call）', false, r => {
+      let pen = r.wrong * 4 + r.missed * 3;
+      callDoctor(t, p, { S: `${p.bed} 床 ${p.name} 突然${t.side}邊手腳無力、講嘢含糊、雙眼向${gz}邊凝視，最後正常時間約 ${t.hh}，血壓 ${t.bp}`, B: `病人 ${p.age} 歲，${p.dx}。`, A: '我懷疑係急性缺血性中風，想啟動 stroke call', R: '請你即時覆診，啟動 stroke call，安排緊急 CT／CTA，評估是否適合 rtPA' },
+        errs => { pen += errs * 3; finish(t, Math.max(10, 45 - pen), '已即時啟動 stroke call，建立 IV、抽血並安排 CT／CTA，醫生會評估 rtPA。' + (r.missedList.length ? ' 漏咗：' + r.missedList.join('；') + '。' : '') + (r.wrongList.length ? ' 唔應該：' + r.wrongList.join('；') + '。' : ''), 15, true, `${p.bed} 床 疑似急性中風，已啟動 stroke call，等候 CT／CTA 及 rtPA 評估`, () => addTask('ctb', t.bed, { label: '緊急 CT 腦＋CTA（stroke call）' })); });
+    });
+}
+
 /* ===== 抽搐 ===== */
 function doSeizure(t) {
   const p = P(t.bed);
@@ -1491,8 +1802,19 @@ function doSeizure(t) {
 
 function doArrest(t) {
   const p = P(t.bed);
+  if (p.dnr) return seqGame(`🚑 ${p.bed} 床 ${p.name}｜發現無反應（已簽 DNR）`, '病人無反應、冇脈搏、冇呼吸。病歷同手帶已有 DNR（不作心肺復甦）醫囑。按正確次序逐項點選：', [
+    '確認無反應、無正常呼吸、頸動脈冇脈搏，記低時間，先唔開始 CPR',
+    '核對病歷 DNR 表格同手腕帶，確認係本人同有效醫囑',
+    '唔做胸外按壓、除顫同插喉，通知值班醫生到場證實死亡',
+    '通知家屬並提供情緒支持，按指引安排家屬見最後一面',
+    '做遺體護理（按指引處理喉管同導管），保護私隱，尊重信仰習俗',
+    '清楚記錄時間、事件同通知對象，並做好交班'],
+    errs => finish(t, Math.max(10, 35 - errs * 5), '病人已簽 DNR，按醫囑唔做心肺復甦；已核對文件、通知醫生同家屬，處理得當。跟住要做遺體護理同離世出院手續。' + (errs ? `（次序錯誤 ${errs} 次）` : ''), 10, true, null, () => {
+      p.dead = true; S.tasks.forEach(x => { if (x.status === 'pending' && x.bed === p.bed) x.status = 'cancelled'; });
+      addTask('deceased', p.bed, { pat: p, ck: 'deceased', label: p.name + '離世：遺體護理同出院', then: () => dischargePt(p) });
+    }));
   seqGame(`🚑 ${p.bed} 床 ${p.name}｜心跳停頓`, '發現病人無反應、冇正常呼吸！按正確次序逐項點選：', [
-    '確認無反應、無正常呼吸，即時撳急救鐘大聲呼救',
+    '確認無反應、無正常呼吸，快速核對冇 DNR 醫囑，即時撳急救鐘大聲呼救',
     '即刻開始高質量胸外按壓（約 100–120 次／分鐘，深度約 5–6cm）',
     '派人取急救車同除顫器，接駁後按指示分析心律',
     '用 Ambu bag 加氧通氣，建立 IV／IO 通路',
@@ -1523,7 +1845,7 @@ function doHGT(t) {
     } }, tx))));
 }
 function doBP(t) {
-  const p = P(t.bed), nimo = p.drugs.some(d => /Nimodipine/.test(d)), dn = p.drugs.find(d => /Nimodipine|Labetalol|Amlodipine/.test(d)) || '降壓藥';
+  const p = P(t.bed), nimo = p.drugs.some(d => /Nimodipine/.test(d)), dn = p.drugs.find(d => /Nimodipine|Labetalol|Amlodipine|Betaloc/.test(d)) || '降壓藥';
   if (t.sbp == null) { const k = pick(['ok', 'ok', 'ok', 'lo', 'lo', 'hi']); t.k = k; t.sbp = k === 'ok' ? rnd(110, 140) : k === 'lo' ? rnd(84, 94) : rnd(175, 195); t.dbp = k === 'ok' ? rnd(66, 84) : k === 'lo' ? rnd(46, 56) : rnd(100, 112); t.hr = rnd(62, 96); }
   const O = {
     ok: ['記錄血壓同心跳，核對後按時給藥，繼續監測', '血壓正常，記錄並按醫囑給藥。'],
@@ -1623,7 +1945,7 @@ function pushToOT(p, a) {
   S.tasks.forEach(x => { if (x.status === 'pending' && x.bed === p.bed && x.type !== 'admit') x.status = 'cancelled'; });
   dirty = true; render();
   const el = $('#nurse'); el.textContent = '🛏️'; dropCart();
-  moveTo(ST.lift, () => { el.textContent = '👩‍⚕️'; toast('🏥 已推 ' + p.name + ' 入手術室並交班', 'ok'); dirty = true; render(); });
+  moveTo(ST.lift, () => { el.replaceChildren(nurseImg()); toast('🏥 已推 ' + p.name + ' 入手術室並交班', 'ok'); dirty = true; render(); });
 }
 function doAdmit(t) {
   const a = ADM[t.kind], who = a.exist ? P(t.bed) : t.pat, items = a.items.map(([tx, ok]) => ({ tx, ok: !!ok })), cost = a.cost || 20;
@@ -1632,7 +1954,7 @@ function doAdmit(t) {
     let d = r.good * 3 - r.wrong * 4 - r.missed * 3 + (r.wrong === 0 && r.missed === 0 ? 5 : 0);
     const txt = `做啱 ${r.good}/${r.total} 項。` + (r.missedList.length ? ' 漏咗：' + r.missedList.join('；') + '。' : '') + (r.wrongList.length ? ' 唔應該：' + r.wrongList.join('；') + '。' : '');
     const issue = a.exist ? `${who.name}（${t.bed} 床）${a.name}已準備，需交班跟進` + (r.missed ? '（準備有遺漏）' : '') : `新症 ${who.name}「${a.name}」已收，需交班跟進` + (r.missed ? '（準備有遺漏）' : '');
-    const after = () => { if (t.kind === 'stroke' && t.pat) addTask('meds', t.bed, { pat: t.pat, force: 'Aspirin 300mg PO stat', label: '新症醫囑：Aspirin', due: S.min + 90 }); if (!a.exist) addTask('gcs', t.bed, Object.assign({ pat: t.pat, admGcs: true, rd: true, abnG: ['trache', 'pitpost', 'postop'].includes(t.kind) && Math.random() < .3, kind: t.kind, abnG: ['trache', 'pitpost', 'postop'].includes(t.kind) && Math.random() < .25, label: '新症入院 GCS：' + t.pat.name, due: S.min + 45 }, t.kind === 'pitpost' ? { then: () => addTask('postcare', t.bed, { pat: t.pat, ck: 'postcare_pit', label: '垂體瘤術後護理：' + t.pat.name, due: S.min + 45 }) } : {})); if (a.ot) pushToOT(who, a); };
+    const after = () => { if (t.kind === 'stroke' && t.pat) addTask('meds', t.bed, { pat: t.pat, force: 'Aspirin 300mg PO stat', label: '新症醫囑：Aspirin', due: S.min + 90 }); if (!a.exist) addTask('gcs', t.bed, Object.assign({ pat: t.pat, admGcs: true, rd: true, abnG: ['trache', 'postop'].includes(t.kind) && canDrop(t.pat) && Math.random() < .3, kind: t.kind, abnG: ['trache', 'pitpost', 'postop'].includes(t.kind) && Math.random() < .25, label: '新症入院 GCS：' + t.pat.name, due: S.min + 45 }, t.kind === 'pitpost' ? { then: () => addTask('postcare', t.bed, { pat: t.pat, ck: 'postcare_pit', label: '垂體瘤術後護理：' + t.pat.name, due: S.min + 45 }) } : {})); if (a.ot) pushToOT(who, a); };
     if (!a.scales) return finish(t, Math.max(-25, d), txt, cost, d >= 12, issue, after);
     t.f = t.f || genFacts(Object.assign({}, a.fx, { age: who.age }, who.fall != null ? { fall: who.fall } : { fall: false }));
     modal('📊 風險評估', h('div', {},
@@ -1662,10 +1984,60 @@ function doAssess(t) {
 }
 
 /* ===== 電話／家屬 ===== */
+/* ===== 撳鐘情境：講到嘢病人 vs 唔講到嘢病人（氣管造口／插喉／失語）===== */
+const nvP = p => !!p && ((p.tags || []).some(g => g === 'trach' || g === 'vent') || /失語/.test(p.trait || ''));
+const canTalk = p => !!p && !nvP(p) && (p.gs ? p.gs.v >= 3 : true);
+const isVent = p => !!p && (p.tags || []).includes('vent');
+BELL.push(
+  { nv: true, from: '病人撳鐘（講唔到嘢）', hv: true, q: '{b} 床 {n} 講唔到嘢，用力撳鐘，用手按住個頭、皺眉、搖頭，心跳同血壓都升高。', o: [
+    ['即時到床邊，用手勢／字板／是非題溝通，評估痛楚（非語言痛楚量表）同 GCS、瞳孔，通知醫生', 1, '講唔到嘢嘅病人要靠表情同手勢評估，疑似頭痛要做神經評估並匯報。'],
+    ['病人講唔到嘢，唔使理', 0, '講唔到嘢唔代表冇不適，要主動評估。'],
+    ['直接俾止痛藥，唔使評估', 0, '未評估神經狀態就止痛，會延誤處理。']] },
+  { nv: true, from: '病人撳鐘（講唔到嘢）', q: '{b} 床 {n}（氣管造口）用力咳，指住頸部，痰聲好重，面色開始發紫。', pf: p => (p.tags || []).includes('trach'), o: [
+    ['即時評估氣道同 SpO₂，按無菌技術抽痰，檢查造口管位置、固定帶同氣囊壓力，必要時求救', 1, '痰多阻塞氣道要即時抽痰同評估造口管，有需要即求救。'],
+    ['叫病人用力咳多幾下', 0, '造口病人痰阻塞要抽痰，唔可以只靠自己咳。'],
+    ['等一陣睇下會唔會自己好返', 0, '氣道問題要即時處理。']] },
+  { nv: true, from: '病人撳鐘（講唔到嘢）', q: '{b} 床 {n} 做手勢示意口乾，嘴唇乾裂，用手指住個杯。', o: [
+    ['按指引做口腔護理，濕潤嘴唇，唔經口飲水，並核對有冇禁食或鼻胃喉餵水安排', 1, '氣管造口／吞嚥有問題病人唔可以隨便經口飲水，要做口腔護理。'],
+    ['俾半杯水飲', 0, '未經吞嚥評估有吸入風險。'],
+    ['話佢忍住，唔理', 0, '口乾要處理，做好口腔護理。']] },
+  { nv: true, from: '病人撳鐘（講唔到嘢）', q: '{b} 床 {n} 輕拍床欄，不斷轉動身體，用手指住背部，面有痛苦表情。', o: [
+    ['評估痛楚同皮膚（壓瘡、受壓位置），協助轉身及更換體位，按醫囑處理痛楚', 1, '卧床病人轉身同皮膚評估好重要，同時評估痛楚。'],
+    ['話佢冇事，叫佢瞓好', 0, '要評估原因同協助轉身。'],
+    ['拉實手腕避免佢郁', 0, '唔可以隨便約束，要先評估原因。']] },
+  { nv: true, vent: true, from: '病人撳鐘（講唔到嘢）', q: '{b} 床 {n}（接呼吸機）喺度咬住喉管、好激動，呼吸機高壓警報不停響。', pf: isVent, o: [
+    ['評估氣道同喉管位置，檢查有冇打結／咬喉管同痰阻塞，按需要抽痰、安撫並通知醫生，唔好自行加鎮靜藥', 1, '高壓警報要先排查喉管、痰同病人不同步，再按醫囑處理。'],
+    ['將警報靜音', 0, '警報原因未處理。'],
+    ['自己拎鎮靜藥俾佢', 0, '用藥要有醫囑。']] },
+  { nv: true, from: '病人撳鐘（講唔到嘢）', q: '{b} 床 {n} 失語／講唔到嘢，用手指住廁所方向，神情焦急。', pf: p => !p.bedbound, o: [
+    ['用圖卡／手勢確認如廁需要，評估跌倒風險後協助，或使用便椅／尿壺', 1, '用輔助溝通方式確認需要，並做好防跌。'],
+    ['叫佢自己慢慢行', 0, '有跌倒風險。'],
+    ['聽唔明就算', 0, '要用其他方式溝通。']] },
+  { from: '病人撳鐘', q: '{b} 床 {n} 撳鐘：「我個傷口好痛，大概 7 分。」（手術後）', pf: p => /術後|切除|clipping|coiling|stenting|鑽孔/.test(p.dx || ''), o: [
+    ['評估痛楚位置、性質同分數，檢查傷口同引流，按醫囑俾止痛藥，30–60 分鐘後再評估；痛楚突然加劇要通知醫生', 1, '術後痛楚要評估、按醫囑處理並覆評。'],
+    ['話手術後痛好正常，叫佢忍', 0, '痛楚要處理，突然加劇更要排除併發症。'],
+    ['一次過俾兩倍止痛藥', 0, '用藥一定要按醫囑劑量。']] },
+  { from: '病人撳鐘', q: '{b} 床 {n} 撳鐘：「我發冷、成身震，好似發燒。」', pf: p => /感染|膿|腦膜炎|發燒/.test((p.dx || '') + (p.trait || '')), o: [
+    ['量體溫同生命表徵，評估意識同頸僵硬，按指引抽血培養／通知醫生，按醫囑處理退燒同抗生素', 1, '發冷發燒要評估感染源並通知醫生。'],
+    ['蓋多張被，等佢暖返', 0, '要先量體溫同評估。'],
+    ['俾退燒藥就算，唔使通知', 0, '神經外科病人發燒要找原因並通知醫生。']] },
+  { from: '病人撳鐘', q: '{b} 床 {n} 撳鐘：「我隻腳好漲好痛，小腿又紅又腫。」', pf: p => p.bedbound && !nvP(p), o: [
+    ['評估小腿紅腫、溫度同痛楚，避免按摩患肢，通知醫生評估深層靜脈栓塞（DVT）', 1, '卧床病人單側小腿腫痛要懷疑 DVT，避免按摩並通知醫生。'],
+    ['幫佢用力按摩小腿', 0, '按摩可能令血栓脫落。'],
+    ['叫佢落床行多啲', 0, '未排除 DVT 前唔可以鼓勵活動患肢。']] },
+  { from: '病人撳鐘', q: '{b} 床 {n} 撳鐘：「我好似聞到一陣怪味，隻手開始震。」', pf: p => (p.tags || []).includes('seiz'), o: [
+    ['即時陪伴病人，確保安全（降低床、放床欄墊），準備給氧同抽搐處理用品，記低時間並通知醫生', 1, '可能係抽搐先兆，要做好安全防護同預備處理。'],
+    ['叫佢休息，轉頭再睇', 0, '先兆要即時處理。'],
+    ['離開去拎藥，留低病人', 0, '先兆時唔可以離開病人。']] },
+  { from: '病人撳鐘', q: '{b} 床 {n}（腰椎穿刺後）撳鐘：「我坐起身個頭就好痛，瞓低會好啲。」', pf: p => /LP|腰椎穿刺/.test(p.dx || ''), o: [
+    ['鼓勵平卧、補充水分，評估神經狀態同穿刺位置，通知醫生（疑似 LP 後頭痛）', 1, 'LP 後體位性頭痛要平卧、補液並通知醫生。'],
+    ['叫佢即刻落床行動', 0, '會加重頭痛。'],
+    ['唔理，等佢自己好', 0, '要評估同通知醫生。']] }
+);
 function doQuiz(t) {
   if (!t.opts) {
     const own = ['family', 'bell', 'io'].includes(t.type) ? P(t.bed) : null;
-    const pool = own ? (t.type === 'bell' ? BELL : t.type === 'io' ? IOQ : FAMILY).filter(s => !s.pf || s.pf(own)) : (t.type === 'phone' ? PHONE : FAMILY).filter(s => !s.pf || PATIENTS.some(s.pf));
+    const pool = own ? (t.type === 'bell' ? BELL.filter(s => canTalk(own) ? !s.nv : s.nv) : t.type === 'io' ? IOQ : FAMILY).filter(s => !s.pf || s.pf(own)) : (t.type === 'phone' ? PHONE : FAMILY).filter(s => !s.pf || PATIENTS.some(s.pf));
     t.sc = t.sc || pick(pool); t.pp = t.pp || own || (t.sc.pf && PATIENTS.find(t.sc.pf)) || pick(PATIENTS); t.opts = shuffle(t.sc.o);
   }
   const sub = s => s.replace(/\{n\}/g, t.pp.name).replace(/\{b\}/g, t.pp.bed);
@@ -1691,7 +2063,7 @@ function need(kind) {
 function showStart() {
   const best = (() => { try { return localStorage.getItem('wardshift_best'); } catch (e) { return null; } })();
   modal('🧠 腦力全開！神外護士大作戰', h('div', {},
-    h('div', { class: 'big' }, '👩‍⚕️'),
+    h('div', { class: 'big' }, nurseImg('nbig')),
     h('p', {}, '你係' + WARD + '嘅護士。派藥、神經觀察、處理抽搐同意識下降、俾 Mannitol、收 DSA／stenting／stroke／ICH 新症，仲要記得體力、去廁所同食飯。每班約 10.5 分鐘即時計時，做任務時間照走。'),
     best ? h('p', { class: 'mute' }, '最佳分數：' + best) : null,
     h('p', { class: 'mute' }, '選擇班別開始：'),
@@ -1704,7 +2076,7 @@ function showSheet() {
   const rows = Object.values(grouped).map(g => ({ m: g.born, label: `${TASKS[g.type].icon} ${TASKS[g.type].label} ${g.list.filter(t => t.status === 'done').length}/${g.list.length}`, st: g.list.some(t => t.status === 'pending' && t.late) ? 'bad' : g.list.some(t => t.status === 'pending') ? 'ing' : 'ok' }));
   S.tasks.filter(t => ['admit', 'round', 'turn'].includes(t.type)).forEach(t => rows.push({ m: t.born, label: `${TASKS[t.type].icon} ${t.type === 'admit' ? t.bed + ' 床 ' : ''}${tl(t)}`, st: t.status === 'pending' ? (t.late ? 'bad' : 'ing') : 'ok' }));
   S.shift.meds.forEach(m => { if (m > S.min) rows.push({ m, label: '💊 定時派藥', st: 'wait' }); });
-  S.shift.ev.forEach(e => { if (e[0] > S.min) rows.push({ m: e[0], label: e[1] === 'lab' ? '📞 化驗室來電：異常血報告' : e[1] === 'labdoc' ? '📞 醫生電話：已睇化驗報告' : e[1].startsWith('dc') ? '🏠 出院衛教' : e[1].startsWith('labrep') ? '🧪 新化驗報告（交班電腦）' : TASKS[e[1]].icon + ' ' + TASKS[e[1]].label, st: 'wait' }); });
+  S.shift.ev.forEach(e => { if (e[0] > S.min) rows.push({ m: e[0], label: e[1] === 'lab' ? '📞 化驗室來電：異常血報告' : e[1] === 'labdoc' ? '📞 醫生電話：已睇化驗報告' : e[1].startsWith('dc') ? '🏠 出院衛教' : e[1].startsWith('labrep') ? '🧪 新化驗報告（交班電腦）' : TASKS[e[1].split(':')[0]].icon + ' ' + TASKS[e[1].split(':')[0]].label, st: 'wait' }); });
   S.shift.gcsAt.forEach(m => { if (m > S.min) rows.push({ m, label: '🧠 定時 GCS（約半數病人）', st: 'wait' }); });
   S.shift.adm.forEach(a => { if (a[0] > S.min) rows.push({ m: a[0], label: '🛏️ 預計' + admTag(a[1]) + '：' + admLabel(a[1]), st: 'wait' }); });
   const lab = { ing: '進行中', ok: '完成', bad: '逾時', wait: '還沒' };
@@ -1736,6 +2108,14 @@ function startHandover() {
       S.score += d; endShift('交班完成（交班分 ' + (d >= 0 ? '+' : '') + d + '）');
     } }, '確認交班')), { closable: false });
 }
+function gameOver() {
+  S.phase = 'end'; hud();
+  modal('💀 GAME OVER', h('div', { class: 'center' },
+    h('div', { class: 'big' }, '😵'), h('p', {}, h('b', {}, '體力跌到 0，病房冇人照顧，被迫離開崗位')),
+    h('p', { class: 'mute' }, '記得適時去廁所、食飯同休息，太餓或太急尿會令體力跌得更快。'),
+    h('p', {}, `最終分數 ${S.score}｜完成 ${S.done} 項｜逾時 ${S.missed} 項`),
+    h('button', { class: 'btn', onclick: showStart }, '重新開始')), { closable: false });
+}
 function endShift(reason) {
   S.phase = 'end'; hud();
   const sc = S.score;
@@ -1747,7 +2127,8 @@ function endShift(reason) {
     h('div', { class: 'big' }, grade[0]), h('p', {}, h('b', {}, grade[1])), h('p', { class: 'mute' }, reason),
     h('p', {}, `最終分數 ${sc}${best !== null ? '｜最佳 ' + best : ''}`),
     h('p', { class: 'mute' }, `完成 ${S.done} 項｜逾時 ${S.missed} 項｜失誤 ${S.mistakes} 次｜剩餘體力 ${Math.round(S.stamina)}%`),
-    h('button', { class: 'btn', onclick: showStart }, '再來一班')), { closable: false });
+    h('button', { class: 'btn', onclick: () => newGame({ day: 'eve', eve: 'night', night: 'day' }[S.key] || 'day') }, '▶ 接住上下一班（' + SHIFTS[{ day: 'eve', eve: 'night', night: 'day' }[S.key] || 'day'].name + '）'),
+    h('button', { class: 'btn ghost', onclick: showStart }, '再來一班（揀班次）')), { closable: false });
 }
 
 /* ===== 按鈕 ===== */
