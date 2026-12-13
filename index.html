@@ -273,7 +273,10 @@ const POOL = [
   { name: '韋國榮', shifts: ['day', 'eve', 'night'], age: 59, dx: '嚴重腦創傷後，氣管造口', trait: '氣管造口，要吸痰；備用喉管放床邊', gcs: true, bedbound: true, tags: ['trach'], drugs: ['Levetiracetam 500mg PO', 'Paracetamol 1g PO'] }
 ];
 let PATIENTS = [];
-const ALL_DRUGS = ['Aspirin 300mg PO stat', 'Metformin 500mg PO', 'Diamicron 80mg PO', 'Empagliflozin 10mg PO', 'Rocephin 1g IV Q12H', 'Labetalol 10mg IV stat', 'Warfarin 2mg PO', 'Aspirin 80 mg PO', 'Pantaloc 40mg IV', 'IVF 1/2 + 1/2 Q8H', 'Desmopressin (DDAVP) 4mcg IV', 'Syr KCl 15mL PO', 'Resonium A 15g PO', 'Hydrocortisone 50mg IV', 'Levetiracetam 500mg PO', 'Dexamethasone 4mg IV', 'Paracetamol 1g PO', 'Nimodipine 60mg PO', 'Omeprazole 40mg IV', 'Aspirin 100mg PO', 'Clopidogrel 75mg PO', 'Phenytoin 100mg IV', 'Enoxaparin 40mg SC', 'Labetalol 10mg IV', 'Atorvastatin 40mg PO', 'Amlodipine 5mg PO', 'Warfarin 3mg PO', 'Insulin Actrapid 6U SC'];
+const DEFFREQ = [[/Atorvastatin|Rosuvastatin|Simvastatin/i, 'daily'], [/Aspirin|Clopidogrel|Amlodipine|Pantaloc|Omeprazole|Pantoprazole|Warfarin|Empagliflozin|Dapagliflozin|Diamicron|Actos|Enoxaparin|Hydrocortisone/i, 'daily'], [/Metformin|Levetiracetam|Insulin Protaphane|DDAVP|Desmopressin/i, 'BD'], [/Syr KCl|Resonium/i, 'TDS'], [/Dexamethasone|Paracetamol/i, 'Q6H'], [/Nimodipine/i, 'Q4H'], [/Phenytoin/i, 'Q8H'], [/Labetalol/i, 'stat'], [/Actrapid/i, 'stat']];
+const HASFREQ = /Q\d+H|QID|TDS|TID|\bBD\b|BID|\bOD\b|daily|nocte|mane|stat\b|PRN|IVF|\bif\b/i;
+function withFreq(d) { if (!d || HASFREQ.test(d)) return d; const f = DEFFREQ.find(x => x[0].test(d)); return d + ' ' + (f ? f[1] : 'daily'); }
+const ALL_DRUGS = ['Aspirin 300mg PO stat', 'Metformin 500mg PO', 'Diamicron 80mg PO', 'Empagliflozin 10mg PO', 'Rocephin 1g IV Q12H', 'Labetalol 10mg IV stat', 'Warfarin 2mg PO', 'Aspirin 80 mg PO', 'Pantaloc 40mg IV', 'IVF 1/2 + 1/2 Q8H', 'Desmopressin (DDAVP) 4mcg IV', 'Syr KCl 15mL PO', 'Resonium A 15g PO', 'Hydrocortisone 50mg IV', 'Levetiracetam 500mg PO', 'Dexamethasone 4mg IV', 'Paracetamol 1g PO', 'Nimodipine 60mg PO', 'Omeprazole 40mg IV', 'Aspirin 100mg PO', 'Clopidogrel 75mg PO', 'Phenytoin 100mg IV', 'Enoxaparin 40mg SC', 'Labetalol 10mg IV', 'Atorvastatin 40mg PO', 'Amlodipine 5mg PO', 'Warfarin 3mg PO', 'Insulin Actrapid 6U SC'].map(withFreq);
 const tenfold = d => { const r = d.replace(/(\d+)(mcg|mg|mL|g|U)/, (m, n, u) => (n * 10) + u); return r === d ? d.replace(/(\d+) units/, (m, n) => (n * 10) + ' units') .replace(/^(.*)$/, x => x === d ? d + '（劑量×10）' : x) : r; };
 
 const ABN = [
@@ -287,7 +290,7 @@ const normalVitals = () => ({ bp: rnd(105, 135) + '/' + rnd(65, 85), hr: rnd(62,
 
 const GCS = {
   E: { 4: ['自發張眼', '自己眼睛張得開，望住你'], 3: ['呼喚張眼', '要大聲叫佢個名先張眼'], 2: ['痛刺激張眼', '只有按壓指甲床先張眼'], 1: ['不張眼', '點樣刺激都冇張眼'], 0: ['NT 無法測試', '眼腫、眼部創傷等原因，無法評估張眼反應'] },
-  V: { 5: ['定向正常', '知道自己喺邊、今日幾號'], 4: ['混亂對答', '答問題，但係搞錯日子同地點'], 3: ['不適當字詞', '只講到零碎字詞，答非所問'], 2: ['只有聲音', '只發出呻吟聲'], 1: ['無聲音', '完全冇出聲'], 0: ['NT 無法測試', '病人插咗喉管或做咗氣管造口，無法評估言語'] },
+  V: { 5: ['Orientated 定向正常', '你問佢姓名、喺邊度、今日幾號，全部答啱（知道自己喺醫院，日期正確）'], 4: ['Confused 混亂對答', '你問佢喺邊度、今日幾號，有答你，但係答錯（例如話自己喺屋企，講錯日子）'], 3: ['Inappropriate words 不適當字詞', '只講到零碎字詞，答非所問'], 2: ['只有聲音', '只發出呻吟聲'], 1: ['無聲音', '完全冇出聲'], 0: ['NT 無法測試', '病人插咗喉管或做咗氣管造口，無法評估言語'] },
   M: { 6: ['遵從指令', '叫佢舉手就舉手'], 5: ['定位痛處', '痛刺激時手會推向痛處'], 4: ['痛時縮回', '痛刺激時手縮開'], 3: ['異常屈曲', '痛刺激時手臂向內屈曲'], 2: ['異常伸直', '痛刺激時手臂向外伸直'], 1: ['無反應', '冇任何反應'], 0: ['NT 無法測試', '肌肉鬆弛劑或癱瘓等原因，無法評估運動反應'] }
 };
 // 電話／家屬：[選項文字, 是否正確(1/0), 回饋]；{n}=病人名、{b}=床號；iss=答啱後記入交班單；pf=只喺有合適病人時出現
@@ -825,8 +828,9 @@ function newGame(key) {
   if (!PATIENTS.some(p => p.gcs)) PATIENTS[0].gcs = true;
   { const ap = PATIENTS.find(x => (x.tags || []).includes('arrest')); if (ap) { ap.dnr = key === 'night' ? Math.random() < .5 : false; } }
   PATIENTS.filter(x => /ICH|腦出血/.test(x.dx || '') && !/垂體/.test(x.dx || '')).forEach(x => { x.inf = x.fix ? 'GTN' : pick(['GTN', 'Labetalol']); });
+  PATIENTS.forEach(p => { if (p.drugs) p.drugs = p.drugs.map(withFreq); });
   PATIENTS.forEach(p => {
-    const nt = (p.tags || []).some(g => g === 'trach' || g === 'vent'), v = nt ? 0 : p.gcs ? rnd(3, 5) : rnd(4, 5);
+    const nt = (p.tags || []).some(g => g === 'trach' || g === 'vent'), v = nt ? 0 : (!p.gcs || /GCS 15|清醒|意識清|定向|alert/i.test((p.dx || '') + (p.trait || ''))) ? 5 : rnd(3, 5);
     p.gs = { e: 4, v, m: 6, t: 10 + v };
     p.tag = (p.gcs || p.gs.t < 15) ? '需注意' : '穩定';
     p.npo = /吞嚥|術前/.test(p.trait);
@@ -1806,7 +1810,7 @@ function doMeds(t) {
       t.ind = Math.random() < .65 ? 'fever' : 'pain';
       if (t.ind === 'fever') { t.hold = Math.random() < .5; t.temp = t.hold ? (36.5 + Math.random() * 1.2).toFixed(1) : (38.2 + Math.random() * 1.0).toFixed(1); t.pre = ['體溫', t.temp + ' °C']; t.holdWhy = '呢次係「發燒時」先用嘅 PRN 藥，體溫只有 ' + t.temp + '°C（未超過 38°C），未符合適應症，'; }
     }
-    p.given.push(t.drug); t.mismatch = Math.random() < 0.2;
+    t.drug = withFreq(t.drug); p.given.push(t.drug); t.mismatch = Math.random() < 0.2;
     t.band = t.mismatch ? pick(PATIENTS.filter(x => x.bed !== p.bed)).name : p.name;
     t.opts = shuffle([t.drug, pick(ALL_DRUGS.filter(d => !p.drugs.includes(d))), tenfold(t.drug)]);
     const recent = o => o && S.min - o.at <= 90;
@@ -2014,12 +2018,13 @@ function doGCS(t) {
   const g = t.g, sel = {};
   const submit = h('button', { class: 'btn', disabled: 'disabled', onclick: () => {
     const c = ['E', 'V', 'M'].filter(k => sel[k] === g[k]).length, tot = g.E + g.V + g.M, LT = g.V === 0 ? 5 : 8;
-    const ans = `正確：E${g.E} V${g.V === 0 ? 'NT' : g.V} M${g.M} = ${tot}` + (g.V === 0 ? '（V 為 NT 無法測試，總分只計 E＋M）' : '');
-    const iss = `${p.bed} 床 GCS ${tot}`;
+    const ans = `正確：E${g.E} V${g.V === 0 ? 'NT' : g.V} M${g.M} = ${tot}` + (g.V === 0 ? '（V 為 NT 無法測試，總分只計 E＋M）' : '') + (sel.V != null && sel.V !== g.V ? `（你揀咗 V${sel.V}；畫面觀察：${GCS.V[g.V][1]}，所以係 V${g.V === 0 ? 'NT' : g.V}）` : '');
+    const gx = `E${sel.E}V${sel.V === 0 ? 'NT' : sel.V}M${sel.M}`, mt = (sel.E || 0) + (sel.V || 0) + (sel.M || 0);
+    const iss = `${p.bed} 床 GCS ${mt}`;
     const cL = LIMBS.filter(([k]) => selL[k] === t.lp[k]).length, lpAns = `肢體肌力：${LIMBS.map(([k, n]) => n + ' ' + t.lp[k]).join('、')}`;
     const cAll = c + Math.round(cL / 2) * 0;
     if (t.hv) {
-      return informDecide(t, p, `病人頭痛同嘔吐${hvX}，GCS ${tot} 分。`, () => callDoctor(t, p, { S: `病人突發頭痛同嘔吐${hvX}，GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: tot < p.gs.t || tot <= LT || t.slur || t.limbDrop ? '我擔心顱內壓上升或有再出血，而且出現新嘅神經缺損' : '我擔心術後併發症，例如顱內壓升高', R: '請你盡快覆診，並開止痛同止嘔藥，需要影像檢查嗎？' },
+      return informDecide(t, p, `病人頭痛同嘔吐${hvX}，GCS ${mt} 分。`, () => callDoctor(t, p, { S: `病人突發頭痛同嘔吐${hvX}，GCS ${mt} 分（${gx}），` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: tot < p.gs.t || tot <= LT || t.slur || t.limbDrop ? '我擔心顱內壓上升或有再出血，而且出現新嘅神經缺損' : '我擔心術後併發症，例如顱內壓升高', R: '請你盡快覆診，並開止痛同止嘔藥，需要影像檢查嗎？' },
         errs => finish(t, Math.max(8, 20 + c * 2 + cL - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項 GCS 偏差。`) + ans + '；' + lpAns + '。已向醫生匯報頭痛嘔吐，醫生開咗止痛同止嘔藥。', 10, true, null, () => { offerCT(p); addTask('hvmed', t.bed, { label: '派止痛／止嘔藥', due: S.min + 30 }); const nt = S.tasks[S.tasks.length - 1]; if (nt && nt.type === 'hvmed') openTask(nt.id); })), () => finish(t, -20, '病人頭痛加嘔吐，但你選擇唔通知 MO，錯過處理時機。', 10, false, `${p.bed} 床 頭痛嘔吐未通知醫生，需即時跟進`));
     }
     const trIn = t.admGcs && ['trache', 'pitpost', 'postop'].includes(t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind);
@@ -2028,7 +2033,7 @@ function doGCS(t) {
     }
     if (t.admGcs && ['trache', 'pitpost', 'postop'].includes(t.kind)) {
       const chg = tot <= p.gs.t - 2 || tot <= LT, lv0 = p.chart[p.chart.length - 1];
-      const inform = () => callDoctor(t, p, { S: `轉入病人 GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + (chg ? `比交班時 ${p.gs.t} 分低` : '同交班時大致一樣') + (lv0 ? `，血壓 ${lv0.bp}、心跳 ${lv0.hr}、SpO₂ ${lv0.spo2}%` : ''), B: `病人 ${p.age} 歲，${p.dx}，剛轉入病房。`, A: chg ? '我擔心病人意識水平下降，有顱內壓升高或再出血嘅風險' : '我想確認病人轉入後嘅監測同醫囑', R: chg ? '請你盡快覆診，需要加檢查或藥物嗎？' : '請你確認入院醫囑。' },
+      const inform = () => callDoctor(t, p, { S: `轉入病人 GCS ${mt} 分（${gx}），` + (chg ? `比交班時 ${p.gs.t} 分低` : '同交班時大致一樣') + (lv0 ? `，血壓 ${lv0.bp}、心跳 ${lv0.hr}、SpO₂ ${lv0.spo2}%` : ''), B: `病人 ${p.age} 歲，${p.dx}，剛轉入病房。`, A: chg ? '我擔心病人意識水平下降，有顱內壓升高或再出血嘅風險' : '我想確認病人轉入後嘅監測同醫囑', R: chg ? '請你盡快覆診，需要加檢查或藥物嗎？' : '請你確認入院醫囑。' },
         errs => finish(t, Math.max(-5, (chg ? 22 : 8) + c * 3 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + (chg ? '。GCS 比交班低，通知醫生係正確。' : '。今次 GCS 同交班一致，通知醫生唔算錯，不過其實可以記錄並繼續觀察。') + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, true, null));
       return modal(`🧠 ${p.bed} 床 ${p.name}｜轉入 GCS`, h('div', {}, h('p', {}, ans + '（交班時 GCS ' + p.gs.t + ' 分）。'), h('p', {}, h('b', {}, '需唔需要通知醫生？')),
         h('button', { class: 'opt', onclick: inform }, '通知醫生（去電話 SBAR 匯報）'),
@@ -2040,24 +2045,24 @@ function doGCS(t) {
       if (['trache', 'pitpost', 'postop'].includes(kd0) && !t.asked) {
         t.asked = true;
         const needInf = low || tot <= p.gs.t - 2 || !!t.limbDrop;
-        const sumTx = `GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + lpTxt + (lv0 ? `；血壓 ${lv0.bp}、心跳 ${lv0.hr}、SpO₂ ${lv0.spo2}%` : '') + `。交班時 GCS 係 ${p.gs.t} 分。`;
+        const sumTx = `GCS ${mt} 分（${gx}），` + lpTxt + (lv0 ? `；血壓 ${lv0.bp}、心跳 ${lv0.hr}、SpO₂ ${lv0.spo2}%` : '') + `。交班時 GCS 係 ${p.gs.t} 分。`;
         return modal(`📞 ${p.bed} 床 ${p.name}｜要唔要通知醫生？`, h('div', {},
           h('p', {}, h('b', {}, '轉入病人已完成 GCS：')), h('p', {}, sumTx),
           h('p', { class: 'mute' }, '轉入病人唔係一定要打電話，要你自己判斷。'),
-          h('button', { class: 'opt', onclick: () => callDoctor(t, p, { S: `轉入病人 GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}），` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，剛由 HDU／手術室轉入，交班時 GCS ${p.gs.t} 分。`, A: needInf ? '我擔心意識水平或肢力有變，可能有顱內壓升高' : '目前情況大致穩定，想同你確認入院醫囑', R: '請你覆診同開入院醫囑，需要加檢查或監測嗎？' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '；' + lpAns + '。已致電醫生匯報。', 10, c === 3, `${p.bed} 床 轉入 ${p.name} GCS ${tot}，已匯報`)) }, '☎ 通知醫生（SBAR）'),
+          h('button', { class: 'opt', onclick: () => callDoctor(t, p, { S: `轉入病人 GCS ${mt} 分（${gx}），` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，剛由 HDU／手術室轉入，交班時 GCS ${p.gs.t} 分。`, A: needInf ? '我擔心意識水平或肢力有變，可能有顱內壓升高' : '目前情況大致穩定，想同你確認入院醫囑', R: '請你覆診同開入院醫囑，需要加檢查或監測嗎？' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '；' + lpAns + '。已致電醫生匯報。', 10, c === 3, `${p.bed} 床 轉入 ${p.name} GCS ${mt}，已匯報`)) }, '☎ 通知醫生（SBAR）'),
           h('button', { class: 'opt', onclick: () => needInf ? finish(t, -20, `GCS／肌力有變化（${sumTx}），應該即時通知醫生。` + ans + '。', 10, false, `${p.bed} 床 轉入 ${p.name} 情況有變未通知醫生，需跟進`) : finish(t, Math.max(0, c * 5 + 10), '評估：病人情況穩定，同交班一致，唔使特別通知醫生，已記錄並繼續觀察。' + ans + '。', 10, c === 3) }, '✅ 情況穩定，暫時唔使通知，記錄並繼續觀察')), { closable: false });
       }
-      return callDoctor(t, p, { S: `通知新症入院，入院 GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）` + (lv0 ? `，血壓 ${lv0.bp}、心跳 ${lv0.hr}、呼吸 ${lv0.rr}、SpO₂ ${lv0.spo2}%、體溫 ${lv0.temp}°C` : ''), B: `病人 ${p.age} 歲，${p.dx}，剛由${S.shift.name}接收入病房，已完成收症準備。`, A: low ? '我擔心顱內壓升高或者再出血' : '病人入院時情況穩定，GCS 同肌力冇特別變化，' + (lv0 && lv0.abn ? '個別維生指數稍為偏離正常範圍' : '維生指數大致正常'), R: low ? '請你覆診同開入院醫囑，需要加檢查或監測嗎？' : '只係通知新症入院，請你有空覆診同開入院醫囑。' },
-        errs => { const d = c * 5 + (c === 3 ? 5 : 0) - errs * 3; finish(t, Math.max(-10, d), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '，已致電向醫生匯報新症。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} 入院 GCS ${tot}，已匯報`); });
+      return callDoctor(t, p, { S: `通知新症入院，入院 GCS ${mt} 分（${gx}）` + (lv0 ? `，血壓 ${lv0.bp}、心跳 ${lv0.hr}、呼吸 ${lv0.rr}、SpO₂ ${lv0.spo2}%、體溫 ${lv0.temp}°C` : ''), B: `病人 ${p.age} 歲，${p.dx}，剛由${S.shift.name}接收入病房，已完成收症準備。`, A: low ? '我擔心顱內壓升高或者再出血' : '病人入院時情況穩定，GCS 同肌力冇特別變化，' + (lv0 && lv0.abn ? '個別維生指數稍為偏離正常範圍' : '維生指數大致正常'), R: low ? '請你覆診同開入院醫囑，需要加檢查或監測嗎？' : '只係通知新症入院，請你有空覆診同開入院醫囑。' },
+        errs => { const d = c * 5 + (c === 3 ? 5 : 0) - errs * 3; finish(t, Math.max(-10, d), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '，已致電向醫生匯報新症。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} 入院 GCS ${mt}，已匯報`); });
     }
-    if (t.admGcs) return callDoctor(t, p, { S: `通知新症入院，現時 GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）`, B: `病人 ${p.age} 歲，${p.dx}，剛入到病房。`, A: tot <= LT ? '我擔心病人意識水平低，有顱內壓升高嘅風險' : '病人情況穩定，神經狀況同交班一致', R: tot <= LT ? '請你盡快覆診，需要加醫囑或者檢查嗎？' : '只係通知新症入院，請你有空覆診同開醫囑。' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + ' 已致電醫生匯報新症情況。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} GCS ${tot}`));
+    if (t.admGcs) return callDoctor(t, p, { S: `通知新症入院，現時 GCS ${mt} 分（${gx}）`, B: `病人 ${p.age} 歲，${p.dx}，剛入到病房。`, A: tot <= LT ? '我擔心病人意識水平低，有顱內壓升高嘅風險' : '病人情況穩定，神經狀況同交班一致', R: tot <= LT ? '請你盡快覆診，需要加醫囑或者檢查嗎？' : '只係通知新症入院，請你有空覆診同開醫囑。' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + ' 已致電醫生匯報新症情況。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, c === 3, `${p.bed} 床 新症 ${p.name} GCS ${tot}`));
     const change = !!t.limbDrop || tot <= (p.gs.t - 2) || tot <= LT;
     if (change && t.rd) {
-      return informDecide(t, p, `GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）${tot < p.gs.t ? '，比交班時 ' + p.gs.t + ' 分低' : ''}；` + lpTxt, () => callDoctor(t, p, { S: `GCS ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）${tot < p.gs.t ? '，比交班時 ' + p.gs.t + ' 分低' : ''}，` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: '我擔心神經狀況惡化，可能顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描同醫囑嗎？' },
+      return informDecide(t, p, `GCS ${mt} 分（${gx}）${mt < p.gs.t ? '，比交班時 ' + p.gs.t + ' 分低' : ''}；` + lpTxt, () => callDoctor(t, p, { S: `GCS ${mt} 分（${gx}）${mt < p.gs.t ? '，比交班時 ' + p.gs.t + ' 分低' : ''}，` + lpTxt, B: `病人 ${p.age} 歲，${p.dx}，交班時 GCS ${p.gs.t} 分。`, A: '我擔心神經狀況惡化，可能顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描同醫囑嗎？' },
         errs => finish(t, Math.max(10, 25 + (c === 3 ? 5 : 0) + cL - errs * 3), (c === 3 ? '評估準確！' : `有 ${3 - c} 項 GCS 偏差。`) + ans + '；' + lpAns + '。病人情況有變，已即時致電醫生。' + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 12, true, iss + (t.limbDrop ? '、肢體肌力下降' : '') + '，已通知醫生', () => offerCT(p))), () => finish(t, -25, ans + '；' + lpAns + '。病人 GCS／肌力有變，但你選擇唔通知 MO，錯過處理時機！', 10, false, iss + '，未通知醫生，需即時跟進'));
     }
     if (tot <= LT) {
-      if (c === 3) sbar(t, { S: `GCS 跌到 ${tot} 分（E${g.E}V${g.V === 0 ? 'NT' : g.V}M${g.M}）`, A: '我擔心顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描嗎？' }, errs => finish(t, Math.max(10, 25 - errs * 5), `評估準確，及時通知醫生。${ans}`, 12, true, iss + '，已通知醫生', () => offerCT(p)));
+      if (c === 3) sbar(t, { S: `GCS 跌到 ${mt} 分（${gx}）`, A: '我擔心顱內壓升高或者再出血', R: '請你即時覆診，需要緊急腦部掃描嗎？' }, errs => finish(t, Math.max(10, 25 - errs * 5), `評估準確，及時通知醫生。${ans}`, 12, true, iss + '，已通知醫生', () => offerCT(p)));
       else finish(t, -20, `GCS 其實低至 ${tot}。${ans}。評估偏差，錯過通知醫生時機！`, 10, false, iss + '，需即時跟進');
     } else if (t.rd) reportStep(t, p, tot, c * 5 + cL, (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '；' + lpAns + `（肌力答啱 ${cL}/4）。`, c === 3 && cL === 4);
     else finish(t, c * 5 + cL, (c === 3 ? '評估準確！' : `有 ${3 - c} 項偏差。`) + ans + '；' + lpAns, 10, c === 3 && cL === 4);
@@ -2083,7 +2088,7 @@ function doGCS(t) {
   modal(`🧠 ${p.bed} 床 ${p.name}｜GCS`, h('div', {},
     sheetBox(),
     lv ? h('div', { class: 'order' }, h('div', {}, `維生指數（${lv.time}，自動記錄）：`), h('div', { class: lv.abn ? 'badl' : '' }, `血壓 ${lv.bp}　心跳 ${lv.hr}　呼吸 ${lv.rr}　SpO₂ ${lv.spo2}%　體溫 ${lv.temp}°C${lv.hgt ? '　血糖 ' + lv.hgt : ''}　${lv.abn ? '⚠ 數值有異常，自己判斷是否要通知醫生' : '✅ 大致正常範圍'}`)) : null,
-    h('div', { class: 'order' }, h('div', {}, '觀察：'), h('div', {}, '👁 ' + GCS.E[g.E][1]), h('div', {}, '🗣 ' + GCS.V[g.V][1]), t.slur ? h('div', { class: 'badl' }, '🗣 講嘢含糊 (slurring speech)') : null, h('div', {}, '✋ ' + GCS.M[g.M][1]), h('div', {}, '💪 肢體肌力測試：'), LIMBS.map(([k, n]) => h('div', { class: 'mute' }, n + '：' + LPD[t.lp[k]]))),
+    h('div', { class: 'order' }, h('div', {}, '觀察：'), h('div', {}, '👁 ' + GCS.E[g.E][1]), h('div', { style: 'font-weight:600' }, '🗣 ' + GCS.V[g.V][1]), t.slur ? h('div', { class: 'badl' }, '🗣 講嘢含糊 (slurring speech)') : null, h('div', {}, '✋ ' + GCS.M[g.M][1]), h('div', {}, '💪 肢體肌力測試：'), LIMBS.map(([k, n]) => h('div', { class: 'mute' }, n + '：' + LPD[t.lp[k]]))),
     grp('E', '睜眼 (E)'), grp('V', '言語 (V)'), grp('M', '運動 (M)'), LIMBS.map(limbGrp), submit));
 }
 
@@ -2455,14 +2460,14 @@ function need(kind) {
 
 /* ===== 面板 ===== */
 const FULL = { day: 1000, eve: 950, night: 1000 };   // 100% 滿分參考
-const PASSM = { day: 750, eve: 850 }, MAXE = { day: 8, eve: 5 }, passOf = k => PASSM[k] || 0, maxErr = k => MAXE[k] || 99, LVK = ['day', 'eve', 'night'], PGK = 'wardshift_prog';
+const PASSM = { day: 750, eve: 750 }, MAXE = { day: 8, eve: 8 }, passOf = k => PASSM[k] || 0, maxErr = k => MAXE[k] || 99, LVK = ['day', 'eve', 'night'], PGK = 'wardshift_prog';
 const pgLoad = () => { try { return JSON.parse(localStorage.getItem(PGK) || '{}'); } catch (e) { return {}; } };
 const pgOpen = () => /[?&]unlock=1/.test(location.search);
 const pgBest = k => pgLoad()[k] || 0;
 const pgErr = k => { const v = pgLoad()[k + '_err']; return v === undefined ? null : v; };
 const pgCleared = k => !!pgLoad()[k + '_ok'];
 const pgUnlocked = k => { const i = LVK.indexOf(k); return i <= 0 || pgOpen() || pgCleared(LVK[i - 1]); };
-function pgSave(k, sc, err) { try { const o = pgLoad(); if (sc > (o[k] || 0)) o[k] = sc; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (k === LVK[LVK.length - 1] || (sc > passOf(k) && err < maxErr(k))) o[k + '_ok'] = 1; localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
+function pgSave(k, sc, err) { try { const o = pgLoad(); if (sc > (o[k] || 0)) o[k] = sc; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (k === LVK[LVK.length - 1] || (sc >= passOf(k) && err < maxErr(k))) o[k + '_ok'] = 1; localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
 function showStart() {
   const best = (() => { try { return localStorage.getItem('wardshift_best'); } catch (e) { return null; } })();
   modal('🧠 腦力全開！神外護士大作戰', h('div', {},
@@ -2471,9 +2476,9 @@ function showStart() {
     best ? h('p', { class: 'mute' }, '最佳分數：' + best) : null,
     h('p', { class: 'mute' }, '選擇班別開始：'),
     LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = pgBest(k);
-      return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 要先喺' + SHIFTS[pv].name + '拎到超過 ' + passOf(pv) + ' 分，而且錯失 + 失誤少於 ' + maxErr(pv) + ' 次', 'warn') },
-        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　最佳 ' + best + ' 分｜' + SHIFTS[k].desc : '　未解鎖：' + SHIFTS[pv].name + '要超過 ' + passOf(pv) + ' 分，而且錯失 + 失誤少於 ' + maxErr(pv) + ' 次（最佳 ' + pgBest(pv) + ' 分／' + (pgErr(pv) === null ? '未玩' : pgErr(pv) + ' 次') + '）'); }),
-    h('p', { class: 'mute' }, '難度：Lv1 早班 → Lv2 午班 → Lv3 夜班。早班要超過 ' + PASSM.day + ' 分而且錯失 + 失誤少於 ' + MAXE.day + ' 次，先解鎖午班；午班要超過 ' + PASSM.eve + ' 分而且錯失 + 失誤少於 ' + MAXE.eve + ' 次，先解鎖夜班。夜班係最後一關，冇分數要求，完成就計通關。'),
+      return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 要先喺' + SHIFTS[pv].name + '拎到 ' + passOf(pv) + ' 分或以上，而且錯失 + 失誤少於 ' + maxErr(pv) + ' 次', 'warn') },
+        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　最佳 ' + best + ' 分｜' + SHIFTS[k].desc : '　未解鎖：' + SHIFTS[pv].name + '要 ' + passOf(pv) + ' 分或以上，而且錯失 + 失誤少於 ' + maxErr(pv) + ' 次（最佳 ' + pgBest(pv) + ' 分／' + (pgErr(pv) === null ? '未玩' : pgErr(pv) + ' 次') + '）'); }),
+    h('p', { class: 'mute' }, '難度：Lv1 早班 → Lv2 午班 → Lv3 夜班。早班要 ' + PASSM.day + ' 分或以上而且錯失 + 失誤少於 ' + MAXE.day + ' 次，先解鎖午班；午班要 ' + PASSM.eve + ' 分或以上而且錯失 + 失誤少於 ' + MAXE.eve + ' 次，先解鎖夜班。夜班係最後一關，冇分數要求，完成就計通關。'),
     h('button', { class: 'btn', style: rkOpen() ? '' : 'opacity:.55', onclick: () => rkOpen() ? showRank(null) : toast(rkLockMsg(), 'warn') }, (rkOpen() ? '' : '🔒 ') + '🏆 排行榜' + (rkOpen() ? '' : '（三班過關先開）')),
     h('p', { class: 'mute' }, '純屬教育及娛樂，情境已簡化，不可作臨床指引。')), { closable: false });
 }
@@ -2549,15 +2554,15 @@ function endShift(reason) {
   S.phase = 'end'; hud();
   const sc = S.score;
   const ref = FULL[S.key] || 1000, rt = sc / ref;
-  const grade = (passOf(S.key) ? sc > passOf(S.key) : rt >= .8) ? ['S', '神外之星 🌟'] : rt >= .7 ? ['A', '穩陣好手'] : rt >= .5 ? ['B', '勉強捱過'] : rt >= .3 ? ['C', '有啲狼狽'] : ['D', '今晚要檢討'];
+  const grade = (passOf(S.key) ? sc >= passOf(S.key) : rt >= .8) ? ['S', '神外之星 🌟'] : rt >= .7 ? ['A', '穩陣好手'] : rt >= .5 ? ['B', '勉強捱過'] : rt >= .3 ? ['C', '有啲狼狽'] : ['D', '今晚要檢討'];
   pgSave(S.key, sc, S.mistakes);
-  const nk = LVK[LVK.indexOf(S.key) + 1], last = !nk, cleared = last || (sc > passOf(S.key) && S.mistakes < maxErr(S.key));
+  const nk = LVK[LVK.indexOf(S.key) + 1], last = !nk, cleared = last || (sc >= passOf(S.key) && S.mistakes < maxErr(S.key));
   let best = null;
   try { best = +localStorage.getItem('wardshift_best') || 0; if (sc > best) { localStorage.setItem('wardshift_best', sc); best = sc; } } catch (e) { }
   modal('🏁 收工', h('div', { class: 'center' },
     h('div', { class: 'big' }, grade[0]), h('p', {}, h('b', {}, grade[1])), h('p', { class: 'mute' }, reason),
     h('p', {}, `最終分數 ${sc}${best !== null ? '｜最佳 ' + best : ''}`),
-    h('p', { class: cleared ? '' : 'mute' }, last ? '🏁 夜班係最後一關，冇過關分數要求，完成交班就計通關' + (rkOpen() ? '，排行榜已開放' : '，要早班、午班都過關先開放排行榜') : cleared ? (nk ? '🔓 過關！已解鎖 ' + SHIFTS[nk].name + '（' + sc + ' 分，錯失 + 失誤 ' + S.mistakes + ' 次）' : '🏅 全部班次通關！') : '未過關：要超過 ' + passOf(S.key) + ' 分而且錯失 + 失誤少於 ' + maxErr(S.key) + ' 次（今次 ' + sc + ' 分／' + S.mistakes + ' 次）' + (nk ? '，先解鎖' + SHIFTS[nk].name : '')),
+    h('p', { class: cleared ? '' : 'mute' }, last ? '🏁 夜班係最後一關，冇過關分數要求，完成交班就計通關' + (rkOpen() ? '，排行榜已開放' : '，要早班、午班都過關先開放排行榜') : cleared ? (nk ? '🔓 過關！已解鎖 ' + SHIFTS[nk].name + '（' + sc + ' 分，錯失 + 失誤 ' + S.mistakes + ' 次）' : '🏅 全部班次通關！') : '未過關：要 ' + passOf(S.key) + ' 分或以上而且錯失 + 失誤少於 ' + maxErr(S.key) + ' 次（今次 ' + sc + ' 分／' + S.mistakes + ' 次）' + (nk ? '，先解鎖' + SHIFTS[nk].name : '')),
     h('p', { class: 'mute' }, `完成 ${S.done} 項｜逾時 ${S.missed} 項｜錯失 + 失誤共 ${S.mistakes} 次｜剩餘體力 ${Math.round(S.stamina)}%`),
     rankBox(grade[0], sc), h('button', { class: 'btn ghost', onclick: showStart }, '返回主頁（再來一班）')), { closable: false });
 }
