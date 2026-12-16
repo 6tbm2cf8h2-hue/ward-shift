@@ -283,3 +283,11 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - GCS 選項改用 GCS 2014 英文用語（Spontaneous／To sound／To pressure／None；Orientated／Confused／Words／Sounds／None；Obeys commands／Localising／Normal flexion／Abnormal flexion／Extension／None；NT Non testable）；肢力描述用 MRC 英文用語。
 - 夜班加密緊急情況：一定有一宗 Full code 心跳停頓（要即時 CPR）同一宗 DNR 病人心跳停頓（唔做 CPR、核對 DNR、遺體護理）；加 3 次 ETT 氣管內管檢查；緊急手術 (EOT) 核對；多咗 GCS 下降、抽搐、血氧下降、中風徵狀同降壓輸液警報。
 - 現實時間：早班、午班約 6 分鐘，夜班約 8 分鐘。
+- 派藥時間規則：regular 藥跟預定時間（daily 08；BD 08/17；TDS 08/12/17；QID 08/12/17/20；Q4H 00/04/08/12/16/20；Q6H 08/14/20/02；Q8H 08/16/00；Q12H 08/20），可以喺預定時間前後 1.5 小時內俾；兩劑 regular 最少隔 3 小時；PRN 要隔足成個間隔（冇寫間隔嘅 PRN 當 Q4H）；俾完 stat dose 後下一劑 regular 最少隔半個給藥間隔。MAR 三日格顯示每個預定時間嘅 ✔／☐。
+- Enoxaparin：派藥、IPMOE 同 MO 巡房開藥都會顯示 INR 結果同 keep INR 範圍（INR 超出範圍要暫停並通知 MO）。
+- 派藥介面嘅情境、選項同回饋改為英文。
+- 派藥：上一劑遲派會喺 MAR 顯示「08 (L) 09:45」（預定時間 (L) 實際派藥時間）；就算下一劑已入 1.5 小時範圍，距離上一劑未夠 3 小時都唔可以派。
+- 臨床情境、選項同回饋改為英文：電話醫囑、家屬、撳鐘、出入量、化驗來電、監察儀警報、核對清單、收症清單、IPMOE、MO 巡房、輸血、GCS（2014 用語）、肢力（MRC）、抽搐、心跳停頓／DNR、意識下降、Mannitol、中風 call、拆線、ETT、手術室核對、風險評估量表、SBAR 匯報；病人診斷以英文顯示。介面（按鈕標題、提示、交班、排行榜）保留中文。
+- 介面全英文；病人姓名中英對照（例如「陳大文 CHAN Tai Man」），床位圖分兩行顯示；醫生名用英文拼音。
+- MAR：格仔只顯示「08 ✔」或「08 (L) ✔」，滑鼠移到或撳一下先顯示實際派藥時間（例如 Given 09:45 (late)）。
+- 修正：介面英文化後交班視窗被擋住、一班做唔完嘅問題。
