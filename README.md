@@ -296,3 +296,19 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - 夜班任務事件減至 60 個（保留所有緊急情況，減少撳鐘、警報、派藥電話等日常事件）。
 - 午班任務事件減至 40 個（保留所有急症，減少重複警報、撳鐘、派藥電話、化驗同巡房）。
 - 交更紙全英文：病人護理重點（trait）逐句譯做英文。
+- 開始畫面每更只寫工作時間同工作量（light／moderate／heavy），唔再列出會遇到嘅個案。
+- 午班加多一個手術室返病房（OT recovery 送返術後病人，14:10 同 18:30），要做交接、GCS、傷口同引流、術後醫囑；連同緊急手術病人返嚟，午班共有三次 OT 返病房。
+- 術後接收清單、術後護理清單同垂體術後撳鐘題：「頭部抬高」改為「Adjust the bed head position according to the MO order (depends on diagnosis)」。
+- 任務同病人診斷掛鈎：撳鐘、家屬、電話、出入量、化驗來電、監察儀警報、IPMOE、電話新藥醫囑都會揀符合診斷嘅病人（例如抽搐只出喺腦部病人；中風 call 只出喺中風／頸動脈／動脈瘤／腦出血病人；INR 高叫 Vitamin K 只出喺用 warfarin／enoxaparin 嘅病人；高血糖胰島素只出喺糖尿或用類固醇嘅病人；Hb 下降只出喺術後／出血／用抗凝藥嘅病人；Cushing 心跳慢警報只出喺顱內壓風險病人；Dexamethasone 腦水腫醫囑只出喺腫瘤／膿瘍病人）。冇合適病人嗰次就唔出呢個任務。
+- **過關門檻更新（16/12）**：A 更 ≥550 分且（漏做＋超時＋錯誤）<5 先解鎖 P；P 更 ≥650 分且 <8 先解鎖 N；N 更 ≥800 分且 <10 先可以入排行榜。排行榜改為白底深色字，任何主題都睇得清。收急症（e-admission）會播語音「你有一個急症等待；You have one e-admission」。
+- **限劑數療程派藥（16/12）**：新增 Syr KCl 2g Q2H × 3 doses 同 Resonium A 15g Q4H × 3 doses 嘅「俾定唔俾」情境，共 13 款：第一／二／三劑到時、未夠鐘（Q2H／Q4H）、3 劑已俾完、複查 K 已高（KCl）／已低（Resonium）、病人 NPO 等緊急 OT（口服 KCl）、BNO 3 日腹脹（Resonium）。MAR 顯示 #1 ✔（撳睇時間）／#2 ☐／#3。A 更 3 個、P 更 2 個、N 更 3 個，同一更唔會重複同一情境；一般派藥嘅「時間違規」情境（重複派、stat 後、遲派後未隔 3 小時）同一更同一藥都唔再重複。
+- **MRI 清醒鎮靜（16/12，P 更）**：MO 來電話：病人太躁動做唔到 MRI，開咗 Midazolam IV 做清醒鎮靜 → 準備 checklist：print IPMOE、帶 conscious sedation kit、sedation 針筒貼 label、預備 NS flush、O₂（MRI-compatible）同生理監察、MRI 安全檢查、護士全程護送 → 病人「out for MRI」約 35 分鐘 → 去 lift 接返 → 返病房即刻：DDA record book 記注射量、剩餘 DDA 喺病房棄入利器箱並記錄、2 位護士簽名、繼續鎮靜後觀察、補回 sedation kit。
+- **DSA／Stenting／Embolisation 入院選項**：「Do baseline neuro obs after the procedure」改為正確選項「Perform baseline GCS (with pupils and limb power) after the procedure / OT」。
+- **MRI 鎮靜由誰打（16/12）**：改為由護送嘅病房護士或 house officer 喺 MRI 打針（全程監察）；新增正確選項同陷阱「交俾 MRI radiographer 打」。
+- **危重病人轉送（16/12，P 更同 N 更各 2 個）**：① GCS 下降、6 L O₂ 去緊急 CT：填 critically ill transfer form、開氧氣樽並檢查 ≥3/4、調返 6 L/min、physiological monitor、問 MO 使唔使 medical escort、足夠藥物／輸液、生命表徵穩定先出發 → 之後行原本 CT 流程。② 插喉病人去 MRI：transfer form、一定要 medical escort、氧氣樽 ≥3/4、portable ventilator 開好而且 MRI-compatible、MRI-compatible 監察、EtCO₂、藥物／輸液、固定 ETT、MRI 安全檢查 → 然後睇 EtCO₂ 波形圖揀代表乜（只畫圖、冇文字描述；7 款：正常、突然消失、逐漸下降、逐漸上升、shark fin、curare cleft、rebreathing，同一更唔重複）→ 去 MRI 約 35 分鐘後接返。
+- **懷疑頸椎受傷入院（16/12，P 更同 N 更各 1 個，約 18:00／02:00）**：A&E 急症入院（3 個病人：交通意外、跳水、家中跌倒）→ 護理 checklist：ABC＋頸椎固定直至 MO clear、合適 rigid neck collar、log roll（3–4 人，一人扶頭頸）、監察呼吸（RR、SpO₂、胸部起伏、咳）、血流動力（BP、HR，留意 neurogenic shock）、需要開氣道／插喉用 jaw thrust（唔好 head tilt–chin lift）、記錄 GCS／瞳孔／四肢力同感覺；跳水個案四肢力減弱。
+- **EtCO₂ 波形**：只保留正常、突然消失、逐漸下降 3 款。
+- **GCS 顯示（16/12）**：全部改為 E/V/M 格式（例如 E4V5M6、插喉／氣切 E4VntM6），唔再顯示總分（交更紙、vital signs 表、SBAR、GCS 評估答案、GCS 下降情境）。
+- **交更紙唔再列藥物**（避免同一隻藥出兩個頻率）；所有 QD／OD 改為 daily。
+- **Alert 唔再顯示 BP／HR**（例如 HR 48），Alert 只保留過敏、INR、NPO、DNR／Full code、infusion 等。
+- **GCS 補漏（16/12）**：診斷文字入面嘅「GCS 13／15」都自動顯示做 E/V/M（例如 GCS E3V4M6）；SBAR「GCS dropped to」唔再出總分。
