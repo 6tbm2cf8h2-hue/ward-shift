@@ -232,13 +232,13 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 const SHIFTS = {
   day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 70, 240, 300, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
     pit: 205,
-    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [30, 'family'], [60, 'ipmoe:dose'], [100, 'sdd'], [110, 'phproc'], [120, 'round'], [140, 'ipmoe:wrongpt'], [165, 'bell'], [190, 'phmed'], [205, 'ipmoe:lab'], [225, 'family'], [250, 'ngchg'], [270, 'dc:trauma'], [300, 'labrep:na'], [320, 'ipmoe:allergy'], [335, 'dc:shunt'], [355, 'bell'], [370, 'family'], [395, 'dc:crani'], [410, 'labrep'], [425, 'ipmoe:ok'], [432, 'vsalarm'], [445, 'phmed'], [450, 'hand'], [80, 'kcourse'], [235, 'kcourse'], [385, 'kcourse']], adm: [[12, 'dsa|ctp'], [60, 'emboli'], [100, 'tumourot'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [310, 'trache']],
+    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [30, 'family'], [60, 'ipmoe:dose'], [100, 'sdd'], [110, 'phproc'], [120, 'round'], [140, 'ipmoe:wrongpt'], [165, 'bell'], [190, 'phmed'], [205, 'ipmoe:lab'], [225, 'family'], [250, 'ngchg'], [270, 'dc:trauma'], [300, 'labrep:na'], [320, 'ipmoe:allergy'], [335, 'dc:shunt'], [355, 'bell'], [395, 'dc:crani'], [410, 'labrep'], [432, 'vsalarm'], [445, 'phmed'], [450, 'hand'], [80, 'kcourse'], [235, 'kcourse']], adm: [[12, 'dsa|ctp'], [60, 'emboli'], [100, 'tumourot'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [310, 'trache']],
     desc: '07:00–15:00 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 2, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [30, 'ipmoe:ok'], [45, 'labrep:kcl'], [58, 'phmed'], [85, 'bell'], [100, 'io'], [115, 'labrep:na'], [130, 'vsalarm'], [150, 'labrep:inr'], [160, 'ipmoe:lft'], [175, 'io'], [190, 'phmed'], [205, 'seizure'], [215, 'labdoc'], [225, 'bell'], [235, 'labrep:trop'], [245, 'family'], [255, 'ipmoe:lab'], [265, 'lab'], [275, 'round'], [285, 'arrest:dnr'], [300, 'infdrop'], [310, 'io'], [320, 'labrep'], [330, 'vsalarm'], [340, 'ipmoe:inr'], [350, 'phmed'], [360, 'bell'], [370, 'strokecall'], [380, 'labrep:na'], [390, 'ipmoe:wrongpt'], [400, 'vsalarm'], [410, 'vdesat'], [420, 'deterio'], [426, 'io'], [450, 'hand'], [470, 'labrep:trop'], [185, 'dc:dsa'], [310, 'dc:need'], [140, 'sddout'], [365, 'tubeout'], [200, 'deterio'], [95, 'kcourse'], [295, 'kcourse'], [158, 'sedmri'], [228, 'critct'], [345, 'ventx']], adm: [[75, 'emerg'], [185, 'ichot'], [240, 'intub'], [330, 'postop'], [130, 'postop'], [300, 'cspine']],
+    klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [30, 'ipmoe:ok'], [45, 'labrep:kcl'], [58, 'phmed'], [85, 'bell'], [100, 'io'], [115, 'labrep:na'], [130, 'vsalarm'], [150, 'labrep:inr'], [160, 'ipmoe:lft'], [175, 'io'], [190, 'phmed'], [205, 'seizure'], [215, 'labdoc'], [225, 'bell'], [235, 'labrep:trop'], [245, 'family'], [255, 'ipmoe:lab'], [265, 'lab'], [275, 'round'], [285, 'arrest:dnr'], [300, 'infdrop'], [320, 'labrep'], [330, 'vsalarm'], [340, 'ipmoe:inr'], [360, 'ventx'], [370, 'strokecall'], [390, 'ipmoe:wrongpt'], [410, 'vdesat'], [420, 'deterio'], [450, 'hand'], [185, 'dc:dsa'], [310, 'dc:need'], [140, 'sddout'], [365, 'tubeout'], [200, 'deterio'], [95, 'kcourse'], [295, 'kcourse'], [158, 'sedmri'], [228, 'critct']], adm: [[75, 'emerg'], [185, 'ichot'], [240, 'intub'], [330, 'postop'], [130, 'postop'], [300, 'cspine']],
     desc: '13:00–21:00 | Workload: moderate' },
   night: { name: 'Night shift (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.5, medN: 2, meds: [3, 60, 120, 180, 240, 300, 360, 420, 480, 540], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
-    ev: [[30, 'vsalarm'], [40, 'ettchk'], [45, 'bell'], [60, 'phmed'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [130, 'vdys'], [140, 'lab'], [150, 'arrest:dnr'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'seizure'], [190, 'phmed'], [200, 'vsalarm'], [215, 'deterio'], [230, 'vdesat'], [240, 'sddout'], [250, 'infdrop'], [260, 'seizure'], [270, 'strokecall'], [280, 'ettchk'], [290, 'bell'], [300, 'tubeout'], [310, 'labrep'], [320, 'vdys'], [330, 'vdesat'], [340, 'ipmoe:dose'], [350, 'csf'], [360, 'arrest'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [400, 'labrep:trop'], [410, 'deterio'], [420, 'bell'], [430, 'vdesat'], [440, 'lab'], [450, 'ipmoe:lft'], [460, 'seizure'], [470, 'vsalarm'], [485, 'strokecall'], [495, 'deterio'], [505, 'vdys'], [510, 'ettchk'], [520, 'phmed'], [530, 'bell'], [540, 'csf'], [545, 'seizure'], [555, 'vsalarm'], [565, 'phmed'], [570, 'hand'], [575, 'bell'], [100, 'labrep:trop'], [205, 'ipmoe:ok'], [330, 'labrep:na'], [420, 'ipmoe:ok'], [55, 'io'], [295, 'io'], [70, 'kcourse'], [265, 'kcourse'], [445, 'kcourse'], [185, 'critct'], [335, 'ventx']], adm: [[15, 'emerg'], [140, 'stroke'], [240, 'trauma'], [365, 'intub'], [420, 'postop'], [470, 'ich'], [200, 'ichot'], [300, 'cspine']],
+    ev: [[30, 'vsalarm'], [40, 'ettchk'], [45, 'bell'], [60, 'phmed'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [130, 'vdys'], [140, 'lab'], [150, 'arrest:dnr'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'seizure'], [190, 'phmed'], [200, 'vsalarm'], [215, 'deterio'], [230, 'vdesat'], [240, 'sddout'], [250, 'infdrop'], [260, 'seizure'], [270, 'strokecall'], [280, 'ettchk'], [290, 'bell'], [300, 'tubeout'], [310, 'labrep'], [320, 'vdys'], [330, 'vdesat'], [340, 'ipmoe:dose'], [350, 'csf'], [360, 'arrest'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [400, 'labrep:trop'], [410, 'deterio'], [420, 'ventx'], [430, 'vdesat'], [450, 'ipmoe:lft'], [460, 'seizure'], [470, 'vsalarm'], [485, 'strokecall'], [495, 'deterio'], [505, 'vdys'], [510, 'ettchk'], [520, 'phmed'], [540, 'csf'], [545, 'seizure'], [570, 'hand'], [205, 'ipmoe:ok'], [330, 'labrep:na'], [55, 'io'], [295, 'io'], [70, 'kcourse'], [265, 'kcourse'], [185, 'critct'], [205, 'infdrop'], [285, 'strokecall'], [395, 'tubeout'], [505, 'sddout']], adm: [[15, 'emerg'], [140, 'stroke'], [240, 'trauma'], [365, 'intub'], [420, 'postop'], [470, 'ich'], [200, 'ichot'], [300, 'cspine'], [330, 'pitot']],
     desc: '21:00–07:00 | Workload: heavy' }
 };
 const TASKS = {
@@ -456,6 +456,7 @@ const ADMP = {
   ich:    [{ name: '唐大偉 TONG Tai Wai', age: 66, dx: '腦出血 (ICH)，基底節' }, { name: '江潔儀 KONG Kit Yee', age: 58, dx: '腦出血 (ICH)，小腦' }, { name: '杜麗華 TO Lai Wah', age: 52, dx: '蛛網膜下腔出血 (SAH)，懷疑動脈瘤破裂' }, { name: '駱國棟 LOK Kwok Tung', age: 81, dx: '慢性硬腦膜下血腫，跌倒後意識模糊' }, { name: '蕭文強 SIU Man Keung', age: 71, dx: '腦室內出血，服食抗凝藥' }, { name: '朱慧珊 CHU Wai Shan', age: 45, dx: '腦動靜脈畸形 (AVM) 出血' }],
   cspine: [{ name: '鄧家樂 TANG Ka Lok', age: 29, dx: '交通意外，懷疑頸椎受傷，戴硬頸托' }, { name: '羅志強 LO Chi Keung', age: 58, dx: '跳水撞頭，懷疑頸椎受傷，四肢麻痺' }, { name: '區美玲 AU Mei Ling', age: 71, dx: '在家跌倒撞頭，懷疑頸椎受傷', fall: true }],
   trauma: [{ name: '梁子謙 LEUNG Tsz Him', age: 26, dx: '交通意外頭部創傷，GCS 13' }, { name: '彭建華 PANG Kin Wah', age: 41, dx: '從高處墮下，頭部創傷', fall: true }, { name: '范錦輝 FAN Kam Fai', age: 34, dx: '急性硬腦膜外血腫，頭部受襲後', }, { name: '孔偉健 HUNG Wai Kin', age: 55, dx: '醉酒跌倒，急性硬腦膜下血腫' }, { name: '尹子晴 WAN Tsz Ching', age: 22, dx: '單車意外，顱底骨折同腦挫傷' }, { name: '倪國輝 NGAI Kwok Fai', age: 67, dx: '樓梯跌倒，創傷性蛛網膜下腔出血', fall: true }],
+  pitot: [{ name: '邱文傑 YAU Man Kit', age: 45, dx: '腦垂體瘤經鼻蝶竇切除術後（OT 返）' }, { name: '馮翠玲 FUNG Chui Ling', age: 52, dx: '垂體大腺瘤經鼻蝶竇切除術後（OT 返）' }],
   pitpost: [{ name: '鄧國輝 TANG Kwok Fai', age: 48, dx: '腦垂體瘤經鼻蝶竇切除術後（HDU 轉入）' }, { name: '梅淑儀 MUI Suk Yee', age: 39, dx: '腦垂體瘤經鼻蝶竇切除術後（HDU 轉入）' }, { name: '洪志遠 HUNG Chi Yuen', age: 56, dx: '垂體大腺瘤經鼻蝶竇切除術後（HDU 轉入）' }],
   trache: [{ name: '趙月嬌 CHIU Yuet Kiu', age: 64, dx: 'HDU 轉入，氣管造口，腦出血術後' }, { name: '蔡永森 CHOI Wing Sum', age: 59, dx: 'HDU 轉入，氣管造口，嚴重腦創傷後' }],
   postop: [{ name: '余天佑 YU Tin Yau', age: 57, dx: '腦腫瘤切除術後返病房' }, { name: '葉詠欣 YIP Wing Yan', age: 45, dx: '顱內血腫清除術後返病房' }]
@@ -480,6 +481,9 @@ const ADM = {
   pitpost: { clin: true, pats: 'pitpost', fx: { lvl: 2, ment: 4, phys: 3, inc: 3, surg: 2, iv: true, dx2: true }, tag: 'Admission', name: 'HDU transfer-in: post pituitary surgery', cost: 30, win: 120, q: 'HDU transfers in a patient after transsphenoidal pituitary surgery. Select the admission priorities:', items: [
     ['Handover from HDU: date and type of surgery, any CSF leak, steroids and diabetes insipidus status', 1], ['Check patient ID and post-op orders (position, steroid, DDAVP, etc.)', 1], ['Record baseline GCS, pupils, visual acuity and visual fields', 1], ['Prepare the intake / output chart; confirm IV access and monitoring', 1], ['Check the nasal pack and abdominal fat-graft wound', 1],
     ['No handover needed, wait until the doctor sees him', 0], ['No need to assess visual acuity and fields', 0], ['Chart intake / output only when symptomatic', 0], ['Ask the patient to blow the nose hard to clear it', 0]] },
+  pitot: { clin: true, pats: 'pitot', fx: { lvl: 3, ment: 4, phys: 3, inc: 3, surg: 2, iv: true, dx2: true }, tag: 'Back from OT', name: 'Receive post-op patient from OT: transsphenoidal pituitary surgery', cost: 30, win: 120, q: 'OT / recovery sends back a patient after transsphenoidal pituitary surgery. Select the reception priorities:', items: [
+    ['Handover from the OT / recovery nurse: operation done, blood loss, any CSF leak, steroid and DDAVP plan', 1], ['Check patient ID and post-op orders (bed head position, steroid, DDAVP, fluids)', 1], ['Record baseline GCS, pupils, visual acuity and visual fields', 1], ['Start a strict intake / output chart; watch for polyuria (diabetes insipidus)', 1], ['Check the nasal pack and any abdominal fat-graft wound; watch for clear nasal drip (CSF leak)', 1],
+    ['No handover needed — wait until the doctor sees him', 0], ['No need to assess visual acuity and fields', 0], ['Chart intake / output only when symptomatic', 0], ['Ask the patient to blow the nose hard to clear it', 0]] },
   trache: { clin: true, pats: 'trache', fx: { lvl: 4, ment: 3, phys: 2, inc: 2, surg: 3, iv: true, dx2: true }, tag: 'Admission', name: 'HDU transfer-in: tracheostomy', cost: 30, win: 120, q: 'ICU transfers in a tracheostomy patient. Select the admission priorities:', items: [
     ['Handover from ICU: reason and date of tracheostomy, tube type and size, last tube change', 1], ['At bedside: spare tube of the same and one size smaller, tracheal dilator and tracheostomy set', 1], ['Prepare suction, oxygen and Ambu bag; check cuff pressure (if cuffed)', 1], ['Check the stoma wound and tie tightness; confirm humidification', 1], ['Set up a way to communicate (writing board, picture cards); call bell within reach', 1], ['Confirm ICU handover of drugs, lines (e.g. NG tube) and care plan', 1],
     ['Keeping the spare tube at the nurses\' station is fine', 0], ['No suction needed, let the patient cough it out', 0], ['The tighter the tie, the safer', 0], ['Sort out communication when the patient recovers', 0]] },
@@ -581,7 +585,7 @@ const IOQ = [
     ['Encourage the patient to drink more', 0, 'It will worsen the hyponatraemia.'],
     ['Give Paracetamol for the headache, wait for the round', 0, 'Abnormal Na with symptoms must be reported at once.']] }
 ];
-const SRC = { ichot: 'A&E', tumourot: 'Admission office', emboli2: 'Admission office', dsa: 'Admission office', tumour: 'Admission office', stroke: 'A&E', ich: 'A&E', trauma: 'A&E', cspine: 'A&E', trache: 'HDU', pitpost: 'HDU', postop: 'OT recovery' };
+const SRC = { ichot: 'A&E', tumourot: 'Admission office', emboli2: 'Admission office', dsa: 'Admission office', tumour: 'Admission office', stroke: 'A&E', ich: 'A&E', trauma: 'A&E', cspine: 'A&E', trache: 'HDU', pitpost: 'HDU', pitot: 'OT recovery', postop: 'OT recovery' };
 const otCall = (p, A) => ({ from: 'OT call', q: `"Please prepare bed ${p.bed} ${p.name} (${p.age} y) for OT — ${A.name}. ${A.back > 100 ? 'It is urgent, send him up as soon as possible.' : 'Slot in about 30 minutes.'}"`, o: [
   ['Read back the patient\'s name, bed and operation; confirm the transfer time; start pre-op preparation', 1, 'Reading back and confirming prevents the wrong patient or delays.'],
   ['"OK." and don\'t document', 0, 'Read back and document so the next shift knows.'],
@@ -1284,11 +1288,33 @@ function expire() {
       return;
     }
     if (t.status === 'pending' && !t.opened && !t.mAck && S.min > t.born && (S.min - t.born) % 4 === 0 && S.min - t.born <= 15 && (['bell', 'strokecall', 'csf', 'hv'].includes(t.type) || t.bell) && !modalOpen) bellTone();   // 未接嘅呼叫鐘每 4 分鐘再響
-    if (t.status === 'pending' && !t.opened && !t.mAck && S.min - t.born > 15 && (t.type === 'phone' || ['bell', 'strokecall', 'csf'].includes(t.type) || t.bell || (t.alarm && t.type !== 'admit'))) {
-      t.status = 'missed'; t.late = true; S.missed++; S.mistakes++; dirty = true;
-      add(URGENT.includes(t.type) || t.alarm ? -25 : -15);
-      S.issues.push({ text: `${t.bed ? 'Bed ' + t.bed + ' ' : ''}${tl(t)} not handled for 15 min — missed` });
-      toast(`❌ ${TASKS[t.type].icon} ${tl(t)} ignored for 15 min — missed!`, 'bad');
+    // 監察儀警號：45 分鐘冇人理 → 病人心臟停頓
+    if (t.status === 'pending' && t.alarm && !['admit', 'arrest'].includes(t.type) && !t.opened && !t.mAck) {
+      const age = S.min - t.born;
+      if (age > 0 && age % 5 === 0 && age < 45 && !modalOpen) alarmTone();
+      if (age >= 45) {
+        t.status = 'missed'; t.late = true; S.missed++; S.mistakes++; dirty = true; add(-30);
+        const q = P(t.bed);
+        S.issues.push({ text: `Bed ${t.bed} ${tl(t)}: monitor alarm left unattended 45 min — patient arrested` });
+        toast(`💔 Bed ${t.bed}: monitor alarm unattended for 45 min — CARDIAC ARREST!`, 'bad');
+        if (q && !q.away) addTask('arrest', t.bed, { fromAlarm: true, label: 'Cardiac arrest (alarm left unattended)', due: S.min + 15 });
+        return;
+      }
+      return;
+    }
+    // 心臟停頓 15 分鐘冇人理 → 死亡 → GAME OVER（DNACPR 除外）
+    if (t.status === 'pending' && t.type === 'arrest' && !t.opened && S.min - t.born >= 15) {
+      const q = P(t.bed);
+      if (q && !q.dnr) { t.status = 'missed'; S.missed++; S.mistakes++; return deathOver(q); }
+      t.status = 'missed'; t.late = true; S.missed++; S.mistakes++; dirty = true; add(-25);
+      S.issues.push({ text: `Bed ${t.bed}: DNACPR patient found arrested — not attended for 15 min` }); return;
+    }
+    // 呼叫鐘／電話：15 分鐘冇人接 → 再響（同一個任務，完成只得一半分）
+    if (t.status === 'pending' && !t.opened && !t.mAck && S.min - t.born >= 15 && (t.type === 'phone' || ['bell', 'strokecall', 'csf', 'hv'].includes(t.type) || t.bell)) {
+      if (!t.late) { t.late = true; S.missed++; S.mistakes++; add(-10); S.issues.push({ text: `${t.bed ? 'Bed ' + t.bed + ' ' : ''}${tl(t)} not answered within 15 min` }); }
+      t.born = S.min; t.rering = (t.rering || 0) + 1; dirty = true;
+      if (t.type === 'phone') ringPhone(); else bellTone();
+      toast(`${TASKS[t.type].icon} ${tl(t)} — ringing again! Only half marks now`, 'bad');
       return;
     }
     if (t.status === 'pending' && !t.late && S.min > t.due) {
@@ -1593,7 +1619,8 @@ function closeModal() { $('#modal').classList.remove('show'); modalOpen = false;
 /* ===== 任務結算 ===== */
 function finish(t, delta, text, cost, good, issue, after) {
   t.status = 'done'; S.done++;
-  if (t.late && delta > 0) delta = Math.round(delta / 2);
+  if (t.late && delta > 0) delta = Math.round(delta / 2);   // 超時完成：只得一半分
+  t.good = !(good === false || delta < 0);
   if (t.then) { const th = t.then; t.then = null; th(); }
   if (delta > 0 && S.stamina < 30) delta = Math.round(delta / 2);
   if (delta < 0) S.mistakes++;
@@ -1697,7 +1724,7 @@ function choose(title, head, opts, cb) {
 
 const INP = 'width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111;font-size:15px;box-sizing:border-box';
 /* 診斷英文顯示（內部邏輯仍用中文 dx） */
-const DXE = {"交通意外，懷疑頸椎受傷，戴硬頸托": "Road traffic accident, suspected cervical spine injury, rigid collar on", "跳水撞頭，懷疑頸椎受傷，四肢麻痺": "Diving injury, suspected cervical spine injury, numbness of all limbs", "在家跌倒撞頭，懷疑頸椎受傷": "Fall at home with head strike, suspected cervical spine injury", "Subdural hematoma，subdural drain 引流中": "Subdural haematoma, subdural drain in situ", "慢性硬腦膜下血腫術後; Subdural drainage": "Post burr-hole for chronic subdural haematoma; subdural drainage", "蛛網膜下腔出血（動脈瘤已 coiling）": "Subarachnoid haemorrhage (aneurysm coiled)", "腦膜瘤切除術後": "Post meningioma excision", "缺血性中風，頸動脈 stenting 後": "Ischaemic stroke, post carotid stenting", "慢性硬腦膜下血腫鑽孔術後，subdural drain 引流中": "Post burr-hole for chronic subdural haematoma, subdural drain in situ", "頭部外傷，硬腦膜外血腫術後": "Head injury, post evacuation of extradural haematoma", "動脈瘤破裂（clipping 後）": "Ruptured aneurysm (post clipping)", "左側大腦中動脈中風": "Left middle cerebral artery stroke", "腦膠質瘤切除術後": "Post glioma excision", "頸椎手術後，JP drain 引流中": "Post cervical spine surgery, JP drain in situ", "頸動脈狹窄（待 stenting）": "Carotid stenosis (awaiting stenting)", "腦動脈瘤（待 coil embolisation）": "Cerebral aneurysm (awaiting coil embolisation)", "腦垂體瘤經鼻蝶竇切除術後": "Post transsphenoidal pituitary adenoma excision", "顱咽管瘤切除術後": "Post craniopharyngioma excision", "腦膿瘍引流術後": "Post drainage of brain abscess", "腦積水 VP shunt 術後": "Hydrocephalus, post VP shunt", "外傷性蛛網膜下腔出血（保守治療）": "Traumatic subarachnoid haemorrhage (conservative)", "腰椎管狹窄手術後，JP drain 引流中": "Post lumbar canal stenosis surgery, JP drain in situ", "正常壓力腦積水（待腰椎穿刺 tap test）": "Normal pressure hydrocephalus (awaiting lumbar tap test)", "DSA 腦血管造影後（今早入院檢查，準備出院）": "After DSA cerebral angiogram (admitted this morning, for discharge)", "CT perfusion 後（短暫腦缺血發作 TIA，準備出院）": "After CT perfusion (TIA, for discharge)", "輕微頭部創傷（GCS 15），留院觀察後準備出院": "Minor head injury (GCS 15), observed, for discharge", "頭部創傷（GCS 13）subdural drain引流中": "Head injury (GCS 13), subdural drain in situ", "腦出血術後，經口氣管插管，呼吸機支援": "Post ICH surgery, orally intubated, on ventilator", "急性腦硬膜下血腫，術後兩天": "Acute subdural haematoma, post-op day 2", "嚴重腦創傷後，氣管造口": "Severe traumatic brain injury, tracheostomy", "頸動脈狹窄，入院準備明日 stenting": "Carotid stenosis, admitted for stenting tomorrow", "腦動脈瘤，入院準備明日栓塞手術": "Cerebral aneurysm, admitted for embolisation tomorrow", "短暫腦缺血發作 (TIA)，入院做 CT perfusion": "TIA, admitted for CT perfusion", "懷疑頸動脈狹窄，入院做 CT perfusion": "Suspected carotid stenosis, admitted for CT perfusion", "懷疑腦動脈瘤，入院做 DSA": "Suspected cerebral aneurysm, admitted for DSA", "懷疑腦血管畸形，入院做 DSA": "Suspected cerebral vascular malformation, admitted for DSA", "腦膜瘤，入院準備手術": "Meningioma, admitted for surgery", "腦膠質瘤，入院準備手術": "Glioma, admitted for surgery", "腦膜瘤，即日入院開顱切除": "Meningioma, same-day admission for craniotomy", "腦膠質瘤，即日入院開顱切除": "Glioma, same-day admission for craniotomy", "腦轉移瘤，即日入院開顱切除": "Brain metastasis, same-day admission for craniotomy", "高血壓性腦出血 (ICH)，GCS 下降，待緊急清除血塊＋EVD": "Hypertensive ICH, falling GCS, for emergency clot evacuation + EVD", "腦出血 (ICH) 破入腦室，待緊急清除血塊＋EVD": "ICH with intraventricular extension, for emergency clot evacuation + EVD", "腦出血 (ICH) 伴腦積水，待緊急開顱清除血塊＋EVD": "ICH with hydrocephalus, for emergency craniotomy, clot evacuation + EVD", "急性缺血性中風，右側肢體乏力": "Acute ischaemic stroke, right-sided weakness", "急性缺血性中風，左側肢體乏力": "Acute ischaemic stroke, left-sided weakness", "基底動脈栓塞，頭暈、言語不清": "Basilar artery occlusion, dizziness and slurred speech", "小腦梗塞，頭暈嘔吐、步態不穩": "Cerebellar infarct, dizziness, vomiting and unsteady gait", "左大腦中動脈大面積梗塞，失語": "Large left MCA infarct, aphasia", "頸動脈夾層引致中風，左側乏力": "Carotid dissection causing stroke, left-sided weakness", "腦出血 (ICH)，基底節": "ICH, basal ganglia", "腦出血 (ICH)，小腦": "ICH, cerebellar", "蛛網膜下腔出血 (SAH)，懷疑動脈瘤破裂": "Subarachnoid haemorrhage (SAH), suspected ruptured aneurysm", "慢性硬腦膜下血腫，跌倒後意識模糊": "Chronic subdural haematoma, confused after a fall", "腦室內出血，服食抗凝藥": "Intraventricular haemorrhage, on anticoagulant", "腦動靜脈畸形 (AVM) 出血": "Bleeding arteriovenous malformation (AVM)", "交通意外頭部創傷，GCS 13": "Traffic accident head injury, GCS 13", "從高處墮下，頭部創傷": "Fall from height, head injury", "急性硬腦膜外血腫，頭部受襲後": "Acute extradural haematoma after assault", "醉酒跌倒，急性硬腦膜下血腫": "Drunk fall, acute subdural haematoma", "單車意外，顱底骨折同腦挫傷": "Cycling accident, skull base fracture and brain contusion", "樓梯跌倒，創傷性蛛網膜下腔出血": "Fall down stairs, traumatic subarachnoid haemorrhage", "腦垂體瘤經鼻蝶竇切除術後（HDU 轉入）": "Post transsphenoidal pituitary adenoma excision (from HDU)", "垂體大腺瘤經鼻蝶竇切除術後（HDU 轉入）": "Post transsphenoidal macroadenoma excision (from HDU)", "HDU 轉入，氣管造口，腦出血術後": "From HDU, tracheostomy, post ICH surgery", "HDU 轉入，氣管造口，嚴重腦創傷後": "From HDU, tracheostomy, after severe traumatic brain injury", "腦腫瘤切除術後返病房": "Back from OT after brain tumour excision", "顱內血腫清除術後返病房": "Back from OT after intracranial haematoma evacuation"};
+const DXE = {"腦垂體瘤經鼻蝶竇切除術後（OT 返）": "Pituitary tumour, after transsphenoidal resection (back from OT)", "垂體大腺瘤經鼻蝶竇切除術後（OT 返）": "Pituitary macroadenoma, after transsphenoidal resection (back from OT)", "交通意外，懷疑頸椎受傷，戴硬頸托": "Road traffic accident, suspected cervical spine injury, rigid collar on", "跳水撞頭，懷疑頸椎受傷，四肢麻痺": "Diving injury, suspected cervical spine injury, numbness of all limbs", "在家跌倒撞頭，懷疑頸椎受傷": "Fall at home with head strike, suspected cervical spine injury", "Subdural hematoma，subdural drain 引流中": "Subdural haematoma, subdural drain in situ", "慢性硬腦膜下血腫術後; Subdural drainage": "Post burr-hole for chronic subdural haematoma; subdural drainage", "蛛網膜下腔出血（動脈瘤已 coiling）": "Subarachnoid haemorrhage (aneurysm coiled)", "腦膜瘤切除術後": "Post meningioma excision", "缺血性中風，頸動脈 stenting 後": "Ischaemic stroke, post carotid stenting", "慢性硬腦膜下血腫鑽孔術後，subdural drain 引流中": "Post burr-hole for chronic subdural haematoma, subdural drain in situ", "頭部外傷，硬腦膜外血腫術後": "Head injury, post evacuation of extradural haematoma", "動脈瘤破裂（clipping 後）": "Ruptured aneurysm (post clipping)", "左側大腦中動脈中風": "Left middle cerebral artery stroke", "腦膠質瘤切除術後": "Post glioma excision", "頸椎手術後，JP drain 引流中": "Post cervical spine surgery, JP drain in situ", "頸動脈狹窄（待 stenting）": "Carotid stenosis (awaiting stenting)", "腦動脈瘤（待 coil embolisation）": "Cerebral aneurysm (awaiting coil embolisation)", "腦垂體瘤經鼻蝶竇切除術後": "Post transsphenoidal pituitary adenoma excision", "顱咽管瘤切除術後": "Post craniopharyngioma excision", "腦膿瘍引流術後": "Post drainage of brain abscess", "腦積水 VP shunt 術後": "Hydrocephalus, post VP shunt", "外傷性蛛網膜下腔出血（保守治療）": "Traumatic subarachnoid haemorrhage (conservative)", "腰椎管狹窄手術後，JP drain 引流中": "Post lumbar canal stenosis surgery, JP drain in situ", "正常壓力腦積水（待腰椎穿刺 tap test）": "Normal pressure hydrocephalus (awaiting lumbar tap test)", "DSA 腦血管造影後（今早入院檢查，準備出院）": "After DSA cerebral angiogram (admitted this morning, for discharge)", "CT perfusion 後（短暫腦缺血發作 TIA，準備出院）": "After CT perfusion (TIA, for discharge)", "輕微頭部創傷（GCS 15），留院觀察後準備出院": "Minor head injury (GCS 15), observed, for discharge", "頭部創傷（GCS 13）subdural drain引流中": "Head injury (GCS 13), subdural drain in situ", "腦出血術後，經口氣管插管，呼吸機支援": "Post ICH surgery, orally intubated, on ventilator", "急性腦硬膜下血腫，術後兩天": "Acute subdural haematoma, post-op day 2", "嚴重腦創傷後，氣管造口": "Severe traumatic brain injury, tracheostomy", "頸動脈狹窄，入院準備明日 stenting": "Carotid stenosis, admitted for stenting tomorrow", "腦動脈瘤，入院準備明日栓塞手術": "Cerebral aneurysm, admitted for embolisation tomorrow", "短暫腦缺血發作 (TIA)，入院做 CT perfusion": "TIA, admitted for CT perfusion", "懷疑頸動脈狹窄，入院做 CT perfusion": "Suspected carotid stenosis, admitted for CT perfusion", "懷疑腦動脈瘤，入院做 DSA": "Suspected cerebral aneurysm, admitted for DSA", "懷疑腦血管畸形，入院做 DSA": "Suspected cerebral vascular malformation, admitted for DSA", "腦膜瘤，入院準備手術": "Meningioma, admitted for surgery", "腦膠質瘤，入院準備手術": "Glioma, admitted for surgery", "腦膜瘤，即日入院開顱切除": "Meningioma, same-day admission for craniotomy", "腦膠質瘤，即日入院開顱切除": "Glioma, same-day admission for craniotomy", "腦轉移瘤，即日入院開顱切除": "Brain metastasis, same-day admission for craniotomy", "高血壓性腦出血 (ICH)，GCS 下降，待緊急清除血塊＋EVD": "Hypertensive ICH, falling GCS, for emergency clot evacuation + EVD", "腦出血 (ICH) 破入腦室，待緊急清除血塊＋EVD": "ICH with intraventricular extension, for emergency clot evacuation + EVD", "腦出血 (ICH) 伴腦積水，待緊急開顱清除血塊＋EVD": "ICH with hydrocephalus, for emergency craniotomy, clot evacuation + EVD", "急性缺血性中風，右側肢體乏力": "Acute ischaemic stroke, right-sided weakness", "急性缺血性中風，左側肢體乏力": "Acute ischaemic stroke, left-sided weakness", "基底動脈栓塞，頭暈、言語不清": "Basilar artery occlusion, dizziness and slurred speech", "小腦梗塞，頭暈嘔吐、步態不穩": "Cerebellar infarct, dizziness, vomiting and unsteady gait", "左大腦中動脈大面積梗塞，失語": "Large left MCA infarct, aphasia", "頸動脈夾層引致中風，左側乏力": "Carotid dissection causing stroke, left-sided weakness", "腦出血 (ICH)，基底節": "ICH, basal ganglia", "腦出血 (ICH)，小腦": "ICH, cerebellar", "蛛網膜下腔出血 (SAH)，懷疑動脈瘤破裂": "Subarachnoid haemorrhage (SAH), suspected ruptured aneurysm", "慢性硬腦膜下血腫，跌倒後意識模糊": "Chronic subdural haematoma, confused after a fall", "腦室內出血，服食抗凝藥": "Intraventricular haemorrhage, on anticoagulant", "腦動靜脈畸形 (AVM) 出血": "Bleeding arteriovenous malformation (AVM)", "交通意外頭部創傷，GCS 13": "Traffic accident head injury, GCS 13", "從高處墮下，頭部創傷": "Fall from height, head injury", "急性硬腦膜外血腫，頭部受襲後": "Acute extradural haematoma after assault", "醉酒跌倒，急性硬腦膜下血腫": "Drunk fall, acute subdural haematoma", "單車意外，顱底骨折同腦挫傷": "Cycling accident, skull base fracture and brain contusion", "樓梯跌倒，創傷性蛛網膜下腔出血": "Fall down stairs, traumatic subarachnoid haemorrhage", "腦垂體瘤經鼻蝶竇切除術後（HDU 轉入）": "Post transsphenoidal pituitary adenoma excision (from HDU)", "垂體大腺瘤經鼻蝶竇切除術後（HDU 轉入）": "Post transsphenoidal macroadenoma excision (from HDU)", "HDU 轉入，氣管造口，腦出血術後": "From HDU, tracheostomy, post ICH surgery", "HDU 轉入，氣管造口，嚴重腦創傷後": "From HDU, tracheostomy, after severe traumatic brain injury", "腦腫瘤切除術後返病房": "Back from OT after brain tumour excision", "顱內血腫清除術後返病房": "Back from OT after intracranial haematoma evacuation"};
 const TRE = {"入院前服 warfarin；血壓偏高但心跳偏慢": "On warfarin before admission; BP high but HR slow", "認知障礙": "Cognitive impairment", "Nimodipine 期間注意血壓；留意血氧": "Watch BP while on Nimodipine; watch SpO₂", "用 Dexamethasone，留意血糖": "On dexamethasone — watch glucose", "雙重抗血小板治療；對水楊酸過敏": "Dual antiplatelet therapy; allergic to salicylates", "Drain 袋要at ear level，記錄引流量": "Drain bag at ear level; record drain output", "年輕、情緒激動，不太合作": "Young, agitated, not very cooperative", "尼泊爾語為主，需傳譯服務；要留意出入量": "Speaks mainly Nepali — needs interpreter; watch I/O", "失語；AF，INR 目標 2–3": "Aphasic; AF, INR target 2–3", "糖尿病，類固醇令血糖偏高; actrapid sliding scale if hstix > 14.": "Diabetic, steroid-induced hyperglycaemia; Actrapid sliding scale if Hstix > 14", "吞嚥困難，鼻胃喉餵食；術後 USG 下肢 DVT 陽性，用 enoxaparin，INR 目標 1.8–2.5": "Dysphagia, NG tube feeding; post-op leg USG positive for DVT, on enoxaparin, INR target 1.8–2.5", "術前，雙重抗血小板已開始": "Pre-op, dual antiplatelets started", "術後要密切記錄出入量，留意多尿同血鈉 (懷疑尿崩症)": "Strict post-op I/O; watch for polyuria and Na (suspected DI)", "術後留意內分泌同電解質": "Watch endocrine function and electrolytes post-op", "靜脈抗生素，留意發燒": "IV antibiotics; watch for fever", "留意頭痛嘔吐同 shunt 功能（programmable shunt）": "Watch for headache, vomiting and shunt function (programmable shunt)", "英語溝通，要定時神經觀察": "Communicates in English; regular neuro obs", "術後要平卧轉身，記錄引流量；Enoxaparin 適應症：USG 下肢 DVT 陽性": "Post-op: lie flat and log-roll; record drain output; enoxaparin indication: leg USG positive for DVT", "步態不穩，要防跌": "Unsteady gait — fall precautions", "檢查後穩定，穿刺位置已止血": "Stable after the test; puncture site haemostasis achieved", "檢查後穩定，已完成造影": "Stable after the test; imaging completed", "清醒，無嘔吐，CT 腦無異常": "Alert, no vomiting, CT brain normal", "SDD 要按醫囑高度，記錄引流量同顏色，留意阻塞或過度引流": "SDD at the ordered height; record output and colour; watch for blockage or over-drainage", "插喉＋呼吸機，鎮靜中；要管理氣道同吸痰；Enoxaparin 適應症：CTPA 確診肺栓塞 (PE)": "Intubated + ventilated, sedated; airway management and suction; enoxaparin indication: PE confirmed on CTPA", "Subdural drain 準備移除，之後出院": "Subdural drain to be removed, then discharge", "氣管造口，要吸痰；備用喉管放床邊": "Tracheostomy, needs suction; spare tube at bedside", "DNRNOTE": "Poor condition; DNACPR (Do Not Attempt Cardiopulmonary Resuscitation) agreed with patient / family and signed"};
 const TRSEG = {"入院前服 warfarin": "On warfarin before admission", "血壓偏高但心跳偏慢": "BP high but HR slow", "認知障礙": "Cognitive impairment", "Nimodipine 期間注意血壓": "Watch BP while on nimodipine", "留意血氧": "Watch SpO₂", "用 Dexamethasone，留意血糖": "On dexamethasone — watch glucose", "雙重抗血小板治療": "Dual antiplatelet therapy", "對水楊酸過敏": "Allergic to salicylates", "Drain 袋要at ear level，記錄引流量": "Drain bag at ear level; record drain output", "年輕、情緒激動，不太合作": "Young, agitated, not very cooperative", "尼泊爾語為主，需傳譯服務": "Speaks mainly Nepali — needs interpreter", "要留意出入量": "Watch intake / output", "失語": "Aphasia", "AF，INR 目標 2–3": "AF, INR target 2–3", "糖尿病，類固醇令血糖偏高": "Diabetic; steroids raising glucose", "吞嚥困難，鼻胃喉餵食": "Dysphagia, NG tube feeding", "術後 USG 下肢 DVT 陽性，用 enoxaparin，INR 目標 1.8–2.5": "Post-op leg USG positive for DVT, on enoxaparin, INR target 1.8–2.5", "術前，雙重抗血小板已開始": "Pre-op, dual antiplatelets started", "術後要密切記錄出入量，留意多尿同血鈉 (懷疑尿崩症)": "Post-op: strict I/O, watch for polyuria and sodium (suspected DI)", "術後留意內分泌同電解質": "Post-op: watch endocrine and electrolytes", "靜脈抗生素，留意發燒": "IV antibiotics, watch for fever", "留意頭痛嘔吐同 shunt 功能（programmable shunt）": "Watch headache, vomiting and shunt function (programmable shunt)", "英語溝通，要定時神經觀察": "Communicates in English; regular neuro obs", "術後要平卧轉身，記錄引流量": "Post-op: log-roll, record drain output", "Enoxaparin 適應症：USG 下肢 DVT 陽性": "Enoxaparin indication: positive leg USG for DVT", "步態不穩，要防跌": "Unsteady gait — fall precautions", "檢查後穩定，穿刺位置已止血": "Stable after the procedure, puncture site haemostasis achieved", "檢查後穩定，已完成造影": "Stable after the procedure, angiogram completed", "清醒，無嘔吐，CT 腦無異常": "Alert, no vomiting, CT brain normal", "SDD 要按醫囑高度，記錄引流量同顏色，留意阻塞或過度引流": "SDD at the ordered height; record output and colour; watch for blockage or over-drainage", "插喉＋呼吸機，鎮靜中": "Intubated on ventilator, sedated", "要管理氣道同吸痰": "Airway management and suction needed", "Enoxaparin 適應症：CTPA 確診肺栓塞 (PE)": "Enoxaparin indication: PE confirmed on CTPA", "Subdural drain 準備移除，之後出院": "Subdural drain to be removed, then discharge", "氣管造口，要吸痰": "Tracheostomy — needs suction", "備用喉管放床邊": "Spare tube at the bedside"};
 const TR = p => { const t = String((p && p.trait) || ''); if (TRE[t]) return TRE[t]; return t.split(/；|; /).filter(Boolean).map(x => TRE[x] || TRSEG[x] || x).join('; '); };
@@ -1898,8 +1925,8 @@ function doStitch(t) {
 function doVdesat(t) {
   const p = P(t.bed), kind = t.wf || (t.wf = Math.random() < .5 ? 1 : 2);
   const OPT = [
-    ['EtCO₂ suddenly lost (flat line): ETT dislodged, disconnected, kinked / totally blocked, or cardiac arrest', kind === 1, 'EtCO₂ falling suddenly from normal (about 45) to 0 — think ETT dislodged / disconnected / kinked / totally blocked (or no circulation).'],
-    ['EtCO₂ gradually falling: ETT cuff leak, ETT in the hypopharynx (too shallow) or partially blocked', kind === 2, 'A gradually falling EtCO₂ plateau suggests a cuff leak, a tube too shallow (in the hypopharynx) or partial blockage.'],
+    ['ETT dislodged, disconnected, kinked / totally blocked, or cardiac arrest', kind === 1, 'EtCO₂ falling suddenly from normal (about 45) to 0 — think ETT dislodged / disconnected / kinked / totally blocked (or no circulation).'],
+    ['ETT cuff leak, ETT in the hypopharynx (too shallow) or partially blocked', kind === 2, 'A gradually falling EtCO₂ plateau suggests a cuff leak, a tube too shallow (in the hypopharynx) or partial blockage.'],
     ['Normal waveform — just poor probe contact, adjust the probe', false, 'The waveform is clearly abnormal — don\'t delay by blaming the probe.'],
     ['Patient coughing and bucking the ventilator — the waveform is meaningless', false, 'Coughing distorts the waveform but doesn\'t produce this trend — check the tube and airway at once.']
   ];
@@ -2412,7 +2439,7 @@ function askReasons(t, p, items, cont) {
   });
 }
 function callDoctor(t, who, abn, done) {
-  if (t && t.type === 'gcs' && !t.reasoned && !t.hv && !t.slur && !(t.admGcs && !['trache', 'pitpost', 'postop'].includes(t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind))) {
+  if (t && t.type === 'gcs' && !t.reasoned && !t.hv && !t.slur && !(t.admGcs && !['trache', 'pitpost', 'pitot', 'postop'].includes(t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind))) {
     const its = reasonItems(t, who || t.pat || P(t.bed)); if (its) { t.reasoned = true; return askReasons(t, who || t.pat || P(t.bed), its, () => callDoctor(t, who, abn, done)); }
   }
   closeModal(); dropCart();
@@ -2455,7 +2482,7 @@ function reportStep(t, p, tot, base, txt, good) {
     h('button', { class: 'btn', onclick: () => callDoctor(t, p, { S: `GCS ${gcsS(t.g)}` + (lv ? `, BP ${lv.bp}, HR ${lv.hr}, RR ${lv.rr}, SpO₂ ${lv.spo2}%, Temp ${lv.temp}°C` : ''), A: need ? 'I\'m worried the patient\'s condition has changed: ' + why : 'I\'m a little worried and want to check with you; no obvious deterioration yet', R: 'Please see the patient — any extra tests or orders?' }, errs => { const pen = errs * 3; need ? finish(t, base + 10 - pen, txt + `Reported to the MO by phone: ${why} — appropriate.` + (errs ? ` SBAR order errors: ${errs}.` : ''), 10, good, `Bed ${p.bed}: reported to MO — ${why}`) : finish(t, Math.max(0, base - 3 - pen), txt + 'Actually ' + why + ', no need to report specifically — but being cautious is OK.', 10, good); }) }, 'Report to the MO (by phone)'),
     h('button', { class: 'btn ghost', onclick: () => { closeModal(); need ? finish(t, -15, txt + `But ${why} — you should report to the MO!`, 10, false, `Bed ${p.bed}: ${why}, not reported, needs follow-up`) : finish(t, base + 5, txt + `${why} — document and keep monitoring: correct judgement.`, 10, good); } }, 'Not now — document and keep monitoring')), { closable: false });
 }
-const ADMGS = { cspine: [4, 5, 6], ichot: [3, 3, 5], tumourot: [4, 5, 6], stroke: [3, 4, 5], ich: [2, 3, 5], trauma: [3, 4, 6], tumour: [4, 5, 6], dsa: [4, 5, 6], ctp: [4, 5, 6], emboli2: [4, 5, 6], trache: [4, 0, 5], pitpost: [4, 5, 6], postop: [3, 4, 6] };
+const ADMGS = { pitot: [4, 5, 6], cspine: [4, 5, 6], ichot: [3, 3, 5], tumourot: [4, 5, 6], stroke: [3, 4, 5], ich: [2, 3, 5], trauma: [3, 4, 6], tumour: [4, 5, 6], dsa: [4, 5, 6], ctp: [4, 5, 6], emboli2: [4, 5, 6], trache: [4, 0, 5], pitpost: [4, 5, 6], postop: [3, 4, 6] };
 function ensurePat(pat, bed, kind) {
   if (!pat.gs) { const g = ADMGS[kind] || [4, 5, 6]; pat.gs = { e: g[0], v: g[1], m: g[2], t: g[0] + g[1] + g[2] }; }
   if (!pat.lp) pat.lp = baseLimb(pat, kind);
@@ -2497,11 +2524,11 @@ function doGCS(t) {
       return informDecide(t, p, `Patient has headache and vomiting${hvX}, GCS ${gx}.`, () => callDoctor(t, p, { S: `Patient has sudden headache and vomiting${hvX}, GCS ${gx}, ` + lpTxt, B: `Patient aged ${p.age}, ${DX(p)}, GCS ${gcsS(p.gs)} at handover.`, A: tot < p.gs.t || tot <= LT || t.slur || t.limbDrop ? 'I\'m worried about raised ICP or rebleeding, with a new neuro deficit' : 'I\'m worried about post-op complications such as raised ICP', R: 'Please review soon and prescribe an analgesic and antiemetic — is imaging needed?' },
         errs => finish(t, Math.max(8, 20 + c * 2 + cL - errs * 3), (c === 3 ? 'Accurate assessment!' : `${3 - c} GCS component(s) wrong.`) + ans + '; ' + lpAns + '. Headache and vomiting reported to the MO, who prescribed an analgesic and antiemetic.', 10, true, null, () => { offerCT(p); addTask('hvmed', t.bed, { label: 'Give analgesic / antiemetic', due: S.min + 30 }); const nt = S.tasks[S.tasks.length - 1]; if (nt && nt.type === 'hvmed') openTask(nt.id); })), () => finish(t, -20, 'Headache with vomiting, but you chose not to inform the MO — management was delayed.', 10, false, `Bed ${p.bed}: headache and vomiting not reported to MO, needs immediate follow-up`));
     }
-    const trIn = t.admGcs && ['trache', 'pitpost', 'postop'].includes(t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind);
+    const trIn = t.admGcs && ['trache', 'pitpost', 'pitot', 'postop'].includes(t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind);
     if (trIn && !(tot <= LT || tot < p.gs.t || t.limbDrop)) {
       return finish(t, c * 5 + cL + 5, (c === 3 ? 'Accurate assessment!' : `${3 - c} GCS component(s) wrong.`) + ans + '; ' + lpAns + '. The transferred patient\'s neuro status matches the handover, no abnormality — no need to call the MO, continue care.', 10, c === 3 && cL === 4);
     }
-    if (t.admGcs && ['trache', 'pitpost', 'postop'].includes(t.kind)) {
+    if (t.admGcs && ['trache', 'pitpost', 'pitot', 'postop'].includes(t.kind)) {
       const chg = tot <= p.gs.t - 2 || tot <= LT, lv0 = p.chart[p.chart.length - 1];
       const inform = () => callDoctor(t, p, { S: `Transferred patient GCS ${gx}, ` + (chg ? `lower than ${gcsS(p.gs)} at handover` : 'about the same as at handover') + (lv0 ? `, BP ${lv0.bp}, HR ${lv0.hr}, SpO₂ ${lv0.spo2}%` : ''), B: `Patient aged ${p.age}, ${DX(p)}, just transferred in.`, A: chg ? 'I\'m worried about a drop in consciousness, with risk of raised ICP or rebleeding' : 'I\'d like to confirm monitoring and orders after transfer', R: chg ? 'Please review soon — any extra tests or drugs needed?' : 'Please confirm the admission orders.' },
         errs => finish(t, Math.max(-5, (chg ? 22 : 8) + c * 3 - errs * 3), (c === 3 ? 'Accurate assessment!' : `${3 - c} component(s) wrong.`) + ans + (chg ? '. GCS is lower than at handover — informing the MO is correct.' : '. GCS matches the handover — informing the MO isn\'t wrong, but you could document and keep observing.') + (errs ? ` SBAR order errors: ${errs}.` : ''), 10, true, null));
@@ -2512,7 +2539,7 @@ function doGCS(t) {
     if (t.admGcs) {
       const lv0 = p.chart[p.chart.length - 1], low = tot <= LT;
       const kd0 = (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind;
-      if (['trache', 'pitpost', 'postop'].includes(kd0) && !t.asked) {
+      if (['trache', 'pitpost', 'pitot', 'postop'].includes(kd0) && !t.asked) {
         t.asked = true;
         const needInf = low || tot <= p.gs.t - 2 || !!t.limbDrop;
         const sumTx = `GCS ${gx}, ` + lpTxt + (lv0 ? `; BP ${lv0.bp}, HR ${lv0.hr}, SpO₂ ${lv0.spo2}%` : '') + `. GCS at handover was ${gcsS(p.gs)}.`;
@@ -2715,7 +2742,7 @@ const ETCO2 = {
   loss: 'ETT dislodged / circuit disconnected or blocked — check the patient and tube at once',
   fall: 'Falling CO₂ — hyperventilation or falling cardiac output / perfusion'
 };
-function etco2Svg(k) {
+function etco2Wave(k) {
   const W = 330, Hh = 120, y0 = 100, n = 6, bw = W / n, pts = [];
   for (let i = 0; i < n; i++) {
     const x = i * bw, f = i / (n - 1);
@@ -2745,7 +2772,7 @@ function doVentx(t) {
     const txt1 = `Checklist: correct ${r.good}/${r.total}.` + (r.missedList.length ? ' Missed: ' + r.missedList.join('; ') + '.' : '') + (r.wrongList.length ? ' Should not: ' + r.wrongList.join('; ') + '.' : '');
     S.etUsed = S.etUsed || []; const ks = Object.keys(ETCO2), fr = ks.filter(k => !S.etUsed.includes(k)), k = pick(fr.length ? fr : ks); S.etUsed.push(k);
     const opts = shuffle([k].concat(shuffle(ks.filter(x => x !== k)).slice(0, 3)));
-    modal('📈 EtCO₂ monitor — before moving', h('div', {}, h('p', {}, 'The EtCO₂ monitor is attached. What does this waveform represent?'), etco2Svg(k),
+    modal('📈 EtCO₂ monitor — before moving', h('div', {}, h('p', {}, 'The EtCO₂ monitor is attached. What does this waveform represent?'), etco2Wave(k),
       opts.map(o => h('button', { class: 'opt', onclick: () => {
         const ok = o === k, d = Math.max(-25, d1) + (ok ? 12 : -10);
         finish(t, d, txt1 + (ok ? ' EtCO₂: correct — ' : ' EtCO₂: not quite. This waveform shows: ') + ETCO2[k] + '.', c.cost, ok && d1 >= 12, ok ? null : `Bed ${p.bed} ${p.name}: EtCO₂ waveform misread before transfer`);
@@ -2945,7 +2972,7 @@ function doAdmit(t) {
     let d = r.good * 3 - r.wrong * 4 - r.missed * 3 + (r.wrong === 0 && r.missed === 0 ? 5 : 0);
     const txt = `Correct ${r.good}/${r.total}.` + (r.missedList.length ? ' Missed: ' + r.missedList.join('; ') + '。' : '') + (r.wrongList.length ? ' Should not: ' + r.wrongList.join('; ') + '。' : '');
     const issue = a.exist ? `${who.name} (bed ${t.bed}) ${a.name} prepared, hand over to follow up` + (r.missed ? ' (preparation incomplete)' : '') : `New admission ${who.name} '${a.name}' received, hand over to follow up` + (r.missed ? ' (preparation incomplete)' : '');
-    const after = () => { if (t.kind === 'stroke' && t.pat) addTask('meds', t.bed, { pat: t.pat, force: 'Aspirin 300mg PO stat', label: 'New admission order: Aspirin', due: S.min + 90 }); if (!a.exist && !a.ot) addTask('gcs', t.bed, Object.assign({ pat: t.pat, admGcs: true, rd: true, abnG: ['trache', 'postop'].includes(t.kind) && canDrop(t.pat) && Math.random() < .3, kind: t.kind, abnG: ['trache', 'pitpost', 'postop'].includes(t.kind) && Math.random() < .25, label: 'New admission GCS: ' + t.pat.name, due: S.min + 45 }, t.kind === 'pitpost' ? { then: () => addTask('postcare', t.bed, { pat: t.pat, ck: 'postcare_pit', label: 'Post pituitary surgery care: ' + t.pat.name, due: S.min + 45 }) } : {})); if (a.ot) otCheck(t, who, a, () => a.exist ? pushToOT(who, a) : otGoNew(t, who)); };
+    const after = () => { if (t.kind === 'stroke' && t.pat) addTask('meds', t.bed, { pat: t.pat, force: 'Aspirin 300mg PO stat', label: 'New admission order: Aspirin', due: S.min + 90 }); if (!a.exist && !a.ot) addTask('gcs', t.bed, Object.assign({ pat: t.pat, admGcs: true, rd: true, abnG: ['trache', 'postop'].includes(t.kind) && canDrop(t.pat) && Math.random() < .3, kind: t.kind, abnG: ['trache', 'pitpost', 'pitot', 'postop'].includes(t.kind) && Math.random() < .25, label: 'New admission GCS: ' + t.pat.name, due: S.min + 45 }, t.kind === 'pitpost' ? { then: () => addTask('postcare', t.bed, { pat: t.pat, ck: 'postcare_pit', label: 'Post pituitary surgery care: ' + t.pat.name, due: S.min + 45 }) } : {})); if (a.ot) otCheck(t, who, a, () => a.exist ? pushToOT(who, a) : otGoNew(t, who)); };
     if (!a.scales) return finish(t, Math.max(-25, d), txt, cost, d >= 12, issue, after);
     t.f = t.f || genFacts(Object.assign({}, a.fx, { age: who.age }, who.fall != null ? { fall: who.fall } : { fall: false }));
     modal('📊 Risk assessment', h('div', {},
@@ -3071,13 +3098,14 @@ function need(kind) {
 
 /* ===== 面板 ===== */
 const FULL = { day: 1000, eve: 950, night: 1000 };   // 100% 滿分參考
-const PASSM = { day: 550, eve: 600, night: 800 }, MAXE = { day: 4, eve: 7, night: 9 }, passOf = k => PASSM[k] || 0, maxErr = k => MAXE[k] || 99, LVK = ['day', 'eve', 'night'], PGK = 'wardshift_prog';
+const PASSM = { day: 400, eve: 600, night: 0 }, MAXE = { day: 4, eve: 4, night: 4 }, passOf = k => PASSM[k] || 0, maxErr = k => MAXE[k] || 99, LVK = ['day', 'eve', 'night'], PGK = 'wardshift_prog';
 const pgLoad = () => { try { return JSON.parse(localStorage.getItem(PGK) || '{}'); } catch (e) { return {}; } };
 const pgOpen = () => /[?&]unlock=1/.test(location.search);
 const pgBest = k => pgLoad()[k] || 0;
 const pgErr = k => { const v = pgLoad()[k + '_err']; return v === undefined ? null : v; };
 const pgCleared = k => !!pgLoad()[k + '_ok'];
 const pgUnlocked = k => { const i = LVK.indexOf(k); return i <= 0 || pgOpen() || pgCleared(LVK[i - 1]); };
+const errOf = () => Math.max(0, S.mistakes - S.missed);   // 只計錯誤決定（唔計漏做／超時）
 function pgSave(k, sc, err) { try { const o = pgLoad(); if (sc > (o[k] || 0)) o[k] = sc; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (sc >= passOf(k) && err <= maxErr(k)) { o[k + '_ok'] = 1; if (sc > (o[k + '_clr'] || 0)) o[k + '_clr'] = sc; } localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
 function showStart() {
   const best = (() => { try { return localStorage.getItem('wardshift_best'); } catch (e) { return null; } })();
@@ -3087,10 +3115,10 @@ function showStart() {
     best ? h('p', { class: 'mute' }, 'Best score: ' + best) : null,
     h('p', { class: 'mute' }, 'Choose a shift to start:'),
     LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = pgBest(k);
-      return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 First score ' + passOf(pv) + '+ in the ' + SHIFTS[pv].name + ' with missed + overdue + errors < ' + (maxErr(pv) + 1), 'warn') },
-        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　best ' + best + ' | ' + SHIFTS[k].desc : '　locked: ' + SHIFTS[pv].name + ' needs ' + passOf(pv) + '+ points with missed + overdue + errors < ' + (maxErr(pv) + 1) + ' (best ' + pgBest(pv) + ' / ' + (pgErr(pv) === null ? 'not played' : pgErr(pv) + ' errors') + ')'); }),
+      return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 First score ' + passOf(pv) + '+ in the ' + SHIFTS[pv].name + ' with errors < ' + (maxErr(pv) + 1) + ' (missed tasks not counted)', 'warn') },
+        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　best ' + best + ' | ' + SHIFTS[k].desc : '　locked: ' + SHIFTS[pv].name + ' needs ' + passOf(pv) + '+ points with errors < ' + (maxErr(pv) + 1) + ' (best ' + pgBest(pv) + ' / ' + (pgErr(pv) === null ? 'not played' : pgErr(pv) + ' errors') + ')'); }),
     h('p', { class: 'mute' }, 'Stamina (HP) drain: day 1.0×, afternoon 1.25×, night 1.5× — remember to eat, drink and rest. Real time per shift: day about 6 min, afternoon about 8 min, night about 10 min.'),
-    h('p', { class: 'mute' }, 'Difficulty: Lv1 Day → Lv2 Afternoon → Lv3 Night. Day needs ' + PASSM.day + '+ points with missed + overdue + errors < ' + (MAXE.day + 1) + ' to unlock Afternoon; Afternoon needs ' + PASSM.eve + '+ points with missed + overdue + errors < ' + (MAXE.eve + 1) + ' to unlock Night. Night is the final level: ' + PASSM.night + '+ points with errors < ' + (MAXE.night + 1) + ' to enter the leaderboard.'),
+    h('p', { class: 'mute' }, 'Difficulty: Lv1 Day → Lv2 Afternoon → Lv3 Night. Day needs ' + PASSM.day + '+ points with errors < ' + (MAXE.day + 1) + ' to unlock Afternoon; Afternoon needs ' + PASSM.eve + '+ points with errors < ' + (MAXE.eve + 1) + ' to unlock Night. Night has no pass score: finish without a game over and with errors < ' + (MAXE.night + 1) + ' to enter the leaderboard. Errors = wrong decisions; missed / overdue tasks are not counted (but cost points).'),
     h('button', { class: 'btn', onclick: () => showRank(null) }, '🏆 Shift leaderboards'),
     h('p', { class: 'mute' }, 'For education and fun only; scenarios are simplified and not clinical guidance.')), { closable: false });
 }
@@ -3118,19 +3146,27 @@ function showHandoverSheet() {
 }
 function showAbbr() { modal('🔤 Abbreviations', h('div', { class: 'abbr' }, ABBR.map(r => [h('b', {}, r[0]), h('span', {}, r[1])]))); }
 
-function startHandover() {
+function startHandover() {   // 交班：唔再剔選項，改為更份總結（做得好／可改善）
   S.phase = 'handover';
-  S.tasks.forEach(t => { if (t.status === 'pending' && !t.late && !['phone', 'family', 'hand', 'assess'].includes(t.type)) S.issues.push({ text: `${t.bed ? 'Bed ' + t.bed + ' ' : ''}${tl(t)} not completed, hand over to follow up` }); });
-  const real = S.issues.map(i => i.text).slice(-8);
-  const items = shuffle([...real.map(tx => ({ tx, ok: true })), ...shuffle(NOISE).slice(0, 4).map(tx => ({ tx, ok: false }))]);
-  const sel = new Set();
-  modal('🔄 Handover: select the items to pass to the next shift', h('div', {},
-    h('p', { class: 'mute' }, 'Tick the key points that really need handing over — leave out the small talk.'),
-    items.map((it, i) => { const b = h('button', { class: 'opt chk', onclick: () => { sel.has(i) ? sel.delete(i) : sel.add(i); b.classList.toggle('sel'); } }, it.tx); return b; }),
-    h('button', { class: 'btn', onclick: () => {
-      let d = 0; items.forEach((it, i) => { const c = sel.has(i); if (c && it.ok) d += 8; else if (c && !it.ok) d -= 5; else if (!c && it.ok) d -= 8; });
-      S.score += d; endShift('Handover done (handover score ' + (d >= 0 ? '+' : '') + d + ')');
-    } }, 'Confirm handover')), { closable: false });
+  S.tasks.forEach(t => { if (t.status === 'pending' && !['phone', 'family', 'hand', 'assess'].includes(t.type)) S.issues.push({ text: `${t.bed ? 'Bed ' + t.bed + ' ' : ''}${tl(t)} not completed — hand over to the next shift` }); });
+  const G = {};
+  S.tasks.forEach(t => { const lb = (TASKS[t.type] || {}).label || t.type, o = G[lb] = G[lb] || { ok: 0, bad: 0, late: 0 };
+    if (t.status === 'done' && t.good !== false && !t.late) o.ok++; else if (t.status === 'done' && t.good !== false) o.late++; else if (t.status !== 'cancelled') o.bad++; });
+  const well = Object.entries(G).filter(([, o]) => o.ok > 0 && o.bad === 0).sort((a, b) => b[1].ok - a[1].ok).slice(0, 6).map(([k, o]) => `${k}: ${o.ok} done correctly and on time`);
+  const weak = Object.entries(G).filter(([, o]) => o.bad + o.late > 0).sort((a, b) => (b[1].bad + b[1].late) - (a[1].bad + a[1].late)).slice(0, 4).map(([k, o]) => `${k}: ${o.bad ? o.bad + ' wrong / missed' : ''}${o.bad && o.late ? ', ' : ''}${o.late ? o.late + ' late (half marks)' : ''}`);
+  const iss = [...new Set(S.issues.map(i => i.text))].slice(-8), ER = errOf();
+  const tips = [];
+  if (S.tasks.some(t => t.rering)) tips.push('Answer call bells and the phone within 15 minutes — late answers only earn half marks.');
+  if (S.tasks.some(t => t.fromAlarm)) tips.push('Check central monitor alarms at once — an unattended alarm can end in cardiac arrest.');
+  if (S.tasks.some(t => t.type === 'meds' && t.good === false)) tips.push('For medications, check the 5 rights plus vital signs, latest labs, allergy and last-dose time before giving.');
+  if (S.stamina < 30) tips.push('Stamina ran low — take short breaks to eat, drink and use the toilet.');
+  const L = (a, none) => a.length ? h('ul', { style: 'text-align:left;margin:4px 0 10px 18px;padding:0' }, a.map(x => h('li', { style: 'margin:3px 0' }, x))) : h('p', { class: 'mute' }, none);
+  modal('📋 Handover — shift summary', h('div', {},
+    h('p', { class: 'mute' }, `Score ${S.score} | tasks done ${S.done} | errors ${ER} | missed / overdue ${S.missed}`),
+    h('p', {}, h('b', {}, '👍 What you did well')), L(well, 'Keep practising — complete tasks correctly and on time to build this list.'),
+    h('p', {}, h('b', {}, '📈 Areas to improve')), L(weak.concat(iss), 'No major issues this shift — well done!'),
+    tips.length ? h('div', {}, h('p', {}, h('b', {}, '💡 Tips for next shift')), L(tips, '')) : null,
+    h('button', { class: 'btn', onclick: () => endShift('Handover done — shift summary reviewed') }, 'Off duty')), { closable: false });
 }
 const RK = 'wardshift_rank_v3';
 try { localStorage.removeItem('wardshift_rank'); localStorage.removeItem('wardshift_rank_v2'); } catch (e) { }
@@ -3143,7 +3179,7 @@ function showRank(me, k) {
     h('div', { style: 'display:flex;gap:6px;margin-bottom:8px' }, LVK.map(x => h('button', { class: 'btn ' + (x === k ? '' : 'ghost'), style: 'margin:0', onclick: () => showRank(me, x) }, SHIFTS[x].name))),
     a.length ? h('div', { class: 'rkT' }, h('table', { style: 'width:100%;border-collapse:collapse;font-size:13px;text-align:center' }, h('tr', {}, ['Rank', 'Name', 'Shift', 'Score', 'Errors', 'Grade'].map(x => h('th', {}, x))),
       a.map((e, i) => h('tr', { class: me && e.at === me.at ? 'me' : '' }, [i + 1, e.name, SHIFTS[e.k].name, e.score, e.err != null ? e.err : '-', e.grade].map(x => h('td', { style: 'padding:3px 4px' }, String(x))))))) : h('p', { class: 'mute' }, SHIFTS[k].name + 'No passing records yet'),
-    h('p', { class: 'mute' }, 'Separate ranking for each shift; only passing runs are listed: Day ' + PASSM.day + '+ points with missed + overdue + errors < ' + (MAXE.day + 1) + '; Afternoon ' + PASSM.eve + '+ with errors < ' + (MAXE.eve + 1) + '; Night ' + PASSM.night + '+ with errors < ' + (MAXE.night + 1) + ' (a game over doesn\'t count). Records are kept in this device\'s browser.'),
+    h('p', { class: 'mute' }, 'Separate ranking for each shift; only passing runs are listed: Day ' + PASSM.day + '+ points with errors < ' + (MAXE.day + 1) + '; Afternoon ' + PASSM.eve + '+ with errors < ' + (MAXE.eve + 1) + '; Night: no game over and errors < ' + (MAXE.night + 1) + ' (errors = wrong decisions, missed tasks not counted; a game over doesn\'t count). Records are kept in this device\'s browser.'),
     h('button', { class: 'btn', onclick: showStart }, 'Back to home')), { closable: false });
 }
 const rkOpen = () => true;
@@ -3155,6 +3191,14 @@ function rankBox(grade, sc, k, err) {
   return h('div', {}, h('p', {}, '🏆 Passed — you can enter the ' + SHIFTS[k].name + ' leaderboard (' + sc + ' points)'), inp,
     h('button', { class: 'btn', onclick: () => { if (!saved) { saved = { name: (inp.value || 'Anonymous').trim().slice(0, 12) || 'Anonymous', score: sc, k, err, grade, at: Date.now() }; rkSave(saved); } showRank(saved, k); } }, '📝 Save score and view leaderboard'),
     h('button', { class: 'btn ghost', onclick: () => showRank(saved, k) }, '🏆 Just view the leaderboard'));
+}
+function deathOver(q) {
+  S.phase = 'end'; hud();
+  modal('💀 GAME OVER — patient died', h('div', { class: 'center' },
+    h('div', { class: 'big' }, '🕯️'), h('p', {}, h('b', {}, `Bed ${q.bed} ${q.name} had a cardiac arrest that was not attended for 15 minutes and has died.`)),
+    h('p', { class: 'mute' }, 'A central monitor alarm left unattended for 45 minutes led to the arrest. Always check monitor alarms at once — they may be the first sign of deterioration.'),
+    h('p', {}, `Final score ${S.score} | done ${S.done}`),
+    h('p', { class: 'mute' }, 'A game over doesn\'t count as a pass, so this run can\'t enter the leaderboard.'), h('button', { class: 'btn ghost', onclick: showStart }, 'Restart')), { closable: false });
 }
 function gameOver() {
   S.phase = 'end'; hud();
@@ -3168,17 +3212,17 @@ function endShift(reason) {
   S.phase = 'end'; hud();
   const sc = S.score;
   const ref = FULL[S.key] || 1000, rt = sc / ref;
-  const grade = (passOf(S.key) ? sc >= passOf(S.key) : rt >= .8) ? ['S', 'Neuro Star 🌟'] : rt >= .7 ? ['A', 'Steady hand'] : rt >= .5 ? ['B', 'Just made it'] : rt >= .3 ? ['C', 'A bit flustered'] : ['D', 'Needs a debrief tonight'];
-  pgSave(S.key, sc, S.mistakes);
-  const nk = LVK[LVK.indexOf(S.key) + 1], last = !nk, cleared = sc >= passOf(S.key) && S.mistakes <= maxErr(S.key);
+  const grade = (passOf(S.key) ? sc >= passOf(S.key) * 1.3 : rt >= .8) ? ['S', 'Neuro Star 🌟'] : rt >= .7 ? ['A', 'Steady hand'] : rt >= .5 ? ['B', 'Just made it'] : rt >= .3 ? ['C', 'A bit flustered'] : ['D', 'Needs a debrief tonight'];
+  const ER = errOf(); pgSave(S.key, sc, ER);
+  const nk = LVK[LVK.indexOf(S.key) + 1], last = !nk, cleared = sc >= passOf(S.key) && ER <= maxErr(S.key);
   let best = null;
   try { best = +localStorage.getItem('wardshift_best') || 0; if (sc > best) { localStorage.setItem('wardshift_best', sc); best = sc; } } catch (e) { }
   modal('🏁 Off duty', h('div', { class: 'center' },
     h('div', { class: 'big' }, grade[0]), h('p', {}, h('b', {}, grade[1])), h('p', { class: 'mute' }, reason),
     h('p', {}, `Final score ${sc}${best !== null ? ' | best ' + best : ''}`),
-    h('p', { class: cleared ? '' : 'mute' }, last ? (cleared ? '🏁 Night shift cleared (' + sc + ' points, missed + errors ' + S.mistakes + ') — you can enter the leaderboard' : '🏁 Night shift completed. Leaderboard needs ' + PASSM.night + '+ points with missed + errors < ' + (MAXE.night + 1) + ' (this time ' + sc + ' points / ' + S.mistakes + ')') : cleared ? (nk ? '🔓 Passed! Unlocked ' + SHIFTS[nk].name + ' (' + sc + ' points, missed + errors ' + S.mistakes + ')' : '🏅 All shifts cleared!') : 'Not passed: needs ' + passOf(S.key) + '+ points with missed + overdue + errors < ' + (maxErr(S.key) + 1) + ' (this time ' + sc + ' points / ' + S.mistakes + ')' + (nk ? ' to unlock ' + SHIFTS[nk].name : '')),
-    h('p', { class: 'mute' }, `Done ${S.done} | overdue ${S.missed} | missed + overdue + errors ${S.mistakes} | stamina left ${Math.round(S.stamina)}%`),
-    cleared ? rankBox(grade[0], sc, S.key, S.mistakes) : h('p', { class: 'mute' }, 'Not passed, so this run can\'t enter the ' + SHIFTS[S.key].name + ' leaderboard.'), h('button', { class: 'btn ghost', onclick: showStart }, 'Back to home (another shift)')), { closable: false });
+    h('p', { class: cleared ? '' : 'mute' }, last ? (cleared ? '🏁 Night shift cleared (' + sc + ' points, errors ' + ER + ') — you can enter the leaderboard' : '🏁 Night shift completed. Leaderboard needs errors < ' + (MAXE.night + 1) + ' (this time ' + ER + ' errors)') : cleared ? (nk ? '🔓 Passed! Unlocked ' + SHIFTS[nk].name + ' (' + sc + ' points, errors ' + ER + ')' : '🏅 All shifts cleared!') : 'Not passed: needs ' + passOf(S.key) + '+ points with errors < ' + (maxErr(S.key) + 1) + ' (this time ' + sc + ' points / ' + ER + ' errors)' + (nk ? ' to unlock ' + SHIFTS[nk].name : '')),
+    h('p', { class: 'mute' }, `Done ${S.done} | missed / overdue ${S.missed} | errors ${ER} | stamina left ${Math.round(S.stamina)}%`),
+    cleared ? rankBox(grade[0], sc, S.key, ER) : h('p', { class: 'mute' }, 'Not passed, so this run can\'t enter the ' + SHIFTS[S.key].name + ' leaderboard.'), h('button', { class: 'btn ghost', onclick: showStart }, 'Back to home (another shift)')), { closable: false });
 }
 
 /* ===== 按鈕 ===== */
