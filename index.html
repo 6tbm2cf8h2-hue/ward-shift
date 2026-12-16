@@ -84,6 +84,46 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc{border:2px solid var(--mute);border-radius:99px;padding:1px 10px;font-size:12px;white-space:nowrap;color:var(--mute)}
 .pc.ing{color:var(--warn);border-color:var(--warn)}.pc.ok{color:var(--ok);border-color:var(--ok)}.pc.bad{color:var(--bad);border-color:var(--bad)}
 .tl .badl{color:var(--bad)}
+.cms{background:#f4f6f8;color:#111;border-radius:8px;overflow:hidden;margin:0 0 10px;font-family:Arial,"Noto Sans HK","Microsoft JhengHei",sans-serif;font-size:13px;border:1px solid #7f93a8}
+.cms .mute,.cms-pnl .mute,.pn .mute{color:#555}.cms .badl,.cms-pnl .badl{color:#c0272d;font-weight:700}.cms .mono,.cms-pnl .mono{font-family:Arial,sans-serif}
+.cms th,.cms-pnl th{color:#444!important}.cms .ws div,.cms-pnl .ws div{border-bottom:1px solid #e2e2e2}
+.cms-tb{background:linear-gradient(#4566e0,#2a43b8);color:#fff;padding:4px 8px;font-size:11px;display:flex;justify-content:space-between;gap:6px}
+.cms-tools{display:flex;gap:2px;overflow-x:auto;background:#e9ecef;border-bottom:1px solid #b9c0c8;padding:3px}
+.cms-tool{flex:0 0 auto;background:none;border:1px solid transparent;border-radius:4px;padding:2px 6px;display:flex;flex-direction:column;align-items:center;font-size:10px;color:#222;min-width:54px;cursor:pointer}
+.cms-tool .ic{font-size:22px;line-height:1.15}.cms-tool.on{background:#cfe2ff;border-color:#7aa7e8}.cms-tool.dim{opacity:.4;cursor:default}
+.cms-ban{background:#f9dadd;border:2px solid #d22;margin:4px;padding:4px 6px}
+.cms-ban .nm{font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cms-ban .al{font-size:11px;padding:2px 8px;border-radius:3px;background:#e5e5e5;color:#333;border:1px solid #999;font-weight:700;white-space:nowrap}
+.cms-ban .al.red{background:#e02020;color:#fff;border-color:#900}.cms-ban button.al{cursor:pointer}
+.cms-ban .rw{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;font-weight:700;margin-top:2px}
+.cms-tabs{display:flex;gap:2px;background:#4a4f7a;padding:3px 4px 0;overflow-x:auto}
+.cms-tabs span{flex:0 0 auto;background:#6c70a0;color:#fff;font-size:11px;padding:3px 8px;border-radius:4px 4px 0 0}.cms-tabs span.on{background:#c9cdf2;color:#1b1f5a;font-weight:700}
+.cms-body{padding:6px;background:#fff}
+.mar-h{background:#1f2d4d;color:#fff;font-size:11px;display:flex;justify-content:space-between;padding:4px 6px}
+.mar-cat{display:flex;gap:2px;overflow-x:auto;background:#1f2d4d;padding:0 4px 4px}
+.mar-cat span{flex:0 0 auto;font-size:10px;padding:2px 6px;color:#aab;border-radius:3px}.mar-cat span.on{background:#f2c94c;color:#222;font-weight:700}
+.mar-row{border:1px solid #ccd;border-left:7px solid #2e7d32;margin:5px 0;background:#f1f8ec;padding:5px 6px}.mar-row.inj{border-left-color:#1565c0;background:#eef4fb}
+.mar-row .mst{font-size:11px;color:#555}.mar-row .dn{font-weight:700;font-size:15px}.mar-row .dr{color:#1a3fb0;font-weight:700}.mar-row .ex{font-size:12px;margin-top:2px}
+.mar-days{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:5px;text-align:center;font-size:11px}
+.mar-days .dh{background:#1f2d4d;color:#fff;padding:2px}.mar-days .dh.td{background:#f5e663;color:#111;font-weight:700}
+.mar-days .c{border:1px solid #bbb;background:#fff;padding:3px 2px;min-height:18px}.mar-days .c.fu{color:#aaa}
+.vo{display:inline-block;background:#ff9800;color:#fff;font-size:10px;padding:0 5px;border-radius:3px;margin-left:4px;vertical-align:middle}
+.pn{background:#fff;border:1px solid #cfd8dc;border-radius:6px;padding:6px 8px;margin:6px 0;color:#111;font-family:Arial,"Noto Sans HK",sans-serif;font-size:13px}
+.pn .ph{color:#2e7d5b;font-weight:700}.pn .ph small{color:#888;font-weight:400;margin-left:6px}
+.pn .mg{font-weight:700;margin:4px 0 2px}.pn .li{padding:2px 0}.pn .li::before{content:"☑ ";color:#555}.pn .li.no::before{content:"☐ "}
+.ipm{background:#fff;border:1px solid #9fb0d6;border-radius:6px;margin:6px 0;color:#111;overflow:hidden;font-family:Arial,"Noto Sans HK",sans-serif}
+.ipm .ih{background:#1f2d4d;color:#fff;font-size:12px;padding:3px 8px;font-weight:700}.ipm .ib{padding:6px 8px;overflow-x:auto}
+.ipm table{width:100%;border-collapse:collapse;font-size:12px}.ipm th{background:#e8ecf6;font-weight:700;padding:3px;border:1px solid #ccd;color:#222}.ipm td{padding:3px;border:1px solid #ccd;text-align:center}
+.cms-pnl{background:#fff;color:#111;border:1px solid #bbb;border-radius:6px;padding:6px 8px;margin:6px 0;font-family:Arial,"Noto Sans HK",sans-serif;font-size:13px;line-height:1.55}
+.wbd{background:#fff;color:#111;border:2px dashed #888;border-radius:20px;padding:6px 12px;margin:6px 0;font-size:13px}
+.genie{position:sticky;bottom:0;z-index:3;margin:8px 0 0;display:none}.genie.show{display:block}
+.genie .gb{background:#fffbe6;color:#111;border:2px solid #4a8bd6;border-radius:18px;padding:8px 10px;box-shadow:0 4px 14px #0007;margin-right:46px;position:relative;font-family:Arial,"Noto Sans HK",sans-serif}
+.genie .gb::after{content:"";position:absolute;right:-16px;bottom:14px;border:8px solid transparent;border-left-color:#4a8bd6}
+.genie .gx{position:absolute;right:6px;top:2px;border:0;background:none;font-size:16px;color:#333}
+.genie .gi{position:absolute;right:0;bottom:2px;font-size:36px}
+.genie table{width:100%;border-collapse:collapse;font-size:12px}.genie th{background:#f5e98a;text-align:left;padding:3px}.genie td{padding:3px;border-bottom:1px solid #ddd}
+.genie td.r{color:#1a3fb0;text-decoration:underline}.genie td.r.bad{color:#c0272d;font-weight:700}
+.cbtn{display:flex;gap:6px;margin-top:6px}.cbtn button{flex:1}
 #modal{position:fixed;inset:0;background:rgba(10,16,20,.7);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
 #modal.show{display:flex}
 #modalBox{background:#2b3c46;border-radius:16px;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;box-shadow:0 10px 40px #0008}
@@ -189,14 +229,14 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 const SHIFTS = {
   day:   { name: '早班', lv: 1, wm: 1.15, start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [200], backAt: 0,
     pit: 205,
-    ev: [[425, 'ipmoe:ok'], [432, 'lab'], [438, 'dc:trauma'], [445, 'phmed'], [230, 'vsalarm'], [310, 'infdrop'], [140, 'ipmoe:wrongpt'], [200, 'ipmoe:lab'], [320, 'ipmoe:dose'], [380, 'ipmoe:indic'], [260, 'ipmoe:ok'], [345, 'ipmoe:allergy'], [120, 'round'], [190, 'phmed'], [160, 'phproc'], [100, 'sdd'], [250, 'ngchg'], [270, 'dc:trauma'], [350, 'tubeout'], [265, 'arrest'], [380, 'vdesat'], [180, 'hv'], [290, 'labrep:trop'], [380, 'labrep:na'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [110, 'labrep:trop'], [300, 'labrep:na'], [450, 'hand']], adm: [[60, 'emboli'], [12, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [215, 'intub'], [300, 'stroke'], [310, 'trache']],
+    ev: [[425, 'ipmoe:ok'], [432, 'lab'], [438, 'dc:trauma'], [445, 'phmed'], [230, 'vsalarm'], [310, 'infdrop'], [140, 'ipmoe:wrongpt'], [200, 'ipmoe:lab'], [320, 'ipmoe:dose'], [380, 'ipmoe:indic'], [260, 'ipmoe:ok'], [345, 'ipmoe:allergy'], [120, 'round'], [190, 'phmed'], [160, 'phproc'], [100, 'sdd'], [250, 'ngchg'], [270, 'dc:trauma'], [350, 'tubeout'], [265, 'arrest'], [380, 'vdesat'], [180, 'hv'], [290, 'labrep:trop'], [380, 'labrep:na'], [260, 'csf'], [330, 'dc:shunt'], [395, 'dc:crani'], [420, 'labrep'], [110, 'labrep:trop'], [300, 'labrep:na'], [450, 'hand']], adm: [[60, 'emboli'], [12, 'dsa|ctp'], [140, 'tumour'], [245, 'lp'], [285, 'pitpost'], [215, 'intub'], [300, 'stroke'], [310, 'trache'], [100, 'tumourot']],
     desc: '07:00–15:00｜07:00 定時生命表徵、07:00 派藥、07:12 入院、09:00 入院、09:00–10:30 MO 巡房、11:00–12:00 更換鼻胃喉、11:00 派藥＋LP、12:00 急症／HDU 轉入、14:00 異常血報告、14:30 準備交班' },
   eve:   { name: '午班 (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 2, meds: [3, 70, 120, 170, 210, 255, 300, 350, 420, 436, 458], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [210], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[30, 'ipmoe:ok'], [45, 'vsalarm'], [100, 'bell'], [140, 'phmed'], [180, 'labrep:na'], [205, 'seizure'], [225, 'bell'], [265, 'lab'], [290, 'phmed'], [325, 'vsalarm'], [355, 'bell'], [380, 'labrep'], [400, 'phmed'], [410, 'ipmoe:ok'], [58, 'phmed'], [66, 'labrep'], [75, 'ipmoe:ok'], [92, 'lab'], [108, 'dc:trauma'], [130, 'vsalarm'], [300, 'infdrop'], [210, 'ipmoe:lft'], [240, 'ipmoe:lab'], [310, 'ipmoe:allergy'], [390, 'ipmoe:wrongpt'], [280, 'ipmoe:dose'], [170, 'ipmoe:ok'], [340, 'ipmoe:inr'], [335, 'tubeout'], [285, 'arrest'], [190, 'phmed'], [230, 'phproc'], [160, 'vdesat'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [245, 'dc:hi'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [95, 'round'], [275, 'round'], [20, 'vsalarm'], [85, 'bell'], [115, 'phmed'], [155, 'vsalarm'], [195, 'bell'], [255, 'phmed'], [270, 'vsalarm'], [305, 'bell'], [365, 'phmed'], [395, 'vsalarm'], [430, 'bell'], [445, 'phmed'], [424, 'ipmoe:lab'], [428, 'lab'], [436, 'vsalarm'], [441, 'labrep:na'], [447, 'bell'], [422, 'vsalarm'], [426, 'labrep'], [432, 'ipmoe:ok'], [436, 'lab'], [440, 'bell'], [443, 'phmed'], [447, 'vsalarm'], [390, 'family'], [420, 'deterio'], [455, 'vsalarm'], [460, 'phmed'], [465, 'bell'], [470, 'ipmoe:ok'], [474, 'labrep:trop'], [370, 'strokecall'], [450, 'hand']], adm: [[75, 'emerg'], [65, 'emboli2'], [95, 'emboli2'], [255, 'stroke'], [270, 'pitpost'], [240, 'intub'], [330, 'postop']],
+    klab: true, pit: 330, medKR: [300], ev: [[30, 'ipmoe:ok'], [45, 'vsalarm'], [100, 'bell'], [140, 'phmed'], [180, 'labrep:na'], [205, 'seizure'], [225, 'bell'], [265, 'lab'], [290, 'phmed'], [325, 'vsalarm'], [355, 'bell'], [380, 'labrep'], [400, 'phmed'], [410, 'ipmoe:ok'], [58, 'phmed'], [66, 'labrep'], [75, 'ipmoe:ok'], [92, 'lab'], [108, 'dc:trauma'], [130, 'vsalarm'], [300, 'infdrop'], [210, 'ipmoe:lft'], [240, 'ipmoe:lab'], [310, 'ipmoe:allergy'], [390, 'ipmoe:wrongpt'], [280, 'ipmoe:dose'], [170, 'ipmoe:ok'], [340, 'ipmoe:inr'], [335, 'tubeout'], [285, 'arrest'], [190, 'phmed'], [230, 'phproc'], [160, 'vdesat'], [200, 'hv'], [235, 'labrep:trop'], [250, 'csf'], [150, 'labrep:inr'], [300, 'dc:shunt'], [125, 'labrep:kcl'], [235, 'labrep:trop'], [345, 'labrep:na'], [215, 'labdoc'], [185, 'dc:dsa'], [215, 'dc:ctp'], [245, 'dc:hi'], [260, 'dc:crani'], [245, 'family'], [320, 'family'], [95, 'round'], [275, 'round'], [20, 'vsalarm'], [85, 'bell'], [115, 'phmed'], [155, 'vsalarm'], [195, 'bell'], [255, 'phmed'], [270, 'vsalarm'], [305, 'bell'], [365, 'phmed'], [395, 'vsalarm'], [430, 'bell'], [445, 'phmed'], [424, 'ipmoe:lab'], [428, 'lab'], [436, 'vsalarm'], [441, 'labrep:na'], [447, 'bell'], [422, 'vsalarm'], [426, 'labrep'], [432, 'ipmoe:ok'], [436, 'lab'], [440, 'bell'], [443, 'phmed'], [447, 'vsalarm'], [390, 'family'], [420, 'deterio'], [455, 'vsalarm'], [460, 'phmed'], [465, 'bell'], [470, 'ipmoe:ok'], [474, 'labrep:trop'], [370, 'strokecall'], [450, 'hand']], adm: [[75, 'emerg'], [65, 'emboli2'], [95, 'emboli2'], [255, 'stroke'], [270, 'pitpost'], [240, 'intub'], [330, 'postop'], [185, 'ichot']],
     desc: '13:00–21:00｜14:00–20:00 入院同手術室返病房、20:00–21:00 加多警報／電話／化驗任務｜13:00 定時生命表徵、13:00 派藥、13:15 緊急手術準備、13:20 血糖、13:40 明日手術準備、15:00 派藥、16:00 急症、17–19:00 家屬查詢、18:00 派藥、19:00 術後病人＋緊急手術、20:00 緊急情況、21:00 交班' },
   night: { name: '夜班 (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.5, medN: 2, meds: [3, 60, 120, 180, 240, 300, 360, 420, 480, 540], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [], backAt: 300,
-    ev: [[60, 'phmed'], [80, 'bell'], [110, 'vsalarm'], [140, 'lab'], [175, 'seizure'], [205, 'ipmoe:ok'], [250, 'phmed'], [280, 'bell'], [310, 'labrep'], [350, 'ipmoe:ok'], [390, 'phmed'], [410, 'vsalarm'], [440, 'lab'], [460, 'seizure'], [520, 'phmed'], [555, 'ipmoe:ok'], [200, 'vsalarm'], [380, 'vsalarm'], [320, 'infdrop'], [120, 'ipmoe:allergy'], [240, 'ipmoe:wrongpt'], [160, 'ipmoe:lab'], [340, 'ipmoe:dose'], [500, 'ipmoe:indic'], [420, 'ipmoe:ok'], [290, 'ipmoe:ok'], [450, 'ipmoe:lft'], [100, 'labrep:trop'], [330, 'labrep:na'], [260, 'seizure'], [300, 'tubeout'], [230, 'vdesat'], [150, 'hv'], [400, 'labrep:trop'], [330, 'csf'], [215, 'deterio'], [270, 'strokecall'], [360, 'arrest'], [190, 'phmed'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [30, 'vsalarm'], [45, 'bell'], [95, 'phmed'], [130, 'bell'], [170, 'vsalarm'], [225, 'bell'], [265, 'phmed'], [305, 'vsalarm'], [345, 'bell'], [375, 'phmed'], [395, 'bell'], [445, 'vsalarm'], [475, 'phmed'], [510, 'bell'], [525, 'vsalarm'], [555, 'phmed'], [565, 'bell'], [570, 'hand']], adm: [[15, 'emerg'], [140, 'stroke'], [240, 'trauma'], [365, 'intub'], [420, 'postop'], [470, 'ich']],
-    desc: '21:00–07:00｜21:00 派藥、21:15 緊急手術準備、21:20 血糖、22:00 定時生命表徵、23:00 派藥、01:00 急症、02:00 手術病人返病房、03:00 心跳停頓＋插喉、04–06:00 緊急情況同新症、07:00 交班' }
+    ev: [[60, 'phmed'], [80, 'bell'], [110, 'vsalarm'], [140, 'lab'], [175, 'seizure'], [205, 'ipmoe:ok'], [250, 'phmed'], [280, 'bell'], [310, 'labrep'], [350, 'ipmoe:ok'], [390, 'phmed'], [410, 'vsalarm'], [440, 'lab'], [460, 'seizure'], [520, 'phmed'], [555, 'ipmoe:ok'], [200, 'vsalarm'], [380, 'vsalarm'], [320, 'infdrop'], [120, 'ipmoe:allergy'], [240, 'ipmoe:wrongpt'], [160, 'ipmoe:lab'], [340, 'ipmoe:dose'], [500, 'ipmoe:indic'], [420, 'ipmoe:ok'], [290, 'ipmoe:ok'], [450, 'ipmoe:lft'], [100, 'labrep:trop'], [330, 'labrep:na'], [260, 'seizure'], [300, 'tubeout'], [230, 'vdesat'], [150, 'hv'], [400, 'labrep:trop'], [330, 'csf'], [215, 'deterio'], [270, 'strokecall'], [360, 'arrest'], [190, 'phmed'], [430, 'bell'], [490, 'bell'], [540, 'bell'], [95, 'deterio'], [150, 'arrest:dnr'], [330, 'vdesat'], [420, 'deterio'], [485, 'strokecall'], [545, 'seizure'], [250, 'infdrop'], [40, 'ettchk'], [280, 'ettchk'], [510, 'ettchk'], [30, 'vsalarm'], [45, 'bell'], [95, 'phmed'], [130, 'bell'], [170, 'vsalarm'], [225, 'bell'], [265, 'phmed'], [305, 'vsalarm'], [345, 'bell'], [375, 'phmed'], [395, 'bell'], [445, 'vsalarm'], [475, 'phmed'], [510, 'bell'], [525, 'vsalarm'], [555, 'phmed'], [565, 'bell'], [570, 'hand']], adm: [[15, 'emerg'], [140, 'stroke'], [240, 'trauma'], [365, 'intub'], [420, 'postop'], [470, 'ich'], [200, 'ichot']],
+    desc: '21:00–07:00｜21:00 派藥、21:15 緊急手術準備、21:20 血糖、22:00 定時生命表徵、23:00 派藥、01:00 急症、02:00 手術病人返病房、03:00 心跳停頓＋插喉、04–06:00 緊急情況同新症、07:00 交班｜緊急情況加密：心跳停頓（Full code 同 DNR 各一）、緊急手術 (EOT) 核對、ETT 檢查' }
 };
 const TASKS = {
   meds:     { icon: '💊', label: '派藥',               win: 120 },
@@ -239,7 +279,8 @@ const TASKS = {
   vsalarm:  { icon: '🖥️', label: '監察儀警報', win: 30 },
   infdrop:  { icon: '💉', label: '降壓輸液：血壓跌', win: 25 },
   ipmoe:    { icon: '🖥️', label: 'IPMOE 新醫囑', win: 90 },
-  deceased: { icon: '🕊️', label: '離世病人：遺體護理同出院手續', win: 90 }
+  deceased: { icon: '🕊️', label: '離世病人：遺體護理同出院手續', win: 90 },
+  ettchk:   { icon: '🫁', label: '氣管內管 (ETT) 檢查', win: 60 }
 };
 const URGENT = ['seizure', 'deterio', 'mannitol', 'arrest', 'tubeout', 'vdesat', 'csf', 'strokecall', 'vsalarm', 'infdrop'];
 // 病人池：每次開班隨機抽 6 位入住 1–6 床（trait = 護理上要留意嘅特點；gcs = 需要定時神經觀察）
@@ -288,10 +329,10 @@ const ABN = [
 ];
 const normalVitals = () => ({ bp: rnd(105, 135) + '/' + rnd(65, 85), hr: rnd(62, 92), rr: rnd(14, 19), spo2: rnd(96, 99), temp: (36.4 + Math.random() * 0.9).toFixed(1) });
 
-const GCS = {
-  E: { 4: ['自發張眼', '自己眼睛張得開，望住你'], 3: ['呼喚張眼', '要大聲叫佢個名先張眼'], 2: ['痛刺激張眼', '只有按壓指甲床先張眼'], 1: ['不張眼', '點樣刺激都冇張眼'], 0: ['NT 無法測試', '眼腫、眼部創傷等原因，無法評估張眼反應'] },
-  V: { 5: ['Orientated 定向正常', '你問佢姓名、喺邊度、今日幾號，全部答啱（知道自己喺醫院，日期正確）'], 4: ['Confused 混亂對答', '你問佢喺邊度、今日幾號，有答你，但係答錯（例如話自己喺屋企，講錯日子）'], 3: ['Inappropriate words 不適當字詞', '只講到零碎字詞，答非所問'], 2: ['只有聲音', '只發出呻吟聲'], 1: ['無聲音', '完全冇出聲'], 0: ['NT 無法測試', '病人插咗喉管或做咗氣管造口，無法評估言語'] },
-  M: { 6: ['遵從指令', '叫佢舉手就舉手'], 5: ['定位痛處', '痛刺激時手會推向痛處'], 4: ['痛時縮回', '痛刺激時手縮開'], 3: ['異常屈曲', '痛刺激時手臂向內屈曲'], 2: ['異常伸直', '痛刺激時手臂向外伸直'], 1: ['無反應', '冇任何反應'], 0: ['NT 無法測試', '肌肉鬆弛劑或癱瘓等原因，無法評估運動反應'] }
+const GCS = {   // 按 GCS 2014 (Teasdale et al.) 英文用語
+  E: { 4: ['4 Spontaneous', '你未開口，佢已經自己張開眼望住你'], 3: ['3 To sound', '叫佢個名／大聲講嘢先張眼'], 2: ['2 To pressure', '要喺指尖、斜方肌或眶上施壓先張眼'], 1: ['1 None', '點樣刺激（聲音同施壓）都冇張眼'], 0: ['NT Non testable', '眼腫、眼部創傷等原因，無法評估張眼反應'] },
+  V: { 5: ['5 Orientated', '你問佢姓名、喺邊度、今日幾號，全部答啱（知道自己喺醫院，日期正確）'], 4: ['4 Confused', '你問佢喺邊度、今日幾號，有答你，但係答錯（例如話自己喺屋企，講錯日子）'], 3: ['3 Words', '只講到零碎、清楚嘅單字，答非所問'], 2: ['2 Sounds', '只發出呻吟聲，講唔到字'], 1: ['1 None', '完全冇出聲'], 0: ['NT Non testable', '病人插咗喉管或做咗氣管造口，無法評估言語'] },
+  M: { 6: ['6 Obeys commands', '叫佢舉手、鬆手就照做'], 5: ['5 Localising', '喺斜方肌／眶上施壓時，手舉高過鎖骨去撥開刺激'], 4: ['4 Normal flexion', '指尖施壓時手肘快速屈曲縮開，動作大致正常'], 3: ['3 Abnormal flexion', '施壓時手肘慢慢屈曲、手腕內翻，動作僵硬異常'], 2: ['2 Extension', '施壓時手肘伸直'], 1: ['1 None', '施壓都冇任何動作'], 0: ['NT Non testable', '肌肉鬆弛劑或癱瘓等原因，無法評估運動反應'] }
 };
 // 電話／家屬：[選項文字, 是否正確(1/0), 回饋]；{n}=病人名、{b}=床號；iss=答啱後記入交班單；pf=只喺有合適病人時出現
 const PHONE = [
@@ -395,6 +436,8 @@ const ADMP = {
   ctp:    [{ name: '韓美雲', age: 67, dx: '短暫腦缺血發作 (TIA)，入院做 CT perfusion' }, { name: '曾國華', age: 73, dx: '懷疑頸動脈狹窄，入院做 CT perfusion' }],
   dsa:    [{ name: '郭美儀', age: 54, dx: '懷疑腦動脈瘤，入院做 DSA' }, { name: '馮永康', age: 49, dx: '懷疑腦血管畸形，入院做 DSA' }],
   tumour: [{ name: '黎秀蘭', age: 63, dx: '腦膜瘤，入院準備手術' }, { name: '徐志豪', age: 47, dx: '腦膠質瘤，入院準備手術' }],
+  tumourot: [{ name: '謝秀雯', age: 48, dx: '腦膜瘤，即日入院開顱切除' }, { name: '周德輝', age: 59, dx: '腦膠質瘤，即日入院開顱切除' }, { name: '馮美玲', age: 52, dx: '腦轉移瘤，即日入院開顱切除' }],
+  ichot: [{ name: '方志遠', age: 62, dx: '高血壓性腦出血 (ICH)，GCS 下降，待緊急清除血塊＋EVD' }, { name: '梁淑嫻', age: 70, dx: '腦出血 (ICH) 破入腦室，待緊急清除血塊＋EVD' }, { name: '鄧家明', age: 55, dx: '腦出血 (ICH) 伴腦積水，待緊急開顱清除血塊＋EVD' }],
   stroke: [{ name: '謝美玲', age: 72, dx: '急性缺血性中風，右側肢體乏力' , allergy: "Aspirin／NSAID（氣喘發作）" }, { name: '潘國良', age: 68, dx: '急性缺血性中風，左側肢體乏力' }, { name: '胡淑嫻', age: 77, dx: '基底動脈栓塞，頭暈、言語不清' }, { name: '袁耀明', age: 64, dx: '小腦梗塞，頭暈嘔吐、步態不穩' , allergy: "Aspirin／NSAID（皮疹）" }, { name: '施惠芳', age: 70, dx: '左大腦中動脈大面積梗塞，失語' }, { name: '鍾偉倫', age: 59, dx: '頸動脈夾層引致中風，左側乏力' , allergy: "Aspirin／NSAID（過敏性皮疹）" }],
   ich:    [{ name: '唐大偉', age: 66, dx: '腦出血 (ICH)，基底節' }, { name: '江潔儀', age: 58, dx: '腦出血 (ICH)，小腦' }, { name: '杜麗華', age: 52, dx: '蛛網膜下腔出血 (SAH)，懷疑動脈瘤破裂' }, { name: '駱國棟', age: 81, dx: '慢性硬腦膜下血腫，跌倒後意識模糊' }, { name: '蕭文強', age: 71, dx: '腦室內出血，服食抗凝藥' }, { name: '朱慧珊', age: 45, dx: '腦動靜脈畸形 (AVM) 出血' }],
   trauma: [{ name: '梁子謙', age: 26, dx: '交通意外頭部創傷，GCS 13' }, { name: '彭建華', age: 41, dx: '從高處墮下，頭部創傷', fall: true }, { name: '范錦輝', age: 34, dx: '急性硬腦膜外血腫，頭部受襲後', }, { name: '孔偉健', age: 55, dx: '醉酒跌倒，急性硬腦膜下血腫' }, { name: '尹子晴', age: 22, dx: '單車意外，顱底骨折同腦挫傷' }, { name: '倪國輝', age: 67, dx: '樓梯跌倒，創傷性蛛網膜下腔出血', fall: true }],
@@ -448,7 +491,13 @@ const ADM = {
     ['先食藥食飯再算', 0], ['話病人「等明早先檢查」', 0], ['即刻大幅降血壓到正常', 0], ['先洗身再處理', 0]] },
   ich: { clin: true, emg: true, pats: 'ich', cost: 30, fx: { lvl: 4, ment: 2, phys: 2, inc: 2, surg: 0, iv: true, dx2: true }, name: '腦出血 (ICH)', q: '收腦出血 case。揀出收症重點：', items: [
     ['床頭抬高 30°，頭部居中', 1], ['基線同頻密 GCS／瞳孔／肢力觀察', 1], ['血壓按醫囑目標控制，避免過高', 1], ['查凝血同抗凝／抗血小板藥，通知醫生（可能要逆轉）', 1], ['禁食，預備抽搐同降顱壓處理', 1], ['確認 CT 報告同影像已跟進', 1],
-    ['照俾 aspirin 預防', 0], ['放平病人方便照顧', 0], ['叫病人用力解便', 0], ['瞳孔唔使量', 0]] }
+    ['照俾 aspirin 預防', 0], ['放平病人方便照顧', 0], ['叫病人用力解便', 0], ['瞳孔唔使量', 0]] },
+  ichot: { clin: true, emg: true, ot: true, pats: 'ichot', cost: 30, fx: { lvl: 4, ment: 2, phys: 2, inc: 2, surg: 3, iv: true, dx2: true }, tag: '緊急手術', name: '腦出血：緊急開顱清除血塊＋EVD', win: 90, q: '急症室送嚟一位腦出血病人，GCS 下降，要即刻開刀清除血塊同放腦室外引流 (EVD)。揀出術前準備：', items: [
+    ['核對身份、手術同意書（緊急情況按機構政策），確認手術名稱同左右側', 1], ['即時禁食，按醫囑抽血：type and screen、凝血、血小板、基本生化', 1], ['查抗凝／抗血小板藥，按醫囑預備逆轉藥', 1], ['床頭抬高 30°，頻密 GCS、瞳孔、肢力同生命表徵', 1], ['按醫囑控制血壓，預備降顱壓藥同抗癲癇藥', 1], ['通知手術室、麻醉科同術後 ICU／HDU 床位，帶齊影像同病歷', 1], ['通知家屬並按需要交代情況', 1],
+    ['等 GCS 穩定先通知手術室', 0], ['抗凝藥照常俾', 0], ['放平病人方便照顧', 0], ['唔使核對左右側，手術室會睇 CT', 0]] },
+  tumourot: { clin: true, ot: true, pats: 'tumourot', cost: 25, fx: { lvl: 1, ment: 4, phys: 3, inc: 4, surg: 3, iv: true, dx2: false }, tag: '即日手術', name: '腦腫瘤開顱切除（即日入院）', win: 120, q: '一位腦腫瘤病人即日入院，今日做開顱切除腫瘤。揀出術前準備：', items: [
+    ['核對身份、同意書、手術名稱同左右側，確認已畫 site mark', 1], ['確認禁食時間，除飾物同假牙，換手術衣', 1], ['核對 Dexamethasone 同抗癲癇藥，監測血糖', 1], ['確認 type and screen、凝血同血小板，同埋抗凝藥停藥時間', 1], ['記錄基線 GCS、瞳孔、肢力、言語同視力視野', 1], ['帶齊影像（例如導航用 MRI）同病歷', 1],
+    ['入手術室前食個早餐', 0], ['左右側等醫生入手術室先決定', 0], ['類固醇今日先停', 0]] }
 };
 const BELL = [
   { from: '病人撳鐘', hv: true, q: '{b} 床 {n} 撳鐘：「我個頭好痛，由幾分鐘前開始突然變得好勁，仲想嘔。」', o: [
@@ -504,7 +553,7 @@ const IOQ = [
     ['鼓勵病人多飲水', 0, '會令低血鈉加重。'],
     ['俾 Paracetamol 止痛，等巡房先講', 0, '血鈉異常加症狀要即時匯報。']] }
 ];
-const SRC = { emboli2: '入院處', dsa: '入院處', tumour: '入院處', stroke: '急症室', ich: '急症室', trauma: '急症室', trache: 'HDU', pitpost: 'HDU', postop: '手術室恢復室' };
+const SRC = { ichot: '急症室', tumourot: '入院處', emboli2: '入院處', dsa: '入院處', tumour: '入院處', stroke: '急症室', ich: '急症室', trauma: '急症室', trache: 'HDU', pitpost: 'HDU', postop: '手術室恢復室' };
 const otCall = (p, A) => ({ from: '手術室來電', q: `「請準備 ${p.bed} 床 ${p.name}（${p.age} 歲）去手術室做${A.name}，${A.back > 100 ? '情況緊急，盡快送上來' : '約 30 分鐘後排到'}。」`, o: [
   ['覆述病人姓名、床號同手術，確認接送時間，然後開始術前準備', 1, '覆述同確認資料，先可以避免接錯病人或延誤。'],
   ['「好。」然後唔記錄', 0, '應覆述同記錄，確保下一班都知。'],
@@ -652,6 +701,10 @@ const LABQ = [
     ['等醫生巡房先講', 0, '危急值要即時通知。']] }
 ];
 const CHK = {
+  ettchk: { title: '🫁 氣管內管 (ETT) 檢查', cost: 12, q: '夜班為插喉病人做 ETT 檢查。揀出應做嘅事：', items: [
+    ['核對 ETT 喺門牙／嘴角嘅刻度 (cm)，同上一班記錄比較有冇移位', 1], ['量度並維持 cuff pressure 喺 20–30 cmH₂O', 1], ['檢查固定帶鬆緊，同嘴角、嘴唇皮膚有冇壓傷', 1],
+    ['聽雙側呼吸音、睇胸廓起伏是否對稱，留意 SpO₂ 同 EtCO₂', 1], ['按需要無菌吸痰，記錄痰嘅量、顏色同性質', 1], ['確認呼吸機設定同警報，床邊備妥 Ambu bag、氧氣同吸痰機', 1],
+    ['刻度同上一班唔同，自己推返入去', 0], ['將 cuff 打到好硬（>40 cmH₂O）防漏氣', 0], ['為咗病人舒服鬆開固定帶', 0], ['呼吸機警報響就調低音量', 0]] },
   vdesat: { title: '🫁 插喉病人血氧下降 (SpO₂ drop)', cost: 15, q: '插喉病人（接呼吸機）SpO₂ 突然下降同報警。揀出護士應即時做嘅事：', items: [
     ['即時到床邊評估氣道同呼吸（胸口起伏、呼吸音、有冇分泌物或咬喉管），按鈴求救並通知醫生', 1], ['檢查氣管插管套囊壓力（cuff pressure），確保喺指引範圍內', 1], ['檢查病人體位同插管位置（頭頸居中、喉管冇打摺或被壓、深度刻度）', 1], ['檢查 SpO₂ 監測儀（探頭位置、波形是否可靠、病人末梢循環）', 1], ['檢查 EtCO₂ 數值同波形，確認通氣是否足夠', 1], ['確認氣管插管位置（兩邊呼吸音、插管深度、必要時按醫囑照 X 光）', 1], ['進行吸痰，確保氣道暢通（patency），必要時斷開呼吸機用 Ambu bag 手動通氣並提高氧濃度', 1],
     ['只係將呼吸機報警聲關咗，等 SpO₂ 自己回升', 0], ['即刻拔走喉管再重新插入', 0], ['SpO₂ 探頭唔使查，相信數值就得', 0], ['唔使吸痰，直接調低氧濃度', 0], ['等交班先同醫生講', 0]] },
@@ -798,7 +851,7 @@ const ST = {
   mon:   { x: 13, y: 45,   room: 'ns' }
 };
 const BEDC = ['#a9c7df', '#b9d3ae', '#e0b9c9', '#c6bde0', '#e8d6a4', '#abd0c8', '#d9c5b0', '#c9ced3', '#d8b8b0', '#b8d0d8'];
-const BADGE = { ctback: ['接', '#2f9e8f'], ctinform: ['報', '#d6803a'], stitch: ['拆', '#c0682f'], ngchg: ['喉', '#2f9e8f'], roundpt: ['巡', '#6b7bd6'], meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['🔔', '#d6a02b'], strokecall: ['🔔', '#d64545'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], sdd: ['拔', '#8a5bbf'], tubeout: ['管', '#d64545'], vdesat: ['氧', '#d64545'], hvmed: ['藥', '#3a9d6b'], csf: ['🔔', '#2a9db5'], ctb: ['🧠', '#5b6bbf'], bloods: ['抽', '#c0392b'], pitorder: ['醫', '#6b7bd6'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
+const BADGE = { ettchk: ['管', '#2a9db5'], ctback: ['接', '#2f9e8f'], ctinform: ['報', '#d6803a'], stitch: ['拆', '#c0682f'], ngchg: ['喉', '#2f9e8f'], roundpt: ['巡', '#6b7bd6'], meds: ['藥', '#3a9d6b'], vitals: ['量', '#3b82c4'], gcs: ['腦', '#8b6fc9'], seizure: ['抽', '#d64545'], deterio: ['急', '#d64545'], mannitol: ['露', '#e08a2c'], family: ['家', '#c9962c'], admit: ['新', '#1f9aa6'], phone: ['電', '#c9962c'], round: ['巡', '#6b7bd6'], bell: ['🔔', '#d6a02b'], strokecall: ['🔔', '#d64545'], io: ['出', '#2a9db5'], arrest: ['救', '#c0272d'], hand: ['交', '#6b7bd6'], sdd: ['拔', '#8a5bbf'], tubeout: ['管', '#d64545'], vdesat: ['氧', '#d64545'], hvmed: ['藥', '#3a9d6b'], csf: ['🔔', '#2a9db5'], ctb: ['🧠', '#5b6bbf'], bloods: ['抽', '#c0392b'], pitorder: ['醫', '#6b7bd6'], dc: ['衛', '#2a9db5'], postcare: ['術', '#3a9d6b'], labrep: ['驗', '#2a9db5'], assess: ['評', '#7a6bc9'], fetch: ['接', '#2a9db5'], hgt: ['糖', '#c97a2c'], bpchk: ['壓', '#c0587a'], turn: ['翻', '#4a8fa8'] };
 Object.assign(BADGE, { vsalarm: ['警', '#d64545'], infdrop: ['壓', '#d64545'], ipmoe: ['醫', '#6a5acd'], deceased: ['終', '#6b7280'] });
 const NURSE_SRC = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAACNl0lEQVR42uz9d5id1ZHuDf/WeuLOnaNCK+cAAiEhQBLZGAwYSzZOOMexZ5zGmTS2x9njnHNGYBtMNAKRhUVQzqmlVue8837CWt8fz+6W8PjkmfO+5/2OrksXaKvVe/ezalXdVXXXXYL/035pLTZsQg40PiYeX78++Nu/vvT7z2e02zIz8Jld8Jle8ZlTwmjxLXOKtmXGihvJZMJqzsSgLm7QmJK0xwVNcUmbQ3+rK/M1FuMNFqfqoA84DJwAjgDHpBDj+m/f9JYt5oZFg3rThg0KIfT/SY9T/B9y6mLDHUiATRtFOPHqhjvuMHKj53XIlLnSFMZypLFYIRaVtWguIFwVT+DELRqSghkZmJuG+RmYmYA2iL7hGb88BflKQCXQ+ApCDX4YUqlUsE2jHLPNfsc29mbi1h4XdgDbgE5TiPD0h9pgwAbYtFEB+v8awP/Cr1tu0ZJ1yNvWi8mbfsGvx2qTQW61IcWl0jQvlEIsxEnGw1icUGosRzMlpVhYj15Wb6rFCaiJfk4BcGK8xIGBgjjWn+dA9yhd/VkGxvOUCmXyuaIO/QDCADRaSLQ0DAzTlEJKYZsmTswlU5PGtiWmQTGWcPcVpXzSsK3Nc5ectfUry8So0tG7fermLeZtPKa47Tb1fw3gf8jLawPQQggF8I57uuMqlrkYYbzK9/1LNbIdJ0E+8PFEQG0CtbDRVGc3WGJpDbKl+rON5cs8d2KUx48OsfVwP10D41TKZVICGuMOU+ridDQk6WhK0VYToy5pU5+OkXBtHMvEsgykAKU05YqvixWP8bynhvMlPZityIFiIHtyAX3FkGPd/Qzmit3jOW9zd+/4nfz5l4/CC0UBKK3lxk2bxKaNG8P/awD/7YNXohpHb/9rZdFgiddnfW6QljknFpcEAXgy0KmUCGenkOfWGeLcBMIEfN9n6/ERHtrfz1+Pj9IzMIr0y8yscVkxtZazOhpZPrORac0ZsOx/9/4loBRAJQQ/BC8EVXXihgTLgLgFcRNi0cPTVTevwkrZ6BktisN9BfZ09rP75ODhzsHsXZt3dv6KP39sb/XnE4AUQoT/1wD+Kwevtb6iHPKOU8XwZSOmETs5Cp3ZQA+EhBlHG+c2GOL8GkkSyJcq/GVfP/ft7WFvfxZXChY2pThnWg1LWtMsnVKDE49PvlcZ6M3BUEExXNKMlDWFQOApUIBCRCerI4wgpMZAYEgwjcgIHANsCabQuAYkTEHKEdTHhG52CQ0wAJEthbx45GTp1Gjpge1H+3/w1bdc/ND/2wxB/D988BJgwtUHWm8QircKyRXRB9OADjyQ4wHSMCV11de37O3h11sPs6t7DNsyWTWzgcsXTeH82Q0kY+7kewyV4eR4SF9B01cSZCuCSgih0ggJhhAYQmMYAkOAFCDE6Qcjqq8ZQkx6AUeCbWocU2BWQb/W0alLobEkpG1DNSZQjQ6mBHIlj5Fs8aH+scKPz5s/ZdPf+/n//8YA/vYG+FpfIeADBlwB4IehlkIopbUUGmGaBgC9I3l+9/wJ7t5xipHxLBfNrOeGlbNZM7cZ23Emv/+2Xp9th8c50l8k1dpC3LWQWiGqN9kQGkR0w7UQk9mAqEJFccaTEQImEjtN1UCIvEHMgpQDNRY4JhgINBBqTahAaw1oHTOFaowZcmoi+q5epfJQvhx8rb4m+dDf84D/nzYArbUxcfD5SmW5ZZo3W1JeL6KDV0IIrbU2hIaJg99xcpjvP7afR/ecYmZjgledO5Nrlk+nqSYJQB54scvjqQOjPHdghNHhcRa3usyss/jTi8O87LpVxG0LjUILAWiElpMp+0sMoPpUpPgvPZwI4k98rZQRJkg7grSlca3Io2gdfQ9dTS/LARiCMGlpMb3OkBnAJvwjQXi7cJwdf/ts/j9nAGfe+iGt0ymlPmpI3m8gk75SSmg0YGitsEwTgO2dg3z9gR08ur+HZdMb+cfLFnPp0qmAIFCwbzjk+QHNnQ8fQGeLrJyTYc3cFKvm1pNORR7hUz94ju1ehpddPJdyMcQ0RXQwevIsJ12+BDS6+ufTFiD0339SUmiEqBqDFFgCYiZkXE3aJPL9QIhAKSgFmqIPlVCHcUuIxa1SNkvyrqG+wfDoF0RDQ/YOrY0N/xu9gfjfFesn4lxJ6/UWfM2AZaHWaK0DwFRKY1dv/N5Tw9z6myd5cm8XFy+byT9efRbnzW0DoK8Az/YEHBqBwDR5bOtxlqgevvCulZi2FT1wBV6gsAzB9kMDvPunB3njTRcSeAqJqB6yxLaiw/O8EFPK6klXb/jfPqQzsYGeeFWjq69rIpxgCnBMTXMMUjaEIYz7oBHETCgHmnIAvoKSr4O4LcwVUyTTTLXTkPIDQogtf/vM/jN/mf/Zb3BH1a1prWMB6nYTPgwQKBWgMQBTALZpMJwr8a+/e4bvPfACq+c1c8eHr+GiJR0AHB1VPNujOTACeU/gWpoGB/pPDHDBohSmbVEoB5hSIqXAlFEKd9bcRqanjzI8kKNjanqywpctBvT2FDAMybTWFCrQVZcdxXH0GbdDnK4kiQlgKDWyGk4mXpTVEBFU08gzscRoRTNUAltqLENgGWAIYVYCrR8+osLWtFy2uEY/qnX4ZZA3CyFK/ztCwn+qB1i7ZYv5+Pr1wbf25hZ11MR/NK9ZrnI9pZKmxjaQZqixrcgGf/3QDj7y3QdJxBw+/65LuWHtEgAODoc8eVJzbAwCwDajuCulJFBw/307Eb3HefQb1xGPVdM3Ed3yUIFrS7599wHuOeJx5cVzeXFPH8ODOchlmdPsks0HiKYmLjp/BoWiQsqXPhitQVRd/URMnwgJlgEpKwKDlgRbRgahqjbhmAKldZR1ICj5ivFSVF+I2wLTgFAJtIZyoFSgBQvapDwnzbOu5G1CiL1btmwx1/+dnsf/uz2A1uIWELcJEXzu+crrlDS/diqQjd2dQeA6wkzGYFVK02abHDjRz7u/8Ae27unho2+4gE+/aT2mZXNsTPFYp2L/CCitiVtgSYHSoHUUU7WAaTNbeWLfUf66b5DLz2um4imQ0QEYMjrAa1a388OHnuQ5P8+KmSnOubiRJR1zqKtxCYOQV9z2LCMLW0nGnSg9/HduXyDlREoosKQmYQlsWbWEiUPWGqcKCi0j8kC6GpJQmrQtiVuanqxmpKiJVUOQQGNIIVUATx4Og0MZY9XlU9iidfABIcxfV9NF/Z+BC/7jDeAWLRFC3Qb61fcV/qWzZH0q7ofUFMPQjEszHdOsrTFpM+D7m57gg5/9FUsWz+KFn72HRTNbGStr7j/os2sQAhUVXZCnD30CdCkdueyp7Rkap7TzhydPcPl5zUx45YlfodJMaUjy8OfWU5dyMIzTLaCyF+LaBivnpNmxr4/LLuwgn1cIedoximq6OPGSITS2IbAlJCyIGdHfKQSB0lQU5AJwFLimrhqiRiPwVfR1TSmBQjNW0hgiMpRQKcYKAWVfm6eGVLiv22x809nOr7TW84UQnxb/SbjA/A+++RIh1Aee0bFj/bmfKDv2moFcMbQNKTsTlrGiUfGWNotgvMD1n/oxf3p4J1/8yAY+8tYrAXjgiM9TpxR5X5CwBI7JZDyeOA1NVHCJuQaOA6YZI12b5Bf3beN9N8xj0YwMnq8QEoSOwJzSmsaaGKFSeH44aURm9VRfdk4TH/z1YbzzO5BSICeQPRpZ9SS2EX2eiVKwmAB9MjJEGb1AXFcPVEepYKigGJzOICOfoWlNQcmH/mxIxVcUyyGVIERrsAxhZAu+/sZWrT681v2U1v7sjZt63yKEKN2itbztP9AI/uMMYMMdBkKE5/9osG3H8eHfxTM1FwalfOg6tpFNmlwxS/NPzRbP7jjCK9/xZWKuxYt/+BRnLZzBsdGQO/YFdI5B3IlSqVBrBOJ0SiajUq3rGEgD+gdznOwcYqR3mKlGjle9ZSmZhIFSerJ4U8X7UdoYKBBgGKKK36ueRGmWz2kgI3czOFSgsTZBEETZwgS6r6Ly6DB9KFSiQ7aExpTidI+gWhCyq6EjVCJC/VpQ8qMU06gWECTQmBR0DgaMFwO0EhNZKV6gMQyEQWD84sVy+E9r3Nf84GX17R1/euE1twnRs+GOO4z/qMaS+A87/E0bw2XfPdhuW+n77XTNUoJCYNuOWa63ecdykzfVSL7/60d410e/x8brzuenX3wXwo1xz36PrT2aMNTETBEdjGQy5oJAyghMuTGLnu4hdj+3j2lJydqFzaxdWs+8aTWTrt0PVDUMiDMSeH06sauGD61ASKBad/j2PYfYMS65Yv1ssoWQjCVxTbANsIhQvxACraDsa8qexgujPkLR1xSDCAegI6SfcgS1MUFjSpJyJZbQFHzIeVFoi/CFpm9c8dyxEl6gkLJaidCRobq2JOEI2hut4C2LLHNX5+CuTzx35KotG8/v/v0d2ti48X89QzD/ow5/1XdPtivbud+MJ5dqvxAIwzaLNSb/fI7FK5OCD37mF3ztG3/kXz/9ej72vhvYOaDY9GyJgSIkbYFlRnFRTGThunr7o+CHZZqMjZc5uHUX33rTQpbNbZo89IqvqPghpiEmY/UkWp+s9kQ3MAJxMoojQDavOTZc5IW9gzRNzbCyBQbHIGGDK8E2NFY1LBjVf28Icfq9NGgV3dpsBYaKiqGCpms8ZP+pgCfyIb4WNKRMptVbtNUaJN3ocweBpiFlMLfNYUdnKSpXT4QfHdUQKgEMjofm5m4juKqjcan5yyfvr335Z67auFF0Tzz7/+cM4BYtuU2Eq75ysD20nPvNeGIpYTE07LgpGi1uPs/icjPg2rd+mXv+/AR//OXNXHfFKn61o8zWrhBhCNJO5PqidOtvEu6qMWjAtgVH9wzgennOXtBCydNoX2EY0deYhpio40367TOgA6oazyu+pme4zPYDQ2w7MMILh4c40p2ltrWeb71pLmPZqDgRhoqKloRK44moqmcIfbpZFIIponqDKSDmCJIOtKWNyceqlGIop9jf77Gn12f3kRKPlhTJuMXc9hjzWyykCa21NsN5xbHeEo4dWaZC4YcaVZEYUrO/NzDPq5Hh8KFTSz/7lkvvf9e9n7xKCNH9vwoMzf/Fw1fLvnuwHTt9v1U9fGG6hm4yuX2VxQWqwprXfIbd2w/w4iNfZ86iOXxmS4Ejo5q0K7EMgdaiavUTZdXIWU8Cq+p/tdIgHJ7rLPHCgVHOmldLuaJfUrPTCJRSkzl7dPlFNX5rLNvgjocO8fGf7KFkmCRrkyyd18KbL1/GigX1WJagEoQ45sT7K+TE96JaC5BMVgrFGT2DUFH1YFFaOJE9NGVMmjIma+dGGcnhfo/nuyps6yqw7VBIQ43NjPYEs6a4eL6mZ6SMbUpUGAEFpRQVT9A55HN0xDRGh/vCuVMalu6E+7lj6CopRPf/CjA0/6fz/Fvh3u93xxMx89dWIrM09PKBslwzbLS55Tyb1UGRlRtvo+t4N7sf/wZWXSuffiDLWEWQsiVSCFS1no6IXCzVhz3pCIRAyIkj1rS1ZDAz9dz1+HFWzK8FoaP0EJBobEsiRHSDPF8xAfe0Pl3cndMeJ11n809vvZzmGosZtYI6F8qeIlQa05jwOVF72BQC09CThiABtxoWjL9pGkXtDtCTnyvK8dQZ329+q8P8VocbVyhe6Cxy344xHn60FzsZZ+n8RhprXLL5CmGgwYjwj+dBUSn2DvggTSMs54NBWHp2Y+bX59yjrwLK1Zuk/zcYQLXIc5tQ63499FMznlor/GJgOTGzVGPxifNM1uoyK195Mz2netm15d8YMxv4zJ+GME2TuGOgtMaYxLwThy5Ot2PPKLpMxnStqc1YTO1o46FtB/nY65eRcKNL7hjRP+we9Ln7ieNYtsnbr5lJ2QujTKIK/sqeZuXiNpa2H6AxVmZanU3gK3JlMESU7kW8BIEfQjGcSN2q6WQ1jLhVQoglo9DgyAgs2gZYVd7AGaUEDGSUEqLxQx1hESlYOSvJyllJ+oaL3Pl0H3946gAqmaRjWiOJuEu5XEErTRh1lNg/GFIMJImYaw5XCNJpc22fDn76A2G9+hat5W1nIJ//NAO4ZQvGbUIE73rS/8xgxdw4PDweOJZtZlMm/7DC4KqY5pKNn6ers5vdT3yDAdnAZ+4bwrUMHFNUEW70OUU1XotqPX0i7UPISRcrTvddSMYEHTNaeGTnXv785Aled+VMjvf4PLmjl0e3HeHpQ/2cHKwwpzXBq9dPx3XlZGWPalx3bYM18xp45q/HWXbjMgbLmkALQhWh86CKRzQTlbzTLeOJ7MLXE82fKlmkWiAyRFQddM2oQJSyIGlpUpYgbuoILxhRWdhXMB5G7ONUXZx/eMVMblxb5mePdfHLZ3cTy9SyYsksEJpSuRKB4GJISQniMYtTClNVwsBMmxuveMg/fJsQn1p7izYfv43gP80A7tDa2ChE8N5ngtfGUsYnS2NhmLdtc8wx2bhMcmNacuN7v8Yz2/Zw8OlvMiwbuO3eIZIxA9uUaKi2Y+Xp2y7OiKVnxHx5BhiUE+mgELQ2xWifNZ3bf/4UDzxznOcPDXJqrEKqPsPSs5axsrmJh+97gsde7OYVF00jV1RIQ0R5vYQghFdcOIN7v/08p0ZCvCAKIROosZqhRYcLqDOMMPpMGncCA1T/mdKaUEOgNOUQxr1J+IEUYEmNa2jSFtQ5UOcI0hYkDU1JCEbLmhOeJmm7fODaObzqvCa+fNceHrj/UeYtWcD0jqmEvocfaFTo49gmRQ2miRl6YWjEzU9eel9l3+aXi99suEMbm/4H0kPzf4SivVGI8B+36gWY6lsaVDKG8BIWF8yFDzYafPQzP+V3v36Q7U9/Cy/Rwifu6CORsDCrNXzLjDp1k/heRIdyOt+LnraUp0HW5Ndo0KFmRpMN589l6wuCJ7r6WXD2Uq5bNpWpbSkaM3Cyx+fZZxv581PHufrCaRGpMwREVB0MlGZGe4b2lMkL+/o5e0kbXjnEkAItIkQfMX9O45GJmr7WZ1LFToewKBOZyFj0S4orSoNSkPNhxIPj+ci4Uram0YWWGGQssIVg2FO8UITmTIZvvncNj73QyUe+9yiH90/hqqvXQ1hCeXksw0ABli0QWgpClLDkty66t7x909Vi/y23aHnbbf99oND87yVz3Ap86V060d0T/sx0jVoRhkqZQs7o0HxuuskvNm3hi5/7OZvuuJ3mjjm88xfdmHbV7VdvrxTiJRWoiZKrnED/k7ddT9K3ICrauFZEvEw4gpalGebNPBstDGpSUTwOlcbzNbU1BlM72nl8+/N09VVob7QQUmJIKHvQPeDz7PaT7D06wkUvS2AIEFUMgdJUfE3ZV5Q8hecrAqVRYWQ4oYoOEyHOMIAoNYzcu8QxwbEkjiVxHYlrSUwjMixTRf2MQGuyHoxVBEeymoQpaHGhwQXXEQyUFF05WHpWB499/bV87LtbuGvTvZx91lwcy8J2LUoqwhyGqSVlpcyYWauC8GeXPdR7MZdT4tb/PlD432UAmzYhb9sownfu9G+rqzNXlsbDwHGEadiKT80wOXbgJDf9w5e4+fa38vKXX8Qbf9xLqCFtGQghJ126rCJyrcUk0DuzNDrhVieaL1pFMTPtQtKZKK9GYKo2KaP0LtBUqsakNTi2YM7sRnZtVTzw9FHedO1C9h0c5+kdPWzd28Pu44N0DhV4+fVrqG/I0D1QZrQYUiprKoEmREY0BWkipYVhSEwTjGpqGH3+0zyycII6rkH7oCtRyqoCD4k3SSCNxSSpmEEyZpBwjMjjoPFDKPiaQx505qHG0aQtgSVhV39Ia8Llmx96Gef9ZRfv+t6juKlGpjXWMA/Nwy7IQGM4QvqFMLBTzkpvvOa224T48AatjU2R7/tfLAVXGzw1Xx9Ye8mq+s2z6hF+WcuyI8Srp8D5ocfM9f/AwjltPPTr23nP7/o51OdTlzRxYxamZSClwDBkxLyt/r9tCoQR5dWGFJO5e+T+o4+VsCEdi/rmkxX8avt04qMLcSaZT2OZgoGxkN/+cR+DB3czpTHBsVOjlK04ze1NtE5poXVqEw11CVQI0rYwTQPLAM9TeMU8XnEMPz9GbriP7NAQldwQfilPpVwh8CqEoR+9l+WgpIlh2aTSKWLpOtxUhkRNE6n6ZuKZeqSTRBgGKgStFCKs4BghmbikJmWRihs4VvT5gxC8MIo3cQtq7CgjihuacxoM/rq/ixs+dz9vvHQ+n7tpLb/Oh/y+V+LkoFTSOvBRWmmtKt6lm6+KPz5xdv/zBqC14FZEfXwogaO2XrSmadGCBqWGK8hFjZr31Rm86YP/xh/vfpxTO37Bj55X3PnCOC1pC2kYxOMWQoro4E2JZUgMKTDN6DUpqyxdOVEHiD6SawpSrsQ29WSB6EzKNmcwc85kaCmivD3hCo50VXjkmeMMDI3Q0tbElPZGajIJhBm18sIQCuMjjPUdJ3vqCKMnjzBwYi9jp45SyY4gvSKWCjBCH6EqaK1wpIFjmRiGrDZ2JEII/DAkCDWeAl8LfGlDPImTzhBrbKdmyjxa559Ny8xF1LXNxIyn8HwIPR/b8KlLCJpqLFIxA8MAFWqCqvN2jajBlDYV5zebHDo5yPnv/Q6vf9k5/Nt7Xs7PciF3dgvcgqBUVAphSL/o7y0krNXPrKFQvTX6f84A7tAGG0XY+PmTn6Wu6RPrzjLCec2GUUJx81SDR//yHNe/+pNsvudzGFOW88+/7aK11kEYkphjRgdtRe7OMA2sCQ9gRqVbQ1aNQIA0opOMO5K0E4FFjUZWc+aofF8Na5OFIk2VKxGVgg1BxVdk8wFj4xVGCwrTTSJsAzQURkcYPHmAvkM76d3zLIOHt+EN92CHHknLoCFh05hOkow5k0xhxzCIOTYx1ybuOsTdGLZlRlBPCKxqQ98PQrQOKXkBY4UCo7kCXYPDjBeLVCoeZW1QNGPI+laa5p1D25K1TFm8hvopsxCmgVf0cUWF1nqT5jobxxT4ocYLwRKRR6i1FKtbTY539XLOu3/AB157MTe/9kK+PBryZK/AygtKJRVKxzAq4+XPPXxl7JMbtDY2/VdoZeK/Veqt/WrvIkPLv+qYHbtidUq0tQpxdQ2cWynTtv4DvOGac/nsp9/G9d/oxJAGrm1gmRLXMTFMgW0Z0YOqGoKUYJpy0gCEFNEwhRE1SRwrCrRSMll5E3JiOIMzCkPR66YZvVAshfSPVugb9ij6EtNNYFsCb7SH7n3bOPr8Fgb2PoMaPUlGBLSkHBrTSZrqasgk4lFzR0MYhowX8gShJpmIUZdOkYzFMKRETVYVT9cmgCi8yYmqo6CiNN19A3hehZb6Bnw/YHh0jN7hUfqzOfrHxhj0NEFqCq3zz2bOBS+n45zLSDdPwy+HyLBAS61Je6ND3JEEYQSEFZCxFZdPNdl/vI/VH/wFP/rANWy8aAEfGQg52icRRaV9Hx0GlMJKeN5DL3P2/tdKxf9NEGio8HYZTyWQfuhLIaclNGsdg3d87ve4juTLn7iJj/1pgLKnqU2cQabUYEpjcq5OyuowhpAvcdtaK0xTkoqJKF1UOioPV0u8VAstk0N4OgoJliUJFQyNepwaKpHLB5huHDNZixwd5uRz93P4qT/Qv/tprNwAbUmTC1rqmblgIU2ZFLZlTfL6vYpP/8goo+NZDClpqs/QWJfBNCxCpdBKobWKBj20rpanxeTBG1IShiGB1niB4mRPP1opprU0IaSBHwRkknGGcjnOWzSPiudzfGCUQz0DWHsf5tnn7uXZunamrbqKxVfeROvcc+nOKnqGC0xtNJnW5CJNQRBoBsqSx3oCLp7RwqaPv4KNX/wDy6fV8aHpzXykoPACIZTSynCMRCUMbwdu+B/HAFXXX//lU5dIy31YCK1FKibXrHb59jyDrh1HWHnNR3jwl59Etyzlo78/QXutDVpiWhLblji2hW1LhIzo17IaBibcvmlEaV/cFiQcYxIPiOqhTPQCJjwB1RzdtqKq3fC4x8m+IrmiwownsS3B2KmD7H7kDxx76o8weIj2hMWCqW3Mbm+iNpnEdR2kkPhhgFIaxzSpVMqc7O2nWKnQUpehub4Oy7YIwpAwCCPq2QQxRQg0ERnRskxs00DrqGEDmmy+RGdPP4mYS3NjI6FSlDyPfKGEFNA3OMz8WdPxg5CeoVEe3n2QufU1EXHU9zk5PMyQjtF0zhWsuO49TF+2jnIlxAjydLS5tDQ6GGiUgnkZzfJ6g3/97SP86snD7Pm3t3G/L/lhp8YpCioVrdCIMNCX3Xux9ch/qUD09z3AXjS3bDGFMD4u3biQ2lN5x+KiRkkLcPltP+fKS89h5apzeNU3j1ATMwgDjWGezuHPrOQFKiJ0igkUL0ApQTImcS1BECosYUy2b1WV2TvhZUMdMWylEPSNVOjqL5Argp1I4iR8uvc8ya77fkb/zi00kePCqQ0sWrKSxpo00ojSRa01QRBE9Qhp4DiSXC7P4NAwtckYCzvaMC0LLwjwfL/6M4jTo2Figt9nYJnR6DhEKZ8ABsfynOwdIJVM0VhfR6g0CkHF87FMo+q1TOKOQ2AGKA2FICRUIQ3JBI4RZ35rPUUvYNeeB3lw2wM0rbyKczb8E01zVrPnWIG+IY9lcxJkXIMjWUXaCvn4jZfw7JEB/uHHm/n2u69ka2PI3l6BrbTWhiFV1v/42i368YWPof77PMAE8Pu3/huEk7gTKkqZjszMsHn+EosH/7yVGz/4bY5u/iKbDjj8fusQDSkLkBHStw1iroXrRhhgouBjWgamGbWAESKK96ZEqWiAwzBl9XCiWD/RIjbMqJCSzfuc6MmTLQTE0jUIHXJ460Psvv+n5A88RUcKzp3TwfyprcQch1CFBKFCozCqXUUNmJGVcqKnD8KAWVOaiTtuhOSVjlz+BNUfjdbRjRdSYJoGjmlUASrEHIsgVBw+2U/34DBNDfXU19TghQGmkJQ8j7FsjtpUivFcnkKpyPyZHYShomtwiD8+u53FDTU01aRorMmQLRaoz6RIpVLs7+pn677DdJY1sy6/ifNeezNOqhmjkmXRTJfWBgdbaNa2Sgq5HMvf9wN++6HrmX3WTD58VCGyAq+slDAM6ReCV919sXXX3wOE8u/efq0FgncL08QyTV2Im7x1iUmN5/P+L/2O977hEoyaNu7cNkRN3JictJ249BN5vVagwzOtLbrjMTtqA1e8KK5qovimwtOFIgDbMvA8xcFjWXbsH6EYOiQzGU688DB3fWIjT3/5zbQPPMeb18zlDZecz9JZ07BMk2Klguf72KbAsQwMIzKuuG1RqpTZe+QYMctgyewOErE4vjrdkpZCTtLRtNZIKbFtg5hjkXAcLMvEkIL6TIIgVOw9coreoRGmtDTSVFcbGbSUKK3I5wvEbZu4a5MvlUjEYlXwKnFdF69SwTEEY7kCvoaG+gbGSxUGx/MsmjON1152AdctnsnYX77PnR++mOPb7kPE0zx3yGPb/jyFUHA0p2iqTXH7ay/kvT+8n/Yg4GXN4DuamC20ZYEU+t2AWHjrv5esMf7d7f8HoepaPnCZYTo3C+FrZdpG4xSTHy42+M2fnuGuR7fzx6+/j69uHuXEQAXXkpMPzzAklm1i2gamIZmQSjGMiQcriTsGRjUP11pjW9XGcLUcrIl6BqYh6Bkssu/oKPmyIFlTw8DhF3n02x9l36avMJsBrj57NmsWzaKpNlPlAARoFDHbxLWtSeKGF4TUJBMUinmOdfXS1tTAjCmt2JZJqDRahQitMU0z4h+GCjQkXIu0a2NbJqYRfaaYZTClpY7h8QIv7j9GvlRmxpQ2atNpQqWqxSlBLl8gDAIa6mrwfZ/uwWGaG+sxpMSxLDoHh9l5sptyqKiJuRR8n8a6WlLxBNliiUKpTFtjPdNbGjlrdgfWWB+P3/dbenq7aFu4itFynJHhPM31DvUxwZp5U/jF5hcoFQPeuHw6W0oK5Qmpfa0MS85ccNOnn/nOTcbRDXdoY9+m2/Tf9wB70QKw0+Z7RSwhbNvUlZjJ6+ZLMkHAp3/0AB98/Xr6gzSb94ySjsmIhXtG48aQEWduAhxNEDs1GscElML3o9+yGoEmegGhBss0KJYDdh0Y5sDRMax4Gh3k2fL9T3Lfp15JpnMLN50/l1evPZtZbU0IIVBhiFYhliGojbvEbXMSsAVByPT2RkazWQ539bFo1nRmtDXRUp8i5tp4nkfMtZnS1oTrmJQrFVzHZEpjkubaBIm4Tdy1cC1JbTrGonlT6R4Y5ekdBwiUYm7HNNLpFErryEhMSRiE5AoF6qqGOTCWxVOK2lQS0NQmYhztH+KT113EjLZGTo7lQCkKxSKGFLQ31iM09A+PYlkGdZkk11x4Nu+8YD6lJ3/KHz95JYXevVREmge2jfLXUwEI+MwbLubLf3iCIFfk8kZJxdLYltZ2XAoh5XsBFm54qReQp9P+KO//vNbzUhnzMhGWwbKMuibBu9okdz2ynYH+Qd5z42V855G+6pAlkxY/MRk30cnz/HCSnmXIqGAShopKJaTihSilMc1q/0xHAg2WJejuz7Njbx+jBU2ytoYjz/yZP33iekY3f59XLm7idevPZe6UFpAGoYooWxXfJxlzaMgkJrn8WoU4lsGqs+fSOzDIjkMnmDdzOlPamlg6fzoqDBnP5jh7+VyWL5vH6MgoxWKRWdMaWDCtnqbaOJYlsW0T14RpUxuZO6+D53Yd4entB5Cmyezp00gl4oDGkHIyBA6NjFKTSRN3Y3h+QM/AEFOa6knFHOKOBWiGx7NcsWQGX7txLWNehSAMyBUKkxnF9JZGhAqolIrVDqVg6dzp/OM1FzEnOMn9t1/PiR2PUjYy/PzxUZ7vDrh0xTxmtdbxvbuf5vKYIOaCMISBr7AMLtvwVHnebUKoW6rCFC8xgH1VQNhU5s1uxokbBkHZMXj5LEkzcNtPH+TNV5/LiK7hyf1jpFwzqqVXy6ETrt40DfwwxA9C4DRp0vdDyp6i4kcUcMuSk2NTth2xhA4cHeXwsWHMeIawPMrmb36I57/9PpZbg7xl3TLOnTsd0zBQYYgjBTHbpFjxaK5N0N6Ypux50WxeGNJcl+L8FfN56oXd7Dt8kguXz6epNkUq5nD81CBeqFh/4RJAsW3rdlIpl1dctZKLzp1LJuUAgrhjkjRhyTmL6Zg7k79s/iuPP78f23FZsWguiXgczemKpkAzPDqG7Vh0tDVjShgdGWEsX2LRzGkUy2Xq0ykOdvdhm5KpcYM5zSnevm4ZO3uGUJ5HxfOY0EaY0tTA6GgWrRWWYeCHirnTWvjUhst5+RSTLV94HXseuwPl1vOtR4fIh3DtiplsfmYfMSDtgDDAkgTxGhm3bevNAPs2nQb/5kQqsCma4I3/aFRtGBkXWJaUOqN5xxSD53YdY/f+Tn5z+038/JmhqFvHaRLnRMpmSIkKFYFS1b5+ZGGlsl9F4BItxCTzVSuIJQxyBZ99h4YJlCbd0MjxbQ/xwm/+ldrCMa5Z2MKiaa3EYjG0UpgG2KaFaxlkS2VmtNfRWpNkLF8iHXeRQtPS0khjXZof3/kQ/SM51q9YQiadREpB56kBHMdk2aIZ7NzTSc/Jbi69fBVzzloA+Ryh0rRoSXxoFGlYNM6exshIlrt+9wD7j56krraGKy9eTS5XYTybxwsCLMNEEzJeKDGWz3He8kVk0mn27x9mx7Eupk5tpTadoOQHNNVl+OXmp7hg/jQyU6aSH+jjH69YwcN7TtAzkqW1oRatQoIgxHYd6utq6BkaZkFHO0EQedSVq5fR0JCm9v5n+dk33sB5YYVpa97AH3b52CjKo2MAJE1B2QShkQRgCrXh6uf17ZvOEcWXeAAVSZQArDvsyxmFcU9VDEMuaYLFBnz1d1tYv2IumeapPL53hEzMmJyAnWzOVAFcEIaoQEdWbAiK5YByJSQMFWGgJlMoELiOpLu/yPM7ewkxiCXi/PV3X2Hbd/6J+bKXKxe2s3B6O6btEIQhQkZA0jIl+XKF1sY0bfVpRnMlTMuiuSHNorlTibsW3/7lPXT1j3DuorlIKalUPMazOQwBOgh48pmdeIUiV196DvVJi4GjJwgwkJZFXUsDU+fPYPq6NXQPjPGrH/+RXYdOMnvxfN7zrtdRLvtUPB+tNZlEDClgLJujZ3CIy9auYP6MKew7dJx9x7roL1Z4+QXnEGg4d9kCegeH6BkZ4xUr5sGshRjT55CIOdy68SIOD41RKJYIwwClImZXbTqJaVrkyyWWLZiKY2gM2+Lcdau59Ky5/NPVF7Pt22+l/8W7OV606BkpYYgAQTRhZUmwDCFRSjmOnNGsg3UAG6pnbp6he0In6tW7s1I4AWEpKeTLpkhKxTL3Pr2fn39iI5sPFsiVQppTFuolvOjTygkqAtDYpoHvKSpeENHBFAjzdEUt5hgc7Ryls2uM+qYGyvkh/vKdT6OPPMHaKTGm1ydob2pCSolSYVU8QqOQ5EplpjTVUJuK0TswhiEN4jFJTSbBiZ5h7np4K57vs/7sxUjTpOIFeH6AFJowCCKg1ZCmoTZJV+8wZk9IU0sjDS1NlIsldOARb2ni2Qe2sPUvzzA4NM6Fl5zHK667lF1b95LJZFBqjIbaJBXP48XdPRw60cXVl61m6fw53PGnLew+cJQ9vQOcu2geC2Z1MDA0zPjICA89u4tUMsaq+dPRdhx39gKKfV2sXTKDdctn8uShk9x0aTt+EGAbglLFZ/70Vg51dpNuSHP+rDayAyNYOs3SRdNommox45zz+cdbb+Ts5UsxzEyUZVWht2VMkhiUdAyz5KlXA/cvrJ651FoLIYTSWtdtzXHZ3sOKuIkRT8G1dYJ7nthD3JKsOmcxf3p+mJQtq7d/wvWfJneoMMrlDRllB4WiX80GqkTPar/fsU32HxnmyLFhahobGT65j7984a0kTz7BhdOTTMm4tDc1YpoSoU+PZIGgXPbIJF3irk3fUA4vCLFsi3QyzqFjPfz6gafpz+Y5b/E8hIgQeRAGFEolisUymVSctqYaDNNkaKxIrlBBSYPxbIHtW7fTdbwXLxT84Zf3cdfvH2QgV2Dj21/N1ddfzosPP40ZFYNxYw6eH7Bz7xF6+gdYMGsqHS1N3HHXZjo7u8j7HoPlChvWn0N3/wjZbJ5t2w/wfFcf169agNPWRmi7CCeONXMBQaHCJ65dQ65Upnd4lGQyQTZfoCHjUleb4pwVC/nrc/vJzJrBlLMWM9bXT106iRo5xmVnL+Qzn/wId33qeg52HifmWoRVyTvLBDOSqzHwQEou2/DMWN1tQii0FnJTNQwchVV3npKtwUhFl21DLG+EDuCH9z3PDWuXcKrscKgrF4keKD05/CCEnuzUhKpaeZNQLPmoalWtqpaFRmJZBgeODHKya5Ta5mZOvPgXHvnKW5gru1kzo464KWlrbIgYPtVBT6NKuypVKiRcA9e26RvO4QUBQkgSrs2hY6fY/OwuhnM51i9bCAg838P3PfL5AhJNY10ayzIpedFErtJR+3goW+F49xB+lYZ9991P8NSzezDjLq+76Tqa62v4y+8fYizvcbJnkKOHj9Hd3c+uPYcYHBujrj7N4jkzuHvzVnYf7cQLPZ48fJJXrV6ODuBU7wBHOns41juIGzN547qz0LWtSMdBK4U1cz5+uo6O5gzvvnwF9zyzg1TcpViuMLWtiXlzp7PmvCV09wxx6InnCYbGyOeK7N1/goap09n7wO9471veyLXrz+HeL/8TiZSDBRiGImYJnIh/IdChth2jtc5KrALYANL89mOPCQF89CTrdnVDwiAcdzCvbpfkcgW27u7ko59/A5v3jKND9fdFs7SeHOMypKBcCQgChWFG07qYEkNKXFtw+PAAo+Ml6luaOPz479m76bNcOD3OktZ6RsaztDbWUdVTwJwUepCUKxWkIYi5DvliJco6pMC2TI6e7GHHoeMc7O7n8nMW41gG5XI5wiNK01CbJpVKVOVbQqSUGCLKQnylkTqksaGG0XyBe+/cTDaXZ8G8maxbv4ruE90ce+QF0nU1FAplcvkihWIJ3/MoVSoIrVg0YxrP79rP0ZM9BEpx/5Eu5rY0csnyJfQP5xgZG2NoYIhnj5/ipvWLqZ/ZQZCpw9CqipQN7HlLqGx7jLddvoLfPr2Hp3Yd4Lq153Hw2Cmmz2xjrKeXs5fNYcujz8L4GPuP9aGEoNwzjNKSR773ZT5186e5aNUKzI6lUCqxLuHyhNYECIJQoLQOpSPMIJTrgPsHHkPIx9evD5XWxvPPly8OhhXalDIW01xWK3hk20HSMZOF82byzP5RElbUWBFEIE9XCfSTUjkiKul6lfB0074KFWzL4ETnCCMjBWqbmjjwl5+x/47buHx2klWzWxgcG6c2lURK44xmu8Y0JYVSmTAMqE1Fo9uq2oQxpcHg6Dj7O0+xp6uXc+bOIBVzGcsXGM8XCJSitbmedDqB0ur0jL7SKK0iIzMk8ZjDkZN9PPDEDkZyBc5avoCzly9m14v7OXi4GysWJ5srMJrNk83l8X2P8WKJoWyemVPaOHikk77+QRSaJzt7CAVsWHsulUBRKpfo7ulnf+8AdtzinVeuIWyYgjStCbEhdBgg6xph6izirs0nN67j4ef2opWPaZo89viLbH3+ACaSoq/YdbiLUEj8UFEqFPCRnDqwh4Fd21h32ZWc19HIOCarpWJ5TBAYURHONIQkBCHUxRvu0Mbj6wkloJt/Mj69POIt1CqgpA3RXieZDdz1zCEuOms6Y75D90gZ15Gn5+WrBRxdBX6BisZkPS9AVQ9e64jR4zomXV0jDA7mSTc0sPf+73P8z1/k8nm1nDujhd7+IeK2jeM4UePIkJFrNE0KxTKVSoX6mjRCiiopQ2FIwdDYOMe6etlxrItZrY3MaK4jmy8yms0Tj7tMb2vGtqOGjZzg/VcrlEpFo2QSzb6DnWzbfoDaVJyLV59FTTrD9p0HyOYKOJZBoVAgl8uTy+YIwoBiucx4LkdrcxOHuvo41T/ESL7Ei129LG1Pct1ZC2moqWFodIyunl4qlRIvnurj1ldeRHruPHSmETEx/MekmAD23EVUhMXVK2axYl47P/vzFgwp6BnKki35nOodJRlPsqdzgAAINIQ6mn3M1Nez677fE/o+j//qp+ixPooa1jvQ5oIwNTELYQmwDbGwfT7TQUQVISNglbSjRLtsSbGyKaJZbd17kqsvWMye3gp+EDF4X6KmSSSwEFaJjBMl3sgwoifuOiYD/VkGBsZJ1ddy+NFf0nn/17h8bi1rZrUxODqODsPo9qNxLBOtQmzbZDyXJ5sr0NRYi2lIwjAiZxhCMJ4r0Hmqj93Hu6hJJVgyrY3e4VF6B0dobahhemvjZDdPVNU6qp8YKQWWKRkZy/LXXQfp6h1g3oypLF80l1I5oLdvCK01FS8gXyiQK+QplstIoSmWygyO5airq6NvcJCR4WH29Y/yQt8w/3D1SuoSac6ZP4eR8RzHu3upFIs8d6KX9Utm8Ip15xA0TImY0BPIWVTnGZUGO4GcvRhV8fnkhrXsO9XP7n1HiDkWCCgUSziOTSUIKRTLk/MBCIEdj5MbGmJk+xO0LD+PX3zoPcQk6GKJV6YkKRsMQwitlTLjRkzJcNVkHUCHLJO2BUIo7cC6RkFX1wADo6Ocu3AGL3QVibnWJBMmmqDRpydydYjWCi+IsOfE0LzrmIyOl+jrHSZdX8+JrXfR+cDXWDurhrNntJMvVxgdHyedTKBUiFslYhimRaFYYXgsS3NjLY5VZeZUM4xsLk9XTx+dfYOUleL8eTPoHRphcDTLwrnTmNZcHzV4JsOQnuRzm4bEDwIOHO3i+T2HCULFonmzaG6sZ3B4nEKxCFpTKpUolYoUy2XKnofSimK5RC6fw7ZMhkfG8IolXugeZNgr89v3X8POI/3MmTKduG3QPzzK2HiWY0Oj+FLzpZuuJJw6ByORjBhGkwZQvU2GCYGP2daBX9/KwlltXH/RcjbvOkQpn8MPo+erETTVpOju6T8tZycEQkOypp7DW+5h9ZrzONo9xJ8+/wlGS2WcwUHW1kj6A8VIRasRDYNlvaxqAFoIqRcLrQlBJlzNOQ48sv0o7UmLxuYGDo/4xJM2ojqzR1VhQ1WJFlozeTsjTKgwDEGp7NPfN0yirp7enQ9z5M9fZGWbzfIpjWgER3v6icdiEUYwjUlyhR8E9A2N0NJQSyoRw/d9QqWRhmAsm6Ozu5eBsSy9uRxnz2ind3CUkh+wcslcGmtSeEFQ1YipNqq0RkqNIWFkNMueg8foHRymtbGeuR1TCZVmcHSciudTKpUpFkpUKh7FcgU/CJBANpdncGgUFSqE71EsFHjkyCmmNWd47jNv5K5nDzBS0sxqbaK3f5hCLqoSbj3Zx9fffBUNi5agG9ogCBHCOK1EKiK94upJgFaYC87GDyTvvWQZZUOw4/AJioVitMHE96mvTTM6nmWg2iwyqvMVpmVTzBcp7tjMJe98P1+69Yv0PvMgz+/Zz2KvyJSUYERpWfYgH4jFaC3kzO+PpkEsEjoglFK0Z6Ad2LzjOMsWdFDAJIuBm3aRtok+I/4rpQjDIGLbhBGooqrkpRT09gwRS6Yp9Bzg4N2f5+xGyazaJLZlc2pgEKU0ru1gVSt8QRgQ6pC+wWFqMwnqalL4vo8Ko7Ayls3SeaqXsVyBI4MjzGlpxCtVcByL85fNI+7aUQ+i+v5aKQQK2zII/YBDx06y78hxLMNg3oxp1NfUkM2XyOYLlMsViqUSXqVCxatQqpSrdO+QbC7LyOgYnh9gojg2MMpfu/p559pF3PfJG9n0Yic7jo9w2VkLOdzdR+/gEEKH/GX/cW7ZsJYLLjqPoGUGRiRzdgZxUkZSNtWyuNYKVIiRqkM1T6HOEXzo6vN49lg3Y0PDqNAnDH2kkMQSSY6d7ME2qxI6KDzfI7RTHH3sPi5ZtQRz9jx+fvsncItDvPDYk7yhVuIktFCAMFl06QukZc4XM7TUTRKFZwrm1EQfaPeBY6xZOIWSBCft4CYdpGtPlnE1OkLTShGGYRVlVydppWRwYBQhLUSYZ/cf/pU5sTyzG1IkYi6VwI+YMsk4aIVhGHh+QBAqRkfHsQ1Ja30tgR9EgE0rRsbGOX6ql0KpRPdYjrhlkTAkLU11rFg4E4EgVPolZCfTMDCloG9gmB37jzCazTG1tZn21mY0Uc++WCpRqVTwPI+KV6FQLlPxK5HoQxAyPDrO8HgB1zLxQ8Xmg6fwHYNfvOsqPv6uG7j78Ag/eehFrl21jP6hEbr7BvDDgD/tOsybL17OO2+4DH/qfAzD4gwgAgiUClEq8gjSsjBMC4QkKBcxp86kkqjh1Rcu4axZbew82kUlnwelyRdKNNTXMZQtMDg8hkRQrvgRCwpBX/8QiaEjXPf6N/LrF05w8L7f0N19EnXgAC9rsyigMG3RlDCYIQ0p5hiG4ZpC4QnErITAK1foyVZYOquNooJMrY0TN5GuFc3RVdkyp6FeNFYrVNTWzWULlAoVYqkku+/+OjW5w5zVXodrW9SlYvQODOFa5iR7KNSREeWrHPr25nq0UiilCMKQgeExTvUPMp4vMVosM5YvMqUmwdyZU1g4cyp+WEUkE+oiVabueDbPjv1HOXjiFKlUgrkd04i7LmO5PNl8Ds+voEIfz/cpl6Nsww/DSOHb8xgaHaNYrmBI2Ns7zLZTg7z24uXc/e6Xs/qic3iqP+Q7v/oLVy6bx8n+Ifr6B4lbBvfvPcYrz5/H7W95OUHHIsxYgklVKlHNZMIQI5nCyKQphSHD43lGs3mUaWJmkhiJJGLWIrQSfPrGS+gvlDnVN8horkDR87Atk0w6yd5jJ/GCoArGFZ7vM+KZdD31F9atOYfajg5+8qfN6BM7efKJx7lM+qI+rsGUrjSYYwrCmW48KRJuEBoGxsy4YGA4h5dsZOa0NmpcaK836fE1TsahNGoCAWeQu6OaABqkJPAV2bEc6YYGTj3ze8p7H2D93FpijkVtMsZ4ocBYLkd7fW01nbPwfR/P88kVS0xpbsAyDEIdEUb6hkYZHs9TKlfwlWJfzwArZrRz6aqlxFyXShBUS89qkqI9lsvT1TNALlcgk04wa2obQkjGczn8ICSc0BDSisAPIg8GmIaB0JqxbJ6gUkGqkK7RPEdG81ywYCrfvX4Ni+oT0DaTHSWbz33pq6yd18HYeI7+kXEcS/Dg3pO8du1SPvemlxHMOguZqkWHUQ1W6ChrMkwD4g7bnv4rjz7wCJ2HjyF8DyUgWVvL4mULueSKtUxbfBbe8BDzLItXXLCEOx7fycW2TW1tDZZh0N5Yx4t7D3Kyd5Dm+loqfuSJQ2lwfN9+zrrgOlatWk1Laxv333MnV2xMM757HxcvWhb+3sOIB+FME3SHAoJQIaRBT1nTUJciXptkZ+8YV7fWsaZJ8Jsxg1jKphB3CUsVVMVD6GoomBRUFoyP53ASacr9h+l89Cdc0ObQkHBQVaC393g/qbgbjVYZEj/08f2QXLFEKhEjnYwTqOhQ+0fGGMsWIrdc8TnQO8S5czu4/vzlIASe72PKaLETUlIsVegbHGJgZJyE69DR1oQWgmy+RBiGkx1LpVU1fEUFIVGdVyj7Hn6xSOgHdI8X2TuUZXpbPd9+1UVcvaSDsFiCuUt5YdTn1lu+xtIpzQxkc5SLJSqBzyOHenj/Nav459dchj/rbIyaBkTgoaVEKIHWIYZtk/UqfOPWL7Pzya04lk227OF7FXQQkisd4snNT/D7n/yGjW9+A29562vgqXt55+qZ3P38fg52D7DcsYnZEUdRGCaHT3aTScQj76U0SmoG8hWsoRO0t7excOF8tucvZ/cjdxOrb+fC5cu4Lw7FrOgwEld99O1KWvMDpRBSii4D3jnVomc0x6YdXbzlgnk025rtBUGuIsDTEGhCr3Kauq2j9Kxc9ilVPBKpGLs3fY42/xiLW2oJlSbp2gyMZxkez9KUSUcz+FLi+QGlSgVDQHtTQ3VwRDA8Os5orkC54pEtlOjOFrj0nIW87JxFlKvcP1nNSIqlCqcGhunpH0SFmobaDKmYQ74UhYtAhdUdAwrfjwpVuir5QnXYVFUqFPN5Tgxneb5nBBVz+fArVvGlV1/E/KYMxUDiXLiOLYf6uP3mrzK/uR7Pq+CVyxwfHmffyDhfft1lvP369fgzl2HWNSICb1LtRAPakJSV4rMfuZ0XnvorWBbFUolUfQ2LzlrEmnWrOHf1WSxZthgnHufBO+/hkWee57xVi2nQRaZlUvzi2YPMqo1DFfWXfZ+u/iFqkzFcyyIMg6goJwR1okB8/rk8+uQzfOjm2/ja176Omx/g7JVryTbXip1DqttEiKlahYQI4sCRMfhlUXPz1Wcx45N3cv+eLq5aPJWrWgN+6xsYZQdVquAJiUCgwqhvHQaKfDZPsrGZU8/dhT71HEtmZVA66g+YUtIzOExDKjk50RsEARXPIwxCWhrqcEyLUCuGRnNk80W8isdQroAbd3jz6lW01teRK5cxpSAMQrL5YtVDVNAIMsk4hmFQqlTI+UEUa6s6g4GKshXEhNeqTiOHIePjOQ4PjNKVK9PUWMNHb1jDq1ctIuFYFMfzhM3txM87n9/+4RF+8a2fsKC9Ga9cwvMDXugaoK4hw93vuJqFSxbgz1yCmUqB701Qi6P3VCFGupY7/u37HNz2AoGWtLU38do33MB5Zy8inkqC7Uxo2kGoGOjt41e/3MTN372LT161nEtXLuT6g728eOAk584yUUimNdZzsquHweExapNJAgUSRUVJuo4dZ9ma6/lhVzcz2lt4+Ts+wJNf/SQXPvkIa256G/e6aqqRfPlH/1kYRh0ShGkIQxockJr3TnUp5/N8a8tu3rZ2EVMdOKYlIxVBZaREUPbRUkxu18rnSyBNVHGQQ3d/nhW1AU2pGKDJxGPkCgWGsnmaM6lJ6Oj5AZ7nk4i7NNfXgoCxQoHBkXFG83mKnsfyudO54pyFJGMx8qUKpZLH6HiO/qExhsbzlPyIkWMYkkoQUvI8gjBKtwIVpasTIlRhlZLtmAaGChgeGeO5Yz280D9Gc2sdH772fG6/YQ3nzmxFl30qhkti+TnomfP4/Jd+zP2/+QOLprcReh7HB0Z5sX+EV61bxvfedBUtCxfhz1qGFYtD4FdX00x0NRSGa3PySCf/dtuXcVMJbnrXG/jnf3ozM2ZPw9KaoFJBlaPfYamI8Eokk3FWX3Y+C+bMYuf+o0zNxFizaBa/f2onKoiyrpaaFPlCkd6RMVoa6gmZ6L5KTK/EvGVLeb57jKbGBq56xbXcd9cdmNlBLrr2RnFQG0UjefXHPyYMIyWqBuCYgl4FjXXw/oUt3PyHbTSlYpw3qwVTal4sCEq9ZSrlYHJyxvdCivkCsUSSow9/l/Tgcyxuq0NpgS0EMcfiWP8ACcsiZttoNIEf4gcBCmiqr8WxLfKlEt2Dw4Ra095Sz5ql8+hormcsX6J/eJyh0XGGxnLkCiWCMJysoysNgVIvUe6Z7FlUR3sMKbCkgQ5DugeGeerQKQ6NF1k2byo3v/J8PnHNShZNbSKo+FRCMKfPwl2zjmOjJT70gX/h8Au7WDJjCp39w2w7MUBNcx1fedMVvP6SlYiZC1Ad8zAMAyZyfa0nh0hVECIzaX71o19x4uQpvvjN21m95ixULo/yopa2NAxkddmFMKKBWh0qwlyBxuYG5i+ciz84QNrQNKUT/OCJncysSxGqkEwywe7OXlLJOI5lRgMxWmAoj7mzpnHCc8iOjbHmwgvpGRtn2wN/4vzLXiFUe0PFFEK0ChTSMMUEQzcdCn7Yp7hutsOXrjuX2375BBvOm8vZcYuOtKbHMrFdK0oFA4PxkSyGm2C8ew/Zg5tZ11aLMEzCwMewbMZLJYqlMpnaNH6V6uQHIUEQUJ9Jkkm4eEFA2fNYPmsqmVSCUMHoWI5jXX0EQcTbn2gtShnV0JWe3O8xKT8T6tOVCgOBa0b85aFcib29Q4wUSrQ3pHjDZWdz7cr5zGqtg4pHsVBCxxzMafNIdEwHJ8bvfnsPd/3yLtxQkUokuG/nYVpa6vj0Gy9jw4q5iIZW/ClzMOsaEL53urEzcfjVOUIpQBeKtLc28Y1v3kpbWwP+wBCGZVU5edVOpZBnFNijcWjDcFAVH2G4JOYvpbD9Ga5cOp2rl8/ixcM9rJ87Fema1Nek6BkcJhV3QUXPpSIEuYEeprTO5fjxk6A1a695Fff/6HviyHNPM3vBvFZzUoxRgDQido8j4VRZ0wWYJ3fT9fD9fG3TQm69aR1XNsDztTaGH5BIWLgq4OTxPpI1Lt3b7mKq61GbrCcM/WgezpD0jGZxLRNDyuosfUBYberUpxKUiiUc12FWWwO5XIH9R0fIlioorbFMA1OensKVkahP1HGsqnpN1PqliL7GlAKhNYWKR89InuPDWY4PjnPegml8+nXruWThNJAClS1SGC8iEims6e1YM+ZCWwf7XtzJN77yBXY+u5NMOskgmvq6NB97zSXccO4cnEyGsKkD2mdgGkY13svTPYeJT6UjIxBCQ7HAdddeCuUSYb6IYVmgFFoHCNOKMoUImUx2UkXVoIRhoH0fkcxgT5lO5cg+bt14Ea/88l2cHMnSXJemLp2gf3gMz/OjxpnSlJVgqKeb9lUreGrbMAUhaJ0/n7Z5y9j9wgu85o1vxpyY4hRVerdlCEoC1tVJZuZy3Hr/fXz01Wfz5Z/ez8a1Czi3o5k1HSZ/LVusnJtk29bjKMMmd3I33oltzJrahKpO20gp8IKAfKlEJu6iif6sQkU58KlPJ9HAaK7IwUMnaahLc87MNhZMb6JY9hjLlyl5kbFIKaNx7In+iY7axrZlTKqOekHIQK5E91ie3rE84/lCVHARkvaUS5Ar8IN7nuXhrfu58pw5XHTeEhItHdA0FfDZe/AYv/nST3jk/keQOqRlWisLOpp4+TlzWD2jDWnbqHQzwfS5GOkM+EE04jRx+JzBkagWzQUTnDiFKlYg9CMPpqr/zrLRYYAqedUJqUgqXUsDIU2kIaIOqG1D4GG2TKXS30NGwi03Xsxbv3M3lzk2tmmiNeSLRTLJBBVfYWIyODBIh2PiF4pkCwV0IsHic1ex/anHeDMCUxgSYQhEpHaIMAW+o3hHm8FTd/6FV254JU3jp/jFX3bxoW/ezwNffiPXTDUpqCRLahQ/78wSj1kc3Xw3ra6iJplBlUeQAmxTkisVUUphSknF91HVoU2EJBlzGckXGc0XqY3Z9PcP8ZuT/dTXJJneWMvc1joa6zIgo5FwGW1/oBKGVCrRFG9vrkTveJ5coUTfeIGBQhnl+5g6mki2jUhjSCrN0FiB8nCBwz2jPH+0nzUnc7zlHR2M7NrPAw9sZvuew7SmXD7wpmuY29HGnKRJ0hIgTYJUPWrqLIzaJgyl0JUKYmLBkD6tTj1x8GgdhS1R9QpKTRTQ0UGAcFzwywQnTyANidnWBslMZCwqBMuKVCtLJYgnGe4fJG2bWG4Me+5SCvu2c9H8dl61cg6P7jrJ+rlTGHZthrMFYm4MP1SYQjKeK0YyM7aJyOcpJhJMXTifB/5wJ5Wihylk1fUbAtOEoqFZ0CBZVinxbCrNFefO5Lsf/x1XNmf5+YOP8Yu1S3jjK87hmrmafTtGKMoEZq6LctcLzJzSEk0D6SDSyQXGCwVc00TpED8Mq9xBTV06jhcEjOSK+EGA1oqU61BSFf56coBsLk9/3yBe4BMIiRbRmLivNJVQ4U+ASA0JQzBWDsgFioyExnScKY01TGnM0JyJk3JMpIaxUoXu0TxDuTKB53PfA0+w+bG/8rEPvIGbrl3LB19+Lq5RPTBhoIWFl6pD1jdjZGqi5k3gTXpMqvUEcQZJZkIseuLgtY4OfpI6pzTSjRH0nkD1dGGfvYbASfDw1ufY+txeBgcGQCmmtTWz+twlrD53OU89/SIPPvQYt3/iXSg/RNS1YjX24Z06zj+uW8IDLx5jtFimNpWgfzQbNdVCTagNKn4IXhkjFqdcKFACmqd3oIWknMthaiHPmBMTVGx4Zb0gqQIuvHgdhzffzejgIHaoWBwe5KPfuJdLV85iRUsNPz6Sw4olGXlxG7UypCFTRznfhwijAYZCuUyxXKE25uIHEV9cKV2VjTUYGi9QDiJQaAvozhY4UfS5dtlsZtWnGcvnCfyAcsWj7PsUvRA/1NhmNH8ohSQIQ57tHiHQmleePYOrVs5j5dxptNYkcS3zpapSRO605AcM5St0Do6zdcdhXtz6IpfMa8W2XTwNuC5Gpg6Zqcey3dN6cJP8t9M8g5esmYXo9p7JQ1CT2iZRd9KNEXQdIew6irP2Su59Zh9f//pP2b5rH3k/xK1O7Cqi6aB5C2dz+NAxfvzVT2LV1FLpH8D0y9jNTZROddJYW0NLTZJHD3VzxcLp0dxFGERsba2oeIqwmEc6DuVSCQXEG5uwE2nwfUw/1L2YRqup0YFAtCbhqqTGkEliWjN2fA/Tp7ez5dmdzDBDuo88xie+2sbPvvgOhksSR5QZ2vMwC2vTaB1CWI64dkKQK5SiPLiqpDWxvydt22SLJbzAx5KCkhewd3Ccuto0H7nobETg0zk4joHEsR0cxyGtNX6oKHsBGk3Ksegay/NE1xAXLZrGJ1++knPntmNaNioI8QJFsexHcEyF1UkliRRRh3BKbZJp7c1cdP5y8iUfna5BNrdjTXD1JqbmAj9SsJq8KPpvlsieKao2YR+RoI+eCAOo6NlYFio7StjXjXPxdXz6az/hc9/4BQ7ROnoXCAUYOvqzFLBv90Ek8OcHn2TN2jXU1mXALzM8rIi3tGNUCnS01PHQkV6W5YqkYi7Fiodr25GErdIo36cuFY+abxMyp5YjQkmv2TbFLFa0gRKKvAUXZqBDgtKCsFxg3oqVPL99H6OjozS3tHG26ua3v/sTV150NrM7lrLv+Xth6DAN82bhVQqT1ieBslfBNk1CpVBV/oBtmZSDgCAIsKRgJFekt1DhwqWzuXxhB7lcgeFySGM6gQoUoVCEoabk+wRhGFUBEWw9OUhfscS33nQJb1yzCK0khZKHLgcY1ZzaMI1IX0hHWt/SsBCWDZaNshyUm4B4gmRTAgwz6seHKkLkImLtnLHF/IzFT2Iy/dSI0ynq3/xXTNz8qsKTkIKg+zjOBZfzhe/+ni984xe4wPxFZ3Hh6otpmzaLQEnKuSH27NrG4089TOCXaE263HnPI3R29fKxj7+dx/7yOLNmzuIN166DPc/RUZciBhwdGOWsKY1kSx6GYaG1iJ6DZVGbSeNUF2z74+MEWmOnUkXz1Sus8cCEUgXdhxCvSkVuK1QhVixJYTzHk49sZnpbO048QVApscDs4uP/8h0u+IfP0rfvrzTFosZEKT+KVc2DgzBA6RBDGoRhWBVbEDimge8HDOYKjBYrzG1v5KarzqfOtTnSO4wKFTHHjvR5w5BcuUK2XCGoTsoMFytsOzGAtgwe/MArWD5vOvlsOZpCNo0zxLuiTAQpkY6LjCeQ8STCjYGsDkRJI0LhTLCdOUOM8jTnIZp9qK6DEKcP//SKOn06BETMjqpimJ5kUAnDIBwbxJ4yjT8//iKf++J3WT69g/XXvoEFi86nvr6JGTM6yNTUUcgVKBaLvO7kQX79y6/z1H13UhuzeXH7Pq7a+AHeduM1fPyGqwkqWSzboilm0mIZKM9jNF8m4doESmOZVbkVJ0EqrrFdFwmM9PXqdG1GpFKJcXN0NOxKpY2zU0rTmBBc4IhJJSzCApt++gP2jZT52LXnsH33IXKOSwdFdnZtZdMXPooeP86culoSNtRkJF09Hq5j4fnRfJopJaGKZgODEMZyY1QCRUtTDTdctIyF7Q2MjRfpGhjFMSQTnUnPDxjMFckVyoRaM1aq0DmSYzhfZHVHHZ/asJblM1rJjhWxbeslmx5FFZxJy0LYLiTT4MQIUeB7SEci4ykwrMjFqxAhrao0jEYoVVUJF2ipJ6t7p8WgZXUTycTbimrR57S3iNJBNRkmtI5S2axw+NitX8VNZ2iau4DHH/4Tv/zRl8mVyySTtVx17Wt54+vej2O7zJg6ky9+8af8aslKvvalT1ATdzBLHuctXYibjlHpHkbVN5FOxtCGIGNbdI1kWdHRTKAjaT7TFmjLIR1XCMehRWuO7D/E3AXzkdBlnhrRvUkNZYU+y4aUiJC2aRgcf/wRvn/PE8xdtIgFZ69g+4u7cSwTpV1mJwvkux8n6/nUzJ5CqVBkxvQUzfUmew4NcGJ4jCDwKHkh6GiOvzaT4KzZbayY1cbUhgy5fInu/lFCBZYh8TyPXLFCrlSh7AVkyz49uSJdYwV04NOZr/DWs6bw7mvOZ9ns6eRyRSzTeMliqImWr7RsnHQS4vGoySLNqjxoHj3Yjx/64MYwWtqRqTomlKD1hC7dhCCtrh6+lkSyTwJEdW0p4qU7Zs+ACOLMuRkg9H2sxmbu/M2DHDvRQ30ixl8fe5g6x6XJdmirybDm8is4eGI3b3/PtXzlCz9i+vTZ9PX2ceON7yUIFd//8sdojlvc/NlvsOq8xcyeMQUa66mZOo1sJUBmJJVymXy5Ql0ygRASx3EwbZfm+jhOKoUpBHt37tLX3vhqDkOv6Rii06yylJdVN3CEUmIpn9/98Ad0FgPecOFaahpbkCrEsmyCUGEaBjMSRTxXE7MkKvTYfbjAyqVNfPDGGfT2Z+nqH0OgqUu4NGZS1KUTeBWPvpEcBzr7CZWiHIRkixWUHyCFouwHDOfLnBov0jNWYKzs0RB3GPYVr1w0hS9uvBCnvpFSxceyjNPOV0QhQzomTvt0aGhhbKzAgd4Buge7KZYVjmPT3NrInFkLaEtbMNhJeGAXfqYOa86iqvJoCFqeVletLhBQIspsTqtinCELP3n46iXTUvoMCpghJVqY3PPgY7hATBrU19cjTBtDwHd/9yvOPX81AN/91jf4yD/fxB13PowTi3Oqq4vXvu5d9Hfu5y93/pwiPl/+xi/4xCfeRz6bo7vokXJtAh153L7xAq01KUxDYLouyYYWDBxijsORrlMM9vSx9KIL+XWOTtOwjGN+BZ1MCmO2rRmseDQ4Lsee/AvPHO1lyco1NE+biWVFVSnXsPD9kHjMZTSXJek6WELiqQDTNLn3sX3c96TH69ct4ZKlHTiGJJct0DecY2/fMLmSR6ij5kwY6ggQ+gG5UoWhfInesQIjhRJ+qMi4NnNaa9k3lKOlLsH3brqEeCZDJVCYVtVq9URxRRFvaIKpHTxxoIdNP/opzzz9Aj0DIxQqHj7gAElTkqnNsGD5YjZcdwXXXXINTvcB/D0vYM4/C2E7kbKVnmDNn5YG11pHxR99xsual64FPZMpVWX5KqUxXIdjx7vYvXMv9QmXVKoeYRhks+MsO2cF556/Gr/aT3j3P7yfe+76Ax/957fyp3s3s29XSCGX5bVv/QjbnvgLidF+Hrv/EbZteQplmbzvza+iOelWBawthks+WkhitkWyrpFkcxsGFjEh+MmPf87ai9YY466tdw+UjplCctjXYXla3IjVi1Afz5dEs+Py0x/+gPnrr2Hq+BCZunqkaSKlgevGKJV8YrZF3JAYpk2o/EhJU4UoVSJX8vjt5p1s2rKT2qRLQ8ol5VhRu1hBqEKylYDhQpl8qUK+WGaoWMZX0OCatKVjSAS2aTJQLGPYBr9/y3pqMimKCgwzEpoINUit0aEmMWsmnb7JJ2/9AX964MloxUwVpDlEyx9DYDhQ9A6Osv/hJ3ng4Sf55rKF3PKRt3PZivMJOo9jtEyNau9Ko6vLItEKgaxyC1RUBEJUL74+4/eZLWB9eveMVhBzeHHfEYZyJeZNmYoSEoUiHouRHR6hmC8QTybwPA+AeXPm8vUf/pAHHvgj113/SvbuPIU0mnnljW/n9/92O7V1MQ6OlHj7xpex+vxz+ea3f02yLoWpoFKuUNHgSEHTzHlY6VosN87OE6fY/uxz+ie//an4XZFyyo0dNmeXOb49LgaaY0wvFop4vsIb6mbz83v5+ke/yPf+7Ss0NrcSi0cKWUYqSTabmyR6OJZJ6HtorRgcHaYm4bKovZFssUQYKooljz2jBSp+xFQJq7lp0Q/QAmpdm4xtMKMmOVnvF2jipsFoyedU0ePP772COR1t5P1IVwgpkUITSyVQmMi2Nu7fcYx3/csPGRoYoc61GC37jGlYOHcxF65ex6zZC9DSYDxfZGxkgN5Tx3jx+ad4euc+bnj9B7j1E//AB9/xKlTvSYinJwmm4nS5Z3IoRlczhQnXP7klZGJSeqIaOLG+tipsfPL4SQKg7AfYE9rJlsmJ40e49SP/zCf/9bNkamp48dmtbHvscdpTaX7wjW9y9TXXMn9xK12dWS645Doe/f136B8e5qJzl/DJT7yH/fuPU6k23lzLoBKEUVdUKernLCaWqqMSBNz60U/zgfe8k8O1tXSO+APnWtZx86MryF51QO9tSzC993CfNlI14oVHHiLd2M7KxfP4lpMgU99APBnQ0pDBbmujp28QU4WEOhr/Ng3BwPAYGJrlM9qpFAuY0sHzQixTkHCsiOVbfVy+H1Ks+MRdOxoDn1gUYRjVvj4UfcXRXImfvfEizprVRj6M9g0oDbZh0D04wv2Pbmftlet5Yct23n3bDzCUotY1KZR9Vq5az42vez/z5y7h+In97Hj+MU50HiMoV2hsbGbeghW8/Ko3M9B/nN/97Ev88+e+xcDgAJ//+DsJxseQ1ZTyDCs4XfBR+m/01SbWyE98WTiJE7SO1sih4WR3HzVugqVnr+T4of2Mjo9Q9KIU9kff/w7PPrGF2TNmsGfXLlrnXUhdwxDPPvs4zz33HKtXr2LKtCS+P5PpC1bS+ej9bHj5OtKz5+F1FTBFVOSyTIuEozGRuMkMLYvO5sDBQ3z+a9/mqgvXsOIVL9M/DrXocOXed8TJmkIIfeHBcE87XJXLZlVzMinve/gvXHT5y9Bak2poxoolsBOK6XNmQdNMrBd2oQ2DYqCISYlXLuK4BpesXEZ/5wkc2yEZd9FKU/ZCRnJFvFDhhyH5UplcxaetJkncMqmoaKDEkga+CihVFJ4WPNI1zNdeuZJLl80gV1ZYthX1/6XAD0Lq0wlqkkne/envsa+zjxrHpOQr8tLlHz9yC69//bs5sH8X//zRN7B9x1ZEtdIWE1DSYMdjtEydxWs3vIsf/uYZvvG1T/OFH/6I9toa3vePbyQYHMQwrQjXyZcKqp55+yf/jD4978FL/15OKKiVKjTVpFm8fAWdRw+RLeYj6XmtqavNcOzYUToP7qehvoGwNIodlrE8j0ce/gurV69CCM3UGRkWLFjGgUfvR5WKaC2w7SS1hkAaBpgOhmNiKp/FF65nsBhw42vexPvf+x5e+7bX85uir1bHLbk6buwRojocWvaDnS5Q8EKpcmMcPHyUlevXIYSgubEJaZqYsSTNM2aRymSwjQgcKyAIfEazY2zceC3e+EjEaJESz1fRuvYgIOZYNKRjmFIQhCFTG9K012dwHJuYbePaNqHWeH5Uut3RN0JcwpKWGrSWGJaJFhphyqiaFmrceJJXX3E+ZUR0W7UmnqnjK1/+JW968wf4y8N/4k1vvYxDO7Yyq6GRhe3TmTV1JqlMPR/44IfYe/QY9z10DwPj+/jaN2/jYx/7Brd9+HN8+os/4Oktz2KmUlEBa2I58Bnzhaf3xujT4E/rv6PCK9AiKjIhBamEzehAL7/83pfo6T2JZRgIXV1FE4a4MRczmUTqkJFjz5EdPEZTKs7h3bujhCTUuA6cu3oJ0yW0pGyEX8YIFbWmiKp/dhJfWNjxGEuuuoFf/fr3fO1L/8qb3vZ6/lQOEFLKNUD/gQM7J4dDy0o9a0MpV/bkycNH9HBF0LZoEf3A3I5p2JaF4cZpmDI9EmwKogpfynUYH+xjw5tvok4VKY2Nkoo70RbPqpK2qGrqjuVLZAslGtIJmjMpsqUKXhAihSBQIRXfo+Arnjk1TJNrcVZjiuaaBErI6kZxiTBMPASpdAKzpZ6P/uphnu/sjaqLSG6+9VtcfslVbH9xC5+79T3UopkxpQPLiiGExKuUmTZ9Ov/8L/9CY0sLU6fP4Kvf+DbSHuer3/w473n/x3nHe2/mw//yTSq+X2336v/yWoUzw8JLvub0SlExoUmvQpK1GfIKYpbEktHq+QklNSmiGUZUSI0jSbs2aE0mZjN0qgvP9ybbz1OntTC7FqZOa4uwSuDhCrDiaZxUI6X8KBde/Qq2HjxOpZBl3aVr+X3B51So9SpHysM7d5YuecUrnhUi2pEgdh/484ka2Kc0HDpwUMebWgnSSXqBGa2NaBUgbZfa1qnRMIVSWI5NZXyU8y+5lMsuOJdDz20lnkojAMeKGi6GFCRiDrliifFSiVjMoTGTolCJ0h3bMgm0IgwC8n7IX3tGqXEspqQStNelaG2owwv0ZEvdclyeP9HHR35+Pzfc/BN++ucnaXEthsoe12x8B+etupKuk1185YufwKyUaG1qq84HRqliEASkkklc18X3A0rFImEY8sbXvZHf/uY7PLJlM297+6eYNfcC7v7jvRi1GXQ4uT50chD270ltn4kXxBkLrKNsQUAQMm36dGwpyNiSWid6RqaINqc7piRpGyQtg9l1Liva4syttWhxJZViDs8LJrelm4aksTFF64yZ0V5SFeLaJqnmDtDQ0Zhi6WWv4Jvf+A5vf8ubeDBUHBewPmHp+ULwy5//fN/hw4dPKKWEZMsWg40bw3p4NJlOceLECdXR0kwgBUUNSdcmny+AZZNqnUbcdYi5FqbQNLW08vYPf4idD9xFOYhQqCEESkfxXmnBwHie0XwRKSSNqURV1wdcOzr8IAwZLHk83z1CR8phZm0CX2saapMkM8mIVzAhJet5nL94Lq+94XIytokMIkHK5pYp3LDhnagw5Mmtj7Bt13M0NDVT9qLsZKJ+H4/FOHzoEA/dczeWZRKLRzTyh+/9M8XA5ze/+yqpupC3vfOT7N7Tg5/LRXFVq6rkkn5pYwheuuq8etiaM9eKVCFEqJm/YA5T6xK0xE3q4m60L8GSxE2DhClJOyauIUnHbWK2SVtdgqkNCVzHRkqjmn5CkM/RNHUG6fpaCBQqDDDtGMn6ZnK9R3jde9/H5777M65cv476hQt53lNsjFvU7N+v3nrjjTz58EOPAuG6desMybp1Ez/NYzqo0NvXZ9SlU5SBkwG4tsPQ6Fg0bFnbSqq2jppEnLBc5J2fupU0Rbr3bGf23JnErEiNQ4WaIFD0jmYZz5cAQWMmFU3hAI5lUfYDyuUKh4ZzbDs1REfapS3pRtyBMGRue0NVLoYoxksjqqf7HmfNnopU4AiBHyiuvfZ1tLW3I62QJ5/4M2lDIjCq4tFUBaYKjBXGKFaK/ONb38KnP/xBNv3iZ3zwTW/gqcee45IVq3jx4Yc4cWIb561bwIwFl9N16CjCjcDsS2763w33VcU0ISYGfk+DQEOiKx7z585i6szpFD2fjpQgbSoCBBnXoi7uUPICEo5gSkMK27bRCEpBSKahBde1J2cwgqE+Fqw+G2FZEEY9l0p+nL3PPsKMmdP46QNPEVY83v1P7+N3BZ9zHINw9x7e8sabjFe98lqefPaxxwDe+973ajnJYIRnVanU23uqS4zn89qrGkAylaC3ry8SewISmQwq9GmbOZOLr72eEw/+hvWvfg3t06eTz+WjCp/SDGXzFMsVLAnNmeTk7l3LMil7AflCiRd7RznYN8bsdIxa18I0DJqSLpUgZOXsNnQQRoRVGdHWtIgGTDr3H+HJXYdxLWhNxrnk4qvRKiSbG6Xz4C5aE3FStbXMmL8Q17IoV4oUyxH/IFAhpXKZr33la3zozW9my6bf0drcQjqdxgwVf77zj8QScNa6SyjkNOjg38X7CVKIeMnGU1GloE80w8/YiysidRMn6XLOBauRocd5q8/l6rNn0mIrVOiTL5WpiZvcsGI6CVviuibzpzVRKHm0zp6LFIIwjNJLWRhj9oUXoktlcOIEoebys2by7jdfzbMHjpCqbeD73/kmT/qKohAsFvCV22/Xn/zo+8XLbriwd+/9v3wWYMOGDcoUQuhbtJZSypHHX9z5sArDNx7rPBHGQsyCUqTrahg4cZzxsVFq6+pJ1dbiGIJLXvMm5FgXs89bQ9mp4fE/fhZMi1K5Qv9YjnzJQwhNXToFCEIV4joWvufTP5bjhb5RfD9kSUMS05BYlkVtwqUSKkIBsxoz+KFCGlHnLVSaQBFJxI3nyJY9atBMmzmf5ikzCPyQgf4+BkYGaXVjJNJp2qZMZbT7BOVKKRK3rtZnDEPSnEljG5COOxzf+TgBAsu1eeyxLVTKZeatmMmQNwddKYHh8NIcj9MH/7eAQPyNDHO1VC1ME8olbrjuZex58hne+M3f8OA3P0vG+w0NbS2U/JDaVAJTCkpljzBfQauAvmLAhssui/oJlk15ZJR0yibT1kZYzGNYMRKxGDWuySs+9Xn2DgSsXX8xedtiR86jPWlz5NAhiuVieNkFc83K5jsfXrzxQyNaaymEUBJg0aZNQmvN/MVLfp+ordcH9u+TDaNjuIagbDvk+3vYs3NXBEASNaw4/3yWXbAWEvXULl/L9k0/oagNSl5A30iO0UIJXymSiThKQyVU2LaFV/HY1zfCYycGCXyfeTVxXNMg6dhYQhCzLXrG8lhaoUM1OcIVbeewSTXW4bkxHnruMAkUQQANLdMxhIPWGsfVWFV1kt5j+9n+6D2MjvRVQ4/CIJJOlWikCsmVPYqVCrVxm8aETVtNjL7uk/T29hB3DZrmzUWHf3PWZ9x6zRkbsKvuP1pxZkB17Z0WEiFNhGGivJA586Zz3hUv47Zr1jG+43Ga2lpprUsys6WWhGvjOAbxmENHSy37j54kOX0hl15+GSoMIkZTtoemKfVoP6j2QhSpmhqs0ENtu4eX33A9mx+4l5zWeNV9yEe7TpFM2pKhE5q+vt9X18GKSTPduHFjCNBo8lhLx8zjI/3d8ujTT6r5juAo0Fxfz1NPPxP9/E6MFa/YiBtzMFINdD96JwNDY/hIhsezjBWLqKomvmNIhISEa1MqV3jqxAAv9IzQaEmaXRvLlNTGbRxTRps9hGQkVyBpWxwdzlVlY8DQisd3H+X7dz/FWz/1He584CkyCZeKgmQyjUZSU+vQOiWDKwUyqIBfJPRKERO5OkASrXgnQt9VXmHckjQnLOpcybSaOElCBvoHAbAS8UjAaTLtF2eC+9OLbsWZIWCC1m0iLDcKIdUUVpgm4egwb3n7qxmUGbZv38eU1losN4aWBrZlEI/FaG7M0D+a45FDI3zoM/+K6zhow0QVxrAGDmLaTqTZaFqgId0+FWlaiMMvMisjyXsBKpsnaZt4gEzXKBn6Es3x4acffgxAVM98sqC5YcMGwzTN4pzlyzdNaW7gD7/4sTpLKbq0YvG557Jj545okWIsScOcRZGSRecL9B3YybgHI2PjDGULCKAuEcexTQwhiJkmp0bGue/gKU6N5elIOhG92ZQ0JJxIFQxIuzYnR3NUEBiWzZG+EYRlomUEAstByM///DSP7zhOqVouTghIuiZu3KKm3qWhqYHQieEFAaYUJF2TuriFKQSOIXEMgWtE/x+3TGKmpDXtMK81w8yGFFMyLjUG+JXKGfn9aRHM0ytqJWdsrzzD/VcbRGGAcNMwfRVy5hqw4qc3pkuLhPb41x98HXnWldz9+G5O9fRTKRZRgU8xm+PBx3fynSc6+cC3f8L5ay+KVvL0dcLeLahyISKahiFCK3QYkp7aQaalnWLFJxWziNsWIp+l3hSUPXBnzFbjvubYyb5N7T94oXjHHXcY/25fwB133KHDMOQj73rHT2euWF08/ORD5mO/+CUrhGTWihXkRsc4depUpEejIfQrHNz8B3pG8vSP5ugdHsdXkXp2tFjJQCN45kQ/Dx7uwdGaKXGbmGkQsyS1MRvHsvFDjWVEOsL7B8eoT8QxpcH2Y32EWmAYBkGguWL1Uh79+j/x5X94JRees5Qa26QtBnZ5HGlqTAOamlpo75hJ6Hu0pBxm1cdZ2pIkaUGsmmYlbIOkY5ByDJQOqYvbWIYgFTNpqomRjNnEEvGX1vgnFb0mBjcmV1xzxrqUCCaoIGIQjZxC77iX4lMPoZOtkSlVPYEKQtLhOP/6xY9x+fs+wSFrBvcd9/nzviz3HlcUFl/F9+/bzPWvuo5woBOxYzPq+QcRXgUhLah4kYZyQztYCaRpUX/uGgolDxFLRDObhkEAFCsBsi5tlpP1xZs/98OfCinZu3ev/ndr44QQ6pZbbpGu6xz8ye/uevie4/uv/fVnPx7OWLjYWHveCprbp3D/fffzjne+A41g9NheDu7YRfdgnp6BUQIhqEnGsQ1J3LEZKXo8cayP0UKJGUmbpGlSCUMa4nZEsBVReAi1Jm2b9I0XCENFwjJJJ2KMZEuM5EvUpeIESlPKl7Bsm42XnsPG6y/lC1/7BU8++iy57qN4uRyyrQHXtVm/fj337nmBWQ1JgjCgJm6zXNfyTOcITZaDa0aTRKOFCjPqYsxrSpLzItZPruQTWDFa2lqjh+KXowOfWHYpTi+2RsqXAEINiAmp9FIeRvuRBpQeuA+zvga7PoGueNWaRjQwqisjXHrxOVy6/jzGx3J4lRA3FidVWwMj/QSPb8IIg2i6yY2hy5XI7YcKkR1DN0whTDRiosmcezG5Z+/GKPv4gYeVzpD1QUEoDIx1b33bw+9bf9HBCfD3d3cG3XrrraJS8XjtdVd/++zXv0ub44Piq//4Ng4cP8lNb3ojf/zjH/GLWYQQdO7YxpET/Rw82Y8mZMnMdmpSCRrra+gaL/LggS48z2NuTYyEFa2TjVsmjm1F2rimgQo1vtL4oaZrNM+0TKRyYZom5VCw79QwhutU079omVOp5KErHi+75FxMx2C0+zDe6EniSRs0bLjxtVTcOH4YRNtFinnWz8pw/VlTiJuRBF3J9zl7eobXrZpBW0OSlpoYccciVygwY95CmptbIsWU4vDk7decCfz+5uZPmMWE5p9pQTyDlg7JtVdixq1otm8iqFSZQ1IahNk8amyYjKjQaFdI5fsJD+8iHOqPuA5Es5AEIaLswdAgdCyB1ddD11FE7yEUgpo5SyhPX8buvQdoyNRBPEbRCzCFKXIVpZevu/DbAtj0N3Vt+dIulwh1tE9m83s/9IFHL3zXR2Xj4JHwM2+5kZFySLZQ5MktjyEFnDpyiKP9I/Rli6y94lKaGuuZNb2Vxw50ct++LjIGTE05KK2xjUhMwjSNaM2qiiRaglDjhYrO8QLlMKQ54eIHAeVKBdsw2H7kVFWVXFZHrRSWbRJ6PkuXzOPaK9dgjOQZPfgYpiUolSosP/ss1m18HS8e6yXtGKx82bVkZi1ibsbgrRfO4s0XzuZd6+fymlUd1CcdkIJEzKK1PsmRvnEuvu5VGIaBKoxAYQRMa3JRtECezv3PrAGc5olVhZFjUNcCzdOxF5+NMGSVHnAmSYTqQGukWaBCUL6ujgyaUQcxUNX5Q4XO5tCeB+UybH8Ktf85tBciOvdAUMGKJbFbZ/LQb+/krPNWMwYIpcNkHFmo8OiFQmy+WWu58b+1N3ATCCGEfhS++6F/+QwLX/9PonhkB3d+9C2M9vXwh/s2AzDc308um+M173wnbe3TSDU0cseWbezqGmZqwiJtm2iiw5dV/nS0Lk4RBKrKKxSoSpnBkSyhH1L2QxxLUiwVaU65HO4epndgGNsQk9s/QSAsExUKbnzza1i9aha7fvddKvk80ogo5//y2c9iNHRQ1JJr/+WHTFl+PqFfIZ1KMLU+QWuNi6+iDWUJ1ySTjHGws4dy8xyuevWN6NDHHD7yEsAnxEtv/eRguhR/AwTlacxgWGjPQ4d+REhV0WSUNCPVVYSOxDVDFc29hVUGchBEaZ4KYXAQyqUorRwbQ9c0oAt52LcdvDJibAgGj0fT3aZN7exFnP2yl3Mk1LhSChWCNuV3Ab3o73S1/p0BbBQivEVr+Yp1t979jVH/kTfe9i/yyo98IdRIzgq7ObJ/N+VCnsMH9nHdO9/HBZdcifaK/7/2zjtKrupK979zzr23Ynd1bkndygFlkQUCIYskssGoedgwgwO2wQP44ec8HiSBGcwMNg+b4ICzAFsNAgMGy8jICgiBSZJAOasVOkidq6vq3nvO++PcKrW9xm8cwPZb69VatXrB0lKX6ux79t7f/vb3cd+jv2TD4R6Gl8VJKImjJAqJp+xauBTWLFJiEFKxq6ObdVtb6PQFw4cNoa6mmrc7ethy4AgHj3TTlxsgl/NZu3k/wnMGWdDZBQsjIJ5IcO1tXybhap796heIxRx0EFBbW8sDP3+cdW2ar77/dDY/u5hUVa11+JaWUhaLuXjxGHVVGY4eOcKaXT0sfOj7pBMOeu/rkO+18q1EFPmiO4qUUbs3qCngGAnUgN3sdTyE5yJTCWR5GbKyClmeRpXFyfX1WlTPRIWj0QgTRjWEKf0/jIBEAtN6GNwYpNKYo52I8gpEMokIQkwujzmy3x5mPMUpZ5+DKC/jYF6HsaSS+Sy/6UzyiwX/xdP/R72DNzUjxMpFwZNtX7lrv9Fnf+aWm8Ssc87me9+4mxeffIbf/PpXDJt6Mpfd+Fk6N6zhBz96hH1H+phSU042b0mfxV19z1EICYWClX3zXMX+fe1UT5jEJ26+mTknjKHedBL093Pw0GF+t2Ebi5cuZ+WWfcyeOIY3th/m4pl5SxUT0Vq1NghXoP0C6WSaj/377Tz+jQd4bfHDnHTt9QS+z/QTTuChJUv54kf+iTUHt3PeCSMZWZcmEXcQCIIg5GBrF8s2H2AfVdzxyFJOnTSMYPMKFBqcWLQPIDm2AGBVzG1BGLV1jkQ4MfBchJIQ+piBLH7PUfJHjtDf0U6uq5eBgYCBvhw7d+7jlV+v5vr//FeOm3USujsfkYeObRSXbjutIZmyaSCfR3hetIIQ2jpDWKoZhXzJc7n1cKvVThBCBD7GVdy1SIhgyTFfqD/BPTzyEbxDCH3truCJRLX8wJyECOe5qGd+/BPu/4+v8fMnnmBk41C+cNlZPLpqI1OH1ZD3fUKgK5sj5TmkYxbkcZWiP1/AU4K9hzo5a/6HuPvb36a8bzvsfNNurCmLnhH3KBxs4YEfLOWNzS2UZ8qYP2cac0+aQCHvI5VCpMqRqRR4cctNVA44gi2/e5Pa0y6l6qQ5hFF0B0HAjx96iHW/+DnJ/gPEjE82kBjHJUhWM/GU2Vxz7XzqygRB6z5kLAGOa0fQSoJQdnW+WOylU6CO7Q0G3Z3k2tsY6DhKf+sRcj15dKDxcQm8NGG6BpWpJDNiBL6b4jtNl7Jz/36+9uSDTDl+KmFvnz18PwA/QPgBJgggCGwNEAalvv8Y7dwUnTRsUTliFOqEi3h17RqW//oFbly4KFwGqqtHL70xo65cYIxcNKjy/+/dwzlGiU+H4W1ht5j3RF+Y2JWR5ovXfEjs3L6dERMm8tx/fJ4fr9jI+FGjkCaLUnYXL+lZnRonEp/QQDIeY/v+No6b9T7uf/QR1K61FHa9iXITSGl5dsb3CXv7cOIpbr3pah776S95eu1mVr69l9NnjMWJzBVE4JfaMKGsqRQFmDjrdPzuHeg3uukOKyibOB0VT/Gxm2/mwzffzM7Nb3Nw905ynR0MSccY3ziEVNxA5y6CboFKpOzkzy9gVER7koCJiCFSsfXl19G5AfyWA+R78+AkMckqvJohpMZMoXzYKNJD60hkMrjusQzb39fLE5+9FXX0MBVlccsRKG0a/6G7cjRQEhoTOaDa4lMdUyAxkTyK0PazGkPLtq3kjx4xgOgf0P1KBrfx37z+aAAsEkI3GaMeFOKdT27z76uod7482iXsbjuk5pw/D79lKw8//ANqGkdTWzuM3o59dokWQyYRp6s/hx9o3LiM5FwMKp7gjm99C3V0J/62V3AztRY/6e8FIVCJNCqRIsz24+fyfPDiWRzt7mPtphZe2dzCnBmjyff5FuoNAou5a1Pq03VfP8rxMK17kO2dOH4Lnb0hqUSMeMxjgvaZUGGgLA6+D537CRB2OcNR4Pt27BwBPSKSvjcYZCxGV1cv933409TUj+Scux5kwlmzqKtLof7IdzjQ1UnrxvVsemEZrzQvoXBgP+mKMrq6B+zenglL3ktFxXCklemx/nb2bW0tdPRnBaYUkDZIRLIChOD1Fb9h5MQpOgR1dCB33+erU+8sMUb9V7n/T7oBloBeaIzMdvC1Az3B+2eUO1O2bdmqtZTytWeWsGrnURpHVFFZ24gbj9G3/x17AKFPRSpG70Aez5HEYx4tbR2cPvdCpk2bir/uZ9Z968hBjr7+Kn3791rNoEwF5eMnUzVhctQuCj45fw7O0tU8vvw1ZoyoJpOIERR8RH8vQir7VChxTJAxDJGxNJVjqjDZLNWhj+nosLI1EYBjXC8a0CiUUpgwsLlda4RjEI7CEEY4YGSSGwbEy9LUjRpJdu8h3n5gEWyey6GGEYhEwiqk+z757h66W1o4umM72f17yLYdpq+vj0QyTXn9UJQJyYXG4iGRwebgbkIUZwoy0m4aXKdrPSh3W0TSKA9ZN5psXx9rV67SV9z4aXUA3lnTlv1a1NLrv+gGiHABs8AY8Z+1oveCXT3/kqFs+Y7OLtFQV2F+0LxUXPnxG3n1pZW09XUz7YSz2BcO0Ne2DxwPJTRB6NGZzdMY9xjIBRx/xpl2gaS/G4Skffnz5Lu7SNUPhTCg/0gHLb9+hgMvr2LUnLMpb2gk6MnziSvP4oGla7jvyTUsuO4CKASYvl5baSfTpS+yKLBoAh+dzdqFz3xgjVGUirSFtL01ZLT7r61ELlINon6BcI5t/ggEYcEnXp2mZtJ4ug53kD64hy0P3c9AaNBS4klBwQ/ozwfRsMkhnowTTyZIpMuscWZoDa7jJkY8mYp+97FlViEkRgm7mgYYpY4VaSW02dibwerlYMoqkOV1vPjD75vyTJWZfNrM4CWff3l6Um0vFvUzf3EAFFOBMUYJIVY2GnPfy0L8r/atG4K1W/Y4i7/zOG+cMZPPf+5LnHvRfPonnQE6IN/TRV4HJDyBHwZ0ZXMoKRk5djxCZ1FKkD/cgQxCqidOjtTGDcnaeioGBji0eRObnniCsefOpXrsBMK8z03zz2Lxr1/jsVXrufqcUwh7ewn7e1FeDKQdu1ojncBi7iecC+0HYdt6W1S5ji22BnKYdBn0d4MXs190PG5VGVAIE20BR4pmQhiMiLT/wpCppx/P2hdfpqyiCpWqIGU0aJ+Y4xKLx0nGY8Qdx1Liw4C+bD9HuvoIDREfooBOpEimk3agI0WkHVAsNaT99xiiwIiML4pkk+IaorIpRIycRBhqvnPXXeEnF93hJOHr53tiZXRm4V9cA/xhPbhgwQIJLHj7nY2z67r2nRqvGqplTY285rrrWLx4Ma/+bjVz3nchG/0C3bvW47fvwYg8mWSSbD5PvmAs4GELBUwhR7y2FiEtpVsm4xZGP3SIdGUlGMHhzVupmTwDhEMwkOXaS87kd9v288r6LZw4agiy4GMGBhDxZLSXLyEIEGWVoBzEwT3g+5jsAGTKMb39dgs4DfT0QqVV1qLgY2LRPF+GoKV9OsMoEIzFHshmmXb6SbxZXQ5BSMEPSTowfuRw6jMZUvEYsXgMYYSt0JXELxToONrJ5paDdHR1EeqQRGU1yVQskp0pCk6Ikgn3sZ1DcUyBLCoJRLED0CE6VY7TOI0f/8fXtEkknHOvuupV28D991f/HwWC/lgqWGR/9i9bvvrDu3fu7KyrrycXj+s3tOH7Dz7ImnUr6O48TMPo8aSHT6SmYSyukEglqSpLE3cMh/fvARGz3j3pFE46hUolcSoqccoz5LuOojAkMxncmEeqthbhuJYSFvMIcjlOOW4444dU09PXbwGh3IAdv2pT4sfR3YlYsRS6OjC9PVGfLeyV70jr2OU4EdXY4hRCH2Mf60jabbDEC2h0Lkf1iEaGzTyR9o6j1FaUMXv6ZI4bMZyyVBInnUSk04iKcmRFBllejlteTsOwoZx3ygmcMmEs+WyWoaMacBIJQh2tHht9bJO4yDFRx8CmIhAlLJkBHIUxAc7U2ezaslXfv3Aht9xxZ2dcqQ8LIfqLZ/auBYDNBYv0kqYm9cqq5Zt7Ww7dlOvrk9V+wWzyNYnx4/n2N+/l3vvvZuToRoaPGU/ZiKlkhk9CmBDlupSXJdi47iX7K2MJVCyGisVRyRQqnUY4LlIIvGQK5bokysvQvT3gKKRjc7RwXfxsjspMOZWVVRaO9Qt251+H9okK7NsIB1NM5HG78SviCYTn2ZohlYosWyhN6IqKHmIQ07/okYiOBjNBwKRLzqFHwOxJY8hUZhCJOMmGoaQaG4jV1RKrq8GrrsSpqsAbUo9qaID6eiafMIMJjcNomDjOzhgi5E+Udgt16UkvKpkjBaaYHgQYKdF+DjHueHKJOq6/4Dxz3kevl+dfdtlNQojN0dWv/9RjVfwZr+ZNm8ycOXOcJ9e9sT7b2+ueN/usObUTxgaPdeXkB0+YRsYRfP1bX+eTN9xAb2+W3rwk7ggK3e3Ekml2bNvOuVdeTUVlBaZjL8KJWYlVx7WFmNF2aua6xDMV5Lu7GejuIlFdQ3EbSxhjYdSo6tfGIHxLlxLSgbB4YBr80B64tFc6rotwotZRykghVdprXkqL96to3q8iZo+ypFRE9LMQUD1iGPs3bmFkLEZ6eCNeOh0BU17p7zGR3i/RAiiei4zH2LF7H6MvnEN1XSX4heiGOWZvV1woFUYPIqREy6hSYQr9yNpG5ORzuPncuUGqqsb5+s9/fqcjxH0rVqxwRo8eHf45Z/pnBQDA3r17jTFGfvbLX/4NgZ58zcUXTutMJ4Ll3Xn56ffNxg18Ft15B//jg1dTUVHNkZ4BOwzxsxxubSMINWc1XUfYtgOlBBTyCN8HpVDxhL3GhUF6LsmKCvr37qZr0yZi1bV4ySRh5BcsogFRqYLWYdQWWhNGMQhWRQxi90SHUtw2QomSOqdQESKpLKFCKGWvX1n0S5QYo3FiDqn6evaueZVRx41Da5AJz84OHMdCwkLa1CVllMolub5+trW1cXLTRajAH+S+alE+YShhA2bQzSCkbV/DfBantgGmncMNl1waHDhwyPnWM88sqauu/lQQBHLUqFF60aJFf9Z5Cv6yl4hcx+OfuuGG5z73pS/N2dUwItib8535KZfnH32U2++8i+s/fiPjRozlpRdXsPOtdYR9bbQeaOGhXy5n2vTR+Mu+ixNLYvp6MPmcxdqNRvf3EA5kMb5V1BQV1TiZKkTgY3zfPhORFlBRGFkYjcCBWDpaWjQlTZ/fX9cqMnqiBBsVa8JxI5vtKAhcB1M8TCVtl1GCgENkfR2vPvAThhxsZ8TsmeiBgm015SCEL8IejNGoZJKdr75O97AaTvznywmPdCKFjKT1dDT8sdNBEQlMUlRAFxD29eA0jmVgyHRuvOiyoD2bdx54+umVo0aMuEgIkTP2QMyffZD85S8ppdRa64bP/M/PPPf++fOnH5k8LQziMXVFwmXnhg38y6c/g1ExrrjkcjzpsnfTera/toq+9sN8d+VLNIpD+OueRWbqETrE+Hn7jw8CK8CcSCLLKm1+zmXRQQCFPH4kLo1UBFrYlSm/EEG4MYSbigQaI2ClyOwaRO4QUkSInyVwCMcB14meYmnfStr/Lk0D5TGoVkryjscrC+7l+EnjyYwdS9Dbi3Qce5v8oWiI47Bu2XKmf+ajpNJxKxcbHjt0TKSIro+5r6ENOgwwfg7nuJPZ0RbwiSuvDseOHqPueXzphkxF5iIhxIE/ZPm8pylg8AD0tttuk2vWrOl5ae1Lz2Qd99ypNZVDhyjCrX4o8w3D+OyH/5nu1oM8+P3v0d7Zzdgp0xgxcRqH29tofuCbzLigiWFTpyJadxEKhYgnEYk0Il2OKMsg44mSl56VgQkJ83nicYdtG7fiVVSQHDqMMLSAiv1Ugb0NlGtzf8nmPnqKI38hEeV9lLJ1gaNK4177LjJ9owMvmX9EcGyocZWhZubxbPvliyQxJBuG2e4h6iCQAuHakfDu366i/MwTqZsyFtOfjQKkePXbt9FR7o/QQZ3L4iTiyKln8cyzL/ORyz8Qnn/1tep//+xnG+Lx+F99+H/tDVBiEzc3N4dfN6Yh28FzMsV00x8G2jHO0Jjk0oTEHD7MQ998iGd+9WsQghHDR0N3G7ltb/LRz32BSz9wEYm+fXBwG6bgo924PSxtTZAkxlqtBz6EBV57axtf/mYzJ4+p59Y7Pkft8JEEB/YjCgOIQt4KOSPAjUeQXkTakjY3m+gnRXMGJ1LnVkVOf6SvJ4sFYtSjI+2tUSSGaINMxBjwNfsWP0mlr6kcMxrXi0W1hETnfdo2biQ3uoFRl74P3ZctjbVNxAoSJrRWt0UvI79gY3H4WNr6Yyz84h28tHpt8LUf/tC58PLLN2ThopQ9/D8J7HlPAyBiFKurrroq/Oet/Q0jy+LPZTJyuu4Pg0DhCKGZVO5ysgKvp4cVzz7L0id/wY79h2nfvwd9cB/zTpzC2R+4nJOnjWJkIk/MkfY6RkO+ALkBBnp6eHv3IZ5b9SZPrNrAUQ3lQciZjTXc+JVbOOF9Z0BnJ37XEeRALzKfs5u9ygPHi1aro9wvfz8IbN6PTJyj1FC6IaT8fQqYKKaOKL1oY6v8VIqO1zYysGEL8VwO13Mxrkce8CaNperEKeje3gjN0yWcgah+MTpEF/JINLKuAZJD+dHip/jOvQ8w/uRTg7t/stgZWlu94eVt+y+addyId+Xw37UAAChOnRbsNcOEq3+WzsjZuj8MPSVVoDQBIaOTHie5UAv0tbaxc9dutmzfwd233kx9tpNUeTmxmjoa6qtpzHikYw75XJ69rZ1sP9DKwbZO+goGEXfwjR2alBmfRmNo+tAVXPOZGymrqkQf2Ifu6kBmeyxZQimQLkI5g5Y4bBowQtg0oJQtLIstoFAWeRP2qf89SlixoCz+jEQhRSqJNgK/qxdd8JHxJG5ZAhkWMAM52xoW5/pROtHGoqJSB8iaeigfwgsvvs793/g2BQQ3LVwYXnz55eoQrH5iy5arb5406eC7dfjvagAUSSSLhNC37jOJ6hg/KCvnaj+rQyGM9FwpfKMpoBnrSi6PK4Jsln+77d9Yu3QxjUmPo9299PTn6M8V6M+ZElKlFaAUjmvNoXSgS86lRlrVcK83x1mThnPtp29g1kXzEA6Ylj2ER1uR+awlViBsUaecUutn38X8f2yyWAySUv9fhGyjFGAig40SPQwwgV0hF65lPhMGmHweo+w+QNELwOjQ1gla43gOZDJAghdf3szD332E1o6jzL/xU+ZjN9+kPaVUh+//bPtrhz86a9aIgb8257+nATA4CADu6TR3JNJ8JR5AtdFho4MaoqAG2LJ5C0sefYwzZ5+B2LSC++75FqETxxhNfyEkH9qnIx9oPGX5ksYYpF21j2YzBg14SuLEXMK+fjL5kONPmcaV132Q08+eRazCcuzDQy3o3k6kX7BFn3Iito8tBO2NYIPADG4XhUQKiR4kRVvsCERJBiaCa0ty4aLkr3xMWtpgAh/jF2yMlZVBeQU97f384ukVPPPsi/T7mvdf92Gu+MTHw9qyMgWQK+S+mogl/i3SKXxXD/89CYDog9rLUgi9NjDXHK+4NwG1vtaBMMYZ0Ia2I90Mr6mgb8MKfnznbby0fis9OZ++fEg+1CQ9h3yg6SuExJSIinJZkppTQEFbyTlHSdLxBKEQ5PJ5wkKIV8hz4sRRXN50KadeMI+hw+utetfRdjjaTtjbZVHHCBEsbu2gIo5BCQAqBoQ4th4mRKk2MBETuAQUFQMgau+KAhXKdSxS6DnonOGtTXt5/pnlrH75TTKNo7j6Yx9l3vwmdDwWFMBJ+X57TMpbheM8smCBkQsX8hf1+X+XACjdBiuMs2iuCPL5/BQ872EPTrOVXQit2+WuF5bw1I8Xs+VQF/2FkFxg6M5bt5G461AIQzp688QcQdxRBMaQDzRBaJm6hcBKzzlSkozHkcJhID8AiQxOPI0c6Cc10EttLKBuzFhOPP0kZs6dzfhxw/HKk3Yy2NcFPV2Q7cfkc+hI2dyU0EFZ6h5EKQWIUrdQ9Ae0IJCyAeW4NpAcAbEYqBj57l7Wv7ONl9e8waYN2xjQHpNmncF5869i6sxTyINuA6pBZrRepwJ5vYiJd1asWOHMnTs3eK/O6D0NgOg2UNHCSSK7b+PtreuWfbZSHqRty+bgpdcPqN3dgejLFahKWqODzS3t9Pqa2vI0fdkcB7uzVKbjxJVgwA/IFjS5wD5VQeT07ShF3IshnBi5QgEtHcrK6nA8j5qR03hz/RqmHDeCyniCAxvfoNyVjBrdyMSpExhz3HhGjh7O0NoKUgnXDmSCXMkahlBb+lhkP1sSGRCDNoGKLaZyrEVtfoDenj52H2xn69ZdbN3Tzs4DRym4aaadOpNzLrqYE2afCa7DTjBdfhg2usoZEobEwvCe/a3ebSNGiIF3s9j7uwXAH+auh2dl5g6ZNPFeLZIzjvYXEEIHvpZOe0+ODTtbwGhqqzKExrBh9yEcpagqSxGE1mewOxeQLYRIAYG2II8jHZTjoLwked96DFVWDycoZBkycjpv7dhK07UXceftd3CgtZWtb65n6+uv8vbrr9G2t4V8ZzuYAsmyMsrKklQlParKE9TWVDJiaB2VJocAKsrilCc9jA4JC3nCgk/g+4T5HPm+HrLZAbK9WQpdPWw80MnzRzzed8n7GXviyYw99TRGTZtGmSPpBHaGIT2hDoa6jjPDzi/W4+tbRcJd8V7l+7+GEPLXRZllFdnhphArFowed9aUePsX0kl1iyN1+tCRXr1x10ETGKHGDa0lEY+xaX8rrpSMqatgINAMaFCugHyAkrb8ciMPOSUlQtqNZCWt04cXSyCNNYzIVNaxZ/sOfGM4XFfP2AvO56QLzsfBGlj1dHRwYPceDu3bT3trGy0t+9l96DCvtrSx/qc/4p4zG/ACn25XUJlUeK5jkeboyVeOQnoxyh1FWSpGbf1IDskEQeMYvvSd75W0Q98MQnK5PCnPDUcrJaqVcgZ6+vuOavPNxS8fuvvTF03oMZa/r/8Wh/83C4BBBIVwSVOTuuqRR3qAf/1u06xmI8xt2/a3XzGkPE4yldJCSNPVn1eHu/oZU1dJKuYRmgKhYygEtrBy5eD2K9oLUA6OY0WqXMdFuQlE6BOLJSjL1OJ4DkYIWvI+eyNDpbiUeFKRqqulsq6WupmnUAOURZ/5dzt3cuX55zPz2g8xNNtKrqcXP5ePCKbR2FlQWhc3xhCEIYmYy5jyoez92U6uuekhhk8dwqVzp3HGceNCHCUGAqN++9IG3tza8uRbuw/c3vzvn3hrcLrkb/hy+Bu/rmpuDg2I5qYmeVVz81vAB66f3jhvQkPNrUKIeQbBnkMdZnhVma5IJ2XBD0XMs9StrmyOINTEow3jUBvrD6Q8kC6u61Eo5BFeEuHGMUEBN1mGE3qUZxI4EdnbKbKJje0ouguaNsAxmjkxl1UbtvLAwy/Q/dvNxLtDukJDfayMMGbXtUw+hwm01QBGHBvaGIv9e1V1lFU3Utn9DuctzZq9z+/U//7IW3LmP52m6usqeeK5NcteeOq399L+y2XFg4+e+vBvfR5/8wAoamnT3BwuWICEBSxatGgZG1qWfeuKU5ta2ns+VleRnFdTnlQdfQWkUoEKLSemN19AKoXnemisvoByrAy9UB7ScZFSkq4cSjyZIReGpIaNonfTBsaNOq7E8i9q/SohcDCEQlCuNWfEXL7z2LMsfWgNlx0YQkodx4Ox1YRKIlHIZBIVT+AGATr0ISgQBgE6sGZW0o0h43FkpoKhjeP0QadPfzuzyZmnxqubBkax6qfbl92wY/X3Ofx4s8UzjFy4cCF/j4P/uwbAMZYZGhbR1IRqbkbf/OSrzUDzPRefMq+/kPtEzFUXeg6J7mzAkf6CCRBheSqpHOUIkIRCoYVCG4kbS4H2KausoWb4ePK+IeHGGDJlBv2vr+K0mafSAmghUdpY2lVk5lCrJMd7Dg89t5rNy3dye34y3/NX8hP/EEMSmvp0Ev9oj2XxKgkxF4kHJo2MOIMCg3BcIyuqwqCiRtWMGi3nTmmQTx05MiAmzXh++4uvf/epww8tU0YTGCPEVVfJv+fB/0MEQIlq1mz11Zc0NammJc1aiN8tA5Z9Zd6MKQO9uWs7+vNX9vp6/JCqakcoj1BrI4UMA6Q0QoqYFxPSS9DZ1YlXN5ZuyiiLFRg7/WQ6Oo/SUF/LyTNPYXWgIxqZJiUEw13F6Ogz/OqVzbT25PiiOpm73/kh71w8jOsmXsnap77B/p37qK1TaFy7JVRCBTFGSCOE0tKLKbeuXjC00cHXkO/bfvtlpz+x6ub/XPzG28+/s84aQQialhQPPvxH+O4F/4CvpibU5GbMoojaPBSSx08ccXYqUT4/QJ7rOW4DyqPHhyM5SaeO6b7A0yZdI+pHT5TJuMvBQ4fExz94MY89+lPu+sJHOOf8OWwKQ4a7DkMinu/WHQf41W/f4KnfvMk+qXl63vtpX/A6d/Jbxn3qRo4fP5V9B/fwm+eW0DS81Xzu9CQYoXO+MEJJ6XqelIkEVFRCLIX24geQarmExw++vuXFhk8uyhbJM000iWaaw3+07/ofMgBKSCJI5syRi1auLCFhH5p2ZqWqlKfvCGvO3RPWzR43bszk2bOmJ0+bMZZJI2sZUV+GCUMW3P+U+fZjK/RHLpnIvQtvEYDwtWbDpn08s/ptsfaNPew73IpXVktmyFCmV/ayYM84s+MXb7Kw6m1O+fIXzJiaSuNIyGsjl76wWojDL3PP2XGmNCjIFghkLOtUVG7SybLVOpFY7jjpl8X0SzqLn3XFnDnO3JUr9Z/K0f//AfB/+ZxNEYW9edDV2WSMWgKjgFOB44GpwJSnfrG8vr2tO/6jVbv5wV0fI+45PPrcK7z06laO9vcxYUwjU086kYHkcA70JFi76nkad61ids8E1u7fx/p0F7XjRjF2xGhOOfFEylMJytPx3Np3dra+tHLZOz+8cODtGfXyrZxb+Wr8wlv2DM7lpijB1nSVFgLzD//F8v/eSzQ1NcnJbW1i8M0wCHXMzP/gLWNGDh827nAuNjJeN2z82k2tQ2SQbZw9tTEzprEqnR41pf7pdfvZ9NprdLcewuiAZGYYaujI1lhdbd/M8UO6Zw0baLn/wZ8fdk1i+5c//8W9He17d9wyf/wux3G6i5q9pd+5YoFD+xRDU5N+LwY27+Xr/wCsJRJlne27gAAAAABJRU5ErkJggg==';
 const nurseImg = cls => h('img', { class: cls || 'nimg', src: NURSE_SRC, alt: '護士' });
@@ -808,7 +861,7 @@ let moving = false;
 function newGame(key) {
   const sh = SHIFTS[key];
   LEN = sh.len || 480;
-  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(630000 / LEN); TICK_MS = tk;
+  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(({ day: 360000, eve: 360000, night: 480000 }[key] || 630000) / LEN); TICK_MS = tk;   // 早／午班 6 分鐘、夜班 8 分鐘（現實時間）
   const need = [], ELIG = POOL.filter(x => !x.shifts || x.shifts.includes(key));
   const NP2 = key === 'night' ? 8 : key === 'day' ? 6 : 10;
   sh.adm.forEach(a => { const k0 = a[1].split('|')[0]; if (ADM[k0].exist && !need.some(x => x && x.tags && x.tags.includes(k0))) { const c0 = ELIG.filter(x => x.tags && x.tags.includes(k0) && !need.includes(x)), c1 = k0 === 'intub' ? c0.filter(x => x.tags.includes('sjd')) : []; need.push(pick(c1.length ? c1 : c0)); } });
@@ -826,7 +879,9 @@ function newGame(key) {
   const rest = shuffle(ELIG.filter(x => !need.includes(x)));
   PATIENTS = shuffle(need.concat(rest.slice(0, Math.max(0, NP2 - need.length)))).map((p, i) => Object.assign({}, p, { bed: i + 1, away: false }));
   if (!PATIENTS.some(p => p.gcs)) PATIENTS[0].gcs = true;
-  { const ap = PATIENTS.find(x => (x.tags || []).includes('arrest')); if (ap) { ap.dnr = key === 'night' ? Math.random() < .5 : false; } }
+  { const ap = PATIENTS.find(x => (x.tags || []).includes('arrest')); if (ap) ap.dnr = false;
+    if (key === 'night') { const busy = ['vent', 'trach', 'pit', 'intub', 'emerg', 'sjd', 'seiz', 'io', 'bp', 'hgt', 'kcl', 'inr', 'arrest', 'emboli'], core = ['vent', 'trach', 'pit', 'intub', 'emerg', 'arrest'], byAge = (a, b) => b.age - a.age, c = PATIENTS.filter(x => x !== ap && !(x.tags || []).some(g => busy.includes(g))).sort(byAge), emN = PATIENTS.filter(x => (x.tags || []).includes('emerg')).length, c2 = PATIENTS.filter(x => x !== ap && !(x.tags || []).some(g => ['vent', 'trach', 'pit', 'intub', 'arrest'].includes(g)) && !((x.tags || []).includes('emerg') && emN < 2)).sort(byAge), dp = (c[0] && c[0].age >= 70 ? c[0] : c2[0]) || c[0] || PATIENTS.filter(x => x !== ap).sort(byAge)[0];
+      if (dp) { dp.dnr = true; dp.tag = '需注意'; dp.trait = (dp.trait ? dp.trait + '；' : '') + '病情差，醫生已同病人／家屬傾好，簽咗 DNR（不作心肺復甦）'; dp.tags = (dp.tags || []).filter(g => !['emerg', 'seiz', 'deterio'].includes(g)); } } }
   PATIENTS.filter(x => /ICH|腦出血/.test(x.dx || '') && !/垂體/.test(x.dx || '')).forEach(x => { x.inf = x.fix ? 'GTN' : pick(['GTN', 'Labetalol']); });
   PATIENTS.forEach(p => { if (p.drugs) p.drugs = p.drugs.map(withFreq); });
   PATIENTS.forEach(p => {
@@ -1019,17 +1074,21 @@ function spawn() {
       if (sc.ed && sc.ed.patient === '{o}') { const o2 = PATIENTS.filter(x => x !== q); sc.ed = Object.assign({}, sc.ed, { patient: o2.length ? pick(o2).name : '另一位病人' }); }
       return addTask('ipmoe', q.bed, { atPc: true, ip: sc, label: 'IPMOE 新醫囑：' + q.name });
     }
+    if (e[1] === 'arrest:dnr') { const q = L.find(x => x.dnr); if (!q) return; return addTask('arrest', q.bed); }
+    if (e[1] === 'ettchk') { const q = L.find(x => (x.tags || []).includes('vent')) || L.find(x => /插管|插喉/.test(x.dx || '')); if (!q) return; return addTask('ettchk', q.bed, { ck: 'ettchk', label: 'ETT 檢查：' + q.name }); }
     if (e[1] === 'csf') { const V = L.filter(canTalk), q = V.find(x => isPit(x)) || V.find(x => /外傷|創傷|頭部|顱底/.test(x.dx || '')); if (!q) return; return addTask('csf', q.bed, { label: '病人撳鐘：話鼻流清水' }); }
     if (e[1] === 'ngchg') { const q = L.find(x => /鼻胃/.test(x.trait || '')) || L.find(x => (x.tags || []).some(g => g === 'trach' || g === 'vent')); if (!q) return; return addTask('ngchg', q.bed, { pat: q, label: '更換鼻胃喉：' + q.name, due: Math.max(S.min + 30, 300) }); }
     if (e[1] === 'phmed') {
       const q = pickPt(L); if (!q) return;
       const SC = [
-        { lab: '今朝血鉀只有 3.0', drug: 'Syr KCl 20ml PO TDS' }, { lab: 'INR 升到 4.8', drug: 'Vitamin K 5mg IV stat' },
-        { lab: '血鈉 128', drug: 'Sodium chloride tablet 600mg PO TDS' }, { lab: '白血球 18、發燒 38.6°C，抽咗血培養', drug: 'Ceftriaxone 2g IV stat' },
-        { lab: '血糖 18 mmol/L', drug: 'Insulin Actrapid 8 units SC stat' }];
+        { lab: '今朝血鉀只有 3.0', drug: 'Syr KCl 20ml PO TDS', fx: q => { q.lab = Object.assign({}, q.lab || {}, { K: 3.0 }); } },
+        { lab: 'INR 升到 4.8', drug: 'Vitamin K 5mg IV stat', fx: q => { if (q.inr) q.inr.v = 4.8; else (q.xlab = q.xlab || {}).INR = '4.8'; } },
+        { lab: '血鈉 128', drug: 'Sodium chloride tablet 600mg PO TDS', fx: q => { q.naLab = 128; if (q.na != null) q.na = 128; } },
+        { lab: '白血球 18、發燒 38.6°C，抽咗血培養', drug: 'Ceftriaxone 2g IV stat', temp: '38.6', fx: q => { (q.xlab = q.xlab || {})['WBC 白血球'] = '18 x10^9/L'; } },
+        { lab: '血糖 18 mmol/L', drug: 'Insulin Actrapid 8 units SC stat', hgt: 18, fx: () => { } }];
       const c = pick(SC);
       return addTask('phone', 0, { sc: moCall(q, `${c.lab}，我開咗 ${c.drug}，請今日派藥，我稍後喺 IPMOE 補醫囑。`), pp: q, label: `醫生來電：${q.bed} 床 新藥電話醫囑`,
-        then: () => { if (!q.drugs.includes(c.drug)) q.drugs.push(c.drug); addTask('meds', q.bed, { force: c.drug, label: `新藥（電話醫囑）：${q.name}`, info: `電話醫囑：${c.lab}，開 ${c.drug}`, then: () => {} }); toast('💊 新藥電話醫囑：去藥車準備派藥', 'warn'); } });
+        then: () => { c.fx(q); if (!q.drugs.includes(c.drug)) q.drugs.push(c.drug); addTask('meds', q.bed, Object.assign({ force: c.drug, verbal: true }, c.hgt ? { phHgt: c.hgt } : {}, c.temp ? { temp: c.temp } : {}, { label: `新藥（電話醫囑）：${q.name}`, info: `電話醫囑：${c.lab}，開 ${c.drug}`, then: () => {} })); toast('💊 新藥電話醫囑：去藥車準備派藥', 'warn'); } });
     }
     if (e[1] === 'phproc') {
       const C = L.filter(x => /術後|引流|切除|clipping|coiling|stenting/.test(x.dx || '') && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp'].includes(g)));
@@ -1057,10 +1116,10 @@ function spawn() {
 
 function expire() {
   S.tasks.forEach(t => {
-    if (t.status === 'pending' && ['meds', 'gcs'].includes(t.type) && S.min - t.born > (t.type === 'meds' ? 30 : 20)) {
+    if (t.status === 'pending' && ['meds', 'gcs'].includes(t.type) && S.min - t.born > 60) {
       t.status = 'missed'; t.late = true; S.missed++; S.mistakes++; dirty = true; add(-15);
-      S.issues.push({ text: `${t.bed ? t.bed + ' 床 ' : ''}${tl(t)}延誤超過 ${t.type === 'meds' ? 30 : 20} 分鐘，已錯過` });
-      toast(`❌ ${TASKS[t.type].icon} ${tl(t)}延誤超過 ${t.type === 'meds' ? 30 : 20} 分鐘，已錯過！`, 'bad');
+      S.issues.push({ text: `${t.bed ? t.bed + ' 床 ' : ''}${tl(t)}延誤超過 60 分鐘，已錯過` });
+      toast(`❌ ${TASKS[t.type].icon} ${tl(t)}延誤超過 60 分鐘，已錯過！`, 'bad');
       return;
     }
     if (t.status === 'pending' && !t.opened && !t.mAck && S.min - t.born > 15 && (t.type === 'phone' || ['bell', 'strokecall', 'csf'].includes(t.type) || t.bell || (t.alarm && t.type !== 'admit'))) {
@@ -1081,6 +1140,10 @@ function expire() {
 
 function step() {
   if (S.phase !== 'play') return;
+  if (S.min >= LEN) {   // 收班時間到：手上有任務（開住介面／行緊去處理）就等做完先交班
+    if (modalOpen || moving) { if (!S.otNote) { S.otNote = 1; toast('⏱ 收工時間到，先完成手上嘅任務再交班', 'warn'); } return; }
+    return startHandover();
+  }
   if (S.ctInform && !modalOpen && !moving) { const e = S.ctInform; S.ctInform = null; addTask('ctinform', e.bed, { pat: P(e.bed) }); const nt = S.tasks[S.tasks.length - 1]; if (nt && nt.type === 'ctinform') { openTask(nt.id); return; } }
   S.min++;
   const f = S.shift.f;
@@ -1092,7 +1155,7 @@ function step() {
   spawn(); expire();
   if (!modalOpen && S.popups.length) newCasePopup(S.popups.shift());
   hud(); refreshBars();
-  if (S.min >= LEN) startHandover();
+  if (S.min >= LEN) { if (!modalOpen && !moving) startHandover(); }
   else if (S.stamina <= 0) gameOver();
 }
 function advance(n) { for (let i = 0; i < n && S.phase === 'play'; i++) step(); dirty = true; render(); }
@@ -1261,6 +1324,7 @@ function startTask(t) {
     });
   }
   if (t.atPc) { dropCart(); return moveTo(ST.pc, () => openTask(t.id)); }
+  if (t.type === 'admit' && t.kind === 'lp' && !t.idOk && !t.atLift) return lpIdent(t, () => startTask(t));
   const dest = t.type === 'hand' ? ST.pc : t.bed === 0 ? ST.phone : bedSt(t.bed);
   const arrive = () => moveTo(dest, () => { if (t.bed === 0) dropCart(); openTask(t.id); });
   if (['meds', 'mannitol'].includes(t.type) && !S.trolley) moveTo(S.cartPos || ST.cart, () => { pickCart(); toast('🗄️ 推藥車，行得慢啲（輕點藥車圖案可放低）', 'ok'); arrive(); });
@@ -1283,7 +1347,7 @@ function stationTap(k) {
 }
 function bedRows(withOrders) {
   return PATIENTS.map(p => h('div', { class: 'br' }, h('b', { class: 'bn' }, p.bed + '床'),
-    h('div', {}, h('div', {}, `${p.name} ${p.age}歲，${p.dx}　GCS ${p.gs.t} `, h('span', { class: 'tag ' + (p.tag === '穩定' ? 'ok' : 'warn') }, p.tag), (p.tags || []).includes('arrest') ? h('span', { class: 'tag ' + (p.dnr ? 'warn' : 'ok'), style: 'margin-left:4px;font-weight:700' }, p.dnr ? '🚫❤️ DNR 不作復甦' : '❤️‍🩹 Full code 須復甦') : null),
+    h('div', {}, h('div', {}, `${p.name} ${p.age}歲，${p.dx}　GCS ${p.gs.t} `, h('span', { class: 'tag ' + (p.tag === '穩定' ? 'ok' : 'warn') }, p.tag), ((p.tags || []).includes('arrest') || p.dnr) ? h('span', { class: 'tag ' + (p.dnr ? 'warn' : 'ok'), style: 'margin-left:4px;font-weight:700' }, p.dnr ? '🚫❤️ DNR 不作復甦' : '❤️‍🩹 Full code 須復甦') : null),
       h('div', { class: 'mute' }, `交班 GCS E${p.gs.e}V${p.gs.v}M${p.gs.m} = ${p.gs.t}；${p.trait}${p.npo ? '；禁食' : ''}`),
       withOrders ? p.ord.map(o => h('div', { class: 'mono' }, `${o.t}  ${o.d} ${o.f}`)) : null)));
 }
@@ -1375,7 +1439,7 @@ function openTask(id) {
   t.opened = true;
   if (t.type === 'phone') t.answered = true;
   if (t.alarm) t.mAck = true;
-  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, roundpt: doRoundPt, ngchg: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, vdesat: doVdesat, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, pitorder: doPitOrder, dc: doCheck, labrep: doLabrep, bell: doQuiz, strokecall: doStrokeCall, vsalarm: doQuiz, infdrop: doCheck, deceased: doCheck, ipmoe: doIpmoe, ctback: doCtBack, ctinform: doCtInform, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
+  ({ meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, roundpt: doRoundPt, ngchg: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, vdesat: doVdesat, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, pitorder: doPitOrder, dc: doCheck, labrep: doLabrep, bell: doQuiz, strokecall: doStrokeCall, vsalarm: doQuiz, infdrop: doCheck, deceased: doCheck, ettchk: doCheck, ipmoe: doIpmoe, ctback: doCtBack, ctinform: doCtInform, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
 }
 
 /* ===== 中央監察儀／降壓輸液／IPMOE 電腦醫囑 ===== */
@@ -1461,7 +1525,61 @@ function choose(title, head, opts, cb) {
 }
 
 const INP = 'width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111;font-size:15px;box-sizing:border-box';
-const edoc = (title, lines) => h('div', { class: 'order' }, h('b', {}, title), lines.map(l => h('div', { class: 'mono' }, l)));
+/* ===== 模擬臨床系統（CMS 款式）介面元件 ===== */
+const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function gDate(off) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + Math.floor((S.shift.start + S.min) / 1440) + (off || 0)); return d; }
+const d2 = n => String(n).padStart(2, '0'), dMY = d => d2(d.getDate()) + '-' + MON3[d.getMonth()] + '-' + d.getFullYear(), dSl = d => d2(d.getDate()) + '/' + d2(d.getMonth() + 1);
+function hnOf(p) { if (!p.hn || !/\(/.test(p.hn)) p.hn = 'HN26' + rnd(100000, 999999) + '(' + 'ABCDEFGHJKLMNPRSTUVWXYZ'[rnd(0, 22)] + ')'; return p.hn; }
+function admOf(p) { if (p.admOff == null) p.admOff = rnd(1, 20); return dMY(gDate(-p.admOff)); }
+const bedOf = p => 'G8-' + d2(p.bed || 0), nowM = () => S.shift.start + S.min;
+const drName = () => S.drNm || (S.drNm = pick(['陳家俊', '林嘉欣', '黃子朗', '張穎詩', '李卓謙']));
+function cmsTool(ic, lb, on) { const b = h('button', { class: 'cms-tool', onclick: () => { if (on) { b.classList.toggle('on'); on(b); } } }, h('span', { class: 'ic' }, ic), lb); if (!on) b.classList.add('dim'); return b; }
+function cmsShell(p, o) {
+  o = o || {}; const al = o.allergy !== undefined ? o.allergy : p.allergy;
+  return h('div', { class: 'cms' },
+    h('div', { class: 'cms-tb' }, h('span', {}, '臨床管理系統（模擬）｜' + WARD), h('span', {}, dSl(gDate(0)) + ' ' + hhmm(nowM()))),
+    o.tools && o.tools.length ? h('div', { class: 'cms-tools' }, o.tools) : null,
+    h('div', { class: 'cms-ban' },
+      h('div', { class: 'nm' }, h('span', {}, p.name), h('span', { style: 'display:flex;gap:4px' }, h('span', { class: 'al' + (al && al !== '冇' ? ' red' : '') }, al && al !== '冇' ? '⚠ 過敏：' + al : 'NKDA'), o.alertOn ? h('button', { class: 'al' + (o.alertRed ? ' red' : ''), onclick: o.alertOn }, 'Alert') : null)),
+      h('div', { class: 'rw' }, h('span', {}, p.age + 'y'), h('span', {}, 'NS'), h('span', {}, bedOf(p)), h('span', {}, 'Adm: ' + admOf(p)), h('span', {}, hnOf(p)))),
+    o.tabs ? h('div', { class: 'cms-tabs' }, o.tabs.map((x, i) => h('span', { class: i === (o.act || 0) ? 'on' : '' }, x + ' ✕'))) : null,
+    h('div', { class: 'cms-body' }, o.body));
+}
+function pnote(lines, sub, who) {
+  return h('div', { class: 'pn' }, h('div', { class: 'ph' }, 'Progress Note | Dr. ' + drName() + ' | NEU', h('small', {}, dMY(gDate(0)) + ' ' + hhmm(nowM() - 25))),
+    who ? h('div', { style: 'font-size:12px;margin-top:2px' }, '病人：', h('b', {}, who)) : null,
+    sub ? h('div', { class: 'mute', style: 'font-size:11px' }, sub) : null, h('div', { class: 'mg' }, 'Management'), lines.map(l => h('div', { class: 'li' }, l)));
+}
+function ipmBox(title, head, rows) { return h('div', { class: 'ipm' }, h('div', { class: 'ih' }, title), h('div', { class: 'ib' }, head ? h('table', {}, h('tr', {}, head.map(k => h('th', {}, k))), rows.map(r => h('tr', {}, r.map(c => h('td', {}, c))))) : rows.map(l => h('div', { style: 'padding:2px 0;font-weight:700' }, l)))); }
+const edoc = (title, lines) => /e-doc/i.test(title) ? pnote(lines, title.replace(/^\S+\s*/, '')) : /IPMOE/.test(title) ? ipmBox(title.replace(/^\S+\s*/, ''), null, lines) : h('div', { class: 'cms-pnl' }, h('b', {}, title), lines.map(l => h('div', {}, l)));
+function genie(rows, note) {
+  const g = h('div', { class: 'genie' }, h('div', { class: 'gb' }, h('button', { class: 'gx', onclick: () => g.classList.remove('show') }, '✕'),
+    h('div', { style: 'font-size:12px;margin:0 18px 4px 0' }, 'Latest result from ePR within ', h('u', { style: 'color:#1a3fb0' }, '7 days')), note ? h('div', { style: 'font-size:12px;font-weight:700;margin-bottom:3px' }, note) : null,
+    h('table', {}, h('tr', {}, h('th', {}, 'Test'), h('th', {}, 'Result'), h('th', {}, 'Date')), rows.map(r => h('tr', {}, h('td', {}, r[0]), h('td', { class: 'r' + (r[2] ? ' bad' : '') }, String(r[1]) + (r[2] ? ' ⚠' : '')), h('td', {}, r[3] || labDate()))))),
+    h('span', { class: 'gi' }, '🧞'));
+  return g;
+}
+const labDate = () => dSl(gDate(0)) + ' 06:15';
+function gShow(g) { g.classList.toggle('show'); if (g.classList.contains('show')) setTimeout(() => { try { g.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (e) { } }, 30); }
+function marParse(d) { const m = /^(.*?)\s+(\d[\d.]*\s?(?:mg|mcg|g|mL|ml|U|units?|mmol)\b(?:\s*\(.*?\))?)\s*(.*?)\b(PO|po|IV|SC|IM|SL|PR)\b\s*(.*)$/.exec(d); return m ? { name: m[1], dose: m[2], route: m[4].toUpperCase(), fr: (m[3] + ' ' + m[5]).trim() } : { name: d, dose: '', route: '', fr: '' }; }
+function marRow(drug, o) {
+  o = o || {}; const f = freqOf(drug), M = marParse(drug), inj = /\b(IV|SC|IM)\b/.test(drug);
+  const rt = { PO: 'oral', IV: 'IV', SC: 'SC', IM: 'IM', SL: 'SL', PR: 'PR' }[M.route] || '';
+  const tick = (n, k) => Array.from({ length: n }, (_, i) => i < k ? '✔' : '☐').join(' ');
+  let c1 = '—', c2 = '—', c3 = '—';
+  if (f && f.n) { c1 = tick(f.n, f.n); c2 = o.k != null ? tick(f.n, o.k) : tick(f.n, 0); c3 = tick(f.n, 0); }
+  else if (f && f.h) { c1 = '✔ ×' + Math.round(24 / f.h); c2 = o.lastAt ? '最後 ' + o.lastAt : f.nm; c3 = f.nm; }
+  else if (/stat/i.test(drug)) { c2 = o.verbal ? 'STAT（未給）' : 'STAT'; } else if (/PRN/i.test(drug)) { c1 = 'PRN'; c2 = 'PRN'; }
+  const D = [gDate(-1), gDate(0), gDate(1)];
+  return h('div', { class: 'mar-row' + (inj ? ' inj' : '') },
+    h('div', { class: 'mst' }, 'Start ' + dSl(gDate(o.verbal ? 0 : -(o.start || 3))) + '　Reviewed by：' + (o.verbal ? '（電話醫囑，待 MO 補 IPMOE）' : 'Dr. ' + drName())),
+    h('div', { class: 'dn' }, M.name, o.verbal ? h('span', { class: 'vo' }, 'Verbal Order') : null),
+    M.dose ? h('div', { class: 'dr' }, (rt ? rt + '：' : '') + M.dose + ' ' + M.fr) : null,
+    o.extra || null,
+    h('div', { class: 'mar-days' }, h('div', { class: 'dh' }, dSl(D[0])), h('div', { class: 'dh td' }, 'TODAY ' + dSl(D[1])), h('div', { class: 'dh' }, dSl(D[2])),
+      h('div', { class: 'c' }, c1), h('div', { class: 'c' }, c2), h('div', { class: 'c fu' }, c3)));
+}
+function marHead() { return [h('div', { class: 'mar-h' }, h('span', {}, '💊 MAR｜Drug Admin by Patient'), h('span', {}, dSl(gDate(0)) + '/' + gDate(0).getFullYear() + ' ' + hhmm(nowM()))), h('div', { class: 'mar-cat' }, ['ALL', 'ORAL & MISC', 'INJECTION', 'INFUSION', 'PRN/STAT', 'OVERDUE'].map((x, i) => h('span', { class: i ? '' : 'on' }, x)))]; }
 function doRoundPt(t) {
   const p = t.pat || P(t.bed); if (!p) return;
   const k = t.rk === 'blood' ? 'blood' : 'med';
@@ -1513,12 +1631,14 @@ function rpMed(t, p) {
       ed = ip = sc.o; why = '同化驗／過敏史衝突：' + sc.w; Object.assign(N, sc.l || {}); if (sc.a) allergy = sc.a; }
     t.ms = { kind, ed, ip, why, N, allergy };
   }
-  const M = t.ms, N = M.N, fl = (k, bad) => h('div', { class: bad ? 'badl' : 'mono' }, `${k}：${N[k]}${bad ? ' ⚠' : ''}`);
+  const M = t.ms, N = M.N;
   const abn = { K: N.K > 5.3 || N.K < 3.3, PLT: N.PLT < 100, eGFR: N.eGFR < 30, ALT: N.ALT > 150, INR: N.INR > 3.5, Na: N.Na < 130 || N.Na > 150 };
-  const head = h('p', { class: 'mute' }, `${p.name}（${p.age} 歲）${p.dx}`);
-  modal(`💊 ${p.bed} 床｜新藥醫囑核對`, h('div', {}, head,
-    edoc('💻 e-doc（MO 新醫囑）', [M.ed]), edoc('🖥️ IPMOE 系統（已輸入）', [M.ip]),
-    h('div', { class: 'order' }, h('b', {}, '🧪 最新化驗／過敏史'), Object.keys(N).map(k => fl(k, abn[k])), h('div', { class: M.allergy !== '冇' ? 'badl' : 'mono' }, '過敏史：' + M.allergy)),
+  const NM = { K: ['Potassium 血鉀', ' mmol/L'], PLT: ['Platelet 血小板', ' x10^9/L'], eGFR: ['eGFR 腎功能', ' mL/min'], ALT: ['ALT 肝酵素', ' U/L'], INR: ['INR', ''], Na: ['Sodium 血鈉', ' mmol/L'] };
+  const G = genie(Object.keys(N).map(k => [NM[k][0], N[k] + NM[k][1], abn[k]]));
+  modal(`💊 ${p.bed} 床｜MO 巡房新藥醫囑核對`, h('div', {},
+    cmsShell(p, { allergy: M.allergy, tabs: ['e-Documentation (e-Doc)', 'IPMOE'], tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('🧾', 'e-Doc'), cmsTool('📈', 'Vital Signs'), cmsTool('📋', 'eConsent')],
+      body: [h('div', { class: 'mute', style: 'font-size:12px' }, '診斷：' + p.dx), pnote([M.ed], 'MO 巡房新醫囑'), ipmBox('🖥️ IPMOE｜已輸入醫囑', null, [M.ip])] }),
+    h('p', { class: 'mute' }, '對比 e-Doc 同 IPMOE，再睇紅色橫額過敏史同撳 🧪 Lab Result 睇化驗。'),
     h('p', {}, h('b', {}, '核對後點處理？')),
     h('button', { class: 'opt', onclick: () => {
       if (M.kind === 'ok') return finish(t, 12, '正確：e-doc、IPMOE 同化驗／過敏史一致，繼續執行醫囑。', 10, true);
@@ -1527,7 +1647,7 @@ function rpMed(t, p) {
     h('button', { class: 'opt', onclick: () => {
       if (M.kind === 'ok') return finish(t, -8, 'e-doc、IPMOE 同化驗其實冇出入，唔需要打擾 MO，要核對清楚先好暫停。', 10, false, null);
       finish(t, 22, '正確：' + M.why + '，已暫停並通知 MO 澄清。', 10, true);
-    } }, '⏸ 唔繼續，通知 MO 澄清')), { closable: false });
+    } }, '⏸ 唔繼續，通知 MO 澄清'), G), { closable: false });
 }
 function rpBlood(t, p) {
   if (!t.bd) {
@@ -1544,24 +1664,22 @@ function rpBlood(t, p) {
     else if (r < .76) { kind = 'fever'; vs.temp = (38.2 + Math.random() * 0.9).toFixed(1); vs.hr = rnd(100, 118); why = '輸血前病人發燒（體溫 ' + vs.temp + '°C），要暫停輸血並通知 MO（排除感染或輸血反應）'; }
     t.bd = { pr, grp, bag, kind, why, n, vs, nmE, nmL };
   }
-  const B = t.bd, head = h('p', { class: 'mute' }, `${p.name}（${p.age} 歲）${p.dx}`), vs = B.vs, febrile = +vs.temp >= 38;
-  const nIn = h('input', { type: 'number', min: 1, max: 6, placeholder: '輸入醫囑要輸嘅血液製品數量（單位數目，例如 1／2／3／4）', style: INP }), typeSel = h('select', { style: INP }, h('option', { value: '' }, '揀血液製品類型'), ['PRBC 濃縮紅血球', 'Platelet 血小板', 'FFP 新鮮冰凍血漿', 'Cryoprecipitate 冷凍沉澱'].map(x => h('option', { value: x }, x)));
-  const labL = [`病人：${B.nmL}`].concat(Object.keys(B.pr.lab).map(k => `${k}：${B.pr.lab[k]}`)).concat([`血型 (Group & Screen)：${B.grp}`, '交叉配血 (Crossmatch)：相容']);
-  modal(`🩸 ${p.bed} 床｜輸血核對`, h('div', {}, head,
-    edoc('💻 e-doc（MO 輸血醫囑）', [`病人：${B.nmE}`, `Transfuse ${B.n} unit(s) ${B.pr.nm}`, '輸注速度按指引，輸血期間監測生命表徵']),
-    h('div', { class: 'order' }, h('b', {}, '🪪 床邊病人手帶'), h('div', { class: 'mono' }, `${p.name}（${p.age} 歲，${p.bed} 床）`)),
-    edoc('🧪 最新化驗', labL),
-    h('div', { class: 'order' }, h('b', {}, '🩺 輸血前生命表徵'), h('div', { class: febrile ? 'badl' : 'mono' }, `BP ${vs.bp}　HR ${vs.hr}　RR ${vs.rr}　SpO₂ ${vs.spo2}%　Temp ${vs.temp}°C${febrile ? ' ⚠ 發燒' : ''}`)),
+  const B = t.bd, vs = B.vs, febrile = +vs.temp >= 38;
+  const G = genie(Object.keys(B.pr.lab).map(k => [{ Hb: 'Hemoglobin 血紅素', PLT: 'Platelet 血小板', INR: 'INR' }[k] || k, B.pr.lab[k] + ({ Hb: ' g/dL', PLT: ' x10^9/L', INR: '' }[k] || ''), (k === 'Hb' && B.pr.lab[k] < 8) || (k === 'PLT' && B.pr.lab[k] < 50) || (k === 'INR' && B.pr.lab[k] > 2)]).concat([['Group & Screen 血型', B.grp, false], ['Crossmatch 交叉配血', '相容', false]]), '化驗報告病人：' + B.nmL);
+  const vsP = h('div', { id: 'bVs', class: 'pnl cms-pnl', style: 'display:none' }, h('b', {}, '🩺 輸血前生命表徵'), h('div', { class: febrile ? 'badl' : '' }, `BP ${vs.bp}　HR ${vs.hr}　RR ${vs.rr}　SpO₂ ${vs.spo2}%　Temp ${vs.temp}°C`));
+  modal(`🩸 ${p.bed} 床｜輸血核對`, h('div', {},
+    cmsShell(p, { tabs: ['e-Documentation (e-Doc)', 'Blood Transfusion'], tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('📈', 'Vital Signs', () => pnl('bVs')), cmsTool('🧾', 'e-Doc'), cmsTool('📋', 'eConsent')],
+      body: [h('div', { class: 'mute', style: 'font-size:12px' }, '診斷：' + p.dx), pnote([`Transfuse ${B.n} unit(s) ${B.pr.nm}`, '輸注速度按指引，輸血期間監測生命表徵'], 'MO 輸血醫囑', B.nmE)] }),
+    vsP,
+    h('div', { class: 'wbd' }, '🪪 床邊病人手帶：', h('b', {}, p.name), `（${p.age} 歲）`),
     edoc('🏷️ 血袋標籤', [`姓名：${B.bag.nm}`, `血型：${B.bag.grp}`, `製品：${B.bag.prod}`, `血袋編號：${B.bag.unit}`, `有效期：${B.bag.exp}`]),
-    h('p', {}, h('b', {}, '核對 e-doc、化驗、生命表徵同血袋後，填返醫囑要輸嘅數量同製品類型，再揀行動：')), nIn, typeSel,
+    h('p', { class: 'mute' }, '核對 e-Doc、手帶、血袋，撳 🧪 Lab Result 同 📈 Vital Signs 睇化驗同生命表徵，然後決定：'),
     h('button', { class: 'opt', onclick: () => {
       if (B.kind === 'fever') return finish(t, -40, `病人發燒（${vs.temp}°C）仍然開始輸血！發燒要先暫停輸血並通知 MO。`, 12, false, `${p.bed} 床 病人發燒仍然輸血`);
-      if (B.kind !== 'ok') return finish(t, -40, `血袋有問題（${B.why}），你仍然開始輸血，可能導致嚴重輸血反應！`, 12, false, `${p.bed} 床 輸血核對有誤仍然輸血（${B.why}）`);
-      if (!nIn.value || !typeSel.value) return toast('請先填數量同揀製品類型', 'warn');
-      const u = +nIn.value === B.n, ty = typeSel.value === B.pr.nm;
-      finish(t, 10 + (u ? 6 : -6) + (ty ? 6 : -6), (u && ty ? '核對正確，已兩位護士床邊核對後開始輸血，並記錄數量同製品類型。' : '核對無誤，但記錄有出入：' + (u ? '' : `醫囑數量應為 ${B.n} unit(s)；`) + (ty ? '' : `製品類型應為 ${B.pr.nm}。`)), 12, u && ty, u && ty ? null : `${p.bed} 床 輸血記錄數量／製品類型有誤`);
-    } }, '✅ 繼續輸血（兩位護士床邊核對）'),
-    h('button', { class: 'opt', onclick: () => B.kind === 'ok' ? finish(t, -12, '資料同生命表徵其實全部正常，唔使延誤輸血；要逐項核對清楚先好暫停。', 12, false, null) : finish(t, 22, `正確：${B.why}，暫停輸血並通知 MO 澄清` + (B.kind === 'fever' ? '。' : '，血袋退回血庫。'), 12, true) }, '⏸ 唔繼續輸血，通知 MO 澄清')), { closable: false });
+      if (B.kind !== 'ok') return finish(t, -40, `血袋／資料有問題（${B.why}），你仍然開始輸血，可能導致嚴重輸血反應！`, 12, false, `${p.bed} 床 輸血核對有誤仍然輸血（${B.why}）`);
+      finish(t, 22, '核對正確：病人姓名、e-Doc、化驗、血袋同生命表徵全部無誤，兩位護士床邊核對後開始輸血。', 12, true);
+    } }, '✅ 繼續輸血 (Proceed)'),
+    h('button', { class: 'opt', onclick: () => B.kind === 'ok' ? finish(t, -12, '資料同生命表徵其實全部正常，唔使延誤輸血；要逐項核對清楚先好暫停。', 12, false, null) : finish(t, 22, `正確：${B.why}，暫停輸血並通知 MO 澄清` + (B.kind === 'fever' ? '。' : '，血袋退回血庫。'), 12, true) }, '⏸ 唔繼續輸血，通知 MO 澄清 (Not proceed)'), G), { closable: false });
 }
 
 /* ===== 拆線（電話醫囑）：換藥車 → 揀病人 → 核對醫囑 → 揀程序 ===== */
@@ -1710,25 +1828,22 @@ const IPSC = {
 };
 const IPERR = [['wrongpt', '病人身分／適應症不符（開錯病人）'], ['allergy', '藥物過敏'], ['lft', '肝功能 (LFT) 異常，藥物或劑量不適合'], ['inr', 'INR 太高，凝血問題'], ['labfit', 'Lab 結果同用藥唔配合（例如血鉀）'], ['mismatch', 'eDoc 同 IPMOE 資料唔一致（病人／藥名／途徑／劑量／頻率）'], ['indic', '適應症不明確／禁忌（例如引流病人冇 DVT／PE 證據開 Enoxaparin）']];
 const IPWHY = { wrongpt: '呢位病人血鉀正常（K 4.3），但醫囑寫低血鉀補鉀，應該開錯病人', allergy: '病人有藥物過敏史，開咗同類藥物', lft: '病人 ALT 好高（肝功能異常），仲開 Panadol 1g Q4H，超出安全劑量', inr: '病人 INR 4.2 太高，仲開 Warfarin，有出血風險' };
-function ipParse(d) { const m = /^(.*?)\s+(\d[\d.]*\s?(?:mg|mcg|g|G|mL|U|units?))(?:\s*(\(.*?\)))?\s+(PO|IV|SC|IM)$/.exec(d); return m ? { name: m[1], dose: m[2] + (m[3] ? ' ' + m[3] : ''), route: m[4] } : { name: d, dose: '—', route: '—' }; }
+function ipParse(d) { const m = /^(.*?)\s+(\d[\d.]*\s?(?:mg|mcg|g|G|mL|ml|U|units?|mmol))(?:\s*(\(.*?\)))?\s+(PO|IV|SC|IM)$/.exec(d); return m ? { name: m[1], dose: m[2] + (m[3] ? ' ' + m[3] : ''), route: m[4] } : { name: d, dose: '—', route: '—' }; }
 function doIpmoe(t) {
-  const p = P(t.bed), s = t.ip; p.hn = p.hn || 'HN' + rnd(1000000, 9999999);
+  const p = P(t.bed), s = t.ip; hnOf(p);
   const lab = Object.assign({ Glu: 6.2, K: 4.1, Na: 139, Cr: 78, ALT: 26, INR: 1.0, Hb: 128 }, s.lab);
   const ab = (k) => lab[k] < IPLAB[k][0] || lab[k] > IPLAB[k][1];
   const tm = hhmm(S.shift.start + S.min + 10), ed = s.ed || {};
   const whyTxt = s.why || IPWHY[s.err] || '';
   const ipD = ipParse(s.drug), edD = ipParse(ed.drug || s.drug), edF = ed.freq || s.freq, edN = ed.patient || p.name;
-  const T = (head, rows) => h('div', { class: 'ws', style: 'overflow-x:auto' }, h('table', { style: 'width:100%;border-collapse:collapse;font-size:13px;text-align:center' }, h('tr', {}, head.map(k => h('th', {}, k))), rows.map(r => h('tr', {}, r.map(c => h('td', {}, c))))));
-  const pEd = h('div', {}, h('p', { class: 'mute' }, '📄 eDoc 醫生醫囑記錄（原始醫囑）：'),
-    T(['病人姓名', '藥名', '途徑', '劑量', '頻率'], [[h('b', {}, edN), edD.name, edD.route, edD.dose, edF]]));
-  const pIp = h('div', {}, h('div', { class: 'order' }, h('div', {}, '病人：', h('b', {}, p.name + '（' + p.age + ' 歲）'), '　床號 ' + p.bed + '　' + p.hn), h('div', {}, '診斷：' + p.dx), h('div', {}, '過敏史：', h('b', {}, p.allergy || '無已知藥物過敏 (NKDA)'))),
-    h('p', { class: 'mute' }, '最新化驗（⚠ = 異常）：'),
-    T(['Glu', 'K', 'Na', 'Cr', 'ALT', 'INR', 'Hb'], [['Glu', 'K', 'Na', 'Cr', 'ALT', 'INR', 'Hb'].map(k => String(lab[k]) + (ab(k) ? ' ⚠' : ''))]),
-    h('p', { class: 'mute' }, '🖥️ IPMOE 已輸入嘅醫囑：'),
-    T(['藥名', '途徑', '劑量', '頻率', '開始時間', '適應症／備註'], [[h('b', {}, ipD.name), ipD.route, ipD.dose, s.freq, tm, s.note]]));
+  const LBN = { Glu: 'Glucose 血糖', K: 'Potassium 血鉀', Na: 'Sodium 血鈉', Cr: 'Creatinine 肌酸酐', ALT: 'ALT 肝酵素', INR: 'INR', Hb: 'Hemoglobin 血紅素' }, LBU = { Glu: ' mmol/L', K: ' mmol/L', Na: ' mmol/L', Cr: ' µmol/L', ALT: ' U/L', INR: '', Hb: ' g/L' };
+  const G = genie(['Glu', 'K', 'Na', 'Cr', 'ALT', 'INR', 'Hb'].map(k => [LBN[k], lab[k] + LBU[k], ab(k)]));
   modal(`🖥️ IPMOE｜${p.bed} 床 ${p.name}`, h('div', {},
-    pEd, pIp,
-    h('p', { class: 'mute' }, '核對：eDoc 同 IPMOE 嘅病人姓名、藥名、途徑、劑量、頻率係咪一致；再睇過敏史、化驗同適應症。'),
+    cmsShell(p, { tabs: ['e-Documentation (e-Doc)', 'IPMOE'], act: 1, tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('🧾', 'e-Doc'), cmsTool('📈', 'Vital Signs'), cmsTool('📋', 'eConsent')],
+      body: [h('div', { class: 'mute', style: 'font-size:12px' }, '診斷：' + p.dx),
+        pnote([`${edD.name} ${edD.route} ${edD.dose} ${edF}`], null, edN),
+        ipmBox('🖥️ IPMOE｜已輸入醫囑（開始 ' + tm + '）', ['藥名', '途徑', '劑量', '頻率', '適應症／備註'], [[h('b', {}, ipD.name), ipD.route, ipD.dose, s.freq, s.note]])] }),
+    h('p', { class: 'mute' }, '核對：e-Doc 同 IPMOE 嘅病人姓名、藥名、途徑、劑量、頻率係咪一致；再睇過敏史（紅色橫額）同撳 🧪 Lab Result 睇化驗。'),
     h('button', { class: 'btn', onclick: () => {
       if (!s.err) return finish(t, 15, '醫囑核對正確，已確認。', 10, true, null, () => addTask('meds', p.bed, { force: s.drug + ' ' + s.freq }));
       finish(t, -30, `呢張醫囑有問題：${whyTxt}，你確認咗！要小心核對，錯誤醫囑會傷害病人。`, 15, false, `${p.bed} 床 IPMOE 醫囑錯誤未被發現（${s.drug}），需通報`);
@@ -1739,7 +1854,7 @@ function doIpmoe(t) {
         if (k !== s.err) return finish(t, 12, `你發現醫囑有問題，但類型揀錯。正確：${whyTxt}。`, 10, true, null);
         callDoctor(t, p, { S: `IPMOE 新醫囑有問題：${s.drug} ${s.freq}`, B: `病人 ${p.age} 歲，${p.dx}。${whyTxt.replace(/^呢位病人/, '病人')}`, A: `我懷疑呢張醫囑有誤（${tx}）`, R: '請取消或修改醫囑，改好後我會再核對。' }, errs => finish(t, Math.max(15, 30 - errs * 3), `醫囑錯誤已揭發並通知 MO：${whyTxt}。`, 10, true, null));
       } }, tx)), h('button', { class: 'btn ghost', onclick: () => { closeModal(); doIpmoe(t); } }, '返回醫囑')));
-    } }, '❌ 有錯誤，通知 MO 更改')));
+    } }, '❌ 有錯誤，通知 MO 更改'), G));
 }
 
 /* ===== 派藥 ===== */
@@ -1758,13 +1873,18 @@ function vsTable(p, row) {
     h('tr', {}, ['時間', '血壓 BP', '心跳 P', '體溫 Temp', 'SpO₂', '呼吸 RR', '血糖'].map(th)),
     rows.map((r, i) => h('tr', { style: i === rows.length - 1 ? 'font-weight:700' : '' }, [r.time, r.bp, r.hr, r.temp, r.spo2, r.rr, r.hgt || '-'].map(x => h('td', { style: 'padding:3px 4px' }, x != null ? x : '-'))))));
 }
-function labTable(p, row) {
-  const na = p.na != null ? p.na : (p.naLab != null ? p.naLab : 139), K = row.k != null ? row.k : (p.lab ? p.lab.K : null);
-  const L = [['血鉀 K', K != null ? K + ' mmol/L' : '未有', K != null && (K < 3.5 || K > 5.2)], ['血鈉 Na', na + ' mmol/L', na < 135 || na > 145],
-    ['INR', p.inr ? p.inr.v.toFixed(1) + '（目標 ' + p.inr.lo + '–' + p.inr.hi + '）' : '未有', !!p.inr && (p.inr.v > p.inr.hi || p.inr.v < p.inr.lo)], ['Troponin I', (p.tn != null ? p.tn : '<4') + ' ng/L', p.tn != null && p.tn >= 14]];
-  if (p.osm != null) L.push(['血清滲透壓', p.osm + ' mOsm/kg', p.osm > 350]);
+function labRows(p, row) {
+  const na = p.na != null ? p.na : (p.naLab != null ? p.naLab : 139), K = row && row.k != null ? row.k : (p.lab ? p.lab.K : null), x = p.xlab || {};
+  const L = [['Potassium 血鉀 K', K != null ? K + ' mmol/L' : '—', K != null && (K < 3.5 || K > 5.2)], ['Sodium 血鈉 Na', na + ' mmol/L', na < 135 || na > 145],
+    ['INR', p.inr ? p.inr.v.toFixed(1) + '（目標 ' + p.inr.lo + '–' + p.inr.hi + '）' : (x.INR || '—'), p.inr ? (p.inr.v > p.inr.hi || p.inr.v < p.inr.lo) : !!x.INR], ['Troponin I', (p.tn != null ? p.tn : '<4') + ' ng/L', p.tn != null && p.tn >= 14]];
+  if (row && row.hgt && row.hgt !== '-') L.unshift(['Glucose, Capillary (POCT)', row.hgt + ' mmol/L', +row.hgt < 4 || +row.hgt > 14, dSl(gDate(0)) + ' ' + (row.time || '')]);
+  if (p.osm != null) L.push(['Osmolality 滲透壓', p.osm + ' mOsm/kg', p.osm > 350]);
   if (p.alt) L.push(['ALT', p.alt + ' U/L', p.alt > 100]);
-  return h('div', { class: 'ws' }, h('div', { class: 'mute' }, '最新化驗結果'), L.map(([k, v, red]) => h('div', { class: red ? 'badl' : 'mono', style: 'margin:3px 0' }, `${k}：${v}${red ? ' ⚠' : ''}`)));
+  Object.keys(x).filter(k => k !== 'INR').forEach(k => L.push([k, x[k], true]));
+  return L;
+}
+function labTable(p, row) {
+  return h('div', { class: 'ws' }, h('div', { class: 'mute' }, '最新化驗結果'), labRows(p, row).map(([k, v, red]) => h('div', { class: red ? 'badl' : 'mono', style: 'margin:3px 0' }, `${k}：${v}${red ? ' ⚠' : ''}`)));
 }
 function alerts(p) {
   const a = [];
@@ -1794,16 +1914,17 @@ function lastDose(t, viol) {
   if (!f) return { txt: '最後一次 ' + ago(rnd(420, 1000)) + '（' + (/stat/i.test(t.drug) ? 'stat 單次醫囑' : /PRN/i.test(t.drug) ? 'PRN' : '未有固定間隔限制') + '）', hold: false };
   if (f.h) {
     const half = f.h * 30, a = viol ? rnd(Math.min(20, half - 5), Math.max(25, half - 10)) : rnd(Math.ceil(half * 1.1), f.h * 60);
-    return { txt: '最後一次 ' + ago(a), hold: viol, why: `距離上次給藥只有 ${a >= 60 ? Math.floor(a / 60) + ' 小時 ' : ''}${a % 60} 分鐘，${f.nm} 藥未過半個間隔唔應該再俾，` };
+    return { lastAt: hhmm(now - a), txt: '最後一次 ' + ago(a), hold: viol, why: `距離上次給藥只有 ${a >= 60 ? Math.floor(a / 60) + ' 小時 ' : ''}${a % 60} 分鐘，${f.nm} 藥未過半個間隔唔應該再俾，` };
   }
   const full = viol && Math.random() < .5, k = full ? f.n : (f.n > 1 && viol ? rnd(1, f.n - 1) : viol ? 1 : rnd(0, f.n - 1));
   const gap = f.n > 1 ? (viol && !full ? rnd(30, 115) : rnd(130, 300)) : rnd(120, 300);
   const txt = k === 0 ? '今日未給（上次：昨日 ' + hhmm(now - rnd(600, 900)) + '）' : `今日已給 ${k} 次，最後一次 ${ago(gap)}`;
-  return { txt, hold: viol, why: f.n === 1 ? '今日已經給過一次（' + f.nm + '），不應再俾，' : full ? `今日已經給咗 ${k} 次（${f.nm} 每日最多 ${f.n} 次），不應再俾，` : `上次給藥得 ${gap} 分鐘前（${f.nm} 兩次之間通常要隔多過 2 小時），應先暫停，` };
+  return { k, txt, hold: viol, why: f.n === 1 ? '今日已經給過一次（' + f.nm + '），不應再俾，' : full ? `今日已經給咗 ${k} 次（${f.nm} 每日最多 ${f.n} 次），不應再俾，` : `上次給藥得 ${gap} 分鐘前（${f.nm} 兩次之間通常要隔多過 2 小時），應先暫停，` };
 }
 function doMeds(t) {
   const p = t.pat ? ensurePat(t.pat, t.bed, 'stroke') : P(t.bed);
   if (!t.drug) {
+    if (t.phHgt) p.lastHgt = { v: t.phHgt, at: S.min };
     p.given = p.given || [];
     const fresh = p.drugs.filter(d => !p.given.includes(d)), dp0 = fresh.length ? fresh : p.drugs, dp = dp0.filter(d => !/IVF/.test(d)).length ? dp0.filter(d => !/IVF/.test(d)) : dp0;
     t.drug = t.force || ((p.inr || p.fix || p.preop) && Math.random() < .7 ? (dp.find(d => /Warfarin|Labetalol|Betaloc|Digoxin|Enoxaparin|Metformin|Diamicron|Actos|actrapid|Empagliflozin/.test(d)) || pick(dp)) : pick(dp));
@@ -1842,7 +1963,7 @@ function doMeds(t) {
     else if (p.preop && /Empagliflozin|Dapagliflozin|Canagliflozin/i.test(t.drug)) { t.hold = true; t.pre = ['手術安排', '病人將做手術／造影，要先停 SGLT2 抑制劑']; t.holdWhy = '病人快做手術，SGLT2 抑制劑（' + t.drug + '）要先停，否則有酮症酸中毒風險，'; }
     else if (p.preop && /Metformin|Diamicron|Actos/i.test(t.drug)) { t.hold = true; t.pre = ['進食狀態', '病人今日禁食']; t.holdWhy = '病人禁食，糖尿藥（' + t.drug + '）要停，否則有低血糖風險，'; }
     else if (/DDAVP|Desmopressin/i.test(t.drug) && p.na != null) { const os = p.osm != null ? p.osm : 0; t.hold = !(p.na > 145 && os > 350); t.pre = ['最新血鈉／滲透壓', p.na + ' mmol/L／' + os + ' mOsm/kg']; t.holdWhy = '未符合醫囑條件（需血鈉 >145 且滲透壓 >350；現時 Na ' + p.na + '、滲透壓 ' + os + '），俾 DDAVP 有低血鈉風險，'; }
-    else if (/actrapid/i.test(t.drug)) { const v = (p.lastHgt && S.min - p.lastHgt.at <= 90) ? p.lastHgt.v : +(Math.random() < .5 ? 6 + Math.random() * 7.5 : 14.5 + Math.random() * 5).toFixed(1); if (!p.lastHgt || S.min - p.lastHgt.at > 90) p.lastHgt = { v, at: S.min }; t.hold = !(v > 14); t.pre = ['床邊血糖', v + ' mmol/L']; t.info = '醫囑：Hstix >14 mmol/L 先俾 actrapid'; t.holdWhy = '血糖只有 ' + v + ' mmol/L，未達醫囑條件（>14），唔需要俾 actrapid，'; }
+    else if (/actrapid/i.test(t.drug) && !t.phHgt) { const v = (p.lastHgt && S.min - p.lastHgt.at <= 90) ? p.lastHgt.v : +(Math.random() < .5 ? 6 + Math.random() * 7.5 : 14.5 + Math.random() * 5).toFixed(1); if (!p.lastHgt || S.min - p.lastHgt.at > 90) p.lastHgt = { v, at: S.min }; t.hold = !(v > 14); t.pre = ['床邊血糖', v + ' mmol/L']; t.info = '醫囑：Hstix >14 mmol/L 先俾 actrapid'; t.holdWhy = '血糖只有 ' + v + ' mmol/L，未達醫囑條件（>14），唔需要俾 actrapid，'; }
     else if (p.fix && /Labetalol|Betaloc|Digoxin/.test(t.drug)) { t.hold = true; t.pre = ['心跳', p.fix.hr + ' /min（血壓 ' + p.fix.bp + '）']; t.holdWhy = '心跳只有 ' + p.fix.hr + ' 下，labetalol 會令心跳更慢，雖然血壓高都要先暫停，'; }
   }
   if (!t.row) {
@@ -1855,20 +1976,20 @@ function doMeds(t) {
   if (!t.dose) {
     t.dose = 1;
     const viol = !t.force && !t.hold && !t.mismatch && Math.random() < .25, L = lastDose(t, viol);
-    if (L) { t.last = L.txt; if (L.hold) { t.hold = true; t.dupHold = true; t.pre = ['上次給藥', L.txt]; t.holdWhy = L.why; } }
+    if (L) { t.last = t.verbal ? '新電話醫囑，今日未曾給藥' : L.txt; t.lk = L.k; t.lastAt = L.lastAt; if (L.hold) { t.hold = true; t.dupHold = true; t.pre = ['上次給藥', L.txt]; t.holdWhy = L.why; } }
   }
   if (!t.xor) { t.xor = 1; if (t.mismatch && t.hold) { t.mismatch = false; t.band = p.name; } }
   const issue = tx => `${p.bed} 床 ${tx}`;
+  const G = genie(labRows(p, t.row)), reds = alerts(p).some(a => a.red);
+  const extra = h('div', { class: 'ex' }, t.ind ? h('div', {}, t.ind === 'fever' ? '適應症：發燒 (PRN)，體溫 >38°C 先可以給' : '適應症：痛楚 (PRN)') : null, t.info ? h('div', { class: 'badl' }, '📝 ' + t.info) : null, t.last ? h('div', {}, '🕘 Last admin（上次給藥）：' + t.last) : null);
   modal(`💊 ${p.bed} 床 ${p.name}｜派藥`, h('div', {},
-    h('div', { class: 'order' }, h('div', {}, '醫囑：', h('b', {}, p.name + '（' + p.age + '歲）')), h('div', {}, '藥物：', h('b', {}, t.drug)), t.ind ? h('div', { class: 'mono' }, t.ind === 'fever' ? '適應症：發燒 (PRN)，體溫 >38°C 先可以給' : '適應症：痛楚 (PRN)') : null, t.info ? h('div', { class: 'badl' }, '🧪 ' + t.info) : null, t.last ? h('div', { class: 'mono' }, '🕘 上次給藥 (last dose)：' + t.last) : null, h('div', { class: 'band' }, '病人手帶：' + t.band)),
-    h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap;margin:6px 0' },
-      h('button', { class: 'btn ghost', onclick: () => { t.alertSeen = true; pnl('alertBox'); } }, alerts(p).some(a => a.red) ? '⚠️🔴 警示' : '⚠️ 警示'),
-      h('button', { class: 'btn ghost', onclick: () => { t.viewed = true; pnl('vsBox'); } }, '🩺 生命表徵'),
-      h('button', { class: 'btn ghost', onclick: () => { t.viewed = true; pnl('labBox'); } }, '🧪 化驗結果')),
-    h('div', { id: 'alertBox', class: 'pnl', style: 'display:none' }, alerts(p).map(a => h('div', { class: a.red ? 'badl' : 'mute', style: 'margin:3px 0' }, a.tx))),
-    h('div', { id: 'vsBox', class: 'pnl', style: 'display:none' }, vsTable(p, t.row)),
-    h('div', { id: 'labBox', class: 'pnl', style: 'display:none' }, labTable(p, t.row)),
-    h('p', { class: 'mute' }, '三讀五對：核對病人、藥物、劑量、途徑、時間，睇埋生命表徵同化驗，然後決定：'),
+    cmsShell(p, { tabs: ['Drug Admin by Patient'], alertOn: () => { t.alertSeen = true; pnl('alertBox'); }, alertRed: reds,
+      tools: [cmsTool('🧪', 'Lab Result', () => { t.viewed = true; gShow(G); }), cmsTool('📈', 'Vital Signs', () => { t.viewed = true; pnl('vsBox'); }), cmsTool('🧾', 'e-Doc'), cmsTool('📋', 'eConsent')],
+      body: marHead().concat([marRow(t.drug, { k: t.lk, lastAt: t.lastAt, verbal: t.verbal, start: rnd(1, 8), extra })]) }),
+    h('div', { class: 'wbd' }, '🪪 床邊病人手帶：', h('b', {}, t.band)),
+    h('div', { id: 'alertBox', class: 'pnl cms-pnl', style: 'display:none' }, alerts(p).map(a => h('div', { class: a.red ? 'badl' : 'mute', style: 'margin:3px 0' }, a.tx))),
+    h('div', { id: 'vsBox', class: 'pnl cms-pnl', style: 'display:none' }, vsTable(p, t.row)),
+    h('p', { class: 'mute' }, '三讀五對：核對病人、藥物、劑量、途徑、時間；撳 🧪 Lab Result、📈 Vital Signs、Alert 睇化驗、生命表徵同警示，然後決定：'),
     h('button', { class: 'opt', onclick: () => {
       if (t.mismatch) finish(t, -30, `手帶寫住「${t.band}」，同醫囑病人唔符，就派咗藥！要先停低查證身份。`, 15, false, issue('派藥身份核對錯誤，需通報'));
       else if (t.hold) finish(t, -25, t.holdWhy + '應先暫停給藥並通知醫生。', 15, false, issue('異常數值下仍給藥，需通報並觀察'));
@@ -1879,7 +2000,7 @@ function doMeds(t) {
       else if (t.dupHold) finish(t, 22, '正確：' + t.holdWhy + '暫停給藥，需要時同 MO 澄清。', 12, true, issue('因上次給藥時間／次數暫停給藥'));
       else if (t.hold) finish(t, 25, '做得好！' + t.pre[0] + '係 ' + t.pre[1] + '，你暫停咗給藥並通知 MO 澄清。', 12, true, issue('因' + t.pre[0] + '異常暫停給藥，已通知 MO'));
       else finish(t, -8, '病人身份、生命表徵、化驗同上次給藥時間其實都冇問題，唔需要暫停給藥。', 8, false, null);
-    } }, '⏸ 暫停給藥 ／ 通知 MO 澄清')));
+    } }, '⏸ 暫停給藥 ／ 通知 MO 澄清'), G));
 }
 function doVitals(t) {
   const p = P(t.bed);
@@ -1987,7 +2108,7 @@ function reportStep(t, p, tot, base, txt, good) {
     h('button', { class: 'btn', onclick: () => callDoctor(t, p, { S: `GCS ${tot} 分（E${t.g.E}V${t.g.V === 0 ? 'NT' : t.g.V}M${t.g.M}）` + (lv ? `，血壓 ${lv.bp}、心跳 ${lv.hr}、呼吸 ${lv.rr}、SpO₂ ${lv.spo2}%、體溫 ${lv.temp}°C` : ''), A: need ? '我擔心病人情況有變：' + why : '我擔心病人情況有變，想同你確認，暫時未見明顯惡化', R: '請你睇一睇病人，需要加檢查或者醫囑嗎？' }, errs => { const pen = errs * 3; need ? finish(t, base + 10 - pen, txt + `已致電向醫生回報，${why}，處理適當。` + (errs ? ` SBAR 次序出錯 ${errs} 次。` : ''), 10, good, `${p.bed} 床 已向醫生回報：${why}`) : finish(t, Math.max(0, base - 3 - pen), txt + '其實 ' + why + '，唔使特別回報，不過謹慎都OK。', 10, good); }) }, '向醫生回報（去電話匯報）'),
     h('button', { class: 'btn ghost', onclick: () => { closeModal(); need ? finish(t, -15, txt + `但 ${why}，應該向醫生回報！`, 10, false, `${p.bed} 床 ${why}，未回報，需跟進`) : finish(t, base + 5, txt + `${why}，記錄並繼續監測，判斷正確。`, 10, good); } }, '暫時唔使，記錄並繼續監測')), { closable: false });
 }
-const ADMGS = { stroke: [3, 4, 5], ich: [2, 3, 5], trauma: [3, 4, 6], tumour: [4, 5, 6], dsa: [4, 5, 6], ctp: [4, 5, 6], emboli2: [4, 5, 6], trache: [4, 0, 5], pitpost: [4, 5, 6], postop: [3, 4, 6] };
+const ADMGS = { ichot: [3, 3, 5], tumourot: [4, 5, 6], stroke: [3, 4, 5], ich: [2, 3, 5], trauma: [3, 4, 6], tumour: [4, 5, 6], dsa: [4, 5, 6], ctp: [4, 5, 6], emboli2: [4, 5, 6], trache: [4, 0, 5], pitpost: [4, 5, 6], postop: [3, 4, 6] };
 function ensurePat(pat, bed, kind) {
   if (!pat.gs) { const g = ADMGS[kind] || [4, 5, 6]; pat.gs = { e: g[0], v: g[1], m: g[2], t: g[0] + g[1] + g[2] }; }
   if (!pat.lp) pat.lp = baseLimb(pat, kind);
@@ -1996,7 +2117,7 @@ function ensurePat(pat, bed, kind) {
   return pat;
 }
 const LIMBS = [['RA', '右上肢'], ['LA', '左上肢'], ['RL', '右下肢'], ['LL', '左下肢']];
-const LPD = ['完全冇動作', '見到肌肉微動，但肢體唔郁', '可以喺床面橫移，但抬唔離床', '可以抬離床，但抵唔住阻力', '可以抵住部分阻力', '可以抵住全部阻力（正常）'];
+const LPD = ['No contraction（完全冇肌肉收縮）', 'Flicker or trace of contraction（見到肌肉微動，但肢體唔郁）', 'Active movement with gravity eliminated（可以喺床面橫移，但抬唔離床）', 'Active movement against gravity（可以抬離床，但抵唔住阻力）', 'Active movement against gravity and resistance（可以抵住部分阻力）', 'Normal power（可以抵住全部阻力）'];
 function baseLimb(p, kind) {
   const dx = p.dx || '', w = pick(['R', 'L']);
   let a = 5, l = 5;
@@ -2333,6 +2454,60 @@ function newCasePopup(ex) {
     h('p', {}, `${ex.pat.dx}。急症病人已到電梯口，紅燈閃緊，請去電梯接收，推返 ${ex.bed} 床並做收症準備。`),
     h('button', { class: 'btn', onclick: closeModal }, '知道')));
 }
+function otGoNew(t, pat) {
+  t.inOT = true; const el = $('#nurse'); el.textContent = '🛏️'; dropCart();
+  S.issues.push({ text: `${t.bed} 床 ${pat.name} 已送手術室（${pat.otOp || '手術'}），需交班跟進` });
+  moveTo(ST.lift, () => { el.replaceChildren(nurseImg()); toast('🏥 已推 ' + pat.name + ' 入手術室並交班', 'ok'); dirty = true; render(); });
+}
+/* ===== 送手術室前核對：e-doc PPP、同意書、OT list、手帶、site mark（左右側） ===== */
+function otProc(p, kind) {
+  const d = p.dx || '';
+  if (kind === 'ichot' || /ICH|腦出血|基底節/.test(d)) return 'craniotomy, evacuation of clot + EVD insertion';
+  if (kind === 'emboli' || /動脈瘤|coil|emboli/i.test(d)) return null;
+  if (/慢性.*硬腦膜下|chronic/i.test(d)) return 'burr hole drainage of chronic SDH';
+  if (/硬腦膜下|subdural|SDH/i.test(d)) return 'craniotomy, evacuation of acute SDH';
+  if (/硬腦膜外|EDH/.test(d)) return 'craniotomy, evacuation of EDH';
+  if (kind === 'tumourot' || /瘤|tumou?r|glioma|meningioma/i.test(d)) return 'craniotomy for tumour excision';
+  return 'craniotomy';
+}
+function otCheck(t, p, a, cb) {
+  if (p.bed == null) p.bed = t.bed;
+  if (!t.oc) {
+    const pr = otProc(p, t.kind), proc = pr || 'coil embolisation of intracranial aneurysm', side = pr ? (p.otSide || (p.otSide = pick(['Left', 'Right']))) : null, opp = side === 'Left' ? 'Right' : 'Left';
+    p.otOp = (side ? side + ' ' : '') + proc;
+    const others = PATIENTS.filter(x => x !== p && x.name !== p.name).map(x => x.name).concat(['黃美寶', '陳志強', '李家偉']), other = pick(others);
+    const C = { ed: { side, proc }, con: { name: p.name, side, proc }, lst: { name: p.name, side, proc }, band: p.name, mark: side, kind: 'ok', why: null };
+    const alt = { 'craniotomy, evacuation of clot + EVD insertion': 'craniotomy, evacuation of clot（冇 EVD）', 'craniotomy for tumour excision': 'burr hole biopsy', 'burr hole drainage of chronic SDH': 'craniotomy, evacuation of EDH', 'craniotomy, evacuation of acute SDH': 'burr hole drainage of chronic SDH', 'craniotomy, evacuation of EDH': 'craniotomy, evacuation of acute SDH', 'coil embolisation of intracranial aneurysm': 'stenting of carotid artery' }[proc] || 'burr hole biopsy';
+    const K = side ? ['conSide', 'lstSide', 'markSide', 'noMark', 'lstName', 'conName', 'band', 'conProc'] : ['lstName', 'conName', 'band', 'conProc'];
+    if (Math.random() < .55) {
+      const k = pick(K); C.kind = k; const L = s => s === 'Left' ? '左 (Left)' : '右 (Right)';
+      if (k === 'conSide') { C.con.side = opp; C.why = `手術同意書寫 ${L(opp)}，但 e-doc PPP 係 ${L(side)}`; }
+      if (k === 'lstSide') { C.lst.side = opp; C.why = `OT list 寫 ${L(opp)}，但 e-doc PPP 係 ${L(side)}`; }
+      if (k === 'markSide') { C.mark = opp; C.why = `site mark 畫咗喺 ${L(opp)}，同 e-doc PPP（${L(side)}）唔符`; }
+      if (k === 'noMark') { C.mark = 'none'; C.why = '病人頭部未有畫 site mark'; }
+      if (k === 'lstName') { C.lst.name = other; C.why = `OT list 上嘅病人姓名係「${other}」，同病人唔符`; }
+      if (k === 'conName') { C.con.name = other; C.why = `手術同意書上嘅病人姓名係「${other}」，同病人唔符`; }
+      if (k === 'band') { C.band = other; C.why = `病人手帶寫「${other}」，同 e-doc／同意書唔符`; }
+      if (k === 'conProc') { C.con.proc = alt; C.why = `同意書手術名稱（${alt}）同 e-doc PPP（${proc}）唔符`; }
+    }
+    t.oc = C;
+  }
+  const C = t.oc, LT = (sd, pr) => (sd ? sd + ' ' : '') + pr, today = gDate(0), wd = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][today.getDay()];
+  const decoy = pick(PATIENTS.filter(x => x !== p && !x.away) || []) || { name: '陳志強', age: 60, bed: 3 };
+  const res = (d, txt, good) => { S.score += d; if (d < 0) S.mistakes++; if (!good && C.kind !== 'ok') S.issues.push({ text: `${p.bed} 床 ${p.name} 送手術室前核對有誤（${C.why || '無'}），需通報` }); hud();
+    modal(good ? '✅ 手術前核對' : '⚠️ 注意', h('div', {}, h('p', {}, txt), h('p', { class: 'sc ' + (d >= 0 ? 'g' : 'b') }, (d >= 0 ? '+' : '') + d + ' 分'), h('button', { class: 'btn', onclick: () => { closeModal(); dirty = true; render(); cb(); } }, '繼續')), { closable: false }); };
+  modal(`🏥 送手術室前核對｜${p.bed} 床 ${p.name}`, h('div', {},
+    h('p', { class: 'mute' }, '推病人入手術室前：對齊 e-doc PPP 醫囑、手術同意書、OT list，再核對病人手帶同 site mark（姓名、手術、左右側）。'),
+    cmsShell(p, { tabs: ['e-Documentation (e-Doc)', 'eConsent', 'OT List'], tools: [cmsTool('🧾', 'e-Doc'), cmsTool('📋', 'eConsent'), cmsTool('🗓️', 'OT List'), cmsTool('🧪', 'Lab Result')],
+      body: [
+        pnote([`PPP x ${LT(C.ed.side, C.ed.proc)}`, 'Ensure T&S', 'E-consent', C.ed.side ? `Mark site (${C.ed.side})` : 'Mark site：不適用（血管內手術）', 'CXR ECG', 'NPO, IVF as charted'], 'Elective／Emergency OT', p.name),
+        h('div', { class: 'cms-pnl' }, h('b', {}, '📋 接受手術／醫療程序同意書（eConsent）'), h('div', {}, '姓名：', h('b', {}, C.con.name)), h('div', {}, '手術／程序名稱：', h('b', {}, LT(C.con.side, C.con.proc))), h('div', {}, '部位／左右側：', h('b', {}, C.con.side ? (C.con.side === 'Left' ? 'Left 左' : 'Right 右') : '不適用')), h('div', { class: 'mute' }, '已簽署：病人／家屬及醫生')),
+        ipmBox(`🗓️ Operation List — ${dMY(today)} (${wd})｜NEU｜CONFIRMED`, ['#', 'Bed', 'Name', 'Operation', 'Anaes'], shuffle([[h('b', {}, bedOf(p)), h('b', {}, C.lst.name), LT(C.lst.side, C.lst.proc), 'GA'], [bedOf(decoy), decoy.name, pick(['Right VP shunt', 'Left burr hole drainage of chronic SDH', 'Endoscopic transsphenoidal surgery', 'ACDF C5/6']), 'GA']]).map((r, i) => [String(i + 1) + ')'].concat(r)))] }),
+    h('div', { class: 'wbd' }, '🪪 病人手帶：', h('b', {}, C.band), `（${p.age} 歲）`),
+    h('div', { class: 'cms-pnl' }, '✍️ Site mark：', h('b', {}, C.mark == null ? '不適用（血管內手術）' : C.mark === 'none' ? '頭部未見記號' : `已喺頭部${C.mark === 'Left' ? '左 (Left)' : '右 (Right)'}側畫上箭咀記號`)),
+    h('button', { class: 'opt', onclick: () => C.kind === 'ok' ? res(15, '核對正確：e-doc PPP、同意書、OT list、手帶同 site mark 嘅姓名、手術同左右側全部一致，已送病人去手術室。', true) : res(-40, `有出入仍然送去手術室！${C.why}。可能導致開錯病人或開錯邊 (wrong-site surgery)，應該暫停並通知 MO／手術室澄清。`, false) }, '✅ 全部一致，送病人去手術室'),
+    h('button', { class: 'opt', onclick: () => C.kind === 'ok' ? res(-8, '其實全部資料一致，唔使延誤手術；要逐項核對清楚先好暫停。', false) : res(25, `正確：${C.why}。已暫停並通知 MO／手術室更正，更正後先送病人去手術室。`, true) }, '⏸ 有出入，暫停並通知 MO 澄清')), { closable: false });
+}
 function pushToOT(p, a) {
   p.away = true; p.calling = false; p.back = S.shift.backAt ? Math.max(S.shift.backAt, S.min + 30) : S.min + (a.back || 90);
   if (S.key === 'eve' && p.back > 410) p.back = S.min <= 395 ? 410 : 1e9;   // 20:00 後唔再有手術室返病房
@@ -2341,21 +2516,22 @@ function pushToOT(p, a) {
   const el = $('#nurse'); el.textContent = '🛏️'; dropCart();
   moveTo(ST.lift, () => { el.replaceChildren(nurseImg()); toast('🏥 已推 ' + p.name + ' 入手術室並交班', 'ok'); dirty = true; render(); });
 }
+function lpIdent(t, cb) {
+  const who0 = P(t.bed), L0 = live();
+  choose('🛏️ 腰椎穿刺 (LP)｜揀病人', h('div', {}, h('p', {}, '醫生電話要做 LP。行去病人床邊之前，先確認係邊位病人（核對姓名同手帶）：')), L0.map(x => ({ tx: `${x.bed} 床 ${x.name}（${x.age} 歲）${x.dx}`, ok: x === who0 })), o => {
+    if (!o.ok) { S.score -= 10; S.mistakes++; hud(); toast(`❌ 揀錯病人！LP 係 ${who0.bed} 床 ${who0.name}，已改正`, 'bad'); } else { S.score += 5; hud(); }
+    t.idOk = true; t.idWrong = !o.ok; closeModal(); cb();
+  });
+}
 function doAdmit(t) {
-  if (t.kind === 'lp' && !t.idOk) {
-    const who0 = P(t.bed), L0 = live();
-    return choose('🛏️ 腰椎穿刺 (LP)｜揀病人', h('div', {}, h('p', {}, '醫生電話要做 LP。準備 LP 包之前，先確認係邊位病人（核對姓名同手帶）：')), L0.map(x => ({ tx: `${x.bed} 床 ${x.name}（${x.age} 歲）${x.dx}`, ok: x === who0 })), o => {
-      if (!o.ok) { S.score -= 10; S.mistakes++; hud(); toast(`❌ 揀錯病人！LP 係 ${who0.bed} 床 ${who0.name}，已改正`, 'bad'); } else { S.score += 5; hud(); }
-      t.idOk = true; t.idWrong = !o.ok; doAdmit(t);
-    });
-  }
+  if (t.kind === 'lp' && !t.idOk) return lpIdent(t, () => doAdmit(t));
   const a = ADM[t.kind], who = a.exist ? P(t.bed) : t.pat, items = a.items.map(([tx, ok]) => ({ tx, ok: !!ok })), cost = a.cost || 20;
   const head = h('div', {}, h('p', { class: 'mute' }, `${who.name}（${who.age} 歲）${who.dx}`), h('p', {}, h('b', {}, a.q)));
   checklist(`🛏️ ${a.tag || '收症'}：${a.name}`, head, items, a.scales ? '下一步：風險評估' : '完成', !a.scales, r => {
     let d = r.good * 3 - r.wrong * 4 - r.missed * 3 + (r.wrong === 0 && r.missed === 0 ? 5 : 0);
     const txt = `做啱 ${r.good}/${r.total} 項。` + (r.missedList.length ? ' 漏咗：' + r.missedList.join('；') + '。' : '') + (r.wrongList.length ? ' 唔應該：' + r.wrongList.join('；') + '。' : '');
     const issue = a.exist ? `${who.name}（${t.bed} 床）${a.name}已準備，需交班跟進` + (r.missed ? '（準備有遺漏）' : '') : `新症 ${who.name}「${a.name}」已收，需交班跟進` + (r.missed ? '（準備有遺漏）' : '');
-    const after = () => { if (t.kind === 'stroke' && t.pat) addTask('meds', t.bed, { pat: t.pat, force: 'Aspirin 300mg PO stat', label: '新症醫囑：Aspirin', due: S.min + 90 }); if (!a.exist) addTask('gcs', t.bed, Object.assign({ pat: t.pat, admGcs: true, rd: true, abnG: ['trache', 'postop'].includes(t.kind) && canDrop(t.pat) && Math.random() < .3, kind: t.kind, abnG: ['trache', 'pitpost', 'postop'].includes(t.kind) && Math.random() < .25, label: '新症入院 GCS：' + t.pat.name, due: S.min + 45 }, t.kind === 'pitpost' ? { then: () => addTask('postcare', t.bed, { pat: t.pat, ck: 'postcare_pit', label: '垂體瘤術後護理：' + t.pat.name, due: S.min + 45 }) } : {})); if (a.ot) pushToOT(who, a); };
+    const after = () => { if (t.kind === 'stroke' && t.pat) addTask('meds', t.bed, { pat: t.pat, force: 'Aspirin 300mg PO stat', label: '新症醫囑：Aspirin', due: S.min + 90 }); if (!a.exist && !a.ot) addTask('gcs', t.bed, Object.assign({ pat: t.pat, admGcs: true, rd: true, abnG: ['trache', 'postop'].includes(t.kind) && canDrop(t.pat) && Math.random() < .3, kind: t.kind, abnG: ['trache', 'pitpost', 'postop'].includes(t.kind) && Math.random() < .25, label: '新症入院 GCS：' + t.pat.name, due: S.min + 45 }, t.kind === 'pitpost' ? { then: () => addTask('postcare', t.bed, { pat: t.pat, ck: 'postcare_pit', label: '垂體瘤術後護理：' + t.pat.name, due: S.min + 45 }) } : {})); if (a.ot) otCheck(t, who, a, () => a.exist ? pushToOT(who, a) : otGoNew(t, who)); };
     if (!a.scales) return finish(t, Math.max(-25, d), txt, cost, d >= 12, issue, after);
     t.f = t.f || genFacts(Object.assign({}, a.fx, { age: who.age }, who.fall != null ? { fall: who.fall } : { fall: false }));
     modal('📊 風險評估', h('div', {},
@@ -2469,7 +2645,7 @@ const pgBest = k => pgLoad()[k] || 0;
 const pgErr = k => { const v = pgLoad()[k + '_err']; return v === undefined ? null : v; };
 const pgCleared = k => !!pgLoad()[k + '_ok'];
 const pgUnlocked = k => { const i = LVK.indexOf(k); return i <= 0 || pgOpen() || pgCleared(LVK[i - 1]); };
-function pgSave(k, sc, err) { try { const o = pgLoad(); if (sc > (o[k] || 0)) o[k] = sc; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (k === LVK[LVK.length - 1] || (sc >= passOf(k) && err <= maxErr(k))) o[k + '_ok'] = 1; localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
+function pgSave(k, sc, err) { try { const o = pgLoad(); if (sc > (o[k] || 0)) o[k] = sc; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (k === LVK[LVK.length - 1] || (sc >= passOf(k) && err <= maxErr(k))) { o[k + '_ok'] = 1; if (sc > (o[k + '_clr'] || 0)) o[k + '_clr'] = sc; } localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
 function showStart() {
   const best = (() => { try { return localStorage.getItem('wardshift_best'); } catch (e) { return null; } })();
   modal('🧠 腦力全開！神外護士大作戰', h('div', {},
@@ -2480,9 +2656,9 @@ function showStart() {
     LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = pgBest(k);
       return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 要先喺' + SHIFTS[pv].name + '拎到 ' + passOf(pv) + ' 分或以上，而且錯失 + 逾時 + 失誤唔多於 ' + maxErr(pv) + ' 次', 'warn') },
         h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　最佳 ' + best + ' 分｜' + SHIFTS[k].desc : '　未解鎖：' + SHIFTS[pv].name + '要 ' + passOf(pv) + ' 分或以上，而且錯失 + 逾時 + 失誤唔多於 ' + maxErr(pv) + ' 次（最佳 ' + pgBest(pv) + ' 分／' + (pgErr(pv) === null ? '未玩' : pgErr(pv) + ' 次') + '）'); }),
-    h('p', { class: 'mute' }, '體力 (HP) 消耗速度：早班 1.0×、午班 1.35×、夜班 1.7×，記得食飯、飲水同休息。'),
+    h('p', { class: 'mute' }, '體力 (HP) 消耗速度：早班 1.0×、午班 1.25×、夜班 1.5×，記得食飯、飲水同休息。每班現實時間：早班、午班約 6 分鐘，夜班約 8 分鐘。'),
     h('p', { class: 'mute' }, '難度：Lv1 早班 → Lv2 午班 → Lv3 夜班。早班要 ' + PASSM.day + ' 分或以上而且錯失 + 逾時 + 失誤唔多於 ' + MAXE.day + ' 次，先解鎖午班；午班要 ' + PASSM.eve + ' 分或以上而且錯失 + 逾時 + 失誤唔多於 ' + MAXE.eve + ' 次，先解鎖夜班。夜班係最後一關，冇分數要求，完成就計通關。'),
-    h('button', { class: 'btn', style: rkOpen() ? '' : 'opacity:.55', onclick: () => rkOpen() ? showRank(null) : toast(rkLockMsg(), 'warn') }, (rkOpen() ? '' : '🔒 ') + '🏆 排行榜' + (rkOpen() ? '' : '（三班過關先開）')),
+    h('button', { class: 'btn', onclick: () => showRank(null) }, '🏆 每更排行榜'),
     h('p', { class: 'mute' }, '純屬教育及娛樂，情境已簡化，不可作臨床指引。')), { closable: false });
 }
 function showSheet() {
@@ -2523,27 +2699,29 @@ function startHandover() {
       S.score += d; endShift('交班完成（交班分 ' + (d >= 0 ? '+' : '') + d + '）');
     } }, '確認交班')), { closable: false });
 }
-const RK = 'wardshift_rank';
-const rkLoad = () => { try { return JSON.parse(localStorage.getItem(RK) || '[]'); } catch (e) { return []; } };
-function rkSave(e) { try { const a = rkLoad(); a.push(e); a.sort((x, y) => y.score - x.score); localStorage.setItem(RK, JSON.stringify(a.slice(0, 50))); localStorage.setItem('wardshift_name', e.name); } catch (er) { } }
-function showRank(me) {
-  const a = rkLoad().slice(0, 10);
-  modal('🏆 排行榜', h('div', {},
-    a.length ? h('div', { class: 'ws' }, h('table', { style: 'width:100%;border-collapse:collapse;font-size:13px;text-align:center' }, h('tr', {}, ['名次', '名稱', '分數', '班次', '評級'].map(x => h('th', {}, x))),
-      a.map((e, i) => h('tr', { style: me && e.at === me.at ? 'font-weight:700;background:#fff3c4' : '' }, [i + 1, e.name, e.score, e.shift, e.grade].map(x => h('td', { style: 'padding:3px 4px' }, String(x))))))) : h('p', { class: 'mute' }, '暫時未有紀錄'),
-    h('p', { class: 'mute' }, '排行榜記錄喺呢部裝置嘅瀏覽器內。'),
+const RK = 'wardshift_rank_v3';
+try { localStorage.removeItem('wardshift_rank'); localStorage.removeItem('wardshift_rank_v2'); } catch (e) { }
+const rkAll = () => { try { return JSON.parse(localStorage.getItem(RK) || '[]'); } catch (e) { return []; } };
+const rkLoad = k => rkAll().filter(e => e.k === k).sort((x, y) => y.score - x.score);
+function rkSave(e) { try { const a = rkAll(); a.push(e); const keep = LVK.flatMap(k => a.filter(x => x.k === k).sort((x, y) => y.score - x.score).slice(0, 30)); localStorage.setItem(RK, JSON.stringify(keep)); localStorage.setItem('wardshift_name', e.name); } catch (er) { } }
+function showRank(me, k) {
+  k = k || (me && me.k) || 'day'; const a = rkLoad(k).slice(0, 10);
+  modal('🏆 每更排行榜', h('div', {},
+    h('div', { style: 'display:flex;gap:6px;margin-bottom:8px' }, LVK.map(x => h('button', { class: 'btn ' + (x === k ? '' : 'ghost'), style: 'margin:0', onclick: () => showRank(me, x) }, SHIFTS[x].name))),
+    a.length ? h('div', { class: 'ws' }, h('table', { style: 'width:100%;border-collapse:collapse;font-size:13px;text-align:center' }, h('tr', {}, ['名次', '名稱', '班次', '分數', '失誤', '評級'].map(x => h('th', {}, x))),
+      a.map((e, i) => h('tr', { style: me && e.at === me.at ? 'font-weight:700;color:#ffd54a' : '' }, [i + 1, e.name, SHIFTS[e.k].name, e.score, e.err != null ? e.err : '-', e.grade].map(x => h('td', { style: 'padding:3px 4px' }, String(x))))))) : h('p', { class: 'mute' }, SHIFTS[k].name + '暫時未有過關紀錄'),
+    h('p', { class: 'mute' }, '每更獨立排名，只有過關先可以入榜：早班、午班要 ' + PASSM.day + ' 分或以上而且錯失 + 逾時 + 失誤唔多於 ' + MAXE.day + ' 次；夜班要完成交班（中途 Game Over 唔計）。記錄喺呢部裝置嘅瀏覽器內。'),
     h('button', { class: 'btn', onclick: showStart }, '返回主頁')), { closable: false });
 }
-const rkOpen = () => pgOpen() || LVK.every(pgCleared);
-const rkLockMsg = () => '🔒 排行榜要三班（早班、午班、夜班）全部過關先開放。已過關：' + (LVK.filter(pgCleared).map(k => SHIFTS[k].name).join('、') || '未有');
-function rankBox(grade, sc) {
-  if (!rkOpen()) return h('p', { class: 'mute' }, rkLockMsg() + '（而家 ' + LVK.filter(pgCleared).length + '／3）');
+const rkOpen = () => true;
+const rkLockMsg = () => '';
+function rankBox(grade, sc, k, err) {
   let last = ''; try { last = localStorage.getItem('wardshift_name') || ''; } catch (e) { }
   const inp = h('input', { id: 'rkName', maxlength: '12', placeholder: '留低你嘅名稱', value: last, style: 'width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111;font-size:15px;box-sizing:border-box' });
   let saved = null;
-  return h('div', {}, inp,
-    h('button', { class: 'btn', onclick: () => { if (!saved) { saved = { name: (inp.value || '無名氏').trim().slice(0, 12) || '無名氏', score: sc, shift: S.shift.name, grade, at: Date.now() }; rkSave(saved); } showRank(saved); } }, '📝 記錄成績並睇排行榜'),
-    h('button', { class: 'btn ghost', onclick: () => showRank(saved) }, '🏆 淨係睇排行榜'));
+  return h('div', {}, h('p', {}, '🏆 已過關，可以入' + SHIFTS[k].name + '排行榜（' + sc + ' 分）'), inp,
+    h('button', { class: 'btn', onclick: () => { if (!saved) { saved = { name: (inp.value || '無名氏').trim().slice(0, 12) || '無名氏', score: sc, k, err, grade, at: Date.now() }; rkSave(saved); } showRank(saved, k); } }, '📝 記錄成績並睇排行榜'),
+    h('button', { class: 'btn ghost', onclick: () => showRank(saved, k) }, '🏆 淨係睇排行榜'));
 }
 function gameOver() {
   S.phase = 'end'; hud();
@@ -2551,7 +2729,7 @@ function gameOver() {
     h('div', { class: 'big' }, '😵'), h('p', {}, h('b', {}, '體力跌到 0，病房冇人照顧，被迫離開崗位')),
     h('p', { class: 'mute' }, '記得適時去廁所、食飯同休息，太餓或太急尿會令體力跌得更快。'),
     h('p', {}, `最終分數 ${S.score}｜完成 ${S.done} 項｜逾時 ${S.missed} 項`),
-    rankBox('GAME OVER', S.score), h('button', { class: 'btn ghost', onclick: showStart }, '重新開始')), { closable: false });
+    h('p', { class: 'mute' }, '中途 Game Over 唔算過關，今次唔能夠入排行榜。'), h('button', { class: 'btn ghost', onclick: showStart }, '重新開始')), { closable: false });
 }
 function endShift(reason) {
   S.phase = 'end'; hud();
@@ -2565,9 +2743,9 @@ function endShift(reason) {
   modal('🏁 收工', h('div', { class: 'center' },
     h('div', { class: 'big' }, grade[0]), h('p', {}, h('b', {}, grade[1])), h('p', { class: 'mute' }, reason),
     h('p', {}, `最終分數 ${sc}${best !== null ? '｜最佳 ' + best : ''}`),
-    h('p', { class: cleared ? '' : 'mute' }, last ? '🏁 夜班係最後一關，冇過關分數要求，完成交班就計通關' + (rkOpen() ? '，排行榜已開放' : '，要早班、午班都過關先開放排行榜') : cleared ? (nk ? '🔓 過關！已解鎖 ' + SHIFTS[nk].name + '（' + sc + ' 分，錯失 + 失誤 ' + S.mistakes + ' 次）' : '🏅 全部班次通關！') : '未過關：要 ' + passOf(S.key) + ' 分或以上而且錯失 + 逾時 + 失誤唔多於 ' + maxErr(S.key) + ' 次（今次 ' + sc + ' 分／' + S.mistakes + ' 次）' + (nk ? '，先解鎖' + SHIFTS[nk].name : '')),
+    h('p', { class: cleared ? '' : 'mute' }, last ? '🏁 夜班係最後一關，冇過關分數要求，完成交班就計通關' : cleared ? (nk ? '🔓 過關！已解鎖 ' + SHIFTS[nk].name + '（' + sc + ' 分，錯失 + 失誤 ' + S.mistakes + ' 次）' : '🏅 全部班次通關！') : '未過關：要 ' + passOf(S.key) + ' 分或以上而且錯失 + 逾時 + 失誤唔多於 ' + maxErr(S.key) + ' 次（今次 ' + sc + ' 分／' + S.mistakes + ' 次）' + (nk ? '，先解鎖' + SHIFTS[nk].name : '')),
     h('p', { class: 'mute' }, `完成 ${S.done} 項｜逾時 ${S.missed} 項｜錯失 + 逾時 + 失誤共 ${S.mistakes} 次｜剩餘體力 ${Math.round(S.stamina)}%`),
-    rankBox(grade[0], sc), h('button', { class: 'btn ghost', onclick: showStart }, '返回主頁（再來一班）')), { closable: false });
+    cleared ? rankBox(grade[0], sc, S.key, S.mistakes) : h('p', { class: 'mute' }, '未過關，今次唔可以入' + SHIFTS[S.key].name + '排行榜。'), h('button', { class: 'btn ghost', onclick: showStart }, '返回主頁（再來一班）')), { closable: false });
 }
 
 /* ===== 按鈕 ===== */
