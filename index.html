@@ -242,7 +242,7 @@ const SHIFTS = {
     desc: '21:00–07:00 | Workload: heavy' }
 };
 const TASKS = {
-  meds:     { icon: '💊', label: 'Medication round',               win: 120 },
+  meds:     { icon: '💊', label: 'Medication round',               win: 90 },
   vitals:   { icon: '🩺', label: 'Vital signs',         win: 120 },
   gcs:      { icon: '🧠', label: 'Neuro obs (GCS)',       win: 90 },
   phone:    { icon: '📞', label: 'Phone ringing',             win: 60 },
@@ -1281,10 +1281,10 @@ function spawn() {
 
 function expire() {
   S.tasks.forEach(t => {
-    if (t.status === 'pending' && ['meds', 'gcs'].includes(t.type) && S.min - t.born > 60) {
+    if (t.status === 'pending' && ['meds', 'gcs'].includes(t.type) && S.min - t.born > (t.type === 'meds' ? 90 : 60)) {   // 派藥 1.5 小時、GCS 1 小時
       t.status = 'missed'; t.late = true; S.missed++; S.mistakes++; dirty = true; add(-15);
-      S.issues.push({ text: `${t.bed ? 'Bed ' + t.bed + ' ' : ''}${tl(t)} delayed over 60 min — missed` });
-      toast(`❌ ${TASKS[t.type].icon} ${tl(t)} delayed over 60 min — missed!`, 'bad');
+      S.issues.push({ text: `${t.bed ? 'Bed ' + t.bed + ' ' : ''}${tl(t)} delayed over ${t.type === 'meds' ? 90 : 60} min — missed` });
+      toast(`❌ ${TASKS[t.type].icon} ${tl(t)} delayed over ${t.type === 'meds' ? 90 : 60} min — missed!`, 'bad');
       return;
     }
     if (t.status === 'pending' && !t.opened && !t.mAck && S.min > t.born && (S.min - t.born) % 4 === 0 && S.min - t.born <= 15 && (['bell', 'strokecall', 'csf', 'hv'].includes(t.type) || t.bell) && !modalOpen) bellTone();   // 未接嘅呼叫鐘每 4 分鐘再響
@@ -2549,6 +2549,7 @@ function doGCS(t) {
           h('button', { class: 'opt', onclick: () => callDoctor(t, p, { S: `Transferred patient GCS ${gx}, ` + lpTxt, B: `Patient aged ${p.age}, ${DX(p)}, just transferred from HDU / OT; GCS ${gcsS(p.gs)} at handover.`, A: needInf ? 'I\'m worried about a change in consciousness or limb power — possible raised ICP' : 'Currently fairly stable — I\'d like to confirm the admission orders', R: 'Please review and write admission orders — any extra tests or monitoring?' }, errs => finish(t, Math.max(-5, c * 5 + 10 - errs * 3), (c === 3 ? 'Accurate assessment!' : `${3 - c} component(s) wrong.`) + ans + '; ' + lpAns + '. MO informed by phone.', 10, c === 3, `Bed ${p.bed} transfer-in ${p.name} GCS ${gx}, reported`)) }, '☎ Inform MO (SBAR)'),
           h('button', { class: 'opt', onclick: () => needInf ? finish(t, -20, `GCS / power has changed (${sumTx}) — you should inform the MO at once.` + ans + '。', 10, false, `Bed ${p.bed} transfer-in ${p.name}: change not reported to MO, needs follow-up`) : finish(t, Math.max(0, c * 5 + 10), 'Assessment: stable and matches the handover — no need to call the MO; documented, keep observing.' + ans + '。', 10, c === 3) }, '✅ Stable — no need to inform for now; document and keep observing')), { closable: false });
       }
+      { const AK = ADM[kd0]; if (AK && AK.clin && !AK.emg && !low) return finish(t, Math.max(0, c * 5 + (c === 3 ? 5 : 0) + 5), (c === 3 ? 'Accurate assessment!' : `${3 - c} component(s) wrong.`) + ans + '. Elective clinical admission, GCS stable — baseline documented; no need to phone the MO.', 8, c === 3, null); }   // 預約入院：唔使打電話 SBAR
       return callDoctor(t, p, { S: `New admission, admission GCS ${gx}` + (lv0 ? `, BP ${lv0.bp}, HR ${lv0.hr}, RR ${lv0.rr}, SpO₂ ${lv0.spo2}%, Temp ${lv0.temp}°C` : ''), B: `Patient aged ${p.age}, ${DX(p)}, just received from ${S.shift.name}; admission preparation done.`, A: low ? 'I\'m worried about raised ICP or rebleeding' : 'Stable on admission; no particular change in GCS or power, ' + (lv0 && lv0.abn ? 'some vital signs slightly outside normal range' : 'vital signs largely normal'), R: low ? 'Please review and write admission orders — any extra tests or monitoring?' : 'Just informing you of a new admission — please review and write admission orders when free.' },
         errs => { const d = c * 5 + (c === 3 ? 5 : 0) - errs * 3; finish(t, Math.max(-10, d), (c === 3 ? 'Accurate assessment!' : `${3 - c} component(s) wrong.`) + ans + ', new admission reported to the MO by phone.' + (errs ? ` SBAR order errors: ${errs}.` : ''), 10, c === 3, `Bed ${p.bed} new admission ${p.name}, admission GCS ${gx}, reported`); });
     }
@@ -3098,7 +3099,7 @@ function need(kind) {
 
 /* ===== 面板 ===== */
 const FULL = { day: 1000, eve: 950, night: 1000 };   // 100% 滿分參考
-const PASSM = { day: 400, eve: 600, night: 0 }, MAXE = { day: 4, eve: 4, night: 4 }, passOf = k => PASSM[k] || 0, maxErr = k => MAXE[k] || 99, LVK = ['day', 'eve', 'night'], PGK = 'wardshift_prog';
+const PASSM = { day: 500, eve: 600, night: 0 }, MAXE = { day: 4, eve: 4, night: 4 }, passOf = k => PASSM[k] || 0, maxErr = k => MAXE[k] || 99, LVK = ['day', 'eve', 'night'], PGK = 'wardshift_prog';
 const pgLoad = () => { try { return JSON.parse(localStorage.getItem(PGK) || '{}'); } catch (e) { return {}; } };
 const pgOpen = () => /[?&]unlock=1/.test(location.search);
 const pgBest = k => pgLoad()[k] || 0;
@@ -3112,11 +3113,10 @@ function showStart() {
   modal('🧠 NeuroNurse Rush: Neurosurgical Shift', h('div', {},
     h('div', { class: 'big' }, nurseImg('nbig')),
     h('p', {}, 'You are a nurse on the ' + WARD + '. Give medications, do neuro obs, manage seizures and deteriorating consciousness, give Mannitol, admit DSA / stenting / stroke / ICH cases — and keep an eye on your stamina, toilet breaks and meals. Each shift runs in real time; time keeps running while you do tasks.'),
-    best ? h('p', { class: 'mute' }, 'Best score: ' + best) : null,
     h('p', { class: 'mute' }, 'Choose a shift to start:'),
     LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = pgBest(k);
       return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 First score ' + passOf(pv) + '+ in the ' + SHIFTS[pv].name + ' with errors < ' + (maxErr(pv) + 1) + ' (missed tasks not counted)', 'warn') },
-        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　best ' + best + ' | ' + SHIFTS[k].desc : '　locked: ' + SHIFTS[pv].name + ' needs ' + passOf(pv) + '+ points with errors < ' + (maxErr(pv) + 1) + ' (best ' + pgBest(pv) + ' / ' + (pgErr(pv) === null ? 'not played' : pgErr(pv) + ' errors') + ')'); }),
+        h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　' + SHIFTS[k].desc : '　locked: ' + SHIFTS[pv].name + ' needs ' + passOf(pv) + '+ points with errors < ' + (maxErr(pv) + 1) + ' (best ' + pgBest(pv) + ' / ' + (pgErr(pv) === null ? 'not played' : pgErr(pv) + ' errors') + ')'); }),
     h('p', { class: 'mute' }, 'Stamina (HP) drain: day 1.0×, afternoon 1.25×, night 1.5× — remember to eat, drink and rest. Real time per shift: day about 6 min, afternoon about 8 min, night about 10 min.'),
     h('p', { class: 'mute' }, 'Difficulty: Lv1 Day → Lv2 Afternoon → Lv3 Night. Day needs ' + PASSM.day + '+ points with errors < ' + (MAXE.day + 1) + ' to unlock Afternoon; Afternoon needs ' + PASSM.eve + '+ points with errors < ' + (MAXE.eve + 1) + ' to unlock Night. Night has no pass score: finish without a game over and with errors < ' + (MAXE.night + 1) + ' to enter the leaderboard. Errors = wrong decisions; missed / overdue tasks are not counted (but cost points).'),
     h('button', { class: 'btn', onclick: () => showRank(null) }, '🏆 Shift leaderboards'),
@@ -3219,7 +3219,7 @@ function endShift(reason) {
   try { best = +localStorage.getItem('wardshift_best') || 0; if (sc > best) { localStorage.setItem('wardshift_best', sc); best = sc; } } catch (e) { }
   modal('🏁 Off duty', h('div', { class: 'center' },
     h('div', { class: 'big' }, grade[0]), h('p', {}, h('b', {}, grade[1])), h('p', { class: 'mute' }, reason),
-    h('p', {}, `Final score ${sc}${best !== null ? ' | best ' + best : ''}`),
+    h('p', {}, `Final score ${sc}`),
     h('p', { class: cleared ? '' : 'mute' }, last ? (cleared ? '🏁 Night shift cleared (' + sc + ' points, errors ' + ER + ') — you can enter the leaderboard' : '🏁 Night shift completed. Leaderboard needs errors < ' + (MAXE.night + 1) + ' (this time ' + ER + ' errors)') : cleared ? (nk ? '🔓 Passed! Unlocked ' + SHIFTS[nk].name + ' (' + sc + ' points, errors ' + ER + ')' : '🏅 All shifts cleared!') : 'Not passed: needs ' + passOf(S.key) + '+ points with errors < ' + (maxErr(S.key) + 1) + ' (this time ' + sc + ' points / ' + ER + ' errors)' + (nk ? ' to unlock ' + SHIFTS[nk].name : '')),
     h('p', { class: 'mute' }, `Done ${S.done} | missed / overdue ${S.missed} | errors ${ER} | stamina left ${Math.round(S.stamina)}%`),
     cleared ? rankBox(grade[0], sc, S.key, ER) : h('p', { class: 'mute' }, 'Not passed, so this run can\'t enter the ' + SHIFTS[S.key].name + ' leaderboard.'), h('button', { class: 'btn ghost', onclick: showStart }, 'Back to home (another shift)')), { closable: false });

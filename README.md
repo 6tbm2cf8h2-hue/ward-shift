@@ -324,3 +324,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
   - 交班唔再剔選項，改為「Shift summary」：做得好嘅項目、需要改善（錯／漏／遲）同下更提示。
   - 修正：兩個 EtCO₂ 波形函數同名互相覆蓋；插喉病人 SpO₂ 跌嘅 EtCO₂ 選項唔再描述波形。
   - 插喉病人轉送 MRI（ventx）之前俾另一個對話喺排程刪咗，已經加返 P 更同 N 更各 1 個（代替 1 個呼叫鐘，任務數不變）。
+- **17/12 補充**：開始畫面同收工畫面唔再顯示 best score；派藥任務有 1.5 小時完成（GCS 仍然 1 小時）；預約臨床入院（DSA、CTP、栓塞／stenting、腦腫瘤、即日腫瘤手術）GCS 穩定就唔使去電話 SBAR 通知 MO（GCS 低仍然要通知）；A 更升 P 更改為 ≥500 分＋錯誤 <5。
