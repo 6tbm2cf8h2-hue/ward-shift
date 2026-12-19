@@ -531,7 +531,7 @@ const ADM = {
     ['Check the procedure done and confirm the aspirin / clopidogrel antiplatelet plan', 1], ['Check the femoral puncture site for haematoma or bleeding; follow bed-rest guideline', 1], ['Neuro obs at the ordered frequency (GCS, pupils, power, speech)', 1], ['Check distal circulation and dorsalis pedis pulses', 1], ['Control BP to the ordered target, avoid too high or too low', 1], ['Encourage fluids and chart intake / output (renal protection)', 1],
     ['Get out of bed and walk at once', 0], ['Stop antiplatelets yourself for fear of bleeding', 0], ['Start neuro obs tomorrow morning', 0], ['No need to look at the puncture site', 0]] },
   stroke: { clin: true, emg: true, pats: 'stroke', cost: 30, fx: { lvl: 4, ment: 3, phys: 2, inc: 3, surg: 0, iv: true, dx2: true }, name: 'Acute ischaemic stroke', q: 'Admitting an acute ischaemic stroke case. Select what to do first:', items: [
-    ['Confirm last known well and onset time', 1], ['Do FAST / NIHSS and GCS', 1], ['Check glucose immediately', 1], ['Inform the doctor; ensure a quick path to CT / CTA', 1], ['Set up IV and take bloods', 1], ['Keep NPO until the swallow screen is passed', 1], ['Manage BP to the ordered target', 1],
+    ['Confirm last known well and onset time', 1], ['Do FAST / NIHSS and GCS', 1], ['Monitor blood glucose as prescribed (HGT per order)', 1], ['Inform the doctor; ensure a quick path to CT / CTA', 1], ['Set up IV and take bloods', 1], ['Keep NPO until the swallow screen is passed', 1], ['Manage BP to the ordered target', 1],
     ['Give oral meds and a meal first', 0], ['Tell the patient \'we\'ll check tomorrow morning\'', 0], ['Lower BP sharply to normal at once', 0], ['Bathe the patient first', 0]] },
   ich: { clin: true, emg: true, pats: 'ich', cost: 30, fx: { lvl: 4, ment: 2, phys: 2, inc: 2, surg: 0, iv: true, dx2: true }, name: 'Intracerebral haemorrhage (ICH)', q: 'Admitting an ICH case. Select the admission priorities:', items: [
     ['Head up 30°, head in midline', 1], ['Baseline and frequent GCS / pupils / limb power', 1], ['Lower the BP promptly to the ordered target; don\'t leave it too high', 1], ['Check clotting and anticoagulant / antiplatelet drugs; inform the doctor (reversal may be needed)', 1], ['Keep NPO; prepare for seizure and ICP management', 1], ['Confirm CT report and images are followed up', 1],
@@ -648,7 +648,7 @@ function pitFollow(pt) {
     o: [['Read back: serum Na + serum osmolality; DDAVP 4mcg IV stat only if Na >145 and osmolality >350; check e-doc against IPMOE; keep charting I/O', 1, 'Order and criteria read back — well done.'],
       ['Say "OK" and give DDAVP straight away as prevention', 0, 'DDAVP needs the criteria (Na >145 and osmolality >350); giving it before the results risks hyponatraemia.'],
       ['Tell the patient to drink less while waiting for results', 0, 'Do not fluid-restrict a DI patient — dehydration and hypernatraemia.']] },
-    then: () => addTask('pitorder', pt.bed, { pat: pt, scen, label: 'e-doc new order: bloods + DDAVP (bed ' + pt.bed + ' pituitary)' }) });
+    then: () => { S.pitPend = { pt, scen, at: S.min + 30 }; toast('🧪 Bloods (Na + osmolality) sent, results in about 30 minutes', 'ok'); } });
 }
 function doPitOrder(t) {
   const p = t.pat || P(t.bed);
@@ -2024,15 +2024,15 @@ function rpMed(t, p) {
     if (r < .25) { kind = 'dose'; ip = base.replace(/(\d+(\.\d+)?)(\s?)(mg|g)\b/, (m, n, d, sp, u) => (+n * 2) + sp + u); if (ip === base) { kind = 'ok'; } else why = 'Dose mismatch: e-doc and IPMOE doses differ'; }
     else if (r < .45) { kind = 'drug'; const pr = pick([['Hydralazine 25mg PO TDS', 'Hydroxyzine 25mg PO TDS'], ['Carbamazepine 200mg PO BD', 'Carvedilol 200mg PO BD'], ['Clonazepam 0.5mg PO nocte', 'Clobazam 0.5mg PO nocte'], ['Levetiracetam 500mg PO BD', 'Lamotrigine 500mg PO BD']]); ed = pr[0]; ip = pr[1]; why = 'Drug name mismatch: e-doc and IPMOE are two look-alike drugs'; }
     else if (r < .75) { kind = 'lab'; const sc = pick([
-      { o: 'Enoxaparin 40mg SC daily (keep INR ≤1.5)', l: { PLT: 38, INR: 1.1 }, w: 'Platelets only 38 — bleeding risk with an anticoagulant' }, { o: 'Enoxaparin 60mg SC Q12H (keep INR ≤1.5)', l: { INR: 2.1 }, w: 'INR 2.1 is above the keep range (≤1.5) — bleeding risk with an anticoagulant' }, { o: 'Potassium chloride 20mmol IV in 500ml over 4H', l: { K: 5.6 }, w: 'K is already high (5.6) — no more potassium' },
+      { o: 'Enoxaparin 40mg SC daily (keep INR 2–3)', l: { PLT: 38, INR: 1.1 }, w: 'Platelets only 38 — bleeding risk with an anticoagulant' }, { o: 'Enoxaparin 60mg SC Q12H (keep INR 2–3)', l: { INR: 3.4 }, w: 'INR 3.4 is above the keep range (2–3) — bleeding risk with an anticoagulant' }, { o: 'Potassium chloride 20mmol IV in 500ml over 4H', l: { K: 5.6 }, w: 'K is already high (5.6) — no more potassium' },
       { o: 'Metformin 500mg PO BD', l: { eGFR: 22 }, w: 'Poor renal function (eGFR 22) — avoid metformin' }, { o: 'Paracetamol 1g PO QID regular', l: { ALT: 320 }, w: 'ALT 320, poor liver function — review the paracetamol dose with the MO' },
       { o: 'Warfarin 5mg PO nocte', l: { INR: 4.8 }, w: 'INR 4.8 is already too high — no more warfarin' }, { o: 'Augmentin 1.2g IV Q8H', a: 'Penicillin', w: 'Patient is allergic to Penicillin' }]);
       ed = ip = sc.o; why = 'Conflicts with labs / allergy: ' + sc.w; Object.assign(N, sc.l || {}); if (sc.a) allergy = sc.a; }
-    if (/enoxaparin/i.test(ed) && !/keep INR/.test(ed)) { ed += ' (keep INR ≤1.5)'; ip += ' (keep INR ≤1.5)'; if (p.inr) N.INR = p.inr.v; }
+    if (/enoxaparin/i.test(ed) && !/keep INR/.test(ed)) { ed += ' (keep INR 2–3)'; ip += ' (keep INR 2–3)'; N.INR = p.inr ? p.inr.v : 2.4; }
     t.ms = { kind, ed, ip, why, N, allergy, enox: /enoxaparin/i.test(ed) };
   }
   const M = t.ms, N = M.N;
-  const abn = { K: N.K > 5.3 || N.K < 3.3, PLT: N.PLT < 100, eGFR: N.eGFR < 30, ALT: N.ALT > 150, INR: M.enox ? N.INR > 1.5 : N.INR > 3.5, Na: N.Na < 130 || N.Na > 150 };
+  const abn = { K: N.K > 5.3 || N.K < 3.3, PLT: N.PLT < 100, eGFR: N.eGFR < 30, ALT: N.ALT > 150, INR: M.enox ? N.INR > 3 : N.INR > 3.5, Na: N.Na < 130 || N.Na > 150 };
   const NM = { K: ['Potassium', ' mmol/L'], PLT: ['Platelet', ' x10^9/L'], eGFR: ['eGFR', ' mL/min'], ALT: ['ALT', ' U/L'], INR: ['INR', ''], Na: ['Sodium', ' mmol/L'] };
   const G = genie(Object.keys(N).map(k => [NM[k][0], N[k] + NM[k][1], abn[k]]));
   modal(`💊 Bed ${p.bed} | MO round: new drug order check`, h('div', {},
@@ -2218,8 +2218,8 @@ const IPSC = {
   mm4: { err: 'mismatch', drug: 'Ceftriaxone 2g IV', freq: 'Q12H', note: 'Infection', lab: {}, ed: { drug: 'Cefazolin 2g IV' }, why: 'e-doc order is Cefazolin but IPMOE has Ceftriaxone — drug name mismatch' },
   ok5: { err: null, drug: 'Dexamethasone 4mg IV', freq: 'Q6H', note: 'Brain oedema', lab: { Glu: 7.2 } },
   ok6: { err: null, drug: 'Ceftriaxone 2g IV', freq: 'Q12H', note: 'Infection', lab: {} },
-  ok7: { err: null, drug: 'Enoxaparin 40mg SC', freq: 'daily', note: 'Treatment of DVT: positive leg USG · keep INR ≤1.5 (withhold & inform MO if INR >1.5)', lab: { Cr: 74, INR: 1.1 } },
-  ok8: { err: null, drug: 'Enoxaparin 60mg SC', freq: 'Q12H', note: 'Treatment of PE: positive CTPA · keep INR ≤1.5 (withhold & inform MO if INR >1.5)', lab: { Cr: 70, INR: 1.2 } },
+  ok7: { err: null, drug: 'Enoxaparin 40mg SC', freq: 'daily', note: 'Treatment of DVT: positive leg USG · keep INR 2–3 (withhold & inform MO if INR >3)', lab: { Cr: 74, INR: 2.2 } },
+  ok8: { err: null, drug: 'Enoxaparin 60mg SC', freq: 'Q12H', note: 'Treatment of PE: positive CTPA · keep INR 2–3 (withhold & inform MO if INR >3)', lab: { Cr: 70, INR: 2.4 } },
   ok1: { err: null, drug: 'Levetiracetam 500mg PO', freq: 'BD', note: 'Seizure prophylaxis', lab: {} },
   ok2: { err: null, drug: 'Pantoprazole 40mg IV', freq: 'daily', note: 'Gastric protection', lab: {} },
   ok3: { err: null, drug: 'Paracetamol 1g PO', freq: 'Q6H PRN', note: 'Fever / pain', lab: { ALT: 24 } },
@@ -2308,7 +2308,7 @@ function freqOf(d) {
 }
 /* Enoxaparin：一定要有 INR 結果同 keep 範圍 */
 function enoxInr(p) { if (!p.inr) { const k = p.inrKeep || [2, 3]; p.inr = { v: +(Math.random() < .2 ? k[1] + .1 + Math.random() * .6 : k[0] + .1 + Math.random() * (k[1] - k[0] - .2)).toFixed(1), lo: k[0], hi: k[1] }; } return p.inr; }
-const inrKeep = p => { const r = enoxInr(p); return `INR ${r.v.toFixed(1)} — keep INR ${r.lo}–${r.hi}; withhold enoxaparin & inform MO if INR > ${r.hi}`; };
+const inrKeep = p => { const r = enoxInr(p); return `keep INR ${r.lo}–${r.hi}; withhold enoxaparin & inform MO if INR > ${r.hi}`; };
 /* 派藥時間規則：
    regular 藥跟預定時間：daily 08；BD 08/17；TDS 08/12/17；QID 08/12/17/20；Q4H 00/04/08/12/16/20；Q6H 08/14/20/02；Q8H 08/16/00；Q12H 08/20。
    可以喺預定時間前後 1.5 小時內俾；兩劑 regular 之間最少隔 3 小時。
@@ -2321,7 +2321,7 @@ function occOf(sl, N) { const d0 = Math.floor(N / 1440) * 1440, o = []; for (let
 function isDue(d) { const f = freqOf(d), sl = slotsOf(f); if (!f || !sl || /\bPRN\b|\bstat\b/i.test(d)) return true; const N = nowAbs(), occ = occOf(sl, N), ds = occ.find(o => Math.abs(N - o) <= 90); if (ds == null) return false; const pv = occ.filter(o => o < ds).pop(); return pv == null || N - pv >= 180; }
 function lastDose(t, viol) {
   const d = t.drug, f0 = freqOf(d), N = nowAbs(), prn = /PRN/i.test(d), stat = /\bstat\b/i.test(d);
-  if (t.force) return { txt: 'New order — first dose, not given yet', hold: false, cells: ['—', 'NEW ☐', '—'] };
+  if (t.force) return { txt: 'New order — first dose, not given yet', hold: false, cells: ['—', '☐', '—'] };
   if (stat && !prn) return { txt: 'Stat order (single dose) — not given yet', hold: false, cells: ['—', 'STAT ☐', '—'] };
   if (/IVF/.test(d)) return { txt: 'Continuous infusion — check rate and volume infused', hold: false, cells: ['IVF', 'IVF', 'IVF'] };
   const f = f0 || (prn ? { h: 4, nm: 'Q4H' } : null), sl = prn ? null : slotsOf(f);
@@ -2354,7 +2354,7 @@ function lastDose(t, viol) {
   }
   const atOf = o => late.has(o) ? late.get(o) : o === prev && kind !== 'stat' ? last : (kind === 'given' && o === ds) ? last : o + (((o / 60) * 7) % 31) - 15;
   const d0 = Math.floor(N / 1440) * 1440, cell = (k, fu) => occ.filter(o => o >= d0 + 1440 * k && o < d0 + 1440 * (k + 1)).map(o => fu ? { t: H(o), s: 'fu' } : late.has(o) ? { t: H(o), s: 'late', at: hm(late.get(o)) } : given.has(o) ? { t: H(o), s: 'given', at: hm(atOf(o)) } : { t: H(o), s: 'todo' });
-  return { lastAt: hm(last), txt: 'Hover / tap ✔ in the MAR to see administration times' + (ds != null ? ` · due slot ${hm(ds)} (may give ${hm(ds - 90)}–${hm(ds + 90)})` : ''), hold, why, cells: [cell(-1), cell(0).concat(extra ? [extra] : []), cell(1, true)] };
+  return { lastAt: hm(last), txt: 'Hover / tap ✔ in the MAR to see administration times', hold, why, cells: [cell(-1), cell(0).concat(extra ? [extra] : []), cell(1, true)] };
 }
 /* 限劑數療程：Syr KCl Q2H × 3 doses、Resonium A Q4H × 3 doses
    g = 已俾劑數；ago = 上一劑距今幾多分鐘；K = 最新鉀；hold = 應唔應該停 */
@@ -2382,7 +2382,7 @@ function courseSetup(t, p) {
   const tok = [];
   for (let i = 0; i < 3; i++) {
     if (i < C.g) tok.push({ t: '#' + (i + 1), s: 'given', at: H(times[i]) });
-    else { const due = C.g ? last + iv * (i - C.g + 1) : N + iv * i; tok.push({ t: '#' + (i + 1) + ' ' + H(due), s: i === C.g ? 'todo' : 'fu' }); }
+    else { const due = C.g ? last + iv * (i - C.g + 1) : N + iv * i; tok.push({ t: '#' + (i + 1), s: i === C.g ? 'todo' : 'fu' }); }
   }
   t.cells = ['—', tok, '—']; t.lastAt = last != null ? H(last) : null;
   t.last = C.g ? `Course: ${C.g} of 3 doses given — last dose at ${H(last)} (${agoE(C.ago)}). Hover / tap ✔ in the MAR to see each time.` : 'Course: no dose given yet (dose 1 of 3).';
@@ -2521,6 +2521,7 @@ function doMeds(t) {
     else if (/DDAVP|Desmopressin/i.test(t.drug) && p.na != null) { const os = p.osm != null ? p.osm : 0; t.hold = !(p.na > 145 && os > 350); t.pre = ['Latest Na / osmolality', p.na + ' mmol/L／' + os + ' mOsm/kg']; t.holdWhy = 'Order criteria not met (needs Na >145 and osmolality >350; now Na ' + p.na + ', osmolality ' + os + ') — DDAVP risks hyponatraemia. '; }
     else if (/actrapid/i.test(t.drug) && !t.phHgt) { const v = (p.lastHgt && S.min - p.lastHgt.at <= 90) ? p.lastHgt.v : +(14.5 + Math.random() * 5).toFixed(1); if (!p.lastHgt || S.min - p.lastHgt.at > 90) p.lastHgt = { v, at: S.min }; t.hold = !(v > 14); t.pre = ['Bedside Hstix', v + ' mmol/L']; t.info = 'Order: give Actrapid only if Hstix >14 mmol/L'; t.holdWhy = 'Hstix is only ' + v + ' mmol/L — order criterion (>14) not met, Actrapid not required. '; }
     else if (p.fix && /Labetalol|Betaloc|Digoxin/.test(t.drug)) { t.hold = true; t.pre = ['Heart rate', p.fix.hr + ' /min (BP ' + p.fix.bp + ')']; t.holdWhy = 'HR is only ' + p.fix.hr + ' /min — labetalol will slow it further; withhold even though BP is high. '; }
+    else if (/Labetalol.*give if SBP >(\d+)/i.test(t.drug)) { const cr = +t.drug.match(/give if SBP >(\d+)/i)[1], low = Math.random() < .5, sb = low ? rnd(112, cr - 15) : rnd(cr + 8, cr + 35), db = rnd(66, 96); t.sbpCrit = cr; t.hold = low; t.pre = ['Pre-dose BP', sb + '/' + db + ' mmHg']; t.holdWhy = 'Order criterion not met — SBP is ' + sb + ' (give only if SBP >' + cr + '). '; t.okWhy = 'SBP ' + sb + ' is above ' + cr + ' — the order criterion is met. '; }
   }
   if (!t.row) {
     const nv = normalVitals();

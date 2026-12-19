@@ -365,3 +365,8 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - **家屬事件時段（19/12 19:15）**：床邊家屬（family）：A 更只喺 12:05、12:40；P 更只喺 17:10、18:30；N 更冇。家屬電話冇時段限制，N 更只放 1 個（機率低）。N 更保留 1 次 EOT（BG ICH）同 1 次創傷入院（C4–C6）；P 更 EOT 返病房後做術後 GCS 同護理一次。
 - **語音／IPMOE（19/12 21:55）**：急症語音只用廣東話（zh-HK / 粵語 voice，揀唔到就唔再退去普通話 voice），英文句已刪。IPMOE 派藥揀錯後嘅提示唔再寫出「下一劑幾點先可以俾」，只講「太早」。
 - **派藥提示（19/12 22:10）**：派藥／唔派之後嘅解釋，唔再寫「幾點至幾點先可以派」或「1.5 小時窗口、隔 3 小時」呢啲時間段，只講「未到時間／太早」同上一劑幾時俾。
+- **派藥畫面（20/12）**：派藥／唔派畫面唔再顯示「due slot 08:00 (may give 06:30–09:30)」，Syr KCl／Resonium 療程格仔亦唔再顯示下一劑時間（只剩 #1 #2 #3）。
+- **IPMOE／派藥畫面（20/12 00:55）**：Enoxaparin 提示唔再寫最新 INR 數值（要睇 Lab Result），只寫 keep INR 2–3、>3 withhold；新處方藥格仔只顯示 ☐，唔再寫 NEW；Enoxaparin 醫囑嘅 INR 準則由 ≤1.5 改做 2–3（IPMOE 新醫囑檢查、MO 巡房題同 e-doc 備註）。
+- **Labetalol PRN 準則（20/12 01:05）**：「give if SBP >160」醫囑嘅派藥畫面，BP 低過準則就要 Withhold（揀派先算錯），高過準則就派先啱，唔再出現 BP 正常但話你錯。
+- **缺血性中風入院（20/12 01:00）**：「Check glucose immediately」改做「Monitor blood glucose as prescribed (HGT per order)」。
+- **垂體病人多尿（20/12 01:10）**：刪走「e-doc new order: bloods + DDAVP」任務（揀驗血同核對醫囑），因為同 MO 電話 read back 重複。MO 電話答啱之後直接驗 Na／osmolality，30 分鐘後出結果，再按準則決定派唔派 DDAVP。
