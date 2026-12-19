@@ -232,13 +232,13 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 const SHIFTS = {
   day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [320], backAt: 0,
     pit: 205,
-    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [140, 'ipmoe:dose'], [150, 'proc'], [165, 'bell'], [175, 'sedmri'], [190, 'bell'], [205, 'labrep:na'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [425, 'pitpost|trache']],
+    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [140, 'ipmoe:dose'], [150, 'proc'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [425, 'pitpost|trache']],
     desc: '07:00–15:00 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [330, 'family'], [180, 'dc:dsa'], [185, 'deterio'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [295, 'kcourse'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [355, 'vdesat'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [210, 'emboli2']],
+    klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [330, 'family'], [180, 'dc:dsa'], [185, 'deterio'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [295, 'kcourse'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [210, 'emboli2']],
     desc: '13:00–21:00 | Workload: moderate' },
   night: { name: 'Night shift (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.5, medN: 3, meds: [3, 120, 240, 360], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [330], backAt: 300,
-    ev: [[180, 'arrest:hdu'], [30, 'vsalarm'], [40, 'ettchk'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [95, 'sedmri'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [130, 'vdys'], [140, 'lab'], [150, 'io'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [185, 'critct'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [230, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [265, 'kcourse'], [270, 'strokecall'], [280, 'phmed'], [295, 'io'], [300, 'tubeout'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [200, 'ventx'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
+    ev: [[180, 'arrest:hdu'], [30, 'vsalarm'], [40, 'ettchk'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [130, 'vdys'], [140, 'lab'], [150, 'io'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [185, 'critct'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [265, 'kcourse'], [270, 'strokecall'], [280, 'phmed'], [295, 'io'], [300, 'tubeout'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [200, 'ventx'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
     desc: '21:00–07:00 | Workload: heavy' }
 };
 const TASKS = {
@@ -260,7 +260,7 @@ const TASKS = {
   csf:      { icon: '💧', label: 'Suspected CSF leak',     win: 30 },
   hv:       { icon: '🔔', label: 'Call bell: headache and vomiting', win: 60 },
   hvmed:    { icon: '💊', label: 'Headache / vomiting: analgesic + antiemetic', win: 30 },
-  vdesat:   { icon: '🫁', label: 'Intubated patient desaturating',   win: 20 },
+  vdesat:   { icon: '🫁', label: 'Intubated patient desaturating',   win: 30 },
   tubeout:  { icon: '🫁', label: 'Tracheostomy tube dislodged',   win: 20 },
   sdd:      { icon: '🩹', label: 'Prepare subdural drain removal', win: 60 },
   ctb:      { icon: '🧠', label: 'Urgent CT brain (CTB)', win: 30 },
@@ -769,7 +769,7 @@ const CHK = {
     ['Check DOPE: Displacement of ETT, Obstruction (secretions, kinked or bitten tube), Pneumothorax, Equipment (circuit leak, water in tubing, ventilator fault)', 1],
     ['Suction secretions; insert a bite block if the patient is biting the tube', 1],
     ['Assess pain, agitation and sedation score; look for causes (pain, full bladder, hypoxia); give analgesia / sedation as ordered', 1],
-    ['Inform the MO / ICU to review the ventilator settings (trigger, flow, rate) and sedation plan; document the event', 1],
+    ['Inform the MO to review the ventilator settings (trigger, flow, rate) and sedation plan; document the event', 1],
     ['Change the ventilator mode and settings yourself', 0], ['Silence the alarms and wait for the patient to settle', 0], ['Give extra sedation or a muscle relaxant without an order', 0], ['Tie the patient down more tightly to stop him fighting the ventilator', 0]] },
   rosc: { title: '❤️ ROSC — post-cardiac arrest care', cost: 15, q: 'Return of spontaneous circulation after CPR in the newly intubated patient. Select the immediate post-ROSC care:', items: [
     ['Ventilate to SpO₂ 94–98% and normal EtCO₂; check ETT position and chest movement', 1], ['Keep BP / MAP in the target range (e.g. MAP ≥65); start or titrate fluids / inotropes as ordered', 1], ['12-lead ECG, ABG, glucose and electrolytes; look for the cause of the arrest', 1], ['Neuro obs and pupils; temperature control — avoid fever', 1], ['Continuous ECG, SpO₂, BP and EtCO₂; defibrillator ready', 1], ['Document the resuscitation; inform the relatives; request ICU / HDU review', 1],
@@ -872,10 +872,10 @@ const CHK = {
     ['Lie the patient flat or position as the doctor instructs; avoid coughing, nose blowing and straining', 1], ['Collect the fluid in a clean sterile plain bottle and keep the sample', 1], ['Test the fluid with Dextrostix / glucose strip (positive suggests CSF) and record the result', 1], ['Inform the MO at once with the amount, colour and strip result; send the sample as ordered', 1], ['Watch GCS, temperature, headache, neck stiffness and leak volume closely; document', 1],
     ['Plug the nostril with tissue or cotton to stop the leak', 0], ['Ask the patient to sit up and blow the nose hard to clear the fluid', 0], ['Report at the next handover', 0], ['Clear the nose with an NG tube or nasal suction', 0]] },
   blk_trach: { title: '🫁 Tracheostomy tube blocked', cost: 15, q: 'The tracheostomy patient is distressed, with noisy breathing and poor air entry; SpO₂ 82%. The suction catheter will not pass easily — suspected sputum plug. Select what to do at once:', items: [
-    ['Call for help at once (MO / anaesthesia / resus team) and bring the emergency trolley', 1], ['Give high-flow oxygen to the trache and the face; keep SpO₂, ECG and RR monitoring', 1], ['Remove and check the inner cannula; clean it or replace with a spare', 1], ['Suction the trache with the right catheter size (with pre-oxygenation); instil NS only if the unit protocol allows', 1], ['If still blocked: deflate the cuff and prepare for tube change (spare tube same size and one smaller, dilator, suction) per guideline', 1], ['Afterwards: check humidification, record sputum amount and colour, review suction frequency', 1],
+    ['Call for help at once (MO / anaesthesia / resus team) and delegate a staff member to bring the emergency trolley', 1], ['Give high-flow oxygen to the trache and the face; keep SpO₂, ECG and RR monitoring', 1], ['Remove and check the inner cannula; clean it or replace with a spare', 1], ['Suction the trache with the right catheter size (with pre-oxygenation); instil NS only if the unit protocol allows', 1], ['If still blocked: deflate the cuff and prepare for tube change (spare tube same size and one smaller, dilator, suction) per guideline', 1], ['Afterwards: check humidification, record sputum amount and colour, review suction frequency', 1],
     ['Leave the patient to fetch a new tube', 0], ['Keep suctioning repeatedly without oxygen until clear', 0], ['Push the suction catheter hard against the resistance', 0], ['Wait for the next vital signs round before acting', 0]] },
   blk_ett: { title: '🫁 Endotracheal tube (OETT) blocked', cost: 15, q: 'The intubated patient\'s ventilator alarms high airway pressure; poor chest rise, SpO₂ 80%, EtCO₂ trace flattening. The suction catheter meets resistance — suspected sputum plug / kinked tube. Select what to do at once:', items: [
-    ['Call for help at once (MO / anaesthesia / ICU) and bring the emergency trolley', 1], ['Check the tube: kinking, biting (insert a bite block), tube mark at the teeth / lips', 1], ['Disconnect from the ventilator and hand-ventilate with 100% O₂ (Ambu bag), feel the resistance', 1], ['Suction the ETT with the right catheter size after pre-oxygenation', 1], ['If still blocked: prepare for re-intubation (laryngoscope, new ETT, suction, drugs) with the doctor', 1], ['Afterwards: check humidification and ventilator settings, record sputum, monitor SpO₂ / EtCO₂ and chest rise', 1],
+    ['Call for help at once (MO / anaesthesia) and delegate a staff member to bring the emergency trolley', 1], ['Check the tube: kinking, biting (insert a bite block), tube mark at the teeth / lips', 1], ['Disconnect from the ventilator and hand-ventilate with 100% O₂ (Ambu bag), feel the resistance', 1], ['Suction the ETT with the right catheter size after pre-oxygenation', 1], ['If still blocked: prepare for re-intubation (laryngoscope, new ETT, suction, drugs) with the doctor', 1], ['Afterwards: check humidification and ventilator settings, record sputum, monitor SpO₂ / EtCO₂ and chest rise', 1],
     ['Silence the alarm and observe for 15 minutes', 0], ['Increase the ventilator pressure limit so it stops alarming', 0], ['Pull out the ETT yourself before help arrives', 0], ['Wait for the next vital signs round before acting', 0]] },
   ptviol: { title: '⚠️ Workplace violence', cost: 15, q: 'A confused, agitated patient shouts abuse and swings a fist at a nurse who is giving care. Select what to do:', items: [
     ['Stay calm, keep a safe distance and an exit; don\'t turn your back on the patient', 1], ['Call for help at once: ward colleagues, nurse-in-charge and security (use the alarm / panic button)', 1], ['Use calm, short, non-confrontational de-escalation; check pain, toilet, confusion and other causes', 1], ['Move other patients and visitors away; keep the area safe', 1], ['Inform the MO to assess the patient (delirium / medication / restraint orders)', 1], ['Check injured staff and give first aid; offer support to the staff', 1], ['Report to AIRS and document; inform the police if the incident is serious (per policy / nurse-in-charge)', 1],
@@ -890,7 +890,7 @@ const CHK = {
     ['Stay with the patient, call for help; check airway, breathing, consciousness and for neck / spine injury before moving', 1], ['Assist the patient to a safe position (back to bed with enough staff / hoist; don\'t lift alone)', 1], ['Check vital signs, GCS and pupils; repeat neuro obs as ordered', 1], ['Check the wound / surgical site, drains and lines, and any injury (head, hip, limbs)', 1], ['Inform the MO to assess the patient', 1], ['Arrange investigations as the MO orders (e.g. CT brain, X-ray)', 1], ['Inform relatives of the fall', 1], ['Review the fall risk assessment and put in matching interventions (bed low, call bell in reach, bed / chair alarm, non-slip footwear, toileting round)', 1], ['Report to AIRS and document the event', 1],
     ['Lift the patient back to bed at once by yourself', 0], ['No need to inform the MO if there is no visible injury', 0], ['Don\'t tell relatives to avoid complaints', 0], ['No AIRS report if the patient is not injured', 0], ['Apply physical restraint to all patients at risk of falls', 0]] },
   tubeout: { title: '🫁 Tracheostomy tube dislodged', cost: 15, q: 'A tracheostomy patient suddenly coughs and desaturates — the trache tube is out. Select what to do immediately:', items: [
-    ['Call for help at once: MO / anaesthesia / resus team and bring the emergency trolley', 1], ['Maintain the airway: slight head tilt; if needed give oxygen with Ambu bag over the stoma (or mouth / nose)', 1], ['Get a spare tube of the same and one size smaller, dilator and suction; reinsert per doctor / hospital guideline', 1], ['Connect SpO₂ and ECG monitoring, give high-flow oxygen and keep observing', 1], ['After reinsertion confirm position (breath sounds, CO₂, chest rise); secure the tie at the right tension and document', 1],
+    ['Call for help at once: MO / anaesthesia / resus team and delegate a staff member to bring the emergency trolley', 1], ['Maintain the airway: slight head tilt; if needed give oxygen with Ambu bag over the stoma (or mouth / nose)', 1], ['Get a spare tube of the same and one size smaller, dilator and suction; reinsert per doctor / hospital guideline', 1], ['Connect SpO₂ and ECG monitoring, give high-flow oxygen and keep observing', 1], ['After reinsertion confirm position (breath sounds, CO₂, chest rise); secure the tie at the right tension and document', 1],
     ['Force the tube back into the stoma yourself, don\'t wait', 0], ['Leave the patient to look for a spare tube', 0], ['Ignore the stoma, just give oxygen', 0], ['No need to inform the MO even without emergency equipment', 0]] },
   sdd: { title: '🩹 Prepare for subdural drain removal (morning procedure)', cost: 15, q: 'The doctor will remove the subdural drain this morning. Select what the nurse should prepare and assist with:', items: [
     ['Check the order, consent and documentation', 1], ['Verify the patient\'s identity and explain the procedure', 1], ['Position head down (Trendelenburg) as the doctor instructs', 1], ['Prepare a suturing set, sterile gloves and dressing', 1], ['Assist the doctor with removal, keeping asepsis', 1], ['Record drain output and removal time on the drain chart; observe the wound for oozing, GCS and pupils', 1],
@@ -2066,7 +2066,7 @@ function rpBlood(t, p) {
   }
   const B = t.bd, vs = B.vs, febrile = +vs.temp >= 38;
   const G = genie(Object.keys(B.pr.lab).map(k => [{ Hb: 'Haemoglobin', PLT: 'Platelet concentrate', INR: 'INR' }[k] || k, B.pr.lab[k] + ({ Hb: ' g/dL', PLT: ' x10^9/L', INR: '' }[k] || ''), (k === 'Hb' && B.pr.lab[k] < 8) || (k === 'PLT' && B.pr.lab[k] < 50) || (k === 'INR' && B.pr.lab[k] > 2)]).concat([['Group & Screen', B.grp, false], ['Crossmatch', 'Compatible', false]]), 'Lab report patient: ' + B.nmL);
-  const vsP = h('div', { id: 'bVs', class: 'pnl cms-pnl', style: 'display:none' }, h('b', {}, '🩺 Pre-transfusion vital signs'), h('div', { class: febrile ? 'badl' : '' }, `BP ${vs.bp}　HR ${vs.hr}　RR ${vs.rr}　SpO₂ ${vs.spo2}%　Temp ${vs.temp}°C`));
+  const vsP = h('div', { id: 'bVs', class: 'pnl cms-pnl', style: 'display:none' }, h('b', {}, '🩺 Pre-transfusion vital signs'), h('div', {}, `BP ${vs.bp}　HR ${vs.hr}　RR ${vs.rr}　SpO₂ ${vs.spo2}%　Temp ${vs.temp}°C`));
   modal(`🩸 Bed ${p.bed} | Transfusion check`, h('div', {},
     cmsShell(p, { tabs: ['e-Documentation (e-Doc)', 'Blood Transfusion'], tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('📈', 'Vital Signs', () => pnl('bVs')), cmsTool('🧾', 'e-Doc'), cmsTool('📋', 'eConsent')],
       body: [h('div', { class: 'mute', style: 'font-size:12px' }, 'Diagnosis: ' + DX(p)), pnote([`Transfuse ${B.n} unit(s) ${B.pr.nm}`, 'Rate per guideline; monitor vital signs during transfusion'], 'MO transfusion order', B.nmE)] }),
@@ -2321,7 +2321,7 @@ function occOf(sl, N) { const d0 = Math.floor(N / 1440) * 1440, o = []; for (let
 function isDue(d) { const f = freqOf(d), sl = slotsOf(f); if (!f || !sl || /\bPRN\b|\bstat\b/i.test(d)) return true; const N = nowAbs(), occ = occOf(sl, N), ds = occ.find(o => Math.abs(N - o) <= 90); if (ds == null) return false; const pv = occ.filter(o => o < ds).pop(); return pv == null || N - pv >= 180; }
 function lastDose(t, viol) {
   const d = t.drug, f0 = freqOf(d), N = nowAbs(), prn = /PRN/i.test(d), stat = /\bstat\b/i.test(d);
-  if (t.force) return { txt: 'New order — first dose, not given yet', hold: false, cells: ['—', '☐', '—'] };
+  if (t.force || t.newRx) return { txt: 'New order — first dose, not given yet', hold: false, cells: ['—', '☐', '—'] };
   if (stat && !prn) return { txt: 'Stat order (single dose) — not given yet', hold: false, cells: ['—', 'STAT ☐', '—'] };
   if (/IVF/.test(d)) return { txt: 'Continuous infusion — check rate and volume infused', hold: false, cells: ['IVF', 'IVF', 'IVF'] };
   const f = f0 || (prn ? { h: 4, nm: 'Q4H' } : null), sl = prn ? null : slotsOf(f);
@@ -2528,6 +2528,7 @@ function doMeds(t) {
     if (p.fix) Object.assign(nv, p.fix);
     if (t.temp) nv.temp = t.temp;
     if (t.pre && /血壓|BP/.test(t.pre[0])) nv.bp = t.pre[1].replace(' mmHg', '');
+    if ((!p.lab || p.lab.K == null) && /Syr KCl|Resonium/i.test(t.drug)) p.lab = Object.assign({}, p.lab || {}, { time: hhmm(S.shift.start - 120), K: /Resonium/i.test(t.drug) ? 5.8 : 3.1 });
     t.row = Object.assign({ time: hhmm(S.shift.start + S.min), k: p.lab ? p.lab.K : null }, nv, { gcs: gcsS(p.gs), hgt: t.pre && /血糖|glucose|Hstix/i.test(t.pre[0]) ? t.pre[1].replace(' mmol/L', '') : (hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null) });
   }
   if (!t.dose) {
@@ -2543,7 +2544,7 @@ function doMeds(t) {
   modal(`💊 Bed ${p.bed} ${p.name} | Medication`, h('div', {},
     cmsShell(p, { tabs: ['Drug Admin by Patient'], alertOn: () => { t.alertSeen = true; pnl('alertBox'); }, alertRed: reds,
       tools: [cmsTool('🧪', 'Lab Result', () => { t.viewed = true; gShow(G); }), cmsTool('📈', 'Vital Signs', () => { t.viewed = true; pnl('vsBox'); }), cmsTool('🧾', 'e-Doc'), cmsTool('📋', 'eConsent')],
-      body: marHead().concat([marRow(t.drug, { cells: t.cells, lastAt: t.lastAt, verbal: t.verbal, start: t.course ? 0 : rnd(1, 8), extra })]) }),
+      body: marHead().concat([marRow(t.drug, { cells: t.cells, lastAt: t.lastAt, verbal: t.verbal, start: (t.course || t.newRx) ? 0 : rnd(1, 8), extra })]) }),
     h('div', { class: 'wbd' }, '🪪 Bedside wristband: ', h('b', {}, t.band)),
     h('div', { id: 'alertBox', class: 'pnl cms-pnl', style: 'display:none' }, alerts(p).map(a => h('div', { class: a.red ? 'badl' : 'mute', style: 'margin:3px 0' }, a.tx))),
     h('div', { id: 'vsBox', class: 'pnl cms-pnl', style: 'display:none' }, vsTable(p, t.row)),
@@ -2860,7 +2861,7 @@ function doArrest(t) {
   seqGame(`🚑 Bed ${p.bed} ${p.name} | Cardiac arrest`, 'Patient unresponsive and not breathing normally! Tap the steps in the correct order:', [
     'Confirm unresponsive and no normal breathing; quickly check there is no DNACPR order; press the emergency bell and shout for help',
     'Start high-quality chest compressions at once (100–120 /min, depth 5–6 cm)',
-    'Send for the emergency trolley and defibrillator; attach and analyse the rhythm as prompted',
+    'Delegate a staff member to bring the emergency trolley and defibrillator; attach and analyse the rhythm as prompted',
     'Ventilate with Ambu bag and oxygen; set up IV / IO access',
     'Give drugs as directed by the resus team / orders (e.g. adrenaline); swap compressors about every 2 minutes',
     'Document times and events clearly; inform the family and hand over'],
@@ -2953,16 +2954,10 @@ function etco2Wave(k) {
 }
 function doVentx(t) {
   const c = CHK[t.type] || CHK.ventx, p = t.pat || P(t.bed), items = c.items.map(([tx, ok]) => ({ tx, ok: !!ok }));
-  checklist(c.title, h('div', {}, h('p', { class: 'mute' }, `${p.name} (${p.age} y) ${DX(p)}`), h('p', {}, h('b', {}, c.q))), items, 'Next: EtCO₂ check', true, r => {
+  checklist(c.title, h('div', {}, h('p', { class: 'mute' }, `${p.name} (${p.age} y) ${DX(p)}`), h('p', {}, h('b', {}, c.q))), items, 'Confirm', true, r => {
     const d1 = r.good * 3 - r.wrong * 4 - r.missed * 3 + (r.wrong === 0 && r.missed === 0 ? 5 : 0);
     const txt1 = `Checklist: correct ${r.good}/${r.total}.` + (r.missedList.length ? ' Missed: ' + r.missedList.join('; ') + '.' : '') + (r.wrongList.length ? ' Should not: ' + r.wrongList.join('; ') + '.' : '');
-    S.etUsed = S.etUsed || []; const ks = Object.keys(ETCO2), fr = ks.filter(k => !S.etUsed.includes(k)), k = pick(fr.length ? fr : ks); S.etUsed.push(k);
-    const opts = shuffle([k].concat(shuffle(ks.filter(x => x !== k)).slice(0, 3)));
-    modal('📈 EtCO₂ monitor — before moving', h('div', {}, h('p', {}, 'The EtCO₂ monitor is attached. What does this waveform represent?'), etco2Wave(k),
-      opts.map(o => h('button', { class: 'opt', onclick: () => {
-        const ok = o === k, d = Math.max(-25, d1) + (ok ? 12 : -10);
-        finish(t, d, txt1 + (ok ? ' EtCO₂: correct — ' : ' EtCO₂: not quite. This waveform shows: ') + ETCO2[k] + '.', c.cost, ok && d1 >= 12, ok ? null : `Bed ${p.bed} ${p.name}: EtCO₂ waveform misread before transfer`);
-      } }, ETCO2[o]))), { closable: false });
+    finish(t, Math.max(-25, d1), txt1, c.cost, d1 >= 12, r.wrong || r.missed ? `Bed ${p.bed} ${p.name}: incomplete preparation before the MRI transfer` : null);
   });
 }
 function sendToMRI(p, o) {

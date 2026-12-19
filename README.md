@@ -370,3 +370,7 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - **Labetalol PRN 準則（20/12 01:05）**：「give if SBP >160」醫囑嘅派藥畫面，BP 低過準則就要 Withhold（揀派先算錯），高過準則就派先啱，唔再出現 BP 正常但話你錯。
 - **缺血性中風入院（20/12 01:00）**：「Check glucose immediately」改做「Monitor blood glucose as prescribed (HGT per order)」。
 - **垂體病人多尿（20/12 01:10）**：刪走「e-doc new order: bloods + DDAVP」任務（揀驗血同核對醫囑），因為同 MO 電話 read back 重複。MO 電話答啱之後直接驗 Na／osmolality，30 分鐘後出結果，再按準則決定派唔派 DDAVP。
+- **4 項修正（20/12 01:40）**：CPR「送急救車」改做「指派同事推急救車同除顫器」（相關選項同步）；呼吸機不同步第一項只通知 MO（唔再寫 ICU）；輸血前生命表徵（發燒）唔再標紅；過敏藥錯誤情境（例如青黴素過敏開 Augmentin）改為新處方，MAR 開始日期係今日、格仔只得 ☐，唔再有以往派藥紀錄。
+- **Syr KCl / Resonium 冇 K 結果（20/12 01:50）**：派 Syr KCl 或 Resonium 時，如果病人未有 K 結果，系統會自動補（Syr KCl 偏低約 3.1、Resonium 偏高約 5.8），Lab Result 唔會再顯示「—」。
+- **MRI 鎮靜／抽搐／EtCO₂（20/12 02:00）**：MRI 清醒鎮靜（sedmri）只喺 P 更（15:50）出現，A、N 冇；抽搐只喺 P；EtCO₂ 波形題（SpO₂ 跌，睇圖判斷再揀處理）只喺 N 出一次，改為 23:00 左右出，P 更移走。
+- **EtCO₂（20/12 02:10）**：轉送 MRI／CT 前嘅 EtCO₂「波形代表咩」題已刪；SpO₂ 跌嗰題（睇圖判斷再揀處理）時限改 30 分鐘，有兩個明顯錯誤選項。
