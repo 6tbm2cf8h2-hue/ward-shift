@@ -1769,7 +1769,7 @@ function bellTone() { [0, .9, 1.8].forEach(t0 => { tone(988, t0, .45, .18, 'sine
 function ding() { tone(1319, 0, .5, .14); tone(1319, .35, .6, .14); }
 // 急症語音
 function emgVoice() {
-  try { const u = new SpeechSynthesisUtterance('An emergency is waiting'); u.lang = 'zh-HK'; u.rate = .95; u.volume = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  try { const u = new SpeechSynthesisUtterance('你有一個急症等待'); u.lang = 'zh-HK'; u.rate = .95; { const vs = speechSynthesis.getVoices(), yv = vs.find(x => /^(zh[-_]HK|yue)/i.test(x.lang || '')); if (yv) u.voice = yv; } u.volume = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 function alertLoop() {
   if (!S || S.phase !== 'play') return;
@@ -1781,8 +1781,8 @@ setInterval(alertLoop, 3400);
 function sayE() {   // 急症入院語音提示（廣東話 + 英文）
   try {
     const ss = window.speechSynthesis; if (!ss) return; ss.cancel();
-    const v = ss.getVoices(), mk = (tx, lang) => { const u = new SpeechSynthesisUtterance(tx); u.lang = lang; const vv = v.find(x => x.lang === lang) || v.find(x => x.lang && x.lang.startsWith(lang.split('-')[0])); if (vv) u.voice = vv; u.rate = 1; return u; };
-    ss.speak(mk('你有一個急症等待', 'zh-HK')); ss.speak(mk('You have one e-admission', 'en-GB'));
+    const v = ss.getVoices(), mk = (tx, lang) => { const u = new SpeechSynthesisUtterance(tx); u.lang = lang; const vv = v.find(x => /^(zh[-_]HK|yue)/i.test(x.lang || '')); if (vv) u.voice = vv; u.rate = 1; return u; };
+    ss.speak(mk('你有一個急症等待', 'zh-HK'));
   } catch (e) { }
 }
 function beep() {
@@ -2330,7 +2330,7 @@ function lastDose(t, viol) {
   if (!sl) {   // PRN（或冇預定時間嘅 Q_H）：要隔足成個間隔
     if (viol && S.medSig.includes(nmS + '|prn')) viol = false; if (viol) S.medSig.push(nmS + '|prn');
     const iv = (f.h || 24 / (f.n || 1)) * 60, a = viol ? rnd(30, iv - 20) : rnd(iv, iv + 180), last = N - a, lab = (prn ? 'PRN ' : '') + (f0 ? f.nm : 'Q4H (PRN default)');
-    return { lastAt: hm(last), txt: (prn ? 'PRN ' : '') + (f0 ? f.nm : 'Q4H') + ' — hover / tap ✔ in the MAR to see the last administration time', hold: viol, why: viol ? `${lab}: the full interval of ${iv / 60} h must pass since the last dose (${hm(last)}, ${agoE(a)}) — next dose not before ${hm(last + iv)}. ` : null,
+    return { lastAt: hm(last), txt: (prn ? 'PRN ' : '') + (f0 ? f.nm : 'Q4H') + ' — hover / tap ✔ in the MAR to see the last administration time', hold: viol, why: viol ? `${lab}: the last dose was given at ${hm(last)} (${agoE(a)}) — too soon for another dose. ` : null,
       cells: ['PRN', [{ t: 'PRN', s: 'given', at: hm(last) }], 'PRN'] };
   }
   const occ = occOf(sl, N), ds = occ.find(o => Math.abs(N - o) <= 90), iv = 1440 / sl.length, half = iv / 2, H = x => hm(x).slice(0, 2);
@@ -2339,18 +2339,18 @@ function lastDose(t, viol) {
   const late = new Map();   // 遲咗派嘅劑量：MAR 顯示「08 (L) 09:45」
   if (ds == null) {
     const nx = occ.find(o => o > N); hold = true;
-    why = `This ${f.nm} drug is scheduled at ${sl.slice().sort((a, b) => ((a - 480 + 1440) % 1440) - ((b - 480 + 1440) % 1440)).map(H).join(', ')}. The next dose is due at ${hm(nx)} and can only be given within 1.5 h of the scheduled time — not due yet. `;
+    why = `This ${f.nm} drug is not due at this time. `;
   } else if (viol) {
     const gLo = Math.max(prev + 45, N - 170), gHi = Math.min(N - 30, prev + 150);
     const kp = ['given', 'stat'].concat(sl.length > 1 && gLo <= gHi ? ['gap', 'gap', 'gap'] : []), kq = kp.filter(k => !S.medSig.includes(nmS + '|' + k)), kn = kq.filter(k => !S.medSig.some(x => x.endsWith('|' + k)));
     kind = pick(kn.length ? kn : kq.length ? kq : kp); S.medSig.push(nmS + '|' + kind); hold = true;
     if (kind === 'given') { last = N - rnd(15, 60); given.add(ds); why = `The ${hm(ds)} dose was already given at ${hm(last)} (${agoE(N - last)}) — giving it again would be a double dose. `; }
-    if (kind === 'gap') { last = rnd(gLo, gHi); given.add(prev); late.set(prev, last); why = `The ${hm(prev)} dose was given late at ${hm(last)} (shown as "${H(prev)} (L)" in the MAR) — only ${agoE(N - last)}. Although the ${hm(ds)} dose is now within its 1.5 h window, regular doses must be at least 3 h apart — do not give before ${hm(last + 180)}. `; }
-    if (kind === 'stat') { last = N - rnd(30, Math.max(40, half - 20)); extra = { t: 'STAT', s: 'given', at: hm(last) }; why = `A STAT dose was given at ${hm(last)} (${agoE(N - last)}). After a stat dose, the next regular dose must be at least half the dosing interval (${half / 60} h) later — not before ${hm(last + half)}. `; }
+    if (kind === 'gap') { last = rnd(gLo, gHi); given.add(prev); late.set(prev, last); why = `The ${hm(prev)} dose was given late at ${hm(last)} (shown as "${H(prev)} (L)" in the MAR) — only ${agoE(N - last)} ago, too soon after the previous dose. `; }
+    if (kind === 'stat') { last = N - rnd(30, Math.max(40, half - 20)); extra = { t: 'STAT', s: 'given', at: hm(last) }; why = `A STAT dose was given at ${hm(last)} (${agoE(N - last)}). The next regular dose is too soon after a stat dose. `; }
   } else {
     if (prev != null && Math.random() < .3 && N - (prev + 75) >= 180) { last = prev + rnd(45, 100); if (N - last < 180) last = N - 180; late.set(prev, last); }
     if (N - last < 180 && prev != null && N - (prev - 60) >= 185) last = Math.min(last, N - rnd(185, 200));   // 非錯誤情境：上一劑時間設定為已隔足 3 小時
-    if (N - last < 180) { hold = true; kind = 'gap0'; why = `The last dose was given at ${hm(last)}, only ${agoE(N - last)}. Although the ${hm(ds)} dose is within its 1.5 h window, regular doses must be at least 3 h apart — do not give before ${hm(last + 180)}. `; }
+    if (N - last < 180) { hold = true; kind = 'gap0'; why = `The last dose was given at ${hm(last)} (${agoE(N - last)}) — too soon for another dose. `; }
   }
   const atOf = o => late.has(o) ? late.get(o) : o === prev && kind !== 'stat' ? last : (kind === 'given' && o === ds) ? last : o + (((o / 60) * 7) % 31) - 15;
   const d0 = Math.floor(N / 1440) * 1440, cell = (k, fu) => occ.filter(o => o >= d0 + 1440 * k && o < d0 + 1440 * (k + 1)).map(o => fu ? { t: H(o), s: 'fu' } : late.has(o) ? { t: H(o), s: 'late', at: hm(late.get(o)) } : given.has(o) ? { t: H(o), s: 'given', at: hm(atOf(o)) } : { t: H(o), s: 'todo' });
@@ -2363,13 +2363,13 @@ const KCOURSE = {
   kc_first: { kcl: 1, g: 0, K: 2.9, kAgo: 60, hold: false, ok: 'First dose of the course; K 2.9 is low — give dose 1 of 3 and note the times of doses 2 and 3 (every 2 h).' },
   kc_second: { kcl: 1, g: 1, ago: 125, K: 2.9, kAgo: 200, hold: false, ok: 'Dose 1 was given just over 2 h ago and K is still low (2.9) — dose 2 of 3 is due; give it.' },
   kc_third: { kcl: 1, g: 2, ago: 135, K: 3.1, kAgo: 60, hold: false, ok: 'Dose 3 of 3 is due (2 h since dose 2) and K 3.1 is still low — give the last dose and arrange the post-course K recheck as ordered.' },
-  kc_early: { kcl: 1, g: 1, ago: 70, K: 2.9, kAgo: 160, hold: true, why: 'Order is Q2H — dose 1 was given only 1 h 10 min ago. Dose 2 is not due yet; wait until 2 h have passed.' },
+  kc_early: { kcl: 1, g: 1, ago: 70, K: 2.9, kAgo: 160, hold: true, why: 'Order is Q2H — dose 1 was given only 1 h 10 min ago. Dose 2 is not due yet.' },
   kc_done: { kcl: 1, g: 3, ago: 130, K: 3.0, kAgo: 330, hold: true, why: 'The order is "× 3 doses" and the MAR shows all 3 doses already given — the course is complete. A 4th dose would be outside the order; recheck K as ordered and ask the MO if more is needed.' },
   kc_khigh: { kcl: 1, g: 2, ago: 125, K: 5.3, kAgo: 25, hold: true, why: 'The recheck 25 min ago shows K 5.3 — already above the normal range. Another potassium dose risks hyperkalaemia; withhold and inform the MO.' },
   kc_npo: { kcl: 1, g: 1, ago: 130, K: 3.0, kAgo: 140, npo: true, hold: true, why: 'The patient has just been made NPO for an urgent operation — oral Syr KCl cannot be given. Withhold and ask the MO about the potassium plan (e.g. IV replacement).' },
   rs_first: { kcl: 0, g: 0, K: 6.0, kAgo: 45, hold: false, ok: 'First dose of the course; K 6.0 is high — give dose 1 of 3, then doses 2 and 3 every 4 h.' },
   rs_second: { kcl: 0, g: 1, ago: 245, K: 5.8, kAgo: 40, hold: false, ok: 'Dose 1 was given just over 4 h ago and K is still high (5.8) — dose 2 of 3 is due; give it.' },
-  rs_early: { kcl: 0, g: 1, ago: 150, K: 5.9, kAgo: 160, hold: true, why: 'Order is Q4H — dose 1 was given only 2 h 30 min ago. Dose 2 is not due yet; wait until 4 h have passed.' },
+  rs_early: { kcl: 0, g: 1, ago: 150, K: 5.9, kAgo: 160, hold: true, why: 'Order is Q4H — dose 1 was given only 2 h 30 min ago. Dose 2 is not due yet.' },
   rs_done: { kcl: 0, g: 3, ago: 250, K: 5.4, kAgo: 400, hold: true, why: 'The order is "× 3 doses" and the MAR shows all 3 doses already given — the course is complete. Do not give a 4th dose; recheck K as ordered and inform the MO of the result.' },
   rs_low: { kcl: 0, g: 2, ago: 245, K: 3.1, kAgo: 30, hold: true, why: 'The recheck 30 min ago shows K 3.1 — already low. More Resonium A will lower it further; withhold and inform the MO.' },
   rs_bowel: { kcl: 0, g: 1, ago: 250, K: 5.7, kAgo: 120, bowel: true, hold: true, why: 'Bowels not opened for 3 days, abdomen distended and bowel sounds reduced. Resonium A can cause constipation or obstruction — withhold and inform the MO before giving more.' }
