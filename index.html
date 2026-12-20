@@ -67,14 +67,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bd.late{--c:#d64545;background:#d64545}.bd.late b{background:#7d1f2a}
 .bd.fix{background:#26323a}.bd.fix b{background:#4a5962}
 @keyframes blink{50%{transform:scale(1.18)}}
+@keyframes redf{50%{box-shadow:inset 0 0 0 5px #e5484d,0 0 16px #e5484d}}
+#mapwrap.alr{animation:redf .9s infinite}
+#todo.alr{animation:redf .9s infinite}
 #trolley{position:absolute;transform:translate(-50%,-50%);margin-left:22px;font-size:24px;z-index:5;cursor:pointer;display:none;line-height:1}
 #trolley.push{filter:drop-shadow(0 2px 2px #0006)}
 #nurse{position:absolute;transform:translate(-50%,-50%);font-size:30px;line-height:1;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 2px #0006)}
 #nlight{position:absolute;transform:translate(-50%,-50%);font-size:22px;opacity:.25;filter:grayscale(1);z-index:3;pointer-events:none}
 #nlight.on{opacity:1;filter:none;animation:blink .6s infinite}
-#monpop{display:none;position:absolute;top:58px;right:5px;max-width:46%;z-index:5;font-size:11px;line-height:1.35;background:#fde4e7;border:2px solid #d64545;color:#8b2c3b;border-radius:10px;padding:5px 8px;animation:blink .8s infinite;cursor:pointer}
+#monpop{display:none!important;position:absolute;top:58px;right:5px;max-width:46%;z-index:5;font-size:11px;line-height:1.35;background:#fde4e7;border:2px solid #d64545;color:#8b2c3b;border-radius:10px;padding:5px 8px;animation:blink .8s infinite;cursor:pointer}
 #monpop.mute{animation:none}
-#alert{display:none;position:absolute;top:5px;right:5px;max-width:44%;white-space:normal!important;text-align:center;font-size:12px!important;background:#f8e1e4;border:2px solid #d98a95;color:#8b2c3b;border-radius:12px;padding:7px 12px;font-weight:700;font-size:13px;z-index:5;pointer-events:none;white-space:nowrap}
+#alert{display:none!important;position:absolute;top:5px;right:5px;max-width:44%;white-space:normal!important;text-align:center;font-size:12px!important;background:#f8e1e4;border:2px solid #d98a95;color:#8b2c3b;border-radius:12px;padding:7px 12px;font-weight:700;font-size:13px;z-index:5;pointer-events:none;white-space:nowrap}
 .br{display:grid;grid-template-columns:50px 1fr;gap:6px;padding:10px 0;border-bottom:1px solid #ffffff18;line-height:1.5}
 .br .bn{font-size:16px}
 .tag{border-radius:99px;padding:1px 10px;font-size:12px;border:1.5px solid;white-space:nowrap}
@@ -232,13 +235,13 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 const SHIFTS = {
   day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [320], backAt: 0,
     pit: 205,
-    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [140, 'ipmoe:dose'], [150, 'proc'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [425, 'pitpost|trache']],
+    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [425, 'pitpost|trache']],
     desc: '07:00–15:00 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
     klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [330, 'family'], [180, 'dc:dsa'], [185, 'deterio'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [295, 'kcourse'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [210, 'emboli2']],
     desc: '13:00–21:00 | Workload: moderate' },
   night: { name: 'Night shift (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.5, medN: 3, meds: [3, 120, 240, 360], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [330], backAt: 300,
-    ev: [[180, 'arrest:hdu'], [30, 'vsalarm'], [40, 'ettchk'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [130, 'vdys'], [140, 'lab'], [150, 'io'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [185, 'critct'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [265, 'kcourse'], [270, 'strokecall'], [280, 'phmed'], [295, 'io'], [300, 'tubeout'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [200, 'ventx'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
+    ev: [[180, 'arrest:hdu'], [30, 'vsalarm'], [40, 'ettchk'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [130, 'vdys'], [140, 'lab'], [150, 'io'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [185, 'critct'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [265, 'kcourse'], [270, 'strokecall'], [280, 'phmed'], [295, 'io'], [300, 'tubeout'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
     desc: '21:00–07:00 | Workload: heavy' }
 };
 const TASKS = {
@@ -532,7 +535,7 @@ const ADM = {
     ['Get out of bed and walk at once', 0], ['Stop antiplatelets yourself for fear of bleeding', 0], ['Start neuro obs tomorrow morning', 0], ['No need to look at the puncture site', 0]] },
   stroke: { clin: true, emg: true, pats: 'stroke', cost: 30, fx: { lvl: 4, ment: 3, phys: 2, inc: 3, surg: 0, iv: true, dx2: true }, name: 'Acute ischaemic stroke', q: 'Admitting an acute ischaemic stroke case. Select what to do first:', items: [
     ['Confirm last known well and onset time', 1], ['Do FAST / NIHSS and GCS', 1], ['Monitor blood glucose as prescribed (HGT per order)', 1], ['Inform the doctor; ensure a quick path to CT / CTA', 1], ['Set up IV and take bloods', 1], ['Keep NPO until the swallow screen is passed', 1], ['Manage BP to the ordered target', 1],
-    ['Give oral meds and a meal first', 0], ['Tell the patient \'we\'ll check tomorrow morning\'', 0], ['Lower BP sharply to normal at once', 0], ['Bathe the patient first', 0]] },
+    ['Give oral meds and a meal first', 0], ['As patient condition stable, wait until next MO round', 0], ['Lower BP sharply to normal at once', 0], ['Bathe the patient first', 0]] },
   ich: { clin: true, emg: true, pats: 'ich', cost: 30, fx: { lvl: 4, ment: 2, phys: 2, inc: 2, surg: 0, iv: true, dx2: true }, name: 'Intracerebral haemorrhage (ICH)', q: 'Admitting an ICH case. Select the admission priorities:', items: [
     ['Head up 30°, head in midline', 1], ['Baseline and frequent GCS / pupils / limb power', 1], ['Lower the BP promptly to the ordered target; don\'t leave it too high', 1], ['Check clotting and anticoagulant / antiplatelet drugs; inform the doctor (reversal may be needed)', 1], ['Keep NPO; prepare for seizure and ICP management', 1], ['Confirm CT report and images are followed up', 1],
     ['Give aspirin as prophylaxis', 0], ['Lie the patient flat for easier care', 0], ['Ask the patient to strain at stool', 0], ['No need to check pupils', 0]] },
@@ -947,6 +950,9 @@ const CHK = {
     ['Have the latest notes, observation charts and GCS trend ready', 1], ['Collect recent lab and imaging reports', 1], ['Update each bed\'s vital signs, I/O and drain output', 1], ['Prepare the issues to follow up (wound, pain, drugs, family concerns)', 1], ['Join the round; read back and document new orders clearly', 1],
     ['Fetch information only when the MO asks', 0], ['Just remember the new orders', 0], ['Tell patients and families not to ask questions', 0]] },
 };
+{ const sp = { 'Complete the MRI safety screening and remove metal objects': 'Check the CT request form, IV access, and contrast allergy / renal function if contrast is ordered', 'Prepare oxygen (MRI-compatible) and portable physiological monitoring (SpO₂, HR, BP)': 'Prepare portable oxygen and physiological monitoring (SpO₂, HR, BP)', 'Take an ordinary steel oxygen cylinder into the scanner room': 'Leave the patient alone in the CT room straight after the sedation', 'Hand the syringe to the MRI radiographer to inject': 'Hand the syringe to the CT radiographer to inject' };
+  const cv = o => ({ title: o.title.replace('MRI', 'CT'), cost: o.cost, q: o.q.replace(/MRI/g, 'CT'), items: o.items.map(([tx, ok]) => [sp[tx] || tx.replace(/MRI/g, 'CT'), ok]) });
+  CHK.sedprepct = cv(CHK.sedprep); CHK.sedretct = cv(CHK.sedret); }
 function doCheck(t) {
   const c = CHK[t.ck || t.type], items = c.items.map(([tx, ok]) => ({ tx, ok: !!ok }));
   const pp = t.pat || (t.bed ? P(t.bed) : null);
@@ -1062,7 +1068,7 @@ function newGame(key) {
   for (let i = need.length - 1; i >= 0; i--) if (!need[i]) need.splice(i, 1);
   ['hgt', 'bp'].forEach(tg => { if (!need.some(x => x.tags && x.tags.includes(tg)) && need.length < NP2) { const c = ELIG.filter(x => x.tags && x.tags.includes(tg) && !need.includes(x)); if (c.length) need.push(pick(c)); } });
   for (let i = need.length - 1; i >= 0; i--) if (!need[i]) need.splice(i, 1);
-  for (const tg of ['vent', 'sjd', 'dcdsa', 'dcctp', 'pit', 'shunt', 'lp', 'trach', 'arrest', 'kcl', 'inr', 'hgt', 'bp']) while (need.length > NP2) { const keep = key === 'day' ? ['dchi', 'lp', 'pit', 'trach', 'shunt'] : key === 'eve' ? ['dcdsa', 'dcctp', 'dcstr', 'arrest', 'vent', 'trach', 'drain'] : ['vent', 'trach', 'sdd', 'drain', 'arrest', 'intub', 'scall'], i = need.findIndex(x => (x.tags || []).includes(tg) && !(x.tags || []).some(g => keep.includes(g))); if (i < 0) break; need.splice(i, 1); }   // A 更只得 7 床
+  for (const tg of ['vent', 'sjd', 'dcdsa', 'dcctp', 'pit', 'shunt', 'lp', 'trach', 'arrest', 'kcl', 'inr', 'hgt', 'bp']) while (need.length > NP2) { const keep = key === 'day' ? ['dchi', 'lp', 'pit', 'trach', 'shunt', 'vent'] : key === 'eve' ? ['dcdsa', 'dcctp', 'dcstr', 'arrest', 'vent', 'trach', 'drain'] : ['vent', 'trach', 'sdd', 'drain', 'arrest', 'intub', 'scall'], i = need.findIndex(x => (x.tags || []).includes(tg) && !(x.tags || []).some(g => keep.includes(g))); if (i < 0) break; need.splice(i, 1); }   // A 更只得 7 床
   const rest = shuffle(ELIG.filter(x => !need.includes(x)));
   PATIENTS = shuffle(need.concat(rest.slice(0, Math.max(0, NP2 - need.length)))).map((p, i) => Object.assign({}, p, { bed: i + 1, away: false }));
   if (!PATIENTS.some(p => p.gcs)) PATIENTS[0].gcs = true;
@@ -1140,7 +1146,7 @@ function runAdm(kind) {
     const cand = L.filter(x => x.tags && x.tags.includes(kind)), q = cand.find(x => !S.exUsed.includes(x.name)) || cand[0]; if (!q) return;
     S.exUsed.push(q.name);
     const go = () => { addTask('admit', q.bed, Object.assign({}, ex, { due: S.min + (A.win || 150) }, kind === 'intub' ? { alarm: INTUB_ALARM() } : {})); toast('📋 ' + A.name + ': ' + q.name, 'warn'); };
-    if (A.ot) addTask('phone', 0, { sc: otCall(q, A), pp: q, label: 'OT call: send patient to OT', then: go }); else if (kind === 'lp') addTask('phone', 0, { sc: moCall(q, 'An LP is planned today — please prepare the LP set and consent, check clotting and any anticoagulants; starting in about 30 minutes.'), pp: q, label: 'MO call: lumbar puncture (LP)', then: go }); else go();
+    if (A.ot) addTask('phone', 0, { sc: otCall(q, A), pp: q, label: 'OT call: send patient to OT', then: go }); else if (kind === 'lp') addTask('phone', 0, { sc: moCall(q, 'An LP is planned today — please prepare the LP set and consent, check clotting and any anticoagulants; starting in about 30 minutes.'), pp: q, label: 'MO call: lumbar puncture (LP)', then: () => askPt(q, 'lumbar puncture (LP)', go) }); else go();
   } else {
     if (bedsFull()) return makeRoom(() => runAdm(kind));
     const pat = takePat(kind); (S.admKinds = S.admKinds || []).push(kind);
@@ -1312,7 +1318,7 @@ function spawn() {
       const ck = kd === 'trauma' ? 'dc_trauma' : kd === 'ctp' ? 'dc_str' : kd === 'dsa' ? 'dc_dsa' : kd === 'crani' ? 'dc_gen' : /中風|缺血/.test(q.dx) ? 'dc_str' : 'dc_gen';
       return addTask('dc', q.bed, { ck, label: 'Discharge education: ' + q.name, then: () => dischargePt(q) });
     }
-    if (e[1] === 'sdd') { const q = L.find(x => (x.tags || []).includes('sdd')); if (!q) return; return addTask('phone', 0, { sc: moCall(q, 'The subdural drain is to be removed today — please prepare a suturing set and dressing; the MO will come to do it.'), pp: q, label: 'MO call: remove subdural drain', then: () => addTask('sdd', q.bed, { label: 'Prepare subdural drain removal: ' + q.name, then: () => addTask('dc', q.bed, { ck: 'dc_gen', label: 'Discharge education: ' + q.name, then: () => dischargePt(q) }) }) }); }
+    if (e[1] === 'sdd') { const q = L.find(x => (x.tags || []).includes('sdd')); if (!q) return; return addTask('phone', 0, { sc: moCall(q, 'The subdural drain is to be removed today — please prepare a suturing set and dressing; the MO will come to do it.'), pp: q, label: 'MO call: remove subdural drain', then: () => askPt(q, 'subdural drain removal', () => addTask('sdd', q.bed, { label: 'Prepare subdural drain removal: ' + q.name, then: () => addTask('dc', q.bed, { ck: 'dc_gen', label: 'Discharge education: ' + q.name, then: () => dischargePt(q) }) })) }); }
     if (e[1] === 'dc:shunt') { const q = L.find(x => (x.tags || []).includes('shunt')); if (!q) return; return addTask('dc', q.bed, { ck: 'dc_shunt', label: 'Discharge education: ' + q.name, then: () => dischargePt(q) }); }
     if (e[1] === 'hv') { const V = L.filter(x => canTalk(x) && isCranial(x) && !x.away); if (!V.length) return; const q = V.find(x => (x.tags || []).includes('hv')) || pickPt(V); return addTask('bell', q.bed, { sc: BELL[0], label: 'Headache and vomiting', due: S.min + 60 }); }
     if (e[1] === 'round') return startRound();
@@ -1384,12 +1390,12 @@ function spawn() {
       toast(`🫁 Bed ${q.bed} ${q.name} (intubated) is booked for an MRI brain — prepare the critically ill transfer`, 'warn');
       return addTask('ventx', q.bed, { pat: q, label: 'Intubated patient transfer to MRI: ' + q.name, due: S.min + 30, then: () => setTimeout(() => sendToMRI(q, { noSed: true }), 0) });
     }
-    if (e[1] === 'sedmri') {   // 躁動病人做 MRI：清醒鎮靜
+    if (e[1] === 'sedmri') {   // P 更：躁動病人做 CT，清醒鎮靜並由護士陪同
       const V = L.filter(x => !x.away && !x.dnr && isCranial(x) && canTalk(x) && !(x.tags || []).some(g => ['vent', 'intub', 'trach', 'emerg', 'arrest'].includes(g)));
       const q = V.find(x => /躁|混亂|confus|restless|agitat/i.test((x.trait || '') + (x.dx || ''))) || pickPt(V); if (!q) return;
-      const dr = 'Midazolam 2mg IV (conscious sedation for MRI)';
-      return addTask('phone', 0, { sc: moCall(q, `The patient is too restless to lie still for the MRI brain booked this shift. I've prescribed ${dr} in IPMOE. The escorting ward nurse or the house officer will give it in the MRI suite under monitoring. Please prepare and escort.`), pp: q, label: `MO call: Bed ${q.bed} sedation for MRI`,
-        then: () => addTask('sedprep', q.bed, { pat: q, ck: 'sedprep', label: 'Prepare conscious sedation for MRI: ' + q.name, due: S.min + 30, then: () => setTimeout(() => sendToMRI(q), 0) }) });
+      const dr = 'Midazolam 2mg IV (conscious sedation for CT)';
+      return addTask('phone', 0, { sc: moCall(q, `The patient is too restless to lie still for the CT brain booked this shift. I've prescribed ${dr} in IPMOE. The escorting ward nurse or the house officer will give it in the CT room under monitoring. Please prepare and escort.`), pp: q, label: `MO call: Bed ${q.bed} sedation for CT`,
+        then: () => addTask('sedprep', q.bed, { pat: q, ck: 'sedprepct', label: 'Prepare conscious sedation for CT: ' + q.name, due: S.min + 30, then: () => setTimeout(() => { q.ctSed = true; sendToCT(q); }, 0) }) });
     }
     if (e[1] === 'kcourse') {   // Syr KCl Q2H × 3 / Resonium A Q4H × 3：俾定唔俾（同一更唔重複同一情境）
       S.courseUsed = S.courseUsed || [];
@@ -1419,7 +1425,7 @@ function spawn() {
       const q = C.length ? pickPt(C) : null; if (!q) return;
       const site = /頸椎/.test(q.dx) ? 'neck wound' : /腰椎/.test(q.dx) ? 'lumbar wound' : 'scalp wound', how = pick(['remove all', 'remove alternate sutures']), day = rnd(7, 12);
       return addTask('phone', 0, { sc: moCall(q, `POD ${day}: remove sutures / staples at the ${site} (${how}). Please prepare the dressing trolley and check the wound before removal.`), pp: q, label: `MO call: Bed ${q.bed} stitch removal verbal order`,
-        then: () => { addTask('stitch', q.bed, { pat: q, atDress: true, site, how, day, label: 'Stitch removal (verbal order)', due: S.min + 90 }); toast('🧰 Stitch removal verbal order: go to the dressing trolley at the nurses\' station', 'warn'); } });
+        then: () => askPt(q, 'stitch removal', () => { addTask('stitch', q.bed, { pat: q, atDress: true, site, how, day, label: 'Stitch removal (verbal order)', due: S.min + 90 }); toast('🧰 Stitch removal verbal order: go to the dressing trolley at the nurses\' station', 'warn'); }) });
     }
     if (e[1] === 'lp') return;
     const pref = { arrest: 'arrest', seizure: 'seiz', io: 'io', tubeout: 'trach', vdesat: 'vent' }[e[1]], pq = pref && L.find(x => (x.tags || []).includes(pref));
@@ -1618,7 +1624,7 @@ function refreshBars() {
     b.classList.toggle('urgent', pct < 30);
     b.classList.toggle('late', !!t.late);
   });
-  const al = $('#alert'); if (al) al.style.display = S.tasks.some(t => t.status === 'pending' && (URGENT.includes(t.type) || t.late)) ? 'block' : 'none';
+  { const urg = S.tasks.some(t => t.status === 'pending' && (URGENT.includes(t.type) || t.late)) || alarmTasks().length > 0; ['#mapwrap', '#todo'].forEach(q => { const e = $(q); if (e) e.classList.toggle('alr', urg); }); }
 }
 
 /* ===== 護士移動同互動 ===== */
@@ -1633,7 +1639,14 @@ function dropCart() {
   S.trolley = false; S.cartPos = { x: nurse.x, y: nurse.y, room: nurse.room }; updateCart();
 }
 function pickCart() { S.trolley = true; S.cartPos = null; updateCart(); }
+let cartTap = 0, cartTm = null;
 function tapCart() {
+  if (!S || S.phase !== 'play' || modalOpen) return;
+  const nw = Date.now();
+  if (nw - cartTap < 380) { clearTimeout(cartTm); cartTap = 0; if (moving) return; S.trolley = false; S.cartPos = null; updateCart(); return toast('🗄️ Trolley returned to the treatment room', 'ok'); }
+  cartTap = nw; clearTimeout(cartTm); cartTm = setTimeout(cartTap1, 380);
+}
+function cartTap1() {
   if (!S || S.phase !== 'play' || modalOpen) return;
   if (S.trolley) { if (moving) return; dropCart(); return toast('🗄️ Trolley parked — tap it to push again', 'ok'); }
   if (moving || !S.cartPos) return;
@@ -1666,6 +1679,12 @@ function tapBed(n) {
   if (pp && pp.away && !ts.length) return toast('Patient is in OT — wait for the call to collect', 'warn');
   if (!ts.length) return showBedInfo(n);
   ts.length === 1 ? startTask(ts[0]) : pickTask(ts);
+}
+function askPt(q, what, cont) {
+  const list = shuffle(PATIENTS.filter(x => !x.away && x.bed));
+  const go = () => setTimeout(cont, 0);
+  modal('📞 MO verbal order: ' + what, h('div', {}, h('p', {}, 'Which patient is the MO asking for? Select the patient before you start:'),
+    list.map(x => h('button', { class: 'opt', onclick: () => { closeModal(); if (x === q) { S.score += 3; hud(); toast('✅ Right patient: Bed ' + q.bed + ' ' + q.name, 'ok'); } else { S.score -= 8; S.mistakes++; hud(); S.issues.push({ text: `MO order (${what}): wrong patient selected (Bed ${x.bed}); the order was for Bed ${q.bed} ${q.name}` }); toast('❌ Wrong patient (-8). The order was for Bed ' + q.bed + ' ' + q.name, 'warn'); } go(); } }, 'Bed ' + x.bed + ' ' + x.name))), { closable: false });
 }
 function pickTask(ts) {
   modal('Choose a task', h('div', {}, ts.map(t => h('button', { class: 'opt', onclick: () => { closeModal(); startTask(t); } },
@@ -2331,7 +2350,7 @@ function lastDose(t, viol) {
     if (viol && S.medSig.includes(nmS + '|prn')) viol = false; if (viol) S.medSig.push(nmS + '|prn');
     const iv = (f.h || 24 / (f.n || 1)) * 60, a = viol ? rnd(30, iv - 20) : rnd(iv, iv + 180), last = N - a, lab = (prn ? 'PRN ' : '') + (f0 ? f.nm : 'Q4H (PRN default)');
     return { lastAt: hm(last), txt: (prn ? 'PRN ' : '') + (f0 ? f.nm : 'Q4H') + ' — hover / tap ✔ in the MAR to see the last administration time', hold: viol, why: viol ? `${lab}: the last dose was given at ${hm(last)} (${agoE(a)}) — too soon for another dose. ` : null,
-      cells: ['PRN', [{ t: 'PRN', s: 'given', at: hm(last) }], 'PRN'] };
+      cells: last < Math.floor(N / 1440) * 1440 ? [[{ t: 'PRN', s: 'given', at: hm(last) }], 'PRN', 'PRN'] : ['PRN', [{ t: 'PRN', s: 'given', at: hm(last) }], 'PRN'] };
   }
   const occ = occOf(sl, N), ds = occ.find(o => Math.abs(N - o) <= 90), iv = 1440 / sl.length, half = iv / 2, H = x => hm(x).slice(0, 2);
   const given = new Set(occ.filter(o => o < N - 90)), prev = occ.filter(o => o < (ds != null ? ds : N)).pop();
@@ -2989,8 +3008,8 @@ function doCtBack(t) {
     toast('🩻 Radiology handover: check ' + p.name + ' identity, CT done and precautions', 'ok'); el.textContent = '🛏️';
     moveTo(bedSt(t.bed), () => {
       el.replaceChildren(nurseImg()); p.away = false; p.ctOut = false; p.calling = false; t.status = 'done'; S.done++;
-      const d = t.late ? 8 : 15; S.score += d; hud(); toast('🛏️ ' + p.name + ' back from CT +' + d + ', call the MO at once to review the CTB', 'ok');
-      S.ctInform = { bed: p.bed };
+      const d = t.late ? 8 : 15; S.score += d; hud(); toast('🛏️ ' + p.name + ' back from CT +' + d, 'ok');
+      if (p.ctSed) { p.ctSed = false; addTask('sedret', p.bed, { pat: p, ck: 'sedretct', label: 'DDA record & post-sedation care: ' + p.name, due: S.min + 15 }); }
       dirty = true; render();
     });
   });

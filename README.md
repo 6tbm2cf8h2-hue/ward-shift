@@ -374,3 +374,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - **Syr KCl / Resonium 冇 K 結果（20/12 01:50）**：派 Syr KCl 或 Resonium 時，如果病人未有 K 結果，系統會自動補（Syr KCl 偏低約 3.1、Resonium 偏高約 5.8），Lab Result 唔會再顯示「—」。
 - **MRI 鎮靜／抽搐／EtCO₂（20/12 02:00）**：MRI 清醒鎮靜（sedmri）只喺 P 更（15:50）出現，A、N 冇；抽搐只喺 P；EtCO₂ 波形題（SpO₂ 跌，睇圖判斷再揀處理）只喺 N 出一次，改為 23:00 左右出，P 更移走。
 - **EtCO₂（20/12 02:10）**：轉送 MRI／CT 前嘅 EtCO₂「波形代表咩」題已刪；SpO₂ 跌嗰題（睇圖判斷再揀處理）時限改 30 分鐘，有兩個明顯錯誤選項。
+- **8 項修改（20/12 10:50）**：(1) 插喉病人轉送 MRI 改喺 A 更（10:20）；(2) 雙擊藥車自動放返治療室；(3) 右上角警示框取消，改為左上 To do 框同整個遊戲畫面紅框閃爍；(4) 中風入院選項改為「As patient condition stable, wait until next MO round」（仍然係錯嘅選項）；(5) PRN 上次派藥時間如果係昨日，就放喺 19/12 格，唔會再出現今日未來時間；(6) 取消 CT 返嚟後通知 MO 睇 CTB 任務；(7) P 更清醒鎮靜由 MRI 改為陪同去 CT（準備、鎮靜、返嚟後 DDA 記錄同鎮靜後護理）；(8) MO 口頭醫囑（LP、拆線、拔硬膜下引流）通電話後，要先彈出視窗揀病人，揀啱 +3，揀錯 -8，之後床邊先出圖示。
