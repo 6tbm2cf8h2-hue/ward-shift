@@ -1287,7 +1287,6 @@ function spawn() {
   });
   if (sh.gcsAt.includes(m)) {
     L.forEach(q => { q.chart.push(autoVit(q, false)); });
-    toast('🩺 Routine vitals (BP, Temp, HR, SpO₂, RR, MEWS) are auto-recorded; routine obs no longer include GCS — assess GCS + power for new admissions, returns or deterioration', 'warn');
   }
   if ((sh.bloodAt || []).includes(m)) shuffle(L).slice(0, 3).forEach(q => addTask('bloods', q.bed, { ck: 'bloods', label: 'Morning bloods: ' + q.name }));
   if (sh.meds.includes(m)) shuffle(L.filter(q => q.drugs.some(d => dueOK(q, d)))).sort((a, b) => (a.medN || 0) - (b.medN || 0)).slice(0, sh.medN).forEach(q => { q.medN = (q.medN || 0) + 1; addTask('meds', q.bed); });
@@ -3394,6 +3393,8 @@ function startDemo() {
     { sel: '#todo', t: 'To-do box', x: 'Every pending task is listed here, most urgent first. Red lines are urgent or nearly due. When anything urgent or overdue exists, the box and the ward frame flash red — find the red badge and deal with it first.' },
     { sel: SB('phone'), t: 'Phone and call bells', x: 'Phone calls from the MO, lab or radiology and patient call bells ring. Answer promptly: if nobody answers within 15 minutes it rings again and you only get half marks. Read back orders and use SBAR when you report.' },
     { sel: SB('cart'), t: 'Giving medication', x: 'Medication rounds start at the drug trolley in the treatment room. Tap it to take the trolley, push it to the bed, and check the right patient, drug, dose, time, route and allergy against the MAR. Withhold (omit) when the order criteria are not met. Double-tap the trolley to send it back to the treatment room.' },
+    { sel: SB('dress'), t: '🧰 Dressing trolley: stitch removal', x: 'The dressing trolley is used for stitch removal. When the MO phones to ask for stitches to be removed, go to the dressing trolley and choose the right patient.' },
+    { sel: '#bed-1', t: '🩺 Routine vitals are automatic', x: 'BP, pulse, SpO₂, temperature, RR, MEWS and HGT are recorded automatically at the routine times, so you never need to measure them. You only perform GCS and power in some situations: new admissions, returns, deterioration or an MO request.' },
     { sel: SB('lift'), t: 'The lift: pick up patients', x: 'Patients come back to the ward by lift — new admissions, patients returning from OT, CT, MRI or DSA. When someone is waiting, a badge appears on the lift (here, bottom-left). Tap the lift, your nurse goes to collect the patient and takes them to the bed. Patients you send out for CT or MRI also leave from here.' },
     { sel: SB('pc'), t: 'Handover PC and IPMOE orders', x: 'New IPMOE orders and lab reports are checked at the PC. Tap it when a badge appears. Next, a look at the IPMOE screen.' },
     { sel: '.cms .nm', pre: () => demoIpmoe(), t: '⚠ Alert', x: 'Tap the Alert button beside the patient\'s name. It turns red when there is something important. It lists the drug allergy (or NKDA), adverse drug reactions and any advance directive such as DNACPR (nothing is shown for full resuscitation). Read it before you verify any drug — if the order matches the allergy, do not give it and inform the MO.' },

@@ -403,3 +403,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - **禁食床邊標示（20/12 20:50）**：緊急手術（EOT）、吞嚥困難嘅病人床邊顯示 👄❌（嚴格禁食，連口服藥）；預定手術／術前病人顯示 NPOEM（可飲清流質同服藥）。交更紙同步更新。
 - **取消嚴格禁食（20/12 21:10）**：緊急手術、術前、吞嚥困難嘅病人床邊一律顯示 NPOEM（GCS 正常可飲清流質同服口服藥）；緊急手術嘅 Syr KCl 個案改為「照派」（NPOEM）。
 - **電話醫囑可睇交更紙（20/12 22:00）**：MO 電話／口頭醫囑任務入面新增「📋 View handover sheet」，可以睇病人資料；交更紙每位病人加咗藥物過敏（例如 Penicillin），方便核對 Rocephin 等醫囑。
+- **移除開班 vitals 彈窗（20/12 22:20）**：每更開頭「Routine vitals auto-recorded」提示移除，改為示範模式新增兩步：BP/P/SpO₂/Temp/HGT 自動記錄、只喺特定情況做 GCS；同埋 Dressing trolley（拆線）說明。
