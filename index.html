@@ -235,7 +235,7 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 const SHIFTS = {
   day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [320], backAt: 0,
     pit: 205,
-    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [425, 'pitpost|trache']],
+    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [425, 'pitpost|trache']],
     desc: '07:00–15:00 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
     klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [330, 'family'], [180, 'dc:dsa'], [185, 'deterio'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [295, 'kcourse'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [210, 'emboli2']],
@@ -299,6 +299,7 @@ const TASKS = {
   sddout:   { icon: '🩸', label: 'Subdural drain dislodged', win: 30 },
   tubeblk:  { icon: '🫁', label: 'Airway tube blocked (ETT / tracheostomy)', win: 20 },
   ptfall:   { icon: '🚨', label: 'Patient fall', win: 30 },
+  dvtcall:  { icon: '🦵', label: 'Call bell: calf pain and swelling', win: 30 },
   ptmiss:   { icon: '🔍', label: 'Missing patient', win: 30 },
   ptviol:   { icon: '⚠️', label: 'Workplace violence', win: 20 },
   ptneedle: { icon: '💉', label: 'Needlestick injury', win: 30 },
@@ -889,6 +890,9 @@ const CHK = {
   ptmiss: { title: '🔍 Missing patient', cost: 15, q: 'At the round you find the bed empty — an ambulant, confused patient is missing from the ward. Select what to do:', items: [
     ['Quickly search the ward and nearby area (toilets, day room, corridor, lift lobby, stairs); ask staff and other patients', 1], ['Call security to start a hospital-wide search (give name, bed, description, clothing, last seen time and place)', 1], ['Phone the relatives to ask whether the patient went home or is with them', 1], ['Report to the MO / medical team (condition, confusion, risks, and any orders)', 1], ['Inform the police if the patient is still not found (per hospital policy and nurse-in-charge / MO)', 1], ['Report to AIRS and document the event and actions taken', 1],
     ['Wait until the next round and see if he returns', 0], ['Search alone and tell no one until you finish', 0], ['No need to tell the MO, the patient is an adult', 0], ['Don\'t call relatives to avoid worrying them', 0], ['No AIRS report if the patient is found later', 0]] },
+  dvtcall: { title: '🦵 Suspected DVT', cost: 15, q: 'The patient rings the call bell: pain and swelling in ONE calf (unilateral), worse on standing. Select the suitable interventions:', items: [
+    ['Measure and compare the calf circumference of both lower legs', 1], ['Inform the MO', 1], ['Withhold the pneumatic compression pump until the MO has reviewed', 1], ['Reassess the DVT risk assessment score', 1],
+    ['Massage the painful calf to relieve the pain', 0], ['Keep the pneumatic compression pump running', 0], ['Get the patient up to walk to "loosen the muscle"', 0], ['Tell the patient it is only muscle cramp and wait for the next round', 0]] },
   ptfall: { title: '🚨 Patient fall', cost: 15, q: 'You hear a thud — the patient is found on the floor beside the bed. Select the correct management:', items: [
     ['Stay with the patient, call for help; check airway, breathing, consciousness and for neck / spine injury before moving', 1], ['Assist the patient to a safe position (back to bed with enough staff / hoist; don\'t lift alone)', 1], ['Check vital signs, GCS and pupils; repeat neuro obs as ordered', 1], ['Check the wound / surgical site, drains and lines, and any injury (head, hip, limbs)', 1], ['Inform the MO to assess the patient', 1], ['Arrange investigations as the MO orders (e.g. CT brain, X-ray)', 1], ['Inform relatives of the fall', 1], ['Review the fall risk assessment and put in matching interventions (bed low, call bell in reach, bed / chair alarm, non-slip footwear, toileting round)', 1], ['Report to AIRS and document the event', 1],
     ['Lift the patient back to bed at once by yourself', 0], ['No need to inform the MO if there is no visible injury', 0], ['Don\'t tell relatives to avoid complaints', 0], ['No AIRS report if the patient is not injured', 0], ['Apply physical restraint to all patients at risk of falls', 0]] },
@@ -1371,6 +1375,11 @@ function spawn() {
       const q = pickPt(C); if (!q) return;
       return addTask('ptmiss', q.bed, { label: 'Missing patient: ' + q.name });
     }
+    if (e[1] === 'dvt') {   // 呼叫鐘：單側小腿痛腫，懷疑 DVT
+      const C = L.filter(x => !x.away && !x.dnr && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest'].includes(g))); if (!C.length) return;
+      const q = pickPt(C); if (!q) return;
+      return addTask('dvtcall', q.bed, { label: 'Call bell: calf pain and swelling — ' + q.name, bell: true });
+    }
     if (e[1] === 'ptfall') {   // 病人跌倒
       const C = L.filter(x => !x.away && !x.dnr && !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'tia', 'arrest'].includes(g))); if (!C.length) return;
       const q = pickPt(C); if (!q) return;
@@ -1839,7 +1848,7 @@ function openTask(id) {
   t.opened = true;
   if (t.type === 'phone') t.answered = true;
   if (t.alarm) t.mAck = true;
-  ({ bpctl: doQuiz, rosc: doCheck, ventct: doVentx, hdux: doCheck, critct: doCheck, ventx: doVentx, sedprep: doCheck, sedret: doCheck, meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, roundpt: doRoundPt, ngchg: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, vdesat: doVdesat, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, pitorder: doPitOrder, dc: doCheck, labrep: doLabrep, bell: doQuiz, strokecall: doStrokeCall, vsalarm: doQuiz, infdrop: doCheck, deceased: doCheck, ettchk: doCheck, vdys: doCheck, sddout: doCheck, tubeblk: doCheck, ptfall: doCheck, ptmiss: doCheck, ptviol: doCheck, ptneedle: doCheck, ipmoe: doIpmoe, ctback: doCtBack, ctinform: doCtInform, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
+  ({ bpctl: doQuiz, rosc: doCheck, ventct: doVentx, hdux: doCheck, critct: doCheck, ventx: doVentx, sedprep: doCheck, sedret: doCheck, meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, roundpt: doRoundPt, ngchg: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, vdesat: doVdesat, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, pitorder: doPitOrder, dc: doCheck, labrep: doLabrep, bell: doQuiz, strokecall: doStrokeCall, vsalarm: doQuiz, infdrop: doCheck, deceased: doCheck, ettchk: doCheck, vdys: doCheck, sddout: doCheck, tubeblk: doCheck, ptfall: doCheck, dvtcall: doCheck, ptmiss: doCheck, ptviol: doCheck, ptneedle: doCheck, ipmoe: doIpmoe, ctback: doCtBack, ctinform: doCtInform, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
 }
 
 /* ===== 中央監察儀／降壓輸液／IPMOE 電腦醫囑 ===== */
