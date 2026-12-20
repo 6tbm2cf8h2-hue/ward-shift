@@ -70,6 +70,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes redf{50%{box-shadow:inset 0 0 0 5px #e5484d,0 0 16px #e5484d}}
 #mapwrap.alr{animation:redf .9s infinite}
 #todo.alr{animation:redf .9s infinite}
+#tour{position:fixed;inset:0;z-index:60}
+#tourHole{position:fixed;border:3px solid #ffd166;border-radius:12px;box-shadow:0 0 0 9999px rgba(8,12,16,.74);transition:all .25s;pointer-events:none}
+#tourHole::after{content:'👆';position:absolute;right:-6px;bottom:-22px;font-size:26px;animation:tfin 1s infinite}
+@keyframes tfin{50%{transform:translateY(-6px)}}
+#tourCard{position:fixed;left:10px;right:10px;margin:0 auto;max-width:480px;background:#2b3c46;border-radius:14px;padding:14px;box-shadow:0 8px 30px #000a;z-index:61}
+#tourCard h3{margin:0 0 6px;font-size:17px}#tourCard p{margin:4px 0;font-size:14px;line-height:1.45}
+#tourCard .tb{display:flex;gap:8px;margin-top:10px;align-items:center}#tourCard .tb .btn{flex:1;margin:0}#tourCard .tn{font-size:12px;opacity:.7;margin-right:auto}
 #trolley{position:absolute;transform:translate(-50%,-50%);margin-left:22px;font-size:24px;z-index:5;cursor:pointer;display:none;line-height:1}
 #trolley.push{filter:drop-shadow(0 2px 2px #0006)}
 #nurse{position:absolute;transform:translate(-50%,-50%);font-size:30px;line-height:1;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 2px #0006)}
@@ -302,10 +309,11 @@ const TASKS = {
   postemb:  { icon: '🏥', label: 'Post-stenting care (3 h after procedure)', win: 60 },
   dvtcall:  { icon: '🦵', label: 'Call bell: calf pain and swelling', win: 30 },
   ptmiss:   { icon: '🔍', label: 'Missing patient', win: 30 },
-  ptviol:   { icon: '⚠️', label: 'Workplace violence', win: 20 },
+  ptviol:   { icon: '⚠️', label: 'Workplace violence', win: 30 },
   ptneedle: { icon: '💉', label: 'Needlestick injury', win: 30 },
   ettchk:   { icon: '🫁', label: 'Endotracheal tube (ETT) check', win: 60 }
 };
+const AIRS_T = ['ptfall', 'ptmiss', 'ptviol', 'ptneedle'];
 const URGENT = ['ptviol', 'ptneedle', 'ptmiss', 'tubeblk', 'ptfall', 'seizure', 'deterio', 'mannitol', 'arrest', 'tubeout', 'vdesat', 'csf', 'strokecall', 'vsalarm', 'infdrop'];
 // 病人池：每次開班隨機抽 6 位入住 1–6 床（trait = 護理上要留意嘅特點；gcs = 需要定時神經觀察）
 const POOL = [
@@ -863,7 +871,7 @@ const CHK = {
     ['Cover the exit site with a sterile dressing; do not touch the drain tip', 1],
     ['Check GCS, pupils, limb power and vital signs; record drain output and the time; document', 1],
     ['Push the drain back in yourself', 0], ['Pull the drain all the way out to tidy up', 0], ['Sit the patient upright', 0], ['Leave the drain open and draining until the MO arrives', 0], ['Wait until the morning round', 0]] },
-  ettchk: { title: '🫁 Endotracheal tube (ETT) check', cost: 12, q: 'Night shift ETT check for an intubated patient. Select what to do:', items: [
+  ettchk: { title: '🫁 Endotracheal tube (ETT) check', cost: 12, q: 'Shift assessment of the endotracheal tube (ETT) for an intubated patient. Select what to do:', items: [
     ['Check the ETT mark (cm) at the teeth / lips and compare with the last shift for displacement', 1], ['Measure and keep cuff pressure at 20–30 cmH₂O', 1], ['Check the tie tightness and skin at the mouth corners / lips for pressure injury', 1],
     ['Auscultate bilateral breath sounds and check chest rise symmetry; watch SpO₂ and EtCO₂', 1], ['Sterile suction as needed; record amount, colour and character of sputum', 1], ['Confirm ventilator settings and alarms; Ambu bag, oxygen and suction ready at bedside', 1],
     ['If the mark differs from the last shift, push it back in yourself', 0], ['Inflate the cuff very hard (>40 cmH₂O) to stop leaks', 0], ['Loosen the tie for the patient\'s comfort', 0], ['Turn down the volume when the ventilator alarms', 0]] },
@@ -1168,6 +1176,7 @@ function runAdm(kind) {
     } });
   }
 }
+const onIVabx = p => !!p && (p.drugs || []).some(d => /IV/i.test(d) && /Rocephin|Ceftriaxone|Cefazolin|Augmentin|Meropenem|Vancomycin|Flagyl|Metronidazole|Tazocin|Cloxacillin|Unasyn|Cefepime/i.test(d));   // 靜脈抗生素病人唔可以出院
 const DC_BAD = ['tia', 'dcstr', 'pit', 'kcl', 'res', 'emboli', 'lp', 'intub', 'trach', 'emerg', 'hv', 'inr', 'sdd', 'shunt', 'arrest', 'seiz', 'io', 'vent', 'drain', 'sjd', 'dcdsa', 'dcctp', 'dchi', 'postemb'];
 const bedsFull = () => { for (let n = 1; n <= NBED; n++) if (!occupied(n)) return false; return true; };
 const dcKind = q => /外傷|創傷/.test(q.dx) ? 'dc_trauma' : /coiling|clipping|stenting/.test(q.dx) ? 'dc_dsa' : /中風|缺血/.test(q.dx) ? 'dc_str' : 'dc_gen';
@@ -1179,7 +1188,7 @@ function makeRoom(cb) {
     toast('🛏️ Ward full — first arrange ' + a.pat.name + ' to be discharged after the test', 'warn');
     return addTask('dc', a.bed, { pat: a.pat, ck: a.kind === 'dsa' ? 'dc_dsa' : a.kind === 'ctp' ? 'dc_str' : 'dc_gen', label: 'Discharge education (ward full): ' + a.pat.name, then: () => { a.dischd = true; toast('🏠 ' + a.pat.name + ' discharged, bed freed', 'ok'); Q(cb); } });
   }
-  const RDY = { dcdsa: 'dc_dsa', dcctp: 'dc_str', dchi: 'dc_trauma' }, R = live().filter(x => !x.away && !x.dnr && (x.tags || []).some(g => RDY[g]) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && t.type === 'dc'));
+  const RDY = { dcdsa: 'dc_dsa', dcctp: 'dc_str', dchi: 'dc_trauma' }, R = live().filter(x => !x.away && !x.dnr && (x.tags || []).some(g => RDY[g]) && !onIVabx(x) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && t.type === 'dc'));
   if (R.length) { const q = R[0], ck = RDY[(q.tags || []).find(g => RDY[g])]; toast('🛏️ Ward full — first arrange ' + q.name + ' discharged', 'warn'); return addTask('dc', q.bed, { ck, label: 'Discharge education (ward full): ' + q.name, then: () => { dischargePt(q, true); Q(cb); } }); }   // 先揀本身準備出院嘅病人
   const L0 = live().filter(x => !x.away && !x.dnr && !(x.tags || []).some(g => DC_BAD.includes(g)) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && t.type === 'dc')),
     L1 = L0.filter(x => !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed)), L2 = L0.filter(x => !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && URGENT.includes(t.type))), CRIT = ['vent', 'trach', 'intub', 'emerg', 'arrest', 'sjd'], L3 = live().filter(x => !x.away && !x.dnr && !(x.tags || []).some(g => CRIT.includes(g)) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && (t.type === 'dc' || URGENT.includes(t.type)))).sort((a, b) => (a.tags || []).length - (b.tags || []).length),
@@ -1197,7 +1206,7 @@ const BPCTL = { from: 'Bedside: ICH', q: 'Bed {b} {n} (ICH): BP 196/102, HR 64. 
   ['Give oral amlodipine via NG tube and review tomorrow', 0, 'Acute ICH needs titratable IV treatment as ordered, not a slow oral drug.']] };
 function hduOut(q) {   // 轉出 HDU，騰出床位
   PATIENTS = PATIENTS.filter(x => x !== q);
-  S.tasks.forEach(t => { if (t.status === 'pending' && t.bed === q.bed) t.status = 'cancelled'; });
+  S.tasks.forEach(t => { if (t.status === 'pending' && t.bed === q.bed && !AIRS_T.includes(t.type)) t.status = 'cancelled'; });
   const el = $('#nurse'); el.textContent = '🛏️'; dropCart();
   moveTo(ST.lift, () => { el.replaceChildren(nurseImg()); toast(`🏥 ${q.name} transferred to HDU with ventilator, monitor and medical escort — bed ${q.bed} freed`, 'ok'); dirty = true; render(); });
   S.issues.push({ text: `Bed ${q.bed} ${q.name}: arrested after intubation, ROSC, transferred to HDU` });
@@ -1205,7 +1214,7 @@ function hduOut(q) {   // 轉出 HDU，騰出床位
 function dischargePt(q, noRepl) {
   S.dcN = (S.dcN || 0) + 1;
   PATIENTS = PATIENTS.filter(x => x !== q);
-  S.tasks.forEach(t => { if (t.status === 'pending' && t.bed === q.bed && t.type !== 'dc') t.status = 'cancelled'; });
+  S.tasks.forEach(t => { if (t.status === 'pending' && t.bed === q.bed && t.type !== 'dc' && !AIRS_T.includes(t.type)) t.status = 'cancelled'; });
   toast('🏠 ' + q.name + ' discharged, ' + q.bed + ' bed freed', 'ok');
   const all = ['stroke', 'ich', 'trauma'], k1 = all.filter(k => k !== S.lastEm && !(S.admKinds || []).includes(k)), k0 = all.filter(k => k !== S.lastEm), ks = k1.length ? k1 : k0, k2 = pick(ks); S.lastEm = k2;
   if (!noRepl && S.key === 'night') Q(() => runAdm(k2));   // 只有 N 更出院會補急症
@@ -1237,7 +1246,7 @@ const pickPt = L => {
   c.evN = (c.evN || 0) + 1; return c;
 };
 function release() {
-  S.tasks.forEach(t => { if (t.status === 'pending' && t.bed && !t.pat && !t.atLift && !['admit', 'fetch', 'phone'].includes(t.type) && !PATIENTS.some(x => x.bed === t.bed)) t.status = 'cancelled'; });
+  S.tasks.forEach(t => { if (t.status === 'pending' && t.bed && !t.pat && !t.atLift && !['admit', 'fetch', 'phone', ...AIRS_T].includes(t.type) && !PATIENTS.some(x => x.bed === t.bed)) t.status = 'cancelled'; });
   if (!S.queue.length) return;
   const blocking = S.tasks.some(t => t.status === 'pending' && !t.late && t.type !== 'assess');
   if (blocking) return;
@@ -1264,7 +1273,6 @@ function spawn() {
     if (!e.sent && m >= e.out) { e.sent = 1; Q(() => addTask('phone', 0, { sc: radOut(e.pat, nm), pp: e.pat, label: 'Radiology call: send patient for ' + nm, then: () => toast('🚑 ' + e.pat.name + ' sent for ' + nm, 'ok') })); }
     if (e.sent && !e.back2 && m >= e.back) { e.back2 = 1; Q(() => addTask('phone', 0, { sc: radBack(e.pat, nm), pp: e.pat, label: 'Radiology call: ' + nm + ' done, patient back to ward', then: () => {
       toast('🛏️ ' + e.pat.name + ' back on the ward', 'ok');
-      addTask('gcs', e.bed, { pat: e.pat, rd: true, abnG: false, label: nm + ' return GCS', due: S.min + 30 });
       addTask('postcare', e.bed, { pat: e.pat, ck: e.kind === 'dsa' ? 'postcare_dsa' : 'postcare_ctp', label: nm + ' care', due: S.min + 40, then: () => (S.dayDc = S.dayDc || []).push({ pat: e.pat, bed: e.bed, ck: e.kind === 'dsa' ? 'dc_dsa' : 'dc_str', at: S.min + 45 }) });
     } })); }
   });
@@ -1277,19 +1285,24 @@ function spawn() {
   if ((sh.medKR || []).includes(m)) L.forEach(q => { const dd = q.drugs.find(d => /Syr KCl|Resonium/.test(d)); if (dd) addTask('meds', q.bed, { force: dd }); });
   sh.adm.forEach(a => { if (a[0] === m) Q(() => { const ks = a[1].split('|'), fr = ks.filter(k => !(S.admKinds || []).includes(k) && !(S.exUsedK || []).includes(k)); const k = pick(fr.length ? fr : ks); (S.exUsedK = S.exUsedK || []).push(k); runAdm(k); }); });
   sh.ev.concat(S.xev || []).forEach(e => {
-    if (e[0] !== m) return;
+    if (e[1] === 'ettchk') { if (S.ettAt == null) S.ettAt = rnd(90, 150); if (m !== S.ettAt) return; } else if (e[0] !== m) return;   // ETT 班內評估：14:30–15:30 之間隨機
     Q(() => {
     const L = live();
-    if (e[1] === 'airs') e = [e[0], pick(['ptfall', 'ptmiss', 'ptviol', 'ptneedle'])];   // AIRS 事件池：跌倒／失蹤／職場暴力／針刺，隨機一件
+    if (e[1] === 'airs') {   // AIRS 事件池：跌倒／失蹤／職場暴力／針刺，隨機一件（只揀有合資格病人嘅類型，保證一定出現）
+      const okA = L.filter(x => !x.away && !x.dnr && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g)) && !S.tasks.some(t => t.bed === x.bed && t.type === 'dc' && t.status === 'pending'));
+      const mob = okA.filter(x => !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'tia', 'arrest', 'drain', 'scall'].includes(g)));
+      const pl = ['ptneedle', 'ptviol'].concat(mob.length ? ['ptfall', 'ptmiss'] : []);
+      e = [e[0], pick(pl), 'airs'];
+    }   // AIRS 事件池：跌倒／失蹤／職場暴力／針刺，隨機一件
     if (e[1] === 'dc:a' || e[1] === 'dc:str') {   // A 更 13:30 出院（輕微頭部創傷／SDH 術後／腫瘤術後）；P 更 14:00 中風出院
-      const free = x => !x.away && !x.dnr && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && (URGENT.includes(t.type) || t.type === 'dc' || t.type === 'admit')) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest'].includes(g));
+      const free = x => !x.away && !x.dnr && !onIVabx(x) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && (URGENT.includes(t.type) || t.type === 'dc' || t.type === 'admit')) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest'].includes(g));
       const C = (e[1] === 'dc:str' ? [['dc_str', x => (x.tags || []).includes('dcstr') || (/中風|缺血/.test(x.dx || '') && !(x.tags || []).some(g => ['dcctp', 'dcdsa', 'tia'].includes(g)))]] : [['dc_trauma', x => (x.tags || []).includes('dchi')], ['dc_sdh', x => /硬腦膜下/.test(x.dx) && /術後/.test(x.dx)], ['dc_gen', x => /瘤切除術後/.test(x.dx)]])
         .map(([ck, f]) => [ck, L.find(x => free(x) && f(x))]).filter(c => c[1]);
       if (!C.length) return; const [ck, q] = pick(C);
       return addTask('dc', q.bed, { ck, label: 'Discharge education: ' + q.name, then: () => dischargePt(q, true) });
     }
     if (e[1] === 'dc:p') {   // P 更出院教育：VP shunt、輕微頭部創傷、中風、SDH 術後、TSS 術後（任揀一）
-      const free = x => !x.away && !x.dnr && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && (URGENT.includes(t.type) || t.type === 'dc' || t.type === 'admit'));
+      const free = x => !x.away && !x.dnr && !onIVabx(x) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && (URGENT.includes(t.type) || t.type === 'dc' || t.type === 'admit'));
       const C = [['dc_shunt', x => (x.tags || []).includes('shunt') || /分流|shunt/i.test(x.dx)], ['dc_trauma', x => (x.tags || []).includes('dchi') || /外傷|創傷/.test(x.dx)], ['dc_str', x => /中風|缺血/.test(x.dx)], ['dc_sdh', x => /硬腦膜下/.test(x.dx) && /術後|鑽孔|引流/.test(x.dx)], ['dc_tss', x => (x.tags || []).includes('pit') || /經鼻蝶|垂體/.test(x.dx)]]
         .map(([ck, f]) => [ck, L.find(x => free(x) && f(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest'].includes(g)))]).filter(c => c[1]);
       if (!C.length) return; const [ck, q] = pick(C);
@@ -1317,8 +1330,8 @@ function spawn() {
     }
     if (e[1].startsWith('dc')) {
       const kd = e[1].split(':')[1], re = { trauma: /外傷|創傷/, dsa: /coiling 後|clipping 後|stenting 後/, ctp: /中風|缺血|TIA|狹窄/, crani: /切除術後|鑽孔|clipping/ }[kd];
-      const bad = ['pit', 'kcl', 'res', 'emboli', 'lp', 'intub', 'trach', 'emerg', 'hv', 'inr', 'sdd', 'shunt', 'arrest', 'seiz', 'io', 'vent', 'drain', 'sjd', 'dcdsa', 'dcctp', 'dchi', 'postemb'], safe = L.filter(x => !(x.tags || []).some(g => bad.includes(g)));
-      const tgq = { dsa: 'dcdsa', ctp: 'dcctp', hi: 'dchi' }[kd], qt = tgq && L.find(x => (x.tags || []).includes(tgq) && !x.away);
+      const bad = ['pit', 'kcl', 'res', 'emboli', 'lp', 'intub', 'trach', 'emerg', 'hv', 'inr', 'sdd', 'shunt', 'arrest', 'seiz', 'io', 'vent', 'drain', 'sjd', 'dcdsa', 'dcctp', 'dchi', 'postemb'], safe = L.filter(x => !onIVabx(x) && !(x.tags || []).some(g => bad.includes(g)));
+      const tgq = { dsa: 'dcdsa', ctp: 'dcctp', hi: 'dchi' }[kd], qt = tgq && L.find(x => (x.tags || []).includes(tgq) && !x.away && !onIVabx(x));
       if (qt) return addTask('dc', qt.bed, { ck: kd === 'dsa' ? 'dc_dsa' : kd === 'ctp' ? 'dc_str' : 'dc_trauma', label: 'Discharge education: ' + qt.name + (kd === 'hi' ? ' (minor head injury)' : kd === 'dsa' ? ' (after DSA)' : ' (after CT perfusion)'), then: () => dischargePt(qt) });
       if (kd === 'dsa' || kd === 'ctp' || kd === 'hi') return;
       if (!safe.length) return;
@@ -1372,7 +1385,7 @@ function spawn() {
       return addTask('tubeblk', q.bed, { ck: ett ? 'blk_ett' : 'blk_trach', label: (ett ? 'ETT blocked: ' : 'Tracheostomy blocked: ') + q.name });
     }
     if (e[1] === 'ptviol' || e[1] === 'ptneedle') {   // 職場暴力／針刺
-      const C = L.filter(x => !x.away && !x.dnr && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest'].includes(g))); if (!C.length) return;
+      const C = L.filter(x => !x.away && !x.dnr && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest', 'dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g))); if (!C.length) return;
       const q = e[1] === 'ptviol' ? (pickPt(C.filter(x => canTalk(x))) || pickPt(C)) : pickPt(C); if (!q) return;
       return addTask(e[1], q.bed, { label: (e[1] === 'ptviol' ? 'Workplace violence: ' : 'Needlestick injury: ') + q.name });
     }
@@ -1391,7 +1404,7 @@ function spawn() {
       return addTask('postemb', q.bed, { ck: 'postemb', label: 'Post-stenting care (3 h after procedure): ' + q.name, due: S.min + 60 });
     }
     if (e[1] === 'ptfall') {   // 病人跌倒
-      const C = L.filter(x => !x.away && !x.dnr && !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'tia', 'arrest'].includes(g))); if (!C.length) return;
+      const C = L.filter(x => !x.away && !x.dnr && !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'tia', 'arrest', 'dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g))); if (!C.length) return;
       const q = pickPt(C); if (!q) return;
       return addTask('ptfall', q.bed, { label: 'Patient fall: ' + q.name, bell: true });
     }
@@ -1427,7 +1440,7 @@ function spawn() {
       return addTask('meds', q.bed, { force: C.kcl ? KCL_D : RES_D, course: k, label: 'Medication: ' + (C.kcl ? 'Syr KCl Q2H × 3' : 'Resonium A Q4H × 3') + ' — ' + q.name, due: S.min + 60 });
     }
     if (e[1] === 'phmed') {
-      const q = pickPt(L.filter(x => !x.away).length ? L.filter(x => !x.away) : L); if (!q) return;
+      const PM = L.filter(x => !x.away && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g)) && !S.tasks.some(t => t.bed === x.bed && t.type === 'dc' && t.status === 'pending')); const q = pickPt(PM.length ? PM : L.filter(x => !x.away && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g)))); if (!q) return;
       const SC0 = [
         { lab: 'This morning K is only 3.0', drug: 'Syr KCl 20ml PO TDS', fx: q => { q.lab = Object.assign({}, q.lab || {}, { K: 3.0 }); } },
         { pf: onAnticoag, lab: 'INR has risen to 4.8', drug: 'Vitamin K 5mg IV stat', fx: q => { if (q.inr) q.inr.v = 4.8; else (q.xlab = q.xlab || {}).INR = '4.8'; } },
@@ -1500,6 +1513,7 @@ function expire() {
     if (t.status === 'pending' && t.alarm && !['admit', 'arrest'].includes(t.type) && !t.opened && !t.mAck) {
       const age = S.min - t.born;
       if (age > 0 && age % 5 === 0 && age < 45 && !modalOpen) alarmTone();
+      if (age > 0 && age % 5 === 0 && age < 45) toast(`🖥️ Central monitor alarm — Bed ${t.bed} unattended ${age} min! The patient will arrest at 45 min — tap the 🖥️ monitor now (${45 - age} min left)`, age >= 30 ? 'bad' : 'warn');   // 提醒玩家處理中央監察儀警號
       if (age >= 45) {
         t.status = 'missed'; t.late = true; S.missed++; S.mistakes++; dirty = true; add(-30);
         const q = P(t.bed);
@@ -1527,7 +1541,7 @@ function expire() {
     }
     if (t.status === 'pending' && !t.late && S.min > t.due) {
       t.late = true; S.missed++; S.mistakes++; dirty = true;
-      add(URGENT.includes(t.type) ? -25 : -15);
+      add(AIRS_T.includes(t.type) ? 0 : URGENT.includes(t.type) ? -25 : -15);   // AIRS：30 分鐘內完成；逾時任務保留，完成只得一半分，唔額外扣分
       if (!['phone', 'family'].includes(t.type)) S.issues.push({ text: `${t.bed ? 'Bed ' + t.bed + ' ' : ''}${tl(t)} overdue, needs follow-up` });
       toast(`${TASKS[t.type].icon} ${tl(t)} overdue! Still needs doing`, 'bad');
     }
@@ -2074,9 +2088,10 @@ function rpMed(t, p) {
   const NM = { K: ['Potassium', ' mmol/L'], PLT: ['Platelet', ' x10^9/L'], eGFR: ['eGFR', ' mL/min'], ALT: ['ALT', ' U/L'], INR: ['INR', ''], Na: ['Sodium', ' mmol/L'] };
   const G = genie(Object.keys(N).map(k => [NM[k][0], N[k] + NM[k][1], abn[k]]));
   modal(`💊 Bed ${p.bed} | MO round: new drug order check`, h('div', {},
-    cmsShell(p, { allergy: M.allergy, tabs: ['e-Documentation (e-Doc)', 'IPMOE'], tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('🧾', 'e-Doc'), cmsTool('📈', 'Vital Signs'), cmsTool('📋', 'eConsent')],
+    cmsShell(p, { allergy: M.allergy, tabs: ['e-Documentation (e-Doc)', 'IPMOE'], tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('🧾', 'e-Doc'), cmsTool('📈', 'Vital Signs', () => pnl('vsBox')), cmsTool('📋', 'eConsent')],
       body: [h('div', { class: 'mute', style: 'font-size:12px' }, 'Diagnosis: ' + DX(p)), pnote([M.ed], 'MO round new order'), ipmBox('🖥️ IPMOE | order entered', null, [M.ip])] }),
-    h('p', { class: 'mute' }, 'Compare e-Doc with IPMOE, check the allergy on the red banner and tap 🧪 Lab Result for labs.'),
+    h('div', { id: 'vsBox', class: 'pnl cms-pnl', style: 'display:none' }, vsTable(p, autoVit(p, false))),
+    h('p', { class: 'mute' }, 'Compare e-Doc with IPMOE, check the allergy on the red banner and tap 🧪 Lab Result for labs and 📈 Vital Signs for the observations.'),
     h('p', {}, h('b', {}, 'After checking, what will you do?')),
     h('button', { class: 'opt', onclick: () => {
       if (M.kind === 'ok') return finish(t, 12, 'Correct: e-doc, IPMOE and labs / allergy are consistent — order carried out.', 10, true);
@@ -2276,11 +2291,12 @@ function doIpmoe(t) {
   const LBN = { Glu: 'Glucose', K: 'Potassium', Na: 'Sodium', Cr: 'Creatinine', ALT: 'ALT', INR: 'INR', Hb: 'Haemoglobin' }, LBU = { Glu: ' mmol/L', K: ' mmol/L', Na: ' mmol/L', Cr: ' µmol/L', ALT: ' U/L', INR: '', Hb: ' g/L' };
   const G = genie(['Glu', 'K', 'Na', 'Cr', 'ALT', 'INR', 'Hb'].map(k => [LBN[k], lab[k] + LBU[k], ab(k)]));
   modal(`🖥️ IPMOE | Bed ${p.bed} ${p.name}`, h('div', {},
-    cmsShell(p, { tabs: ['e-Documentation (e-Doc)', 'IPMOE'], act: 1, tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('🧾', 'e-Doc'), cmsTool('📈', 'Vital Signs'), cmsTool('📋', 'eConsent')],
+    cmsShell(p, { tabs: ['e-Documentation (e-Doc)', 'IPMOE'], act: 1, tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('🧾', 'e-Doc'), cmsTool('📈', 'Vital Signs', () => pnl('vsBox')), cmsTool('📋', 'eConsent')],
       body: [h('div', { class: 'mute', style: 'font-size:12px' }, 'Diagnosis: ' + DX(p)),
         pnote([`${edD.name} ${edD.route} ${edD.dose} ${edF}`], null, edN),
         ipmBox('🖥️ IPMOE | order entered (start ' + tm + ')', ['Drug', 'Route', 'Dose', 'Frequency', 'Indication / note'], [[h('b', {}, ipD.name), ipD.route, ipD.dose, s.freq, s.note]])] }),
-    h('p', { class: 'mute' }, 'Check: do patient name, drug, route, dose and frequency match between e-Doc and IPMOE? Check the allergy (red banner) and tap 🧪 Lab Result for labs.'),
+    h('div', { id: 'vsBox', class: 'pnl cms-pnl', style: 'display:none' }, vsTable(p, autoVit(p, false))),
+    h('p', { class: 'mute' }, 'Check: do patient name, drug, route, dose and frequency match between e-Doc and IPMOE? Check the allergy (red banner) and tap 🧪 Lab Result for labs and 📈 Vital Signs for the observations.'),
     h('button', { class: 'btn', onclick: () => {
       if (!s.err) return finish(t, 15, 'Order checked correctly and confirmed.', 10, true, null, () => addTask('meds', p.bed, { force: s.drug + ' ' + s.freq }));
       finish(t, -30, `This order has a problem: ${whyTxt} — and you confirmed it! Check carefully; a wrong order can harm the patient.`, 15, false, `Bed ${p.bed}: IPMOE order error not detected (${s.drug}), report needed`);
@@ -2559,12 +2575,14 @@ function doMeds(t) {
     else if (/DDAVP|Desmopressin/i.test(t.drug) && p.na != null) { const os = p.osm != null ? p.osm : 0; t.hold = !(p.na > 145 && os > 350); t.pre = ['Latest Na / osmolality', p.na + ' mmol/L／' + os + ' mOsm/kg']; t.holdWhy = 'Order criteria not met (needs Na >145 and osmolality >350; now Na ' + p.na + ', osmolality ' + os + ') — DDAVP risks hyponatraemia. '; }
     else if (/actrapid/i.test(t.drug) && !t.phHgt) { const v = (p.lastHgt && S.min - p.lastHgt.at <= 90) ? p.lastHgt.v : +(14.5 + Math.random() * 5).toFixed(1); if (!p.lastHgt || S.min - p.lastHgt.at > 90) p.lastHgt = { v, at: S.min }; t.hold = !(v > 14); t.pre = ['Bedside Hstix', v + ' mmol/L']; t.info = 'Order: give Actrapid only if Hstix >14 mmol/L'; t.holdWhy = 'Hstix is only ' + v + ' mmol/L — order criterion (>14) not met, Actrapid not required. '; }
     else if (p.fix && /Labetalol|Betaloc|Digoxin/.test(t.drug)) { t.hold = true; t.pre = ['Heart rate', p.fix.hr + ' /min (BP ' + p.fix.bp + ')']; t.holdWhy = 'HR is only ' + p.fix.hr + ' /min — labetalol will slow it further; withhold even though BP is high. '; }
+    else if (/Labetalol|Betaloc/i.test(t.drug) && !t.th && !t.verbal && Math.random() < .4) { const hr = rnd(42, 50); t.lowHr = hr; t.hold = true; t.pre = ['Pre-dose HR', hr + ' /min']; t.holdWhy = `HR is only ${hr} /min — ${/Labetalol/i.test(t.drug) ? 'labetalol' : 'Betaloc'} will slow it further; withhold and inform the MO. `; }
     else if (/Labetalol.*give if SBP >(\d+)/i.test(t.drug)) { const cr = +t.drug.match(/give if SBP >(\d+)/i)[1], low = Math.random() < .5, sb = low ? rnd(112, cr - 15) : rnd(cr + 8, cr + 35), db = rnd(66, 96); t.sbpCrit = cr; t.hold = low; t.pre = ['Pre-dose BP', sb + '/' + db + ' mmHg']; t.holdWhy = 'Order criterion not met — SBP is ' + sb + ' (give only if SBP >' + cr + '). '; t.okWhy = 'SBP ' + sb + ' is above ' + cr + ' — the order criterion is met. '; }
   }
   if (!t.row) {
     const nv = normalVitals();
     if (p.fix) Object.assign(nv, p.fix);
     if (t.temp) nv.temp = t.temp;
+    if (t.lowHr) { nv.hr = t.lowHr; if (/Labetalol/i.test(t.drug)) nv.bp = rnd(166, 184) + '/' + rnd(90, 102); }
     if (t.pre && /血壓|BP/.test(t.pre[0])) nv.bp = t.pre[1].replace(' mmHg', '');
     if ((!p.lab || p.lab.K == null) && /Syr KCl|Resonium/i.test(t.drug)) p.lab = Object.assign({}, p.lab || {}, { time: hhmm(S.shift.start - 120), K: /Resonium/i.test(t.drug) ? 5.8 : 3.1 });
     t.row = Object.assign({ time: hhmm(S.shift.start + S.min), k: p.lab ? p.lab.K : null }, nv, { gcs: gcsS(p.gs), hgt: t.pre && /血糖|glucose|Hstix/i.test(t.pre[0]) ? t.pre[1].replace(' mmol/L', '') : (hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null) });
@@ -2959,7 +2977,7 @@ function offerCT(p) {
 function sendToCT(p) {
   if (!p || p.away) return;
   p.away = true; p.ctOut = true; p.calling = true; p.back = 1e9;
-  S.tasks.forEach(x => { if (x.status === 'pending' && x.bed === p.bed && !['admit', 'ctb', 'ctback'].includes(x.type)) x.status = 'cancelled'; });
+  S.tasks.forEach(x => { if (x.status === 'pending' && x.bed === p.bed && !['admit', 'ctb', 'ctback', ...AIRS_T].includes(x.type)) x.status = 'cancelled'; });
   (S.ctPend = S.ctPend || []).push({ pat: p, bed: p.bed, at: S.min + 15 });
   dirty = true; render();
   const el = $('#nurse'); el.textContent = '🛏️'; dropCart();
@@ -3006,7 +3024,7 @@ function sendToMRI(p, o) {
   o = o || {};
   if (!p || p.away) return;
   p.away = true; p.ctOut = true; p.mriOut = true; p.calling = true; p.back = 1e9;
-  S.tasks.forEach(x => { if (x.status === 'pending' && x.bed === p.bed && !['admit', 'mriback', 'sedret'].includes(x.type)) x.status = 'cancelled'; });
+  S.tasks.forEach(x => { if (x.status === 'pending' && x.bed === p.bed && !['admit', 'mriback', 'sedret', ...AIRS_T].includes(x.type)) x.status = 'cancelled'; });
   (S.mriPend = S.mriPend || []).push({ pat: p, bed: p.bed, at: S.min + 35, noSed: !!o.noSed });
   dirty = true; render();
   const el = $('#nurse'); el.textContent = '🛏️'; dropCart();
@@ -3175,7 +3193,7 @@ function otCheck(t, p, a, cb) {
 function pushToOT(p, a) {
   p.away = true; p.calling = false; p.back = S.shift.backAt ? Math.max(S.shift.backAt, S.min + 30) : S.min + (a.back || 90);
   if (S.key === 'eve' && p.back > 410) p.back = S.min <= 395 ? 410 : 1e9;   // 20:00 後唔再有手術室返病房
-  S.tasks.forEach(x => { if (x.status === 'pending' && x.bed === p.bed && x.type !== 'admit') x.status = 'cancelled'; });
+  S.tasks.forEach(x => { if (x.status === 'pending' && x.bed === p.bed && x.type !== 'admit' && !AIRS_T.includes(x.type)) x.status = 'cancelled'; });
   dirty = true; render();
   const el = $('#nurse'); el.textContent = '🛏️'; dropCart();
   moveTo(ST.lift, () => { el.replaceChildren(nurseImg()); toast('🏥 Wheeled ' + p.name + ' to OT and handed over', 'ok'); dirty = true; render(); });
@@ -3331,15 +3349,74 @@ const pgCleared = k => !!pgLoad()[k + '_ok'];
 const pgUnlocked = k => { const i = LVK.indexOf(k); return i <= 0 || pgOpen() || pgCleared(LVK[i - 1]); };
 const errOf = () => Math.max(0, S.mistakes - S.missed);   // 只計錯誤決定（唔計漏做／超時）
 function pgSave(k, sc, err) { try { const o = pgLoad(); if (sc > (o[k] || 0)) o[k] = sc; if (o[k + '_err'] === undefined || err < o[k + '_err']) o[k + '_err'] = err; if (sc >= passOf(k) && err <= maxErr(k)) { o[k + '_ok'] = 1; if (sc > (o[k + '_clr'] || 0)) o[k + '_clr'] = sc; } localStorage.setItem(PGK, JSON.stringify(o)); } catch (e) { } }
+
+/* ===== 示範模式：開始頁「How to play」——暫停咗嘅真實畫面 + 逐步高亮說明 ===== */
+function startDemo() {
+  closeModal(); newGame('day'); clearInterval(timer); closeModal(); clockHold = true; S.phase = 'play';
+  const L = live(); if (S) { const a = L[0], b = L[1] || L[0];
+    if (a) addTask('meds', a.bed, {}); if (b) addTask('gcs', b.bed, { rd: true, label: 'Neuro obs' }); S.min = 0; dirty = true; render(); hud(); }
+  const SB = k => '#st-' + k;
+  const steps = [
+    { t: 'Welcome to the demo', x: 'This is a quick tour of the ward screen. The game is paused and nothing here counts for your score. Tap Next to continue.' },
+    { sel: '#hud .hrow', t: 'Clock and your body', x: 'The clock shows the shift time and time left. Real time runs fast: a day or afternoon shift lasts about 8 real minutes, a night shift about 10. Stamina, Bladder and Hunger drop over time — go to the toilet, eat and rest before they run out, or your stamina (and score) will suffer.' },
+    { sel: '#hud .hrow2', t: 'Score and menus', x: 'Your score is on the left. Worksheet shows today\'s timeline of tasks. More opens the Handover sheet, the Abbreviations list and Fullscreen. Pause stops the clock.' },
+    { sel: '#mapwrap', t: 'The ward map', x: 'This is the ward. The beds are on the right; the nurses\' station (phone, PC, monitor), treatment room (drug trolley, dressing trolley), lift, toilet and break room are on the left and bottom. Tap a place and your nurse walks there.' },
+    { sel: '#bed-1', t: 'Beds and patients', x: 'Tap a bed to look at the patient, the chart and what is due. The coloured dot shows how worried to be: red means an urgent problem. Greyed beds are empty or the patient is away (OT, CT, MRI).' },
+    { sel: '#bds-1', t: 'Task badges', x: 'A round badge on a bed is a task for that patient (for example Meds, GCS, Call bell). The ring is the time left. When the ring is nearly empty it blinks; when it turns red the task is overdue. Tap the bed, then the task, to do it.' },
+    { sel: '#todo', t: 'To-do box', x: 'Every pending task is listed here, most urgent first. Red lines are urgent or nearly due. When anything urgent or overdue exists, the box and the ward frame flash red — find the red badge and deal with it first.' },
+    { sel: SB('phone'), t: 'Phone and call bells', x: 'Phone calls from the MO, lab or radiology and patient call bells ring. Answer promptly: if nobody answers within 15 minutes it rings again and you only get half marks. Read back orders and use SBAR when you report.' },
+    { sel: SB('cart'), t: 'Giving medication', x: 'Medication rounds start at the drug trolley in the treatment room. Tap it to take the trolley, push it to the bed, and check the right patient, drug, dose, time, route and allergy against the MAR. Withhold (omit) when the order criteria are not met. Double-tap the trolley to send it back to the treatment room.' },
+    { sel: SB('lift'), t: 'The lift: pick up patients', x: 'Patients come back to the ward by lift — new admissions, patients returning from OT, CT, MRI or DSA. When someone is waiting, a badge appears on the lift (here, bottom-left). Tap the lift, your nurse goes to collect the patient and takes them to the bed. Patients you send out for CT or MRI also leave from here.' },
+    { sel: SB('pc'), t: 'Handover PC and IPMOE orders', x: 'New IPMOE orders and lab reports are checked at the PC. Tap it when a badge appears. Next, a look at the IPMOE screen.' },
+    { sel: '.cms .nm', pre: () => demoIpmoe(), t: '⚠ Alert banner', x: 'The top bar shows the patient\'s name and the allergy alert: a red "Allergy" banner (or NKDA = no known drug allergy). Read it before you verify any drug — if the new order matches the allergy, do not give it and inform the MO.' },
+    { sel: '.cms-tools', pre: () => demoIpmoe(), t: 'IPMOE screen', x: 'Compare the e-Doc (MO\'s order) with the IPMOE entry: patient name, drug, route, dose and frequency. Check the red allergy banner. The tool buttons on top open the patient\'s lab results and vital signs.' },
+    { sel: '.genie', pre: () => demoIpmoe('lab'), t: '🧪 Lab Result', x: 'Tap Lab Result to see the latest blood results. Abnormal values are marked in red with a warning sign — check them against the order (for example K, Na, INR, creatinine, ALT).' },
+    { sel: '#vsBox', pre: () => demoIpmoe('vs'), t: '📈 Vital Signs', x: 'Tap Vital Signs to see the observation chart: BP, HR, temperature, SpO₂, RR and glucose. Use these with the labs to decide if the order is safe. If something is wrong, use the error button and tell the MO (SBAR).' },
+    { sel: SB('mon'), t: '🖥️ Central monitor alarm', x: 'When a monitor alarm sounds, a red badge appears on the central monitor and the ward frame flashes. Tap the monitor, check the bed and act at once. If an alarm is left unattended for 45 minutes the patient goes into cardiac arrest, and if the arrest is not attended within 15 minutes the patient dies — GAME OVER (DNACPR patients excepted).' },
+    { sel: SB('wc'), t: 'Toilet, meals and rest', x: 'Use the toilet and break room (eat / sofa) to restore Bladder, Hunger and Stamina. Low stamina halves the points you earn.' },
+    { t: 'Scoring and passing', x: 'Right action = points. Wrong action = points off and counts as an error. A late task stays on the list but gives only half marks; a missed one costs points. Day needs ' + PASSM.day + '+ points with fewer than ' + (MAXE.day + 1) + ' errors to unlock Afternoon; Afternoon needs ' + PASSM.eve + '+ to unlock Night. At the end of the shift, hand over the right follow-up items.' },
+    { t: 'You\'re ready', x: 'Tap Finish to go back to the start page and choose a shift. Good luck!', last: true }
+  ];
+  let demoT = null;
+  const demoIpmoe = act => {
+    if (!document.querySelector('.cms')) { const b = (live()[2] || live()[0]).bed; addTask('ipmoe', b, { atPc: true, ip: Object.assign({}, IPSC.ok1), label: 'IPMOE new order (demo)' }); demoT = S.tasks[S.tasks.length - 1]; doIpmoe(demoT); }
+    const tb = [...document.querySelectorAll('.cms-tool')];
+    if (act === 'lab' && tb[0] && !document.querySelector('.genie.show')) tb[0].click();
+    if (act === 'vs') { const g = document.querySelector('.genie.show'); if (g) g.classList.remove('show'); const v = tb.find(x => /Vital/.test(x.textContent)); if (v && !(document.querySelector('#vsBox') || {}).style.display.includes('block')) v.click(); }
+  };
+  let i = 0;
+  const ov = h('div', { id: 'tour' }), hole = h('div', { id: 'tourHole' }), card = h('div', { id: 'tourCard' });
+  ov.append(hole); document.body.append(ov, card);
+  const exit = () => { try { location.reload(); } catch (e) { } };
+  const show = () => {
+    const st = steps[i]; if (!st.pre && document.querySelector('.cms')) { closeModal(); clockHold = true; }
+    if (st.pre) st.pre();
+    const el = st.sel && document.querySelector(st.sel);
+    if (el && !el.closest('#modal')) { try { el.scrollIntoView({ block: 'center' }); } catch (e) { } }
+    let r = el && el.getBoundingClientRect();
+    if (r && r.width < 4) r = null;
+    if (r) { hole.style.display = 'block'; hole.style.left = (r.left - 5) + 'px'; hole.style.top = (r.top - 5) + 'px'; hole.style.width = (r.width + 10) + 'px'; hole.style.height = (r.height + 10) + 'px'; }
+    else { hole.style.display = 'block'; hole.style.left = '50%'; hole.style.top = '50%'; hole.style.width = '0'; hole.style.height = '0'; }
+    card.replaceChildren(h('h3', {}, st.t), h('p', {}, st.x), h('div', { class: 'tb' }, h('span', { class: 'tn' }, (i + 1) + ' / ' + steps.length),
+      i > 0 ? h('button', { class: 'btn ghost', onclick: () => { i--; show(); } }, 'Back') : null,
+      st.last ? h('button', { class: 'btn', onclick: exit }, 'Finish') : h('button', { class: 'btn', onclick: () => { i++; show(); } }, 'Next'),
+      !st.last ? h('button', { class: 'btn ghost', onclick: exit }, 'Skip') : null));
+    const mid = r ? r.top + r.height / 2 : innerHeight / 2;
+    card.style.top = mid > innerHeight * 0.5 ? '12px' : ''; card.style.bottom = mid > innerHeight * 0.5 ? '' : '12px';
+  };
+  show();
+}
 function showStart() {
   const best = (() => { try { return localStorage.getItem('wardshift_best'); } catch (e) { return null; } })();
   modal('🧠 NeuroNurse Rush: Neurosurgical Shift', h('div', {},
     h('div', { class: 'big' }, nurseImg('nbig')),
     h('p', {}, 'You are a nurse on the ' + WARD + '. Give medications, do neuro obs, manage seizures and deteriorating consciousness, give Mannitol, admit DSA / stenting / stroke / ICH cases — and keep an eye on your stamina, toilet breaks and meals. Each shift runs in real time; time keeps running while you do tasks.'),
+    h('button', { class: 'btn ghost', onclick: () => startDemo() }, '📖 How to play (demo)'),
     h('p', { class: 'mute' }, 'Choose a shift to start:'),
     LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = pgBest(k);
       return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 First score ' + passOf(pv) + '+ in the ' + SHIFTS[pv].name + ' with errors < ' + (maxErr(pv) + 1) + ' (missed tasks not counted)', 'warn') },
         h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　' + SHIFTS[k].desc : '　locked: ' + SHIFTS[pv].name + ' needs ' + passOf(pv) + '+ points with errors < ' + (maxErr(pv) + 1) + ' (best ' + pgBest(pv) + ' / ' + (pgErr(pv) === null ? 'not played' : pgErr(pv) + ' errors') + ')'); }),
+    h('p', { class: 'mute' }, '🖥️ Never ignore the central monitor alarm: unattended for 45 min → cardiac arrest; arrest not attended within 15 min → the patient dies and the game is over.'),
     h('p', { class: 'mute' }, 'Stamina (HP) drain: day 1.0×, afternoon 1.25×, night 1.5× — remember to eat, drink and rest. Real time per shift: day and afternoon about 8 min, night about 10 min.'),
     h('p', { class: 'mute' }, 'Difficulty: Lv1 Day → Lv2 Afternoon → Lv3 Night. Day needs ' + PASSM.day + '+ points with errors < ' + (MAXE.day + 1) + ' to unlock Afternoon; Afternoon needs ' + PASSM.eve + '+ points with errors < ' + (MAXE.eve + 1) + ' to unlock Night. Night has no pass score: finish without a game over and with errors < ' + (MAXE.night + 1) + ' to enter the leaderboard. Errors = wrong decisions; missed / overdue tasks are not counted (but cost points).'),
     h('button', { class: 'btn', onclick: () => showRank(null) }, '🏆 Shift leaderboards'),
