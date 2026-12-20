@@ -406,3 +406,11 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - **移除開班 vitals 彈窗（20/12 22:20）**：每更開頭「Routine vitals auto-recorded」提示移除，改為示範模式新增兩步：BP/P/SpO₂/Temp/HGT 自動記錄、只喺特定情況做 GCS；同埋 Dressing trolley（拆線）說明。
 - **Demo 補充（20/12 22:35）**：Vital Signs 步驟喺 IPMOE 畫面講解自動記錄；Toilet、Lunch box、Sofa 各自獨立一步說明。
 - **P 更新增／調整（20/12 23:55）**：(1) P 更加 stroke call（約 15:00，對象係 TIA／新入院觀察病人，同更唔會出院）；(2) P 更 AIRS 四款（跌倒／失蹤／職場暴力／針刺）都會隨機出，之前因病人篩選太嚴只出暴力；(3) 插喉病人 SpO₂ 跌：先做 checklist → 睇 EtCO₂ 波形判斷（脫管／脫開 或 漏氣／太淺）→ 再按結果問處理；P 更加此事件；(4) 呼吸機不同步改到 P 更；(5) MO 電話口頭醫囑完成後唔再出新藥任務。
+- **修正事件消失（21/12 01:00）**：(1) P／N 更加返 Troponin I 偏高化驗報告（P 約 20:45、N 約 04:00），之前被誤刪；(2) 排隊中嘅事件最多等 25 分鐘就出（之前手上有任務會一直被擋）；(3) 氣切脫管／堵塞、插喉 SpO₂ 跌、呼吸機不同步、stroke call、癲癇、病情轉差、SDD 脫落、CSF leak 唔再排隊，準時出現；(4) A 更 HDU 轉入垂體瘤術後／氣切入院由約 14:00 提早到約 12:30。
+- **Troponin I／氣切事件分更（21/12 01:20）**：Troponin I 偏高報告只喺 A 更（約 11:55）出現；氣切脫管／堵塞只喺 P 更出現（N 更移除氣切脫管）。
+- **CT 相關事件整理（21/12 01:45）**：瞳孔放大 → Mannitol → 緊急 CT 只喺 N 更；P 更移除瞳孔放大事件，只保留術後返病房 GCS 轉差 → 通知 MO → 緊急 CT；N 更移除『GCS 轉差用 6L 氧氣』危重轉運 CT 事件；A、N 更唔再有 GCS 轉差個案（術後返 GCS 只喺 P 更可能轉差）。
+- **P 更加返危重轉運緊急 CT（21/12 01:55）**：P 更約 16:05 加『GCS 轉差、用 6L 氧氣』緊急 CT 事件（N 更冇）。
+- **6L 氧氣緊急 CT 搬到 A 更（21/12 02:05）**：『GCS 轉差、用 6L 氧氣』危重轉運緊急 CT 改為 A 更約 10:35 出現，P 更移除。
+- **A 更 subdural drain 術後護理（21/12 02:30）**：取消『術後返病房 GCS 轉差』；改為 A 更 12:00–13:00（隨機）有 subdural drain 病人術後護理 checklist（查傷口同引流通暢、引流瓶高度、床頭高度按 MO、NPOEM+IVF、監測 GCS／生命徵象、記錄手術室失血同出入量、觀察引流液性質顏色同量）。
+- **修正 subdural drain 護理選項（21/12 02:40）**：subdural drain 正常係 free drainage，夾閉列為錯誤項；正確項改為『保持 free drainage（唔夾），引流瓶高度按 MO』。
+- **措辭修正（21/12 02:40）**：subdural drain 術後護理錯誤項改為「Clamp the subdural drain without an MO order」。
