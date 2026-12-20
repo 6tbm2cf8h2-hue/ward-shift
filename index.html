@@ -1780,7 +1780,7 @@ function stationTap(k) {
 }
 function bedRows(withOrders) {
   return PATIENTS.map(p => h('div', { class: 'br' }, h('b', { class: 'bn' }, 'Bed ' + p.bed),
-    h('div', {}, h('div', {}, `${p.name} ${p.age} y, ${DX(p)}　GCS ${gcsS(p.gs)} `, h('span', { class: 'tag ' + (p.tag === 'Stable' ? 'ok' : 'warn') }, p.tag), p.dnr ? h('span', { class: 'tag warn', style: 'margin-left:4px;font-weight:700' }, '🚫❤️ DNACPR') : null),
+    h('div', {}, h('div', {}, `${p.name} ${p.age} y, ${DX(p)}　GCS ${gcsS(p.gs)} `, h('span', { class: 'tag ' + (p.tag === 'Stable' ? 'ok' : 'warn') }, p.tag), p.dnr ? h('span', { class: 'tag warn', style: 'margin-left:4px;font-weight:700' }, '🚫❤️ DNACPR') : null, p.allergy && p.allergy !== '冇' ? h('span', { class: 'tag warn', style: 'margin-left:4px;font-weight:700' }, '⚠ Allergy: ' + p.allergy) : null),
       h('div', { class: 'mute' }, `${TR(p)}${strictNpo(p) ? '; 👄❌ STRICT NPO (nil by mouth, including medications)' : (p.npo || p.preop) ? '; NPOEM (clear fluids and medications allowed)' : ''}`),
       null)));
 }
@@ -3349,6 +3349,7 @@ function doQuiz(t) {
   const sub = s => s.replace(/\{n\}/g, t.pp.name).replace(/\{b\}/g, t.pp.bed);
   modal(`${TASKS[t.type].icon} ${t.sc.from}`, h('div', {},
     h('p', {}, h('b', {}, sub(t.sc.q))),
+    t.type === 'phone' ? sheetBox() : null,   // 電話醫囑期間可以睇交更紙（病人資料、過敏、禁食等）
     t.opts.map(o => h('button', { class: 'opt', onclick: () => {
       if (o[1] && t.onOk) t.onOk();
       if (o[1] && t.sc.hv) { const pp = t.pp; setTimeout(() => { const g = S.tasks.length; addTask('gcs', pp.bed, { hv: true, rd: true, label: 'Headache and vomiting: GCS now', due: S.min + 20 }); const nt = S.tasks[S.tasks.length - 1]; if (nt && nt.hv) { closeModal(); openTask(nt.id); } }, 400); }
