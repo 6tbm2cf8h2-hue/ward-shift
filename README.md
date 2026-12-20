@@ -398,3 +398,7 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - **禁食顯示位置（20/12 18:15）**：Lab Result 唔再顯示 NPO；術前禁食只喺交更紙（同床邊 NPO 符號）顯示。
 - **插喉病人返回檢查改為 MRI（20/12 18:30）**：原本 CT 返回後嘅檢查清單改為 MRI 返回後（CT 返回唔再出）；內容：轉回原來呼吸機模式、觀察至少兩個呼吸週期、重接監測儀、檢查靜脈輸液管、記錄危重病人轉送表、通知 MO 睇 MRI 影像。
 - **急性缺血性中風入院**：「Set up IV and take bloods」改為「Continue IVF as prescribed for hydration, and take bloods as prescribed」。
+- **禁食（NPO）邏輯釐清（20/12 20:40）**：緊急手術嘅 Syr KCl 個案明確寫「STRICT NPO（包括口服藥）」→ 要暫停並問 MO；術前病人（DSA／stenting／手術前）統一為「NPO except medications（NPOEM）」→ 必要嘅口服藥用少量水送服照派，只有口服降糖藥同 SGLT-2 抑制劑要暫停。派藥畫面會顯示呢個狀態，答錯嘅提示都會講明原因。
+- **唔可以溝通嘅病人**：氣管造口、氣切、插喉、呼吸機、失語嘅病人（包括新入院嘅 HDU 轉入氣管造口病人）唔會再觸發「頭痛、口齒不清、嘔吐」呼叫鐘同相關 GCS 情境。
+- **禁食床邊標示（20/12 20:50）**：緊急手術（EOT）、吞嚥困難嘅病人床邊顯示 👄❌（嚴格禁食，連口服藥）；預定手術／術前病人顯示 NPOEM（可飲清流質同服藥）。交更紙同步更新。
+- **取消嚴格禁食（20/12 21:10）**：緊急手術、術前、吞嚥困難嘅病人床邊一律顯示 NPOEM（GCS 正常可飲清流質同服口服藥）；緊急手術嘅 Syr KCl 個案改為「照派」（NPOEM）。

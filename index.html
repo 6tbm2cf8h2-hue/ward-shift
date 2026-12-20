@@ -1643,7 +1643,7 @@ function render() {
     const p = P(n), ts = pend(n), bed = $('#bed-' + n);
     const adm = !p && S.tasks.filter(t => t.type === 'admit' && t.bed === n && t.status !== 'cancelled' && t.pat).pop();
     const kids = ts.map(badge);
-    if (p && p.npo) kids.push(h('span', { class: 'bd fix' }, h('b', {}, 'NPO')));
+    if (p && (p.npo || p.eotNpo)) kids.push(h('span', { class: 'bd fix' }, h('b', {}, strictNpo(p) ? '👄❌' : 'NPOEM')));   // 嚴格禁食 👄❌；術前／預定手術 NPOEM（可飲清流質同服藥）
     $('#bds-' + n).replaceChildren(...kids);
     $('#bn-' + n).textContent = (p ? (p.away ? p.name + (p.mriOut ? ' · out for MRI' : p.ctOut ? ' · out for CT' : ' · in OT') : p.name) : (adm ? adm.pat.name : 'Empty')).replace(' ', '\n');
     bed.classList.toggle('empty', !p && !adm);
@@ -1781,7 +1781,7 @@ function stationTap(k) {
 function bedRows(withOrders) {
   return PATIENTS.map(p => h('div', { class: 'br' }, h('b', { class: 'bn' }, 'Bed ' + p.bed),
     h('div', {}, h('div', {}, `${p.name} ${p.age} y, ${DX(p)}　GCS ${gcsS(p.gs)} `, h('span', { class: 'tag ' + (p.tag === 'Stable' ? 'ok' : 'warn') }, p.tag), p.dnr ? h('span', { class: 'tag warn', style: 'margin-left:4px;font-weight:700' }, '🚫❤️ DNACPR') : null),
-      h('div', { class: 'mute' }, `${TR(p)}${p.npo || p.preop ? '; NPO' : ''}`),
+      h('div', { class: 'mute' }, `${TR(p)}${strictNpo(p) ? '; 👄❌ STRICT NPO (nil by mouth, including medications)' : (p.npo || p.preop) ? '; NPOEM (clear fluids and medications allowed)' : ''}`),
       null)));
 }
 function showBedInfo(n) {
@@ -2429,7 +2429,7 @@ const KCOURSE = {
   kc_early: { kcl: 1, g: 1, ago: 70, K: 2.9, kAgo: 160, hold: true, why: 'Order is Q2H — dose 1 was given only 1 h 10 min ago. Dose 2 is not due yet.' },
   kc_done: { kcl: 1, g: 3, ago: 130, K: 3.0, kAgo: 330, hold: true, why: 'The order is "× 3 doses" and the MAR shows all 3 doses already given — the course is complete. A 4th dose would be outside the order; recheck K as ordered and ask the MO if more is needed.' },
   kc_khigh: { kcl: 1, g: 2, ago: 125, K: 5.3, kAgo: 25, hold: true, why: 'The recheck 25 min ago shows K 5.3 — already above the normal range. Another potassium dose risks hyperkalaemia; withhold and inform the MO.' },
-  kc_npo: { kcl: 1, g: 1, ago: 130, K: 3.0, kAgo: 140, npo: true, hold: true, why: 'The patient has just been made NPO for an urgent operation — oral Syr KCl cannot be given. Withhold and ask the MO about the potassium plan (e.g. IV replacement).' },
+  kc_npo: { kcl: 1, g: 1, ago: 130, K: 3.0, kAgo: 140, npo: true, hold: false, ok: 'The patient is NPOEM for the urgent operation: clear fluids and oral medications are allowed while GCS is fine, so give the next Syr KCl dose with a sip of water as ordered (dose 2 of 3).' },
   rs_first: { kcl: 0, g: 0, K: 6.0, kAgo: 45, hold: false, ok: 'First dose of the course; K 6.0 is high — give dose 1 of 3, then doses 2 and 3 every 4 h.' },
   rs_second: { kcl: 0, g: 1, ago: 245, K: 5.8, kAgo: 40, hold: false, ok: 'Dose 1 was given just over 4 h ago and K is still high (5.8) — dose 2 of 3 is due; give it.' },
   rs_early: { kcl: 0, g: 1, ago: 150, K: 5.9, kAgo: 160, hold: true, why: 'Order is Q4H — dose 1 was given only 2 h 30 min ago. Dose 2 is not due yet.' },
@@ -2450,9 +2450,10 @@ function courseSetup(t, p) {
   t.cells = ['—', tok, '—']; t.lastAt = last != null ? H(last) : null;
   t.last = C.g ? `Course: ${C.g} of 3 doses given — last dose at ${H(last)} (${agoE(C.ago)}). Hover / tap ✔ in the MAR to see each time.` : 'Course: no dose given yet (dose 1 of 3).';
   t.info = (C.kcl ? 'Indication: hypokalaemia · order Syr KCl 2g Q2H × 3 doses, recheck K after the course' : 'Indication: hyperkalaemia · order Resonium A 15g Q4H × 3 doses, recheck K after the course') + ` · latest K ${C.K} mmol/L at ${p.lab.time}`;
-  if (C.npo) t.info += ' · 🔴 NPO from now: for urgent OT (just informed)';
+  if (C.npo) p.eotNpo = true;
+  if (C.npo) t.info += ' · 🟡 NPOEM from now for urgent OT (clear fluids and oral medications allowed while GCS is fine) — just informed by the MO';
   if (C.bowel) t.info += ' · 🔴 Bowel chart: not opened for 3 days; abdomen distended';
-  t.pre = C.g >= 3 ? ['Doses given', '3 of 3'] : C.npo ? ['Diet status', 'NPO for urgent OT'] : C.bowel ? ['Bowel chart', 'BNO × 3 days, distended'] : ['Latest K+', C.K + ' mmol/L'];
+  t.pre = C.g >= 3 ? ['Doses given', '3 of 3'] : C.npo ? ['Diet status', 'NPOEM for urgent OT (clear fluids + oral meds allowed)'] : C.bowel ? ['Bowel chart', 'BNO × 3 days, distended'] : ['Latest K+', C.K + ' mmol/L'];
   t.hold = C.hold; t.holdWhy = C.hold ? C.why + ' ' : ''; t.okWhy = C.ok || ''; t.dupHold = C.hold;
   t.row0 = t.rules = true; t.dose = 1; t.mismatch = false; t.band = p.name; t.xor = 1;
 }
@@ -2580,13 +2581,14 @@ function doMeds(t) {
     else if (p.inr && /Warfarin/.test(t.drug)) { const bad = p.inr.v > p.inr.hi; t.hold = bad; t.pre = ['Latest INR', p.inr.v.toFixed(1) + ' (target ' + p.inr.lo + '–' + p.inr.hi + ')']; t.holdWhy = 'INR ' + p.inr.v.toFixed(1) + ' is above the target range — continuing warfarin risks bleeding. '; }
     else if (p.inr && /Enoxaparin/.test(t.drug) && p.inr.v > p.inr.hi) { t.hold = true; t.pre = ['Latest INR', p.inr.v.toFixed(1) + ' (target ' + p.inr.lo + '–' + p.inr.hi + ')']; t.holdWhy = 'INR is above the keep range — enoxaparin adds a high bleeding risk. '; }
     else if (p.preop && /Empagliflozin|Dapagliflozin|Canagliflozin/i.test(t.drug)) { t.hold = true; t.pre = ['Surgery plan', 'For surgery / angiography — SGLT2 inhibitor to be withheld']; t.holdWhy = 'Patient is going for surgery — the SGLT2 inhibitor (' + t.drug + ') must be withheld (risk of ketoacidosis). '; }
-    else if (p.preop && /Metformin|Diamicron|Actos/i.test(t.drug)) { t.hold = true; t.pre = ['Diet status', 'Kept NPO today']; t.holdWhy = 'Patient is NPO — the oral hypoglycaemic (' + t.drug + ') should be withheld (risk of hypoglycaemia). '; }
+    else if (p.preop && /Metformin|Diamicron|Actos/i.test(t.drug)) { t.hold = true; t.pre = ['Diet status', 'NPO except medications (NPOEM)']; t.holdWhy = 'Patient is fasting (NPO except medications): essential oral drugs are still given, but the oral hypoglycaemic (' + t.drug + ') must be withheld while not eating (risk of hypoglycaemia). '; }
     else if (/DDAVP|Desmopressin/i.test(t.drug) && p.na != null) { const os = p.osm != null ? p.osm : 0; t.hold = !(p.na > 145 && os > 350); t.pre = ['Latest Na / osmolality', p.na + ' mmol/L／' + os + ' mOsm/kg']; t.holdWhy = 'Order criteria not met (needs Na >145 and osmolality >350; now Na ' + p.na + ', osmolality ' + os + ') — DDAVP risks hyponatraemia. '; }
     else if (/actrapid/i.test(t.drug) && !t.phHgt) { const v = (p.lastHgt && S.min - p.lastHgt.at <= 90) ? p.lastHgt.v : +(14.5 + Math.random() * 5).toFixed(1); if (!p.lastHgt || S.min - p.lastHgt.at > 90) p.lastHgt = { v, at: S.min }; t.hold = !(v > 14); t.pre = ['Bedside Hstix', v + ' mmol/L']; t.info = 'Order: give Actrapid only if Hstix >14 mmol/L'; t.holdWhy = 'Hstix is only ' + v + ' mmol/L — order criterion (>14) not met, Actrapid not required. '; }
     else if (p.fix && /Labetalol|Betaloc|Digoxin/.test(t.drug)) { t.hold = true; t.pre = ['Heart rate', p.fix.hr + ' /min (BP ' + p.fix.bp + ')']; t.holdWhy = 'HR is only ' + p.fix.hr + ' /min — labetalol will slow it further; withhold even though BP is high. '; }
     else if (/Labetalol|Betaloc/i.test(t.drug) && !t.th && !t.verbal && Math.random() < .4) { const hr = rnd(42, 50); t.lowHr = hr; t.hold = true; t.pre = ['Pre-dose HR', hr + ' /min']; t.holdWhy = `HR is only ${hr} /min — ${/Labetalol/i.test(t.drug) ? 'labetalol' : 'Betaloc'} will slow it further; withhold and inform the MO. `; }
     else if (/Labetalol.*give if SBP >(\d+)/i.test(t.drug)) { const cr = +t.drug.match(/give if SBP >(\d+)/i)[1], low = Math.random() < .5, sb = low ? rnd(112, cr - 15) : rnd(cr + 8, cr + 35), db = rnd(66, 96); t.sbpCrit = cr; t.hold = low; t.pre = ['Pre-dose BP', sb + '/' + db + ' mmHg']; t.holdWhy = 'Order criterion not met — SBP is ' + sb + ' (give only if SBP >' + cr + '). '; t.okWhy = 'SBP ' + sb + ' is above ' + cr + ' — the order criterion is met. '; }
   }
+  if (p.preop && !t.course) t.info = (t.info ? t.info + ' · ' : '') + 'Diet: NPOEM (NPO except medications; clear fluids allowed) — essential oral drugs are given with sips of water; oral hypoglycaemics / SGLT-2 inhibitors are withheld';
   if (!t.row) {
     const nv = normalVitals();
     if (p.fix) Object.assign(nv, p.fix);
@@ -2622,7 +2624,7 @@ function doMeds(t) {
       if (t.mismatch) finish(t, 25, 'Well done! The wristband did not match the order — you withheld and asked the MO to clarify identity.', 15, true, issue('wristband mismatch — drug withheld, MO informed'));
       else if (t.dupHold) finish(t, 22, 'Correct: ' + t.holdWhy + 'Withhold, and clarify with the MO if needed.', 12, true, issue('drug withheld because of last-dose timing / number of doses'));
       else if (t.hold) finish(t, 25, 'Well done! ' + t.pre[0] + ' is ' + t.pre[1] + ' — you withheld and informed the MO.', 12, true, issue('drug withheld because of abnormal ' + t.pre[0] + ', MO informed'));
-      else finish(t, -8, t.course ? 'No need to withhold: ' + t.okWhy : 'Identity, vital signs, labs and last-dose timing were all fine — no need to withhold.', 8, false, null);
+      else finish(t, -8, t.course ? 'No need to withhold: ' + t.okWhy : (p.preop ? 'The patient is NPO except medications (NPOEM): this essential oral drug is still given with sips of water. Only oral hypoglycaemics / SGLT-2 inhibitors are withheld. ' : '') + 'Identity, vital signs, labs and last-dose timing were all fine — no need to withhold.', 8, false, null);
     } }, '⏸ Withhold / clarify with MO'), G));
 }
 function doVitals(t) {
@@ -3269,7 +3271,8 @@ function doAssess(t) {
 
 /* ===== 電話／家屬 ===== */
 /* ===== 撳鐘情境：講到嘢病人 vs 唔講到嘢病人（氣管造口／插喉／失語）===== */
-const nvP = p => !!p && ((p.tags || []).some(g => g === 'trach' || g === 'vent') || /失語/.test(p.trait || ''));
+const strictNpo = p => false;   // 已取消嚴格禁食：緊急手術／術前／吞嚥困難一律 NPOEM（GCS 正常可飲清流質同服口服藥）
+const nvP = p => !!p && ((p.tags || []).some(g => g === 'trach' || g === 'vent' || g === 'intub') || /失語|氣管造口|氣管切開|氣切|插管|插喉|呼吸機|tracheostomy|intubat|ventilat/i.test((p.trait || '') + ' ' + (p.dx || '')));   // 唔可以溝通（氣切／插喉／失語）
 const canTalk = p => !!p && !nvP(p) && (p.gs ? p.gs.v >= 3 : true);
 const isVent = p => !!p && (p.tags || []).includes('vent');
 BELL.push(
