@@ -247,10 +247,10 @@ const SHIFTS = {
     ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [425, 'pitpost|trache']],
     desc: '07:00–15:00 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [330, 'family'], [180, 'dc:dsa'], [185, 'deterio'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [295, 'kcourse'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
+    klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [330, 'family'], [180, 'dc:dsa'], [185, 'deterio'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [295, 'kcourse'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
     desc: '13:00–21:00 | Workload: moderate' },
   night: { name: 'Night shift (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.5, medN: 3, meds: [3, 120, 240, 360], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [330], backAt: 300,
-    ev: [[180, 'arrest:hdu'], [30, 'vsalarm'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [130, 'vdys'], [140, 'lab'], [150, 'io'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [185, 'critct'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [265, 'kcourse'], [270, 'strokecall'], [280, 'phmed'], [295, 'io'], [300, 'tubeout'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
+    ev: [[180, 'arrest:hdu'], [30, 'vsalarm'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [140, 'lab'], [150, 'io'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [185, 'critct'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [265, 'kcourse'], [270, 'strokecall'], [280, 'phmed'], [295, 'io'], [300, 'tubeout'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
     desc: '21:00–07:00 | Workload: heavy' }
 };
 const TASKS = {
@@ -880,7 +880,7 @@ const CHK = {
     ['Auscultate bilateral breath sounds and check chest rise symmetry; watch SpO₂ and EtCO₂', 1], ['Perform suction as needed; record amount, colour and character of sputum', 1], ['Confirm ventilator settings and alarms; Ambu bag, oxygen and suction ready at bedside', 1],
     ['If the mark differs from the last shift, push it back in yourself', 0], ['Inflate the cuff very hard (>40 cmH₂O) to stop leaks', 0], ['Loosen the tie for the patient\'s comfort', 0], ['Turn down the volume when the ventilator alarms', 0]] },
   vdesat: { title: '🫁 Intubated patient desaturating (SpO₂ drop)', cost: 15, q: 'An intubated, ventilated patient\'s SpO₂ suddenly drops and alarms. Select what the nurse should do immediately:', items: [
-    ['Go to the bedside at once: assess airway and breathing (chest rise, breath sounds, secretions, biting the tube); call for help and inform the MO', 1], ['Check the ETT cuff pressure is within the guideline range', 1], ['Check position and tube (head and neck midline, tube not kinked or compressed, depth mark)', 1], ['Check the SpO₂ monitor (probe position, reliable waveform, peripheral perfusion)', 1], ['Check EtCO₂ value and waveform to confirm adequate ventilation', 1], ['Confirm ETT position (bilateral breath sounds, tube depth, CXR as ordered if needed)', 1], ['Suction to keep the airway patent; if needed disconnect and hand-ventilate with Ambu bag and higher FiO₂', 1],
+    ['Go to the bedside at once: assess airway and breathing (chest rise, breath sounds, secretions, biting the tube); call for help and inform the MO', 1], ['Check position and tube (head and neck midline, tube not kinked or compressed, depth mark)', 1], ['Check the SpO₂ monitor (probe position, reliable waveform, peripheral perfusion)', 1], ['Check EtCO₂ value and waveform to confirm adequate ventilation', 1], ['Suction to keep the airway patent; if needed disconnect and hand-ventilate with Ambu bag and higher FiO₂', 1],
     ['Just silence the ventilator alarm and wait for SpO₂ to recover', 0], ['Pull the tube out at once and reintubate', 0], ['No need to check the SpO₂ probe, trust the number', 0], ['No suction needed, just turn down the oxygen', 0], ['Tell the doctor at handover', 0]] },
   hvmed: { title: '💊 Headache and vomiting: analgesic and antiemetic', cost: 10, q: 'The MO knows about the headache and vomiting and has prescribed an analgesic and an antiemetic. Select what to do when giving them:', items: [
     ['Check the order, patient ID, drug, dose, route and allergy (the rights)', 1], ['Analgesic as ordered (e.g. Paracetamol); avoid NSAID / aspirin without the MO\'s approval (bleeding risk)', 1], ['Antiemetic as ordered (e.g. Metoclopramide or Ondansetron); IV if vomiting frequently', 1], ['Position on the side with head up as ordered; vomit bowl and suction ready to prevent aspiration', 1], ['Reassess headache, nausea and GCS 30–60 min after the dose; inform the MO again if worse, and document', 1],
@@ -1085,7 +1085,7 @@ function newGame(key) {
   if (key === 'day') { const lpP = ELIG.find(x => x.tags && x.tags.includes('lp')); if (lpP && !need.includes(lpP)) need.push(lpP); }
   if (key === 'day') { [/鼻胃/, /shunt/i].forEach(rx => { const ng = ELIG.find(x => rx.test((x.trait || '') + (x.dx || ''))); if (ng && !need.includes(ng)) need.push(ng); }); }
   if (key === 'night') { const ar = ELIG.find(x => x.tags && x.tags.includes('arrest')); if (ar && !need.includes(ar)) need.push(ar); }
-  if (key === 'night') { const sp = ELIG.find(x => (x.tags || []).includes('tia')); if (sp && !need.includes(sp)) { sp.tags = sp.tags.concat(['scall']); need.unshift(sp); } }   // IA call：本身 TIA 嘅病人   // N 更 IA call 要有中風病人
+  if (key === 'night' || key === 'eve') { const sp = ELIG.find(x => (x.tags || []).includes('tia')); if (sp && !need.includes(sp)) { sp.tags = sp.tags.concat(['scall']); need.unshift(sp); } }   // IA call：本身 TIA 嘅病人   // N 更 IA call 要有中風病人
   if (key === 'eve') { const sp = ELIG.find(x => /中風|缺血/.test(x.dx || '') && !(x.tags || []).some(g => DC_BAD.includes(g))); if (sp && !need.includes(sp)) { sp.tags = (sp.tags || []).concat(['dcstr']); need.unshift(sp); } }
   if (key === 'eve') { const pp = ELIG.find(x => (x.tags || []).includes('postemb')); if (pp && !need.includes(pp)) need.push(pp); }
   if (key === 'eve') { const dp = ELIG.find(x => (x.tags || []).includes('drain')) || ELIG.find(x => /subdural drain/i.test(x.dx || '') && !(x.tags || []).includes('emerg')); if (dp && !need.includes(dp)) need.push(dp); }   // P / N 更：subdural drain 甩出要有病人
@@ -1186,7 +1186,7 @@ function runAdm(kind) {
   }
 }
 const onIVabx = p => !!p && (p.drugs || []).some(d => /IV/i.test(d) && /Rocephin|Ceftriaxone|Cefazolin|Augmentin|Meropenem|Vancomycin|Flagyl|Metronidazole|Tazocin|Cloxacillin|Unasyn|Cefepime/i.test(d));   // 靜脈抗生素病人唔可以出院
-const DC_BAD = ['tia', 'dcstr', 'pit', 'kcl', 'res', 'emboli', 'lp', 'intub', 'trach', 'emerg', 'hv', 'inr', 'sdd', 'shunt', 'arrest', 'seiz', 'io', 'vent', 'drain', 'sjd', 'dcdsa', 'dcctp', 'dchi', 'postemb'];
+const DC_BAD = ['tia', 'dcstr', 'pit', 'kcl', 'res', 'emboli', 'lp', 'intub', 'trach', 'emerg', 'hv', 'inr', 'sdd', 'shunt', 'arrest', 'seiz', 'io', 'vent', 'drain', 'sjd', 'dcdsa', 'dcctp', 'dchi', 'postemb', 'scall'];
 const bedsFull = () => { for (let n = 1; n <= NBED; n++) if (!occupied(n)) return false; return true; };
 const dcKind = q => /外傷|創傷/.test(q.dx) ? 'dc_trauma' : /coiling|clipping|stenting/.test(q.dx) ? 'dc_dsa' : /中風|缺血/.test(q.dx) ? 'dc_str' : 'dc_gen';
 // 病房已滿：先安排一位穩定病人出院，再收新症
@@ -1298,12 +1298,12 @@ function spawn() {
     const L = live();
     if (e[1] === 'airs') {   // AIRS 事件池：跌倒／失蹤／職場暴力／針刺，隨機一件（只揀有合資格病人嘅類型，保證一定出現）
       const okA = L.filter(x => !x.away && !x.dnr && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g)) && !S.tasks.some(t => t.bed === x.bed && t.type === 'dc' && t.status === 'pending'));
-      const mob = okA.filter(x => !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'tia', 'arrest', 'drain', 'scall'].includes(g)));
+      const mob = okA.filter(x => !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest', 'scall'].includes(g)));
       const pl = ['ptneedle', 'ptviol'].concat(mob.length ? ['ptfall', 'ptmiss'] : []);
       e = [e[0], pick(pl), 'airs'];
     }   // AIRS 事件池：跌倒／失蹤／職場暴力／針刺，隨機一件
     if (e[1] === 'dc:a' || e[1] === 'dc:str') {   // A 更 13:30 出院（輕微頭部創傷／SDH 術後／腫瘤術後）；P 更 14:00 中風出院
-      const free = x => !x.away && !x.dnr && !onIVabx(x) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && (URGENT.includes(t.type) || t.type === 'dc' || t.type === 'admit')) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest'].includes(g));
+      const free = x => !x.away && !x.dnr && !onIVabx(x) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && (URGENT.includes(t.type) || t.type === 'dc' || t.type === 'admit')) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest', 'scall'].includes(g));
       const C = (e[1] === 'dc:str' ? [['dc_str', x => (x.tags || []).includes('dcstr') || (/中風|缺血/.test(x.dx || '') && !(x.tags || []).some(g => ['dcctp', 'dcdsa', 'tia'].includes(g)))]] : [['dc_trauma', x => (x.tags || []).includes('dchi')], ['dc_sdh', x => /硬腦膜下/.test(x.dx) && /術後/.test(x.dx)], ['dc_gen', x => /瘤切除術後/.test(x.dx)]])
         .map(([ck, f]) => [ck, L.find(x => free(x) && f(x))]).filter(c => c[1]);
       if (!C.length) return; const [ck, q] = pick(C);
@@ -1312,7 +1312,7 @@ function spawn() {
     if (e[1] === 'dc:p') {   // P 更出院教育：VP shunt、輕微頭部創傷、中風、SDH 術後、TSS 術後（任揀一）
       const free = x => !x.away && !x.dnr && !onIVabx(x) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && (URGENT.includes(t.type) || t.type === 'dc' || t.type === 'admit'));
       const C = [['dc_shunt', x => (x.tags || []).includes('shunt') || /分流|shunt/i.test(x.dx)], ['dc_trauma', x => (x.tags || []).includes('dchi') || /外傷|創傷/.test(x.dx)], ['dc_str', x => /中風|缺血/.test(x.dx)], ['dc_sdh', x => /硬腦膜下/.test(x.dx) && /術後|鑽孔|引流/.test(x.dx)], ['dc_tss', x => (x.tags || []).includes('pit') || /經鼻蝶|垂體/.test(x.dx)]]
-        .map(([ck, f]) => [ck, L.find(x => free(x) && f(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest'].includes(g)))]).filter(c => c[1]);
+        .map(([ck, f]) => [ck, L.find(x => free(x) && f(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest', 'scall'].includes(g)))]).filter(c => c[1]);
       if (!C.length) return; const [ck, q] = pick(C);
       return addTask('dc', q.bed, { ck, label: 'Discharge education: ' + q.name, then: () => dischargePt(q, true) });
     }
@@ -1367,7 +1367,7 @@ function spawn() {
     if (e[1] === 'labdoc') { const q = L.find(x => x.lab && x.drugs.some(d => /Syr KCl/.test(d)) && x.lab.K > 4) || pickPt(L); return addTask('phone', 0, { sc: labDoc(q), pp: q, label: 'MO call: lab report reviewed, new order' }); }
     if (e[1] === 'lab') { const q = pickPt(L.filter(x => !x.away).length ? L.filter(x => !x.away) : L), pool0 = LABQ.filter(x => scOk(x, q)), pool = pool0.length ? pool0 : LABQ.filter(x => !x.pf); return addTask('phone', 0, { sc: pickNew(pool), pp: q, label: 'Lab call: abnormal blood result' }); }
     if (e[1] === 'turn') { const bb = L.filter(x => x.bedbound); return (bb.length ? bb : shuffle(L.slice()).slice(0, 2)).forEach(x => addTask('turn', x.bed)); }
-    if (e[1] === 'strokecall') { const C = L.filter(x => !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg'].includes(g)) && !x.away && isCranial(x)), CS = C.filter(isStrokeish), q = C.find(x => (x.tags || []).includes('tia')) || C.find(x => (x.tags || []).includes('bp')) || (CS.length ? pickPt(CS) : null); if (!q) return; return addTask('strokecall', q.bed, { bell: true }); }
+    if (e[1] === 'strokecall') { const C = L.filter(x => !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg'].includes(g)) && !x.away && isCranial(x)), CS = C.filter(isStrokeish), q = C.find(x => (x.tags || []).includes('tia')) || C.find(x => (x.tags || []).includes('bp')) || (CS.length ? pickPt(CS) : null); if (!q) return; if (!(q.tags || []).includes('scall')) q.tags = (q.tags || []).concat(['scall']); return addTask('strokecall', q.bed, { bell: true }); }
     if (e[1] === 'vsalarm') { const C = L.filter(x => !x.away), q = pickPt(C.length ? C : L), vp = VSAL.filter(v => scOk(v, q)), sv = pickNew(vp.length ? vp : VSAL); return addTask('vsalarm', q.bed, { sc: sv.sc, pp: q, alarm: sv.al, label: 'Monitor alarm: ' + sv.al.txt }); }
     if (e[1] === 'infdrop') { const C = L.filter(x => !x.away), Cd = C.filter(canDrop), Cs = C.filter(x => /腦出血|ICH|蛛網膜|SAH|動脈瘤/.test(x.dx || '') || (x.tags || []).includes('bp')), q = C.find(x => x.inf) || pickPt(Cs.length ? Cs : Cd.length ? Cd : C); if (!q.inf) q.inf = q.fix ? 'GTN' : 'Labetalol'; const bp = rnd(72, 84) + '/' + rnd(38, 48); return addTask('infdrop', q.bed, { alarm: { txt: 'BP ' + bp + ' (' + q.inf + ' infusion running, BP dropping)', v: { bp, hr: rnd(96, 118) } }, ck: 'infdrop', label: 'Antihypertensive infusion (' + q.inf + '): BP drop' }); }
     if (e[1].startsWith('ipmoe')) {
@@ -1398,7 +1398,7 @@ function spawn() {
       return addTask(e[1], q.bed, { label: (e[1] === 'ptviol' ? 'Workplace violence: ' : 'Needlestick injury: ') + q.name });
     }
     if (e[1] === 'ptmiss') {   // 病人失蹤
-      const C = L.filter(x => !x.away && !x.dnr && !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'tia', 'arrest', 'drain', 'scall', 'dcstr', 'dcdsa', 'dcctp', 'dchi'].includes(g))); if (!C.length) return;
+      const C = L.filter(x => !x.away && !x.dnr && !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest', 'scall', 'dcstr', 'dcdsa', 'dcctp', 'dchi'].includes(g))); if (!C.length) return;
       const q = pickPt(C); if (!q) return;
       return addTask('ptmiss', q.bed, { label: 'Missing patient: ' + q.name });
     }
@@ -1412,7 +1412,7 @@ function spawn() {
       return addTask('postemb', q.bed, { ck: 'postemb', label: 'Post-stenting care (3 h after procedure): ' + q.name, due: S.min + 60 });
     }
     if (e[1] === 'ptfall') {   // 病人跌倒
-      const C = L.filter(x => !x.away && !x.dnr && !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'tia', 'arrest', 'dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g))); if (!C.length) return;
+      const C = L.filter(x => !x.away && !x.dnr && !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest', 'scall', 'dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g))); if (!C.length) return;
       const q = pickPt(C); if (!q) return;
       return addTask('ptfall', q.bed, { label: 'Patient fall: ' + q.name, bell: true });
     }
@@ -1459,7 +1459,7 @@ function spawn() {
       if (Math.random() < errP()) { const vs = verbErr(q); if (vs) return addTask('phone', 0, { sc: vs, pp: q, label: `MO call: Bed ${q.bed} new drug verbal order` }); }
       const SC = SC0.filter(c => scOk(c, q)), c = pickNew(SC.length ? SC : SC0.slice(0, 1));
       return addTask('phone', 0, { sc: moCall(q, `${c.lab}. I've prescribed ${c.drug} — please give it today; I'll enter it in IPMOE later.`), pp: q, label: `MO call: Bed ${q.bed} new drug verbal order`,
-        then: () => { c.fx(q); if (!q.drugs.includes(c.drug)) q.drugs.push(c.drug); addTask('meds', q.bed, Object.assign({ force: c.drug, verbal: true }, c.hgt ? { phHgt: c.hgt } : {}, c.temp ? { temp: c.temp } : {}, { label: `New drug (verbal order): ${q.name}`, info: `Verbal order: ${c.lab} — ${c.drug} prescribed`, then: () => {} })); toast('💊 New drug verbal order: go to the drug trolley to prepare', 'warn'); } });
+        then: () => { c.fx(q); if (!q.drugs.includes(c.drug)) q.drugs.push(c.drug); toast('☎️ Order noted — the MO will enter it in IPMOE', 'ok'); } });
     }
     if (e[1] === 'phproc') {
       const C = L.filter(x => /術後|引流|切除|clipping|coiling|stenting/.test(x.dx || '') && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp'].includes(g)));
@@ -2171,24 +2171,38 @@ function doStitch(t) {
     });
   }
 }
+Object.assign(CHK, {
+  vdes_out: { title: '🫁 ETT dislodged / disconnected', cost: 15, q: 'The EtCO₂ trace dropped suddenly to zero: the ETT is dislodged, disconnected or totally blocked. Select what to do now:', items: [
+    ['Call for help at once (MO / anaesthesia / resus team) and send for the emergency trolley', 1], ['Check the circuit: if only disconnected, reconnect firmly; otherwise disconnect from the ventilator and hand-ventilate with an Ambu bag on 100% oxygen (by mask if the tube is out)', 1], ['Keep the head and neck in a neutral position, open the airway (jaw thrust / airway adjunct) and suction as needed', 1], ['Keep SpO₂, ECG and BP monitoring; be ready for CPR if the patient deteriorates', 1], ['Prepare the intubation set, drugs and suction for the anaesthetist / MO to reintubate', 1], ['Document, and report the event (e.g. AIRS) after the patient is stable', 1],
+    ['Push the tube in deeper yourself', 0], ['Pull the tube out and reintubate on your own', 0], ['Silence the alarm and wait for SpO₂ to recover', 0], ['Wait until the next round before telling the MO', 0]] },
+  vdes_leak: { title: '🫁 ETT cuff leak / tube too shallow / partial block', cost: 15, q: 'The EtCO₂ trace is falling gradually: suspect a cuff leak, a tube that is too shallow or a partial blockage. Select what to do:', items: [
+    ['Call for help and inform the MO; give higher FiO₂ / hand-ventilate with an Ambu bag if SpO₂ keeps falling', 1], ['Check cuff pressure with a manometer (usually 20–30 cmH₂O) and re-inflate only as the guideline allows', 1], ['Check the depth mark at the teeth / lips against the documented depth, and whether the tie is secure', 1], ['Check the circuit for loose connections, water in the tubing or a leak', 1], ['Suction the ETT to clear secretions or a partial plug', 1], ['Ask for review: repositioning or change of tube by the doctor, CXR as ordered; keep monitoring SpO₂, EtCO₂ and ventilator volumes', 1],
+    ['Inflate the cuff with a large volume until the leak stops', 0], ['Push the tube deeper by yourself', 0], ['Pull the tube out at once', 0], ['Just silence the alarm and watch', 0]] }
+});
 function doVdesat(t) {
-  const p = P(t.bed), kind = t.wf || (t.wf = Math.random() < .5 ? 1 : 2);
-  const OPT = [
-    ['ETT dislodged, disconnected, kinked / totally blocked, or cardiac arrest', kind === 1, 'EtCO₂ falling suddenly from normal (about 45) to 0 — think ETT dislodged / disconnected / kinked / totally blocked (or no circulation).'],
-    ['ETT cuff leak, ETT in the hypopharynx (too shallow) or partially blocked', kind === 2, 'A gradually falling EtCO₂ plateau suggests a cuff leak, a tube too shallow (in the hypopharynx) or partial blockage.'],
-    ['Normal waveform — just poor probe contact, adjust the probe', false, 'The waveform is clearly abnormal — don\'t delay by blaming the probe.'],
-    ['Patient coughing and bucking the ventilator — the waveform is meaningless', false, 'Coughing distorts the waveform but doesn\'t produce this trend — check the tube and airway at once.']
-  ];
-  modal(`🫁 Bed ${p.bed} ${p.name} | Intubated patient SpO₂ drop`, h('div', {},
-    h('p', {}, `${p.age} y, ${DX(p)}. The central monitor and ventilator show SpO₂ 78%; the EtCO₂ waveform is below:`),
-    etco2Svg(kind),
-    h('p', {}, h('b', {}, 'Looking at the EtCO₂ waveform, which judgement is most reasonable?')),
-    shuffle(OPT.slice()).map(o => h('button', { class: 'opt', onclick: () => {
-      const d = o[1] ? 8 : -8; S.score += d; if (d < 0) S.mistakes++; hud();
-      modal('🫁 EtCO₂ waveform', h('div', {}, h('p', {}, (o[1] ? '✅ Correct.' : '❌ Incorrect.') + OPT.find(x => x[1])[2]), h('p', { class: 'sc ' + (d >= 0 ? 'g' : 'b') }, (d >= 0 ? '+' : '') + d + ' points'),
-        h('p', { class: 'mute' }, kind === 1 ? 'Next: call for help, hand-ventilate with Ambu bag on 100% oxygen, check the tube for disconnection, kinking or dislodgement — do not pull and reintubate yourself.' : 'Next: check cuff pressure, tube depth mark and secretions; suction; inform the MO / anaesthesia to assess.'),
-        h('button', { class: 'btn', onclick: () => { doCheck(t); } }, 'Continue')), { closable: false });
-    } }, o[0]))), { closable: false });
+  const p = P(t.bed), kind = t.wf || (t.wf = Math.random() < .5 ? 1 : 2), c = CHK.vdesat, head = h('div', {}, h('p', { class: 'mute' }, `${p.name} (${p.age} y) ${DX(p)}`), h('p', {}, h('b', {}, c.q)));
+  let pts = 0; const Ls = [], sumry = (r, nm) => `${nm}: ${r.good}/${r.total} correct` + (r.missedList.length ? ', missed: ' + r.missedList.join('; ') : '') + (r.wrongList.length ? ', should not: ' + r.wrongList.join('; ') : '');
+  const sc = r => r.good * 3 - r.wrong * 4 - r.missed * 3 + (r.wrong === 0 && r.missed === 0 ? 5 : 0);
+  checklist(c.title, head, c.items.map(([tx, ok]) => ({ tx, ok: !!ok })), 'Next: read the EtCO₂ waveform', true, r => { pts += sc(r); Ls.push(sumry(r, 'Immediate actions')); step2(); });
+  function step2() {
+    const OPT = [
+      ['ETT dislodged, disconnected, kinked / totally blocked, or cardiac arrest', kind === 1, 'EtCO₂ falling suddenly from normal (about 45) to 0 — ETT dislodged / disconnected / kinked / totally blocked (or no circulation).'],
+      ['ETT cuff leak, ETT in the hypopharynx (too shallow) or partially blocked', kind === 2, 'A gradually falling EtCO₂ plateau suggests a cuff leak, a tube too shallow (in the hypopharynx) or partial blockage.'],
+      ['Normal waveform — just poor probe contact, adjust the probe', false, 'The waveform is clearly abnormal — don\'t delay by blaming the probe.'],
+      ['Patient coughing and bucking the ventilator — the waveform is meaningless', false, 'Coughing distorts the waveform but doesn\'t produce this trend — check the tube and airway at once.']];
+    modal(`🫁 Bed ${p.bed} ${p.name} | EtCO₂ waveform`, h('div', {}, h('p', {}, 'After the first checks SpO₂ is still low. The EtCO₂ waveform is below:'), etco2Svg(kind), h('p', {}, h('b', {}, 'Looking at the EtCO₂ waveform, which judgement is most reasonable?')),
+      shuffle(OPT.slice()).map(o => h('button', { class: 'opt', onclick: () => {
+        const d = o[1] ? 8 : -8; pts += d; if (d < 0) { S.mistakes++; Ls.push('EtCO₂ waveform misread'); }
+        modal('🫁 EtCO₂ waveform', h('div', {}, h('p', {}, (o[1] ? '✅ Correct. ' : '❌ Incorrect. ') + OPT.find(x => x[1])[2]), h('p', { class: 'sc ' + (d >= 0 ? 'g' : 'b') }, (d >= 0 ? '+' : '') + d + ' points'), h('button', { class: 'btn', onclick: step3 }, 'Continue')), { closable: false });
+      } }, o[0]))), { closable: false });
+  }
+  function step3() {
+    const c2 = kind === 1 ? CHK.vdes_out : CHK.vdes_leak;
+    checklist(c2.title, h('div', {}, h('p', { class: 'mute' }, `${p.name} (${p.age} y) ${DX(p)}`), h('p', {}, h('b', {}, c2.q))), c2.items.map(([tx, ok]) => ({ tx, ok: !!ok })), 'Done', false, r => {
+      pts += sc(r); Ls.push(sumry(r, kind === 1 ? 'Dislodged / disconnected' : 'Leak / shallow tube'));
+      const good = pts >= 24 && !Ls.some(x => /misread/.test(x)); finish(t, Math.max(-30, pts), Ls.join('。 ') + '。', c.cost, good, good ? null : `Bed ${p.bed} ${p.name}: ventilated patient desaturation not fully managed`);
+    });
+  }
 }
 function pcChime() { tone(988, 0, .2, .12); tone(1319, .17, .35, .12); }
 function alarmTone() { for (let k = 0; k < 3; k++) tone(1000, k * .2, .12, .09, 'square'); for (let k = 0; k < 3; k++) tone(1250, .8 + k * .2, .12, .09, 'square'); }

@@ -405,3 +405,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - **電話醫囑可睇交更紙（20/12 22:00）**：MO 電話／口頭醫囑任務入面新增「📋 View handover sheet」，可以睇病人資料；交更紙每位病人加咗藥物過敏（例如 Penicillin），方便核對 Rocephin 等醫囑。
 - **移除開班 vitals 彈窗（20/12 22:20）**：每更開頭「Routine vitals auto-recorded」提示移除，改為示範模式新增兩步：BP/P/SpO₂/Temp/HGT 自動記錄、只喺特定情況做 GCS；同埋 Dressing trolley（拆線）說明。
 - **Demo 補充（20/12 22:35）**：Vital Signs 步驟喺 IPMOE 畫面講解自動記錄；Toilet、Lunch box、Sofa 各自獨立一步說明。
+- **P 更新增／調整（20/12 23:55）**：(1) P 更加 stroke call（約 15:00，對象係 TIA／新入院觀察病人，同更唔會出院）；(2) P 更 AIRS 四款（跌倒／失蹤／職場暴力／針刺）都會隨機出，之前因病人篩選太嚴只出暴力；(3) 插喉病人 SpO₂ 跌：先做 checklist → 睇 EtCO₂ 波形判斷（脫管／脫開 或 漏氣／太淺）→ 再按結果問處理；P 更加此事件；(4) 呼吸機不同步改到 P 更；(5) MO 電話口頭醫囑完成後唔再出新藥任務。
