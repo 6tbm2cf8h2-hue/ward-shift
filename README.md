@@ -421,3 +421,8 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - 液體藥錯劑量：改用 Morphine syrup（醫囑 10mg (10ml)，執藥台砌咗 20ml），唔再出 lactulose；其他錯劑量任務保持原有。
 - 修正：開班交班畫面「Expected admissions」同內容重疊（現改為標題在上、內容在下）；藥名嘅 prn 統一做 PRN；過敏情境改為記錄「Voltaren (NSAID)」但開 Aspirin。
 - PRN 藥 MAR：上次派藥時間直接顯示喺格仔入面（例如「PRN ✔ last 14:20」），唔使 hover／撳。
+- 新增情境：(1) 採集 LP／血液標本要核對最少兩個 identifiers（姓名＋HN／HKID，唔可以靠床號）；(2) 新入院病人有自殺風險（評估、通知 MO／精神科、移走危險物品、加強觀察、記錄）；(3) 過敏情境改用藥名（Naproxen→Cortal；Panadol→Coltalin-ND；Saridon→Panadol；Ampicillin→Rocephin），唔再顯示「Aspirin／NSAID」藥物類別；(4) 6L O₂ 緊急 CT 護送 checklist 之後加氧氣樽 5 步（開大掣、檢存量、較流量、駁喉管、確認生命表徵穩定）；(5) PRN 藥 MAR 一定顯示上次派藥時間。
+- 過敏情境更新：過敏 Cortal → 開 Aspirin；過敏 Coltalin-ND → 開 Paracetamol（Naproxen 過敏病人檔案保留）。
+- 對話／checklist／選項視窗彈出時，遊戲時間暫停最多 60 秒（真實時間）俾玩家睇清楚題目，之後自動繼續；提早撳完或關閉就即刻繼續。
+- 對話／checklist／選項／派藥視窗彈出時，遊戲時間暫停最多 60 秒（真實時間），而家連只有按鈕或輸入欄嘅視窗（例如測量生命表徵）都適用。
+- 視窗暫停時間由 60 秒延長到 120 秒（2 分鐘）。
