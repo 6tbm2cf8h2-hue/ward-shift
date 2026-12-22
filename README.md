@@ -414,3 +414,8 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - **A 更 subdural drain 術後護理（21/12 02:30）**：取消『術後返病房 GCS 轉差』；改為 A 更 12:00–13:00（隨機）有 subdural drain 病人術後護理 checklist（查傷口同引流通暢、引流瓶高度、床頭高度按 MO、NPOEM+IVF、監測 GCS／生命徵象、記錄手術室失血同出入量、觀察引流液性質顏色同量）。
 - **修正 subdural drain 護理選項（21/12 02:40）**：subdural drain 正常係 free drainage，夾閉列為錯誤項；正確項改為『保持 free drainage（唔夾），引流瓶高度按 MO』。
 - **措辭修正（21/12 02:40）**：subdural drain 術後護理錯誤項改為「Clamp the subdural drain without an MO order」。
+- 藥物任務：A 更只出 wrongpt／dose／lastdose／allergy／route；P、N 更出 diluent／隔日 vs 每日／Dilantin 推注／lab 禁忌／NPO 病人有 Metformin／過期胰島素。新增 Saridon 過敏開 Panadol、Ampicillin 過敏開 Rocephin、Enoxaparin 60mg 執成 40mg；液體藥「×10」錯誤已改（最多 ×3）。
+- MO round（只 A 更）：輸血 1 次、核對藥物醫囑 2 次（Adrenaline 濃度、Noradrenaline NS、Thyroxine 隔日/每日、過敏等）、夾 subdural drain（雙側要問清楚邊邊）1 次、恢復 DAT（GCS E3V3M5 要先照吞嚥）1 次；P／N 冇 MO round。
+- labDoc 新增 Resonium A ×3 但 K 檢驗標示溶血（haemolysed）要重驗；A 更新增 MO 電話傷口換藥（舊敷料只得 1 塊 gauze、紀錄係 2 塊 → 停手、搵傷口、問同事、通知 MO）。
+- 液體藥錯劑量：改為直接顯示執錯嘅毫升數（例如 20ml／30ml），唔再用倍數字眼。
+- 液體藥錯劑量：改用 Morphine syrup（醫囑 10mg (10ml)，執藥台砌咗 20ml），唔再出 lactulose；其他錯劑量任務保持原有。
