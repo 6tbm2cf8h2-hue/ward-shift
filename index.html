@@ -247,10 +247,10 @@ const SHIFTS = {
     ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [190, 'spid'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [330, 'pitpost|trache']],
     desc: '07:00–15:00 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[160, 'spid'], [20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [330, 'family'], [180, 'dc:dsa'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [295, 'kcourse'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
+    klab: true, pit: 330, medKR: [300], ev: [[160, 'spid'], [20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [180, 'dc:dsa'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
     desc: '13:00–21:00 | Workload: moderate' },
   night: { name: 'Night shift (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.5, medN: 3, meds: [3, 120, 240, 360], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [330], backAt: 300,
-    ev: [[100, 'spid'], [180, 'arrest:hdu'], [30, 'vsalarm'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [140, 'lab'], [150, 'io'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [265, 'kcourse'], [270, 'strokecall'], [280, 'phmed'], [295, 'io'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
+    ev: [[100, 'spid'], [180, 'arrest:hdu'], [30, 'vsalarm'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [140, 'lab'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [270, 'strokecall'], [280, 'phmed'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
     desc: '21:00–07:00 | Workload: heavy' }
 };
 const TASKS = {
@@ -1083,7 +1083,7 @@ function newGame(key) {
   try { const u0 = new SpeechSynthesisUtterance(' '); u0.volume = 0; window.speechSynthesis && speechSynthesis.speak(u0); } catch (e) { }   // iOS：撳掣開始時先解鎖語音
   const sh = SHIFTS[key];
   LEN = sh.len || 480;
-  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(({ day: 480000, eve: 480000, night: 600000 }[key] || 630000) / LEN); TICK_MS = tk;   // 早更、午更 8 分鐘、夜更 10 分鐘（現實時間）
+  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(({ day: 360000, eve: 360000, night: 480000 }[key] || 630000) / LEN); TICK_MS = tk;   // 早更、午更 8 分鐘、夜更 10 分鐘（現實時間）
   const need = [], ELIG = POOL.filter(x => !x.shifts || x.shifts.includes(key));
   const NP2 = key === 'night' ? 6 : key === 'day' ? 6 : 7;   // 開更病人：A 更 6、P 更 7、N 更 6（最多 8 床）
   sh.adm.forEach(a => { const k0 = a[1].split('|')[0]; if (ADM[k0].exist && !need.some(x => x && x.tags && x.tags.includes(k0))) { const c0 = ELIG.filter(x => x.tags && x.tags.includes(k0) && !need.includes(x)), c1 = k0 === 'intub' ? c0.filter(x => x.tags.includes('sjd')) : []; need.push(pick(c1.length ? c1 : c0)); } });
@@ -1300,6 +1300,10 @@ function spawn() {
   if ((sh.bloodAt || []).includes(m)) shuffle(L).slice(0, 3).forEach(q => addTask('bloods', q.bed, { ck: 'bloods', label: 'Morning bloods: ' + q.name }));
   if (sh.meds.includes(m)) shuffle(L.filter(q => q.drugs.some(d => dueOK(q, d)))).sort((a, b) => (a.medN || 0) - (b.medN || 0)).slice(0, sh.medN).forEach(q => { q.medN = (q.medN || 0) + 1; addTask('meds', q.bed); });
   if ((sh.medKR || []).includes(m)) L.forEach(q => { const dd = q.drugs.find(d => /Syr KCl|Resonium/.test(d)); if (dd) addTask('meds', q.bed, { force: dd }); });
+  if (m > 8 && m % 4 === 0 && m < LEN - 60 && !bedsFull() && !S.vacBusy && (S.vacLast == null || m - S.vacLast >= 12) && !sh.adm.some(a => a[0] >= m && a[0] < m + 25) && !S.tasks.some(t => t.status === 'pending' && ((t.type === 'phone' && /new admission/i.test(t.label || '')) || (t.type === 'admit' && t.atLift)))) {   // 有空床：自動補一個新症入院
+    const VP = { day: ['tumourot', 'spinetum', 'emboli2', 'tumour'], eve: ['tumourot', 'spinetum', 'stroke', 'trauma'], night: ['stroke', 'ich', 'trauma'] }[S.key] || ['tumour'], fr = VP.filter(k => !(S.admKinds || []).includes(k)), k = pick(fr.length ? fr : VP);
+    S.vacLast = m; Q(() => runAdm(k));
+  }
   sh.adm.forEach(a => { if (a[0] === m) Q(() => { const ks = a[1].split('|'), fr = ks.filter(k => !(S.admKinds || []).includes(k) && !(S.exUsedK || []).includes(k)); const k = pick(fr.length ? fr : ks); (S.exUsedK = S.exUsedK || []).push(k); runAdm(k); }); });
   sh.ev.concat(S.xev || []).forEach(e => {
     if (e[1] === 'ettchk') { if (S.ettAt == null) S.ettAt = rnd(90, 150); if (m !== S.ettAt) return; } else if (e[1] === 'sdpost') { if (S.sdpAt == null) S.sdpAt = rnd(300, 360); if (m !== S.sdpAt) return; } else if (e[0] !== m) return;   // ETT 班內評估：14:30–15:30 之間隨機
@@ -1382,7 +1386,7 @@ function spawn() {
     if (e[1].startsWith('ipmoe')) {
       const kd = e[1].split(':')[1], C = L.filter(x => !x.away), asp = C.find(x => /水楊酸|aspirin/i.test(x.allergy || ''));
       const grp = { allergy: ['allergy1', 'allergy2'].concat(asp ? ['allergy3'] : []), wrongpt: ['wrongpt', 'wrongpt2', 'wrongpt3'], lab: ['lab1', 'lft', 'lft2', 'lft3'], dose: ['mm1', 'mm2', 'mm3', 'mm4'], ok: ['ok1', 'ok2', 'ok3', 'ok4', 'ok5', 'ok6', 'ok7', 'ok8'] };
-      const keys = grp[kd] ? grp[kd].filter(k => !IPSC[k].pf || C.some(IPSC[k].pf)) : [kd], key = keys.length ? pick(keys) : (grp[kd] ? grp[kd].find(k => !IPSC[k].pf) || grp[kd][0] : kd), sc = Object.assign({}, IPSC[key]);
+      const keys = grp[kd] ? grp[kd].filter(k => !IPSC[k].pf || C.some(IPSC[k].pf)) : [kd], key = keys.length ? pickNew(keys) : (grp[kd] ? grp[kd].find(k => !IPSC[k].pf) || grp[kd][0] : kd), sc = Object.assign({}, IPSC[key]);
       const C2 = sc.allergy ? C.filter(x => !x.allergy) : sc.needDrain ? C.filter(x => (x.tags || []).some(g => ['sjd', 'drain'].includes(g)) || /drain|引流/i.test(x.dx || '')) : sc.pf ? C.filter(sc.pf) : C, q = sc.useAllergy ? asp : (sc.needDrain && !C2.length ? null : pickPt(C2.length ? C2 : C));
       if (!q) return;
       if (sc.allergy && !q.allergy) q.allergy = sc.allergy; if (sc.lab && sc.lab.ALT > 100) q.alt = sc.lab.ALT;
@@ -1820,7 +1824,7 @@ function showIntro() {
     h('p', {}, h('b', {}, `${sh.name}: ${WARD} ` + (PATIENTS.length >= NBED ? `All ${NBED} beds occupied (full); beds free up after discharges` : `Beds 1–${PATIENTS.length} occupied, beds ${PATIENTS.length + 1}–${NBED} empty, reserved for new admissions`))),
     bedRows(true),
     h('div', { style: 'padding:10px 0;border-bottom:1px solid #ffffff18;line-height:1.6' }, h('b', { style: 'display:block;font-size:15px;margin-bottom:4px' }, 'Expected admissions'), h('div', { style: 'color:#cfd8e3' }, adm.join('; '))),
-    h('p', {}, h('b', {}, 'How it works: '), 'Each shift runs in real time (about 8 min for day and afternoon, 10 min for night); time keeps running while you do tasks. Tap the bed badges to handle tasks; before the medication round you first fetch the drug trolley from the treatment room. Answer the phone at the nurses\' station — it hangs up if it rings too long. The toilet, lunch box and sofa restore bladder, hunger and stamina, but walking there takes time. When stamina runs out you are exhausted.'),
+    h('p', {}, h('b', {}, 'How it works: '), 'Each shift runs in real time (about 6 min for day and afternoon, 8 min for night); time keeps running while you do tasks. Tap the bed badges to handle tasks; before the medication round you first fetch the drug trolley from the treatment room. Answer the phone at the nurses\' station — it hangs up if it rings too long. The toilet, lunch box and sofa restore bladder, hunger and stamina, but walking there takes time. When stamina runs out you are exhausted.'),
     h('button', { class: 'btn', onclick: closeModal }, 'Start shift ▶'),
     h('button', { class: 'btn ghost', onclick: showStart }, 'Change shift')), { closable: false, hold: true });
 }
@@ -1877,11 +1881,11 @@ function modal(title, body, opt) {
     h('div', { class: 'mb' }, body));
   $('#modalBox').scrollTop = 0;
   $('#modal').classList.add('show'); modalOpen = true; clockHold = !!(opt && opt.hold);
-  // 對話／checklist／選項 modal：遊戲時間暫停最多 120 秒（真實時間），俾玩家睇清楚題目；其後自動繼續
+  // 對話／checklist／選項 modal：遊戲時間暫停最多 90 秒（真實時間），俾玩家睇清楚題目；其後自動繼續
   const seq = modalSeq = (modalSeq || 0) + 1;
   if (!clockHold && body && body.querySelector && body.querySelector('.opt, .chk, .chip, button, input, select, textarea')) {
     clockHold = true;
-    setTimeout(() => { if (modalSeq === seq && modalOpen) clockHold = false; }, 120000);
+    setTimeout(() => { if (modalSeq === seq && modalOpen) clockHold = false; }, 90000);
   }
 }
 function closeModal() { $('#modal').classList.remove('show'); modalOpen = false; clockHold = false; }
@@ -2376,7 +2380,7 @@ const IPSC = {
   lft3: { err: 'labfit', drug: 'Panadol 500mg PO', freq: 'Q4H', note: 'Fever', lab: { ALT: 205 }, why: 'ALT 205 (abnormal liver function) yet Panadol Q4H is prescribed — ask the MO to review the dose or drug' },
   lft: { err: 'labfit', drug: 'Panadol 1g PO', freq: 'Q4H', note: 'Fever / pain', lab: { ALT: 186 } },
   inr: { err: 'labfit', drug: 'Warfarin 3mg PO', freq: 'nocte', note: 'Anticoagulation for AF', lab: { INR: 4.2 } },
-  wrongpt2: { err: 'wrongpt', drug: 'Insulin Actrapid 8U SC', freq: 'stat', note: 'Indication: hyperglycaemia (Glu 16)', lab: { Glu: 5.1 }, why: 'This patient\'s glucose is normal (5.1) but the order is insulin for hyperglycaemia — likely the wrong patient, hypoglycaemia risk' },
+  wrongpt2: { err: 'wrongpt', drug: 'Insulin Actrapid 8U SC', freq: 'stat', note: 'Indication: hyperglycaemia (Glu 16)', lab: { Glu: 5.1 }, why: 'The indication does not fit the result: the glucose on the chart is normal (5.1) but the order is insulin for hyperglycaemia (Glu 16) — withhold, clarify with the MO (possible wrong-patient entry); hypoglycaemia risk' },
   wrongpt3: { err: 'wrongpt', drug: 'Levetiracetam 500mg PO', freq: 'BD', note: 'Seizure prophylaxis', lab: {}, ed: { patient: '{o}' }, why: 'The e-doc order is for another patient but IPMOE entered it for this patient — wrong patient' },
   allergy3: { err: 'allergy', useAllergy: true, drug: 'Aspirin 300mg PO', freq: 'stat', note: 'Ischaemic stroke', lab: {}, why: 'Patient is allergic to salicylates / aspirin, yet Aspirin is prescribed' },
   lab1: { err: 'labfit', drug: 'Syr KCl 15mL PO', freq: 'TDS', note: 'Prevent hypokalaemia', lab: { K: 5.6 }, why: 'K is already high (5.6) yet a potassium supplement is prescribed — hyperkalaemia risk' },
@@ -2394,7 +2398,7 @@ const IPSC = {
   ok4: { err: null, drug: 'Syr KCl 15mL PO', freq: 'TDS', note: 'Hypokalaemia (K 3.0)', lab: { K: 3.0 } }
 };
 const IPERR = [['wrongpt', 'Wrong patient / indication mismatch'], ['allergy', 'Drug allergy'], ['labfit', 'Lab result does not fit the drug'], ['mismatch', 'e-doc and IPMOE do not match (patient / drug / route / dose / frequency)']];
-const IPWHY = { wrongpt: 'This patient\'s K is normal (4.3) but the order is potassium for hypokalaemia — likely the wrong patient', allergy: 'Patient has a drug allergy and a drug of the same class was prescribed', lft: 'Patient\'s ALT is very high (abnormal liver function) yet Panadol 1g Q4H is prescribed — above the safe dose', inr: 'Patient\'s INR 4.2 is too high yet Warfarin is prescribed — bleeding risk' };
+const IPWHY = { wrongpt: 'The indication does not fit the result: K is normal (4.3) but the order is potassium for hypokalaemia — clarify with the MO (possible wrong-patient entry)', allergy: 'Patient has a drug allergy and a drug of the same class was prescribed', lft: 'Patient\'s ALT is very high (abnormal liver function) yet Panadol 1g Q4H is prescribed — above the safe dose', inr: 'Patient\'s INR 4.2 is too high yet Warfarin is prescribed — bleeding risk' };
 function ipParse(d) { const m = /^(.*?)\s+(\d[\d.]*\s?(?:mg|mcg|g|G|mL|ml|U|units?|mmol))(?:\s*(\(.*?\)))?\s+(PO|IV|SC|IM)$/.exec(d); return m ? { name: m[1], dose: m[2] + (m[3] ? ' ' + m[3] : ''), route: m[4] } : { name: d, dose: '—', route: '—' }; }
 function doIpmoe(t) {
   const p = P(t.bed), s = t.ip; hnOf(p);
@@ -2410,7 +2414,7 @@ function doIpmoe(t) {
       body: [h('div', { class: 'mute', style: 'font-size:12px' }, 'Diagnosis: ' + DX(p)),
         pnote([`${edD.name} ${edD.route} ${edD.dose} ${edF}`], null, edN),
         ipmBox('🖥️ IPMOE | order entered (start ' + tm + ')', ['Drug', 'Route', 'Dose', 'Frequency', 'Indication / note'], [[h('b', {}, ipD.name), ipD.route, ipD.dose, s.freq, s.note]])] }),
-    h('div', { id: 'vsBox', class: 'pnl cms-pnl', style: 'display:none' }, vsTable(p, autoVit(p, false))),
+    h('div', { id: 'vsBox', class: 'pnl cms-pnl', style: 'display:none' }, vsTable(p, Object.assign(autoVit(p, false), (s.lab && s.lab.Glu != null) ? { hgt: (+s.lab.Glu).toFixed(1) } : {}))),
     h('p', { class: 'mute' }, 'Check: do patient name, drug, route, dose and frequency match between e-Doc and IPMOE? Tap Alert for allergy / ADR / advance directive, then tap 🧪 Lab Result for labs and 📈 Vital Signs for the observations.'),
     h('button', { class: 'btn', onclick: () => {
       if (!s.err) return finish(t, 15, 'Order checked correctly and confirmed.', 10, true, null, () => addTask('meds', p.bed, { force: s.drug + ' ' + s.freq }));
@@ -2420,6 +2424,7 @@ function doIpmoe(t) {
       modal('❌ Order error — choose the problem type', h('div', {}, h('p', {}, h('b', {}, s.drug + ' ' + s.freq)), IPERR.map(([k, tx]) => h('button', { class: 'opt', onclick: () => {
         if (!s.err) return finish(t, -10, 'This order is actually correct (e-Doc and IPMOE match; patient, drug, dose and labs are fine) — no need to call the MO.', 5, false, null);
         if (k !== s.err) return finish(t, 12, `You spotted a problem but chose the wrong type. Correct: ${whyTxt}.`, 10, true, null);
+        if (k === 'lab' || (s.err === 'wrongpt' && s.lab && s.lab.Glu != null)) return finish(t, 30, `Order error identified: ${whyTxt}. Cancel / hold the order and clarify — no SBAR call needed for this lab-result mismatch.`, 10, true, null);   // 同化驗結果唔配嘅醫囑：揾到問題即可，唔使 SBAR 通知 MO
         callDoctor(t, p, { S: `IPMOE new order problem: ${s.drug} ${s.freq}`, B: `Patient aged ${p.age}, ${DX(p)}. ${whyTxt}`, A: `I suspect this order is wrong (${tx})`, R: 'Please cancel or amend the order; I\'ll check it again after.' }, errs => finish(t, Math.max(15, 30 - errs * 3), `Order error identified and MO informed: ${whyTxt}.`, 10, true, null));
       } }, tx)), h('button', { class: 'btn ghost', onclick: () => { closeModal(); doIpmoe(t); } }, 'Back to order')));
     } }, '❌ Error — inform MO to amend'), G));
@@ -2486,6 +2491,8 @@ function occOf(sl, N) { const d0 = Math.floor(N / 1440) * 1440, o = []; for (let
 function isDue(d) { const f = freqOf(d), sl = slotsOf(f); if (!f || !sl || /\bPRN\b|\bstat\b/i.test(d)) return true; const N = nowAbs(), occ = occOf(sl, N), ds = occ.find(o => Math.abs(N - o) <= 90); if (ds == null) return false; const pv = occ.filter(o => o < ds).pop(); return pv == null || N - pv >= 180; }
 function lastDose(t, viol) {
   const d = t.drug, f0 = freqOf(d), N = nowAbs(), prn = /PRN/i.test(d), stat = /\bstat\b/i.test(d);
+  if (!t.force && !t.newRx) { const pL = P(t.bed), gv = pL && pL.lastGive && pL.lastGive[marParse(d).name], slL = slotsOf(f0), ivL = f0 ? (slL ? 1440 / slL.length : (f0.h || 6) * 60) : 360;
+    if (gv != null && S.min - gv < ivL * 0.75) { const at = hm(N - (S.min - gv)); return { lastAt: at, txt: 'Given at ' + at + ' (' + agoE(S.min - gv) + ')', hold: true, why: `${marParse(d).name} was already given at ${at} (${agoE(S.min - gv)}) — the interval is ${f0 ? f0.nm : 'Q6H'}, so another dose is too soon. `, cells: ['—', [{ t: 'STAT', s: 'given', at }], '—'] }; } }
   if (t.force || t.newRx) return { txt: 'New order — first dose, not given yet', hold: false, cells: ['—', '☐', '—'] };
   if (stat && !prn) return { txt: 'Stat order (single dose) — not given yet', hold: false, cells: ['—', 'STAT ☐', '—'] };
   if (/IVF/.test(d)) return { txt: 'Continuous infusion — check rate and volume infused', hold: false, cells: ['IVF', 'IVF', 'IVF'] };
@@ -2514,8 +2521,9 @@ function lastDose(t, viol) {
     if (kind === 'stat') { last = N - rnd(30, Math.max(40, half - 20)); extra = { t: 'STAT', s: 'given', at: hm(last) }; why = `A STAT dose was given at ${hm(last)} (${agoE(N - last)}). The next regular dose is too soon after a stat dose. `; }
   } else {
     if (prev != null && Math.random() < .3 && N - (prev + 75) >= 180) { last = prev + rnd(45, 100); if (N - last < 180) last = N - 180; late.set(prev, last); }
-    if (N - last < 180 && prev != null && N - (prev - 60) >= 185) last = Math.min(last, N - rnd(185, 200));   // 非錯誤情境：上一劑時間設定為已隔足 3 小時
-    if (N - last < 180) { hold = true; kind = 'gap0'; why = `The last dose was given at ${hm(last)} (${agoE(N - last)}) — too soon for another dose. `; }
+    if (N - last < 180 && prev != null && N - (prev - 60) >= 185) last = Math.min(last, N - rnd(185, 200));
+    const need = Math.max(180, iv * 0.75); if (N - last < need && prev != null && N - (prev - 60) >= need + 5) last = Math.min(last, N - rnd(need + 5, need + 25));   // 非錯誤情境：上一劑時間設定為已隔足 3 小時
+    if (N - last < Math.max(180, iv * 0.75)) { hold = true; kind = 'gap0'; why = `The last dose was given at ${hm(last)} (${agoE(N - last)}) — too soon for another dose. `; }
   }
   const atOf = o => late.has(o) ? late.get(o) : o === prev && kind === 'given' ? prevAt : o === prev && kind !== 'stat' ? last : (kind === 'given' && o === ds) ? last : o + (((o / 60) * 7) % 31);
   const d0 = Math.floor(N / 1440) * 1440, cell = (k, fu) => occ.filter(o => o >= d0 + 1440 * k && o < d0 + 1440 * (k + 1)).map(o => fu && o !== ds ? { t: H(o), s: 'fu' } : late.has(o) ? { t: H(o), s: 'late', at: hm(late.get(o)) } : given.has(o) ? { t: H(o), s: 'given', at: hm(atOf(o)) } : { t: H(o), s: 'todo' });
@@ -2658,7 +2666,7 @@ function doMeds(t) {
   if (!t.drug) {
     if (t.phHgt) p.lastHgt = { v: t.phHgt, at: S.min };
     p.given = p.given || [];
-    const fresh = p.drugs.filter(d => !p.given.includes(d)), dp0 = fresh.length ? fresh : p.drugs, dp1 = dp0.filter(d => !/IVF/.test(d)).length ? dp0.filter(d => !/IVF/.test(d)) : dp0, dpd = dp1.filter(d => isDue(withFreq(d))), dp = dpd.length ? dpd : dp1;
+    const fresh = p.drugs.filter(d => !p.given.includes(d)), dp0 = fresh.length ? fresh : (p.drugs.filter(d => !(/\bstat\b/i.test(d) && !/PRN/i.test(d) && p.given.includes(d))).length ? p.drugs.filter(d => !(/\bstat\b/i.test(d) && !/PRN/i.test(d) && p.given.includes(d))) : p.drugs), dp1 = dp0.filter(d => !/IVF/.test(d)).length ? dp0.filter(d => !/IVF/.test(d)) : dp0, dpd = dp1.filter(d => isDue(withFreq(d))), dp = dpd.length ? dpd : dp1;
     if (t.errRoll == null) t.errRoll = !t.force && !t.pat && Math.random() < errP();
     const trig = d => (!t.errRoll && (detTrig(p, d) || !isDue(withFreq(d)))) || (medUsed('vitals') && (p.fix || p.lastBp) && /Labetalol|Betaloc|Digoxin|Nimodipine|Amlodipine/.test(d)) || (medUsed('lab') && p.inr && p.inr.v > p.inr.hi && /Warfarin|Enoxaparin/.test(d)) || (medUsed('npo') && p.preop && /Metformin|Diamicron|Actos|Empagliflozin|Dapagliflozin/.test(d)) || (medUsed('allergy') && p.allergy && /Rocephin|Ceftriaxone|Amoxi|Augmentin|Aspirin|Ibuprofen|Septrin/i.test(d)) || (medUsed('lastdose') && !isDue(withFreq(d)));
     if (!t.force) { let dq = dp.filter(d => !trig(d)); if (!dq.length && !t.errRoll) dq = p.drugs.filter(d => dueOK(p, d)); if (dq.length) dp.splice(0, dp.length, ...dq); }
@@ -2734,7 +2742,7 @@ function doMeds(t) {
     h('button', { class: 'opt', onclick: () => {
       if (t.mismatch) finish(t, -30, `The wristband reads "${t.band}", which does not match the ordered patient — and you gave the drug! Stop and verify identity first.`, 15, false, issue('medication identity check error, report needed'));
       else if (t.hold) finish(t, -25, t.holdWhy + 'You should withhold and inform the MO.', 15, false, issue('drug given despite abnormal values, report and observe'));
-      else finish(t, 20, t.course ? 'Correct — ' + t.okWhy : 'All rights checked — medication given.', 15);
+      else { (p.lastGive = p.lastGive || {})[marParse(t.drug).name] = S.min; finish(t, 20, t.course ? 'Correct — ' + t.okWhy : 'All rights checked — medication given.', 15); }
     } }, '✅ Proceed to administer'),
     h('button', { class: 'opt', onclick: () => {
       if (t.mismatch) finish(t, 25, 'Well done! The wristband did not match the order — you withheld and asked the MO to clarify identity.', 15, true, issue('wristband mismatch — drug withheld, MO informed'));
@@ -3578,7 +3586,7 @@ function showStart() {
       return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? newGame(k) : toast('🔒 First score ' + passOf(pv) + '+ in the ' + SHIFTS[pv].name + ' with errors < ' + (maxErr(pv) + 1) + ' (missed tasks not counted)', 'warn') },
         h('b', {}, (ok ? '' : '🔒 ') + 'Lv' + SHIFTS[k].lv + '　' + SHIFTS[k].name), ok ? '　' + SHIFTS[k].desc : '　locked: ' + SHIFTS[pv].name + ' needs ' + passOf(pv) + '+ points with errors < ' + (maxErr(pv) + 1) + ' (best ' + pgBest(pv) + ' / ' + (pgErr(pv) === null ? 'not played' : pgErr(pv) + ' errors') + ')'); }),
     h('p', { class: 'mute' }, '🖥️ Never ignore the central monitor alarm: unattended for 45 min → cardiac arrest; arrest not attended within 15 min → the patient dies and the game is over.'),
-    h('p', { class: 'mute' }, 'Stamina (HP) drain: day 1.0×, afternoon 1.25×, night 1.5× — remember to eat, drink and rest. Real time per shift: day and afternoon about 8 min, night about 10 min.'),
+    h('p', { class: 'mute' }, 'Stamina (HP) drain: day 1.0×, afternoon 1.25×, night 1.5× — remember to eat, drink and rest. Real time per shift: day and afternoon about 6 min, night about 8 min.'),
     h('p', { class: 'mute' }, 'Difficulty: Lv1 Day → Lv2 Afternoon → Lv3 Night. Day needs ' + PASSM.day + '+ points with errors < ' + (MAXE.day + 1) + ' to unlock Afternoon; Afternoon needs ' + PASSM.eve + '+ points with errors < ' + (MAXE.eve + 1) + ' to unlock Night. Night has no pass score: finish without a game over and with errors < ' + (MAXE.night + 1) + ' to enter the leaderboard. Errors = wrong decisions; missed / overdue tasks are not counted (but cost points).'),
     h('button', { class: 'btn', onclick: () => showRank(null) }, '🏆 Shift leaderboards'),
     h('p', { class: 'mute' }, 'For education and fun only; scenarios are simplified and not clinical guidance.')), { closable: false });
