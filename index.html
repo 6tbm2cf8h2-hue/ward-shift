@@ -244,7 +244,7 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 const SHIFTS = {
   day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [320], backAt: 0,
     pit: 205,
-    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [190, 'spid'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [330, 'pitpost|trache']],
+    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [190, 'spid'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[62, 'dsa|ctp'], [100, 'tumourot|spinetum'], [240, 'pitpost'], [320, 'trache']],
     desc: '07:00–15:00 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
     klab: true, pit: 330, medKR: [300], ev: [[160, 'spid'], [20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [180, 'dc:dsa'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
@@ -1083,7 +1083,7 @@ function newGame(key) {
   try { const u0 = new SpeechSynthesisUtterance(' '); u0.volume = 0; window.speechSynthesis && speechSynthesis.speak(u0); } catch (e) { }   // iOS：撳掣開始時先解鎖語音
   const sh = SHIFTS[key];
   LEN = sh.len || 480;
-  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(({ day: 360000, eve: 360000, night: 480000 }[key] || 630000) / LEN); TICK_MS = tk;   // 早更、午更 8 分鐘、夜更 10 分鐘（現實時間）
+  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(({ day: 300000, eve: 300000, night: 360000 }[key] || 630000) / LEN); TICK_MS = tk;   // 早更、午更 8 分鐘、夜更 10 分鐘（現實時間）
   const need = [], ELIG = POOL.filter(x => !x.shifts || x.shifts.includes(key));
   const NP2 = key === 'night' ? 6 : key === 'day' ? 6 : 7;   // 開更病人：A 更 6、P 更 7、N 更 6（最多 8 床）
   sh.adm.forEach(a => { const k0 = a[1].split('|')[0]; if (ADM[k0].exist && !need.some(x => x && x.tags && x.tags.includes(k0))) { const c0 = ELIG.filter(x => x.tags && x.tags.includes(k0) && !need.includes(x)), c1 = k0 === 'intub' ? c0.filter(x => x.tags.includes('sjd')) : []; need.push(pick(c1.length ? c1 : c0)); } });
@@ -1204,7 +1204,7 @@ function makeRoom(cb) {
   if (clin.length) {
     const a = pick(clin);
     toast('🛏️ Ward full — first arrange ' + a.pat.name + ' to be discharged after the test', 'warn');
-    return addTask('dc', a.bed, { pat: a.pat, ck: a.kind === 'dsa' ? 'dc_dsa' : a.kind === 'ctp' ? 'dc_str' : 'dc_gen', label: 'Discharge education (ward full): ' + a.pat.name, then: () => { a.dischd = true; toast('🏠 ' + a.pat.name + ' discharged, bed freed', 'ok'); Q(cb); } });
+    return addTask('dc', a.bed, { pat: a.pat, ck: a.kind === 'dsa' ? 'dc_dsa' : a.kind === 'ctp' ? 'dc_str' : 'dc_gen', label: 'Discharge education (ward full): ' + a.pat.name, then: () => { a.dischd = true; PATIENTS = PATIENTS.filter(x => x !== a.pat); S.tasks.forEach(t => { if (t.status === 'pending' && t.bed === a.bed && t.type !== 'dc') t.status = 'cancelled'; }); toast('🏠 ' + a.pat.name + ' discharged, bed freed', 'ok'); Q(cb); } });
   }
   const RDY = { dcdsa: 'dc_dsa', dcctp: 'dc_str', dchi: 'dc_trauma' }, R = live().filter(x => !x.away && !x.dnr && (x.tags || []).some(g => RDY[g]) && !onIVabx(x) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && t.type === 'dc'));
   if (R.length) { const q = R[0], ck = RDY[(q.tags || []).find(g => RDY[g])]; toast('🛏️ Ward full — first arrange ' + q.name + ' discharged', 'warn'); return addTask('dc', q.bed, { ck, label: 'Discharge education (ward full): ' + q.name, then: () => { dischargePt(q, true); Q(cb); } }); }   // 先揀本身準備出院嘅病人
@@ -1271,6 +1271,7 @@ function release() {
   S.queue.shift()();
 }
 function spawn() {
+  S.tasks.forEach(t => { if (t.status === 'pending' && t.type === 'dc' && t.pat && !PATIENTS.includes(t.pat)) t.status = 'cancelled'; });   // 病人已出院／已換人：舊出院教育任務取消
   const m = S.min, sh = S.shift, L = live();
   (S.mriPend || []).forEach(e => { if (!e.sent && m >= e.at) { e.sent = 1; addTask('mriback', e.bed, { pat: e.pat, noSed: e.noSed, atLift: true, label: 'MRI done: escort ' + e.pat.name + ' back to ward', due: S.min + 20 }); toast('🧲 MRI done — escort ' + e.pat.name + ' back with O₂ and monitoring', 'warn'); } });
   (S.ctPend || []).forEach(e => { if (!e.sent && m >= e.at) { e.sent = 1; addTask('ctback', e.bed, { pat: e.pat, atLift: true, label: 'Collect ' + e.pat.name + ' back to ward (CT done)', due: S.min + 30 }); toast('🛗 ' + e.bed + ' Bed ' + e.pat.name + ' finished CT, waiting at the lift to come back', 'warn'); } });
@@ -1281,8 +1282,8 @@ function spawn() {
       addTask('postcare', e.bed, { pat: e.pat, ck: 'postcare_lp', label: 'Care after LP: ' + e.pat.name, due: S.min + 40, then: () => (S.dayDc = S.dayDc || []).push({ pat: e.pat, bed: e.bed, ck: 'dc_lp', at: S.min + 60 }) }); }
   });
   (S.dayDc || []).forEach(e => {   // 即日入院、即日出院
-    if (e.sent || m < e.at) return; e.sent = 1;
-    Q(() => addTask('dc', e.bed, { pat: e.pat, ck: e.ck, label: 'Same-day discharge education: ' + e.pat.name, then: () => { const a = S.tasks.find(x => x.type === 'admit' && x.pat === e.pat); if (a) a.dischd = true; S.tasks.forEach(t => { if (t.status === 'pending' && t.bed === e.bed && t.type !== 'dc') t.status = 'cancelled'; }); toast(`🏠 ${e.pat.name} discharged home today — bed ${e.bed} freed`, 'ok'); dirty = true; render(); } }));
+    if (e.sent || m < e.at || (S.key === 'day' && m < 300)) return; e.sent = 1;   // A 更 12:00 後先出院
+    Q(() => addTask('dc', e.bed, { pat: e.pat, ck: e.ck, label: 'Same-day discharge education: ' + e.pat.name, then: () => { const a = S.tasks.find(x => x.type === 'admit' && x.pat === e.pat); if (a) a.dischd = true; S.tasks.forEach(t => { if (t.status === 'pending' && t.bed === e.bed && t.type !== 'dc') t.status = 'cancelled'; }); PATIENTS = PATIENTS.filter(x => x !== e.pat); toast(`🏠 ${e.pat.name} discharged home today — bed ${e.bed} freed`, 'ok'); dirty = true; render(); } }));
   });
   (S.dsaPend || []).forEach(e => {
     const a = S.tasks.find(x => x.type === 'admit' && x.pat === e.pat), nm = e.kind === 'dsa' ? 'DSA cerebral angiogram' : 'CT perfusion';
@@ -1824,7 +1825,7 @@ function showIntro() {
     h('p', {}, h('b', {}, `${sh.name}: ${WARD} ` + (PATIENTS.length >= NBED ? `All ${NBED} beds occupied (full); beds free up after discharges` : `Beds 1–${PATIENTS.length} occupied, beds ${PATIENTS.length + 1}–${NBED} empty, reserved for new admissions`))),
     bedRows(true),
     h('div', { style: 'padding:10px 0;border-bottom:1px solid #ffffff18;line-height:1.6' }, h('b', { style: 'display:block;font-size:15px;margin-bottom:4px' }, 'Expected admissions'), h('div', { style: 'color:#cfd8e3' }, adm.join('; '))),
-    h('p', {}, h('b', {}, 'How it works: '), 'Each shift runs in real time (about 6 min for day and afternoon, 8 min for night); time keeps running while you do tasks. Tap the bed badges to handle tasks; before the medication round you first fetch the drug trolley from the treatment room. Answer the phone at the nurses\' station — it hangs up if it rings too long. The toilet, lunch box and sofa restore bladder, hunger and stamina, but walking there takes time. When stamina runs out you are exhausted.'),
+    h('p', {}, h('b', {}, 'How it works: '), 'Each shift runs in real time (about 5 min for day and afternoon, 6 min for night); time keeps running while you do tasks. Tap the bed badges to handle tasks; before the medication round you first fetch the drug trolley from the treatment room. Answer the phone at the nurses\' station — it hangs up if it rings too long. The toilet, lunch box and sofa restore bladder, hunger and stamina, but walking there takes time. When stamina runs out you are exhausted.'),
     h('button', { class: 'btn', onclick: closeModal }, 'Start shift ▶'),
     h('button', { class: 'btn ghost', onclick: showStart }, 'Change shift')), { closable: false, hold: true });
 }
@@ -1946,9 +1947,9 @@ function startRound() {
   const rest = shuffle(L), takeP = f => { const i = rest.findIndex(f); return i >= 0 ? rest.splice(i, 1)[0] : null; };
   const bad = x => (x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest'].includes(g));
   const sub = takeP(x => /硬腦膜下|subdural/i.test(x.dx || '') && !bad(x)), diet = takeP(x => !bad(x) && x.gcs !== false), blood = takeP(() => true), m1 = takeP(() => true), m2 = takeP(() => true);
-  let plan = [[blood, 'blood'], [m1, 'med'], [m2, 'med'], [sub, 'drain'], [diet, 'diet']].filter(x => x[0]);
+  let plan = [[blood, 'blood'], [m1, 'med'], [sub, 'drain'], [diet, 'diet']].filter(x => x[0]);
   if (!plan.length) return;
-  plan = shuffle(plan);   // MO 巡房（A 更）：輸血 1 次、核對藥物醫囑 2 次、夾 drain 醫囑 1 次、恢復飲食醫囑 1 次
+  plan = shuffle(plan);   // MO 巡房（A 更）：輸血 1 次、核對藥物醫囑 1 次、夾 drain 醫囑 1 次、恢復飲食醫囑 1 次
   const pts = plan.map(x => x[0]), ks = plan.map(x => x[1]);
   const endAt = Math.max(240, S.min + 90);
   const KL = { med: 'Check new drug order', blood: 'Transfusion check', drain: 'Check MO order (drain)', diet: 'Check MO order (diet)' };
@@ -2117,11 +2118,11 @@ function rpInv(t, p) {
 function rpOrder(t, p) {
   const kind = t.rk, head = h('p', { class: 'mute' }, `${p.name}（${p.age} y）${DX(p)}`);
   const sc = kind === 'drain'
-    ? { ed: ['MO order: clamp the subdural drain.', 'Patient has bilateral subdural drains (left and right).'], q: 'The order does not say which drain. What will you do?', o: [
-        ['Clarify with the MO which drain (left / right / both) is to be clamped before doing anything', 1, 'The patient has two subdural drains and the order does not specify — never guess; clarify with the MO first.'],
-        ['Clamp both drains', 0, 'Clamping both drains without clarification may be wrong — the MO may mean only one side, and a wrong clamp raises the risk of re-accumulation and raised ICP.'],
-        ['Clamp the drain on the side that has drained less', 0, 'Choosing the side yourself is guessing — clarify the order with the MO.'],
-        ['Do nothing and wait for the next MO round', 0, 'A drain order cannot wait — clarify with the MO now.']], issue: 'MO order to clamp a subdural drain was not clarified (bilateral drains)' }
+    ? { ed: ['Post-op day 1, bilateral burr hole with bilateral subdural drains. GCS E4V4M6.', 'Drain output — left: 50 ml blood-stained fluid; right: 10 ml blood-stained fluid.', 'Management:', '- Clamp drain and off drain today'], q: 'The e-doc Management box says "clamp drain and off drain today" but does not say which side, and the patient has bilateral drains. What will you do?', o: [
+        ['Clarify with the MO which drain(s) to clamp and when to remove them (left only? right stays open?) before doing anything', 1, 'Correct: with bilateral drains the order must be unambiguous. Clarify with the MO (left only, right to stay on free drainage, timing of removal) before clamping, then observe GCS, pupils and the wound.'],
+        ['Clamp both drains', 0, 'Not clarified — clamping both was not clearly ordered and risks re-accumulation on the right side.'],
+        ['Clamp the right drain because its output is smaller', 0, 'Never choose the side yourself — clarify with the MO.'],
+        ['Clamp the left drain and pull it out yourself', 0, 'Removing the drain is the MO\'s procedure, and the order needs clarifying first.']], issue: 'Bilateral subdural drains: order not clarified with the MO before clamping' }
     : { ed: ['MO order: resume DAT (diet as tolerated).', 'Current neuro obs: GCS E3V3M5 (the patient was E4V5M6 on admission — condition has changed).'], q: 'What will you do about the diet order?', o: [
         ['Withhold the diet for now and clarify with the MO: DAT is not the same as a regular diet, the patient\'s condition has changed since admission, and a speech therapist swallowing assessment is needed before any oral intake', 1, 'DAT means diet as tolerated, not a regular diet. With a GCS of E3V3M5 the swallow is unsafe — aspiration risk — so hold oral intake and ask for a speech therapist review first.'],
         ['Resume a regular diet as ordered', 0, 'DAT is not a regular diet, and GCS E3V3M5 means a high aspiration risk — a swallowing assessment comes first.'],
@@ -2424,10 +2425,10 @@ function doIpmoe(t) {
       modal('❌ Order error — choose the problem type', h('div', {}, h('p', {}, h('b', {}, s.drug + ' ' + s.freq)), IPERR.map(([k, tx]) => h('button', { class: 'opt', onclick: () => {
         if (!s.err) return finish(t, -10, 'This order is actually correct (e-Doc and IPMOE match; patient, drug, dose and labs are fine) — no need to call the MO.', 5, false, null);
         if (k !== s.err) return finish(t, 12, `You spotted a problem but chose the wrong type. Correct: ${whyTxt}.`, 10, true, null);
-        if (k === 'lab' || (s.err === 'wrongpt' && s.lab && s.lab.Glu != null)) return finish(t, 30, `Order error identified: ${whyTxt}. Cancel / hold the order and clarify — no SBAR call needed for this lab-result mismatch.`, 10, true, null);   // 同化驗結果唔配嘅醫囑：揾到問題即可，唔使 SBAR 通知 MO
+        return finish(t, 30, `Order problem identified: ${whyTxt}. Hold the order and have it corrected — no need to phone the MO.`, 10, true, null);   // 發現醫囑有問題即完成，唔使 SBAR
         callDoctor(t, p, { S: `IPMOE new order problem: ${s.drug} ${s.freq}`, B: `Patient aged ${p.age}, ${DX(p)}. ${whyTxt}`, A: `I suspect this order is wrong (${tx})`, R: 'Please cancel or amend the order; I\'ll check it again after.' }, errs => finish(t, Math.max(15, 30 - errs * 3), `Order error identified and MO informed: ${whyTxt}.`, 10, true, null));
       } }, tx)), h('button', { class: 'btn ghost', onclick: () => { closeModal(); doIpmoe(t); } }, 'Back to order')));
-    } }, '❌ Error — inform MO to amend'), G));
+    } }, '❌ Order problem found'), G));
 }
 
 /* ===== 派藥 ===== */

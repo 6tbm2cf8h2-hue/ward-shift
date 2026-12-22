@@ -435,3 +435,7 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - IPMOE 醫囑同化驗結果唔配（例如血糖正常卻開 insulin、K／INR 禁忌）：揾到問題即完成，唔再要求 SBAR 通知 MO。
 - 視窗暫停時間改為 90 秒（1.5 分鐘）。
 - 生命表徵表：所有病人（唔止用胰島素嗰啲）嘅 Glucose 欄都有血糖讀數（HGT 自動記錄）；糖尿藥／類固醇病人數值偏高少少。
+- p94：①出院教育完成後即移走病人並取消舊出院任務（修正 Bed 8 重覆彈出）；②IPMOE 發現醫囑有問題即完成，唔使 SBAR 通知 MO；③Subdural drain e-doc 改為雙側 drain、只夾左邊；④遊戲時間 A/P 5 分鐘、N 6 分鐘；⑤A 更出院 12:00 後、08:00 CT perfusion/DSA、HDU transfer-in x2、MO round 輸血/DAT/SDD/藥物醫囑。
+- A 更 11:00 即時術後病人返病房（HDU transfer-in，TSS 術後），12:20 左右第二個（trache）。
+- MO round SDD 任務：正確做法改為 clarify with MO（雙側 drain 要先問清楚夾邊一側同幾時拆）。
+- SDD e-doc 修正：Management 係獨立方格，只寫「Clamp drain and off drain today」（冇講邊邊），所以答案係 clarify with MO。
