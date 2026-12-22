@@ -419,3 +419,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - labDoc 新增 Resonium A ×3 但 K 檢驗標示溶血（haemolysed）要重驗；A 更新增 MO 電話傷口換藥（舊敷料只得 1 塊 gauze、紀錄係 2 塊 → 停手、搵傷口、問同事、通知 MO）。
 - 液體藥錯劑量：改為直接顯示執錯嘅毫升數（例如 20ml／30ml），唔再用倍數字眼。
 - 液體藥錯劑量：改用 Morphine syrup（醫囑 10mg (10ml)，執藥台砌咗 20ml），唔再出 lactulose；其他錯劑量任務保持原有。
+- 修正：開班交班畫面「Expected admissions」同內容重疊（現改為標題在上、內容在下）；藥名嘅 prn 統一做 PRN；過敏情境改為記錄「Voltaren (NSAID)」但開 Aspirin。
