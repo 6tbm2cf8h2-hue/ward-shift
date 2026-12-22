@@ -434,3 +434,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - 有空床：自動補新入院更密（約每 4 分鐘檢查、最少隔 12 分鐘），唔再留空床；STAT 藥派咗之後唔會再喺同一更被要求再派一次；刪走重複嘅 kcourse／family／io 事件。
 - IPMOE 醫囑同化驗結果唔配（例如血糖正常卻開 insulin、K／INR 禁忌）：揾到問題即完成，唔再要求 SBAR 通知 MO。
 - 視窗暫停時間改為 90 秒（1.5 分鐘）。
+- 生命表徵表：所有病人（唔止用胰島素嗰啲）嘅 Glucose 欄都有血糖讀數（HGT 自動記錄）；糖尿藥／類固醇病人數值偏高少少。

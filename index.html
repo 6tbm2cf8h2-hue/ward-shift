@@ -1120,7 +1120,7 @@ function newGame(key) {
     p.tag = (p.gcs || p.gs.t < 15) ? 'Watch' : 'Stable';
     p.npo = /吞嚥|術前/.test(p.trait);
     if ((p.tags || []).includes('pit')) { p.na0 = 140; p.na = 140; p.naTrack = true; }
-    p.chart = [-360, -240, -120].map(o => Object.assign({ time: hhmm(sh.start + o) }, normalVitals(), p.fix || {}, { gcs: gcsS(p.gs), hgt: p.drugs.some(d => /Insulin/.test(d)) ? (5 + Math.random() * 4).toFixed(1) : null }));
+    p.chart = [-360, -240, -120].map(o => Object.assign({ time: hhmm(sh.start + o) }, normalVitals(), p.fix || {}, { gcs: gcsS(p.gs), hgt: p.drugs.some(d => /Insulin|Diamicron|Metformin|Empagliflozin|Actos|Dexamethasone/i.test(d)) ? (5 + Math.random() * 4).toFixed(1) : (4.9 + Math.random() * 1.8).toFixed(1) }));
     if (p.drugs.some(d => /Syr KCl/.test(d))) p.lab = { time: hhmm(sh.start - 180), K: 3.0 };
     if (p.drugs.some(d => /Resonium/.test(d))) p.lab = { time: hhmm(sh.start - 180), K: 5.8 };
     p.ord = p.drugs.map(d => ({ t: hhmm(sh.start + 120), d, f: pick(['daily', 'BD', 'Q12H']) }));
@@ -1168,7 +1168,7 @@ function takePat(kind) {
 function autoVit(p, abn) {
   const v = abn ? Object.assign(normalVitals(), pick(ABN).v) : normalVitals();
   if (p.fix) Object.assign(v, p.fix);
-  return Object.assign({ time: hhmm(S.shift.start + S.min), abn: !!abn || !!p.fix }, v, { gcs: gcsS(p.gs), hgt: hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null, na: p.na != null ? p.na : null });
+  return Object.assign({ time: hhmm(S.shift.start + S.min), abn: !!abn || !!p.fix }, v, { gcs: gcsS(p.gs), hgt: p.drugs.some(d => /Insulin|Diamicron|Metformin|Empagliflozin|Actos|Dexamethasone/i.test(d)) ? (5 + Math.random() * 4).toFixed(1) : (4.9 + Math.random() * 1.8).toFixed(1), na: p.na != null ? p.na : null });
 }
 const occupied = n => PATIENTS.some(q => q.bed === n) || S.tasks.some(t => t.type === 'admit' && t.pat && t.bed === n && t.status !== 'cancelled' && !t.dischd);
 function freeBed() {
@@ -2720,7 +2720,7 @@ function doMeds(t) {
     if (t.lowHr) { nv.hr = t.lowHr; if (/Labetalol/i.test(t.drug)) nv.bp = rnd(166, 184) + '/' + rnd(90, 102); }
     if (t.pre && /血壓|BP/.test(t.pre[0])) nv.bp = t.pre[1].replace(' mmHg', '');
     if ((!p.lab || p.lab.K == null) && /Syr KCl|Resonium/i.test(t.drug)) p.lab = Object.assign({}, p.lab || {}, { time: hhmm(S.shift.start - 120), K: /Resonium/i.test(t.drug) ? 5.8 : 3.1 });
-    t.row = Object.assign({ time: hhmm(S.shift.start + S.min), k: p.lab ? p.lab.K : null }, nv, { gcs: gcsS(p.gs), hgt: t.pre && /血糖|glucose|Hstix/i.test(t.pre[0]) ? t.pre[1].replace(' mmol/L', '') : (hasIns(p) ? (5 + Math.random() * 4).toFixed(1) : null) });
+    t.row = Object.assign({ time: hhmm(S.shift.start + S.min), k: p.lab ? p.lab.K : null }, nv, { gcs: gcsS(p.gs), hgt: t.pre && /血糖|glucose|Hstix/i.test(t.pre[0]) ? t.pre[1].replace(' mmol/L', '') : (p.drugs.some(d => /Insulin|Diamicron|Metformin|Empagliflozin|Actos|Dexamethasone/i.test(d)) ? (5 + Math.random() * 4).toFixed(1) : (4.9 + Math.random() * 1.8).toFixed(1)) });
   }
   if (!t.dose) {
     t.dose = 1;
