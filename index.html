@@ -2058,6 +2058,7 @@ function marCell(c) {
     if (k.s === 'fu') return h('span', { class: 'mtk' }, k.t);
     if (k.s === 'todo') return h('span', { class: 'mtk' }, k.t + ' ☐');
     const tip = 'Given ' + k.at + (k.s === 'late' ? ' (late)' : ''), lab = k.t + (k.s === 'late' ? ' (L)' : '') + ' ✔';
+    if (k.t === 'PRN' && k.s === 'given') return h('span', { class: 'mtk mg', title: tip }, 'PRN ✔ ', h('span', { style: 'font-size:12px;color:#1a4fa0;font-weight:700' }, 'last ' + k.at));
     const sp = h('span', { class: 'mtk mg' + (k.s === 'late' ? ' ml' : ''), title: tip, onclick: e => { e.stopPropagation(); sp.textContent = sp.textContent === lab ? lab + ' ' + k.at : lab; } }, lab);
     return sp;
   });

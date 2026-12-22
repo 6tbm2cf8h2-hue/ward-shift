@@ -420,3 +420,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - 液體藥錯劑量：改為直接顯示執錯嘅毫升數（例如 20ml／30ml），唔再用倍數字眼。
 - 液體藥錯劑量：改用 Morphine syrup（醫囑 10mg (10ml)，執藥台砌咗 20ml），唔再出 lactulose；其他錯劑量任務保持原有。
 - 修正：開班交班畫面「Expected admissions」同內容重疊（現改為標題在上、內容在下）；藥名嘅 prn 統一做 PRN；過敏情境改為記錄「Voltaren (NSAID)」但開 Aspirin。
+- PRN 藥 MAR：上次派藥時間直接顯示喺格仔入面（例如「PRN ✔ last 14:20」），唔使 hover／撳。
