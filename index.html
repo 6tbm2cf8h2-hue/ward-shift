@@ -244,13 +244,13 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 const SHIFTS = {
   day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [320], backAt: 0,
     pit: 205,
-    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [425, 'pitpost|trache']],
+    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[12, 'dsa|ctp|lpday'], [100, 'tumourot|spinetum'], [330, 'pitpost|trache']],
     desc: '07:00–15:00 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [330, 'family'], [180, 'dc:dsa'], [185, 'deterio'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [295, 'kcourse'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
+    klab: true, pit: 330, medKR: [300], ev: [[20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [330, 'family'], [180, 'dc:dsa'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [295, 'kcourse'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
     desc: '13:00–21:00 | Workload: moderate' },
   night: { name: 'Night shift (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.5, medN: 3, meds: [3, 120, 240, 360], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [330], backAt: 300,
-    ev: [[180, 'arrest:hdu'], [30, 'vsalarm'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [140, 'lab'], [150, 'io'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [185, 'critct'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [265, 'kcourse'], [270, 'strokecall'], [280, 'phmed'], [295, 'io'], [300, 'tubeout'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
+    ev: [[180, 'arrest:hdu'], [30, 'vsalarm'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [140, 'lab'], [150, 'io'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [265, 'kcourse'], [270, 'strokecall'], [280, 'phmed'], [295, 'io'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
     desc: '21:00–07:00 | Workload: heavy' }
 };
 const TASKS = {
@@ -321,34 +321,34 @@ const AIRS_T = ['ptfall', 'ptmiss', 'ptviol', 'ptneedle'];
 const URGENT = ['ptviol', 'ptneedle', 'ptmiss', 'tubeblk', 'ptfall', 'seizure', 'deterio', 'mannitol', 'arrest', 'tubeout', 'vdesat', 'csf', 'strokecall', 'vsalarm', 'infdrop'];
 // 病人池：每次開班隨機抽 6 位入住 1–6 床（trait = 護理上要留意嘅特點；gcs = 需要定時神經觀察）
 const POOL = [
-  { name: '陳大文 CHAN Tai Man', shifts: ['day', 'eve', 'night'], age: 78, dx: 'Subdural hematoma，subdural drain 引流中', trait: '入院前服 warfarin；血壓偏高但心跳偏慢', gcs: true, bedbound: true, fix: { bp: "172/96", hr: 48 }, tags: ['emerg', 'intub', 'sjd'], drugs: ['Levetiracetam 500mg PO BD', 'Labetalol 10mg IV PRN (give if SBP >160 mmHg)', 'Betaloc 25mg po BD', 'Amlodipine 10mg po daily'] },
+  { name: '陳大文 CHAN Tai Man', shifts: ['day', 'eve', 'night'], age: 78, dx: 'Subdural hematoma，subdural drain 引流中', trait: '入院前服 warfarin；血壓偏高但心跳偏慢', gcs: true, bedbound: true, fix: { bp: "172/96", hr: 48 }, tags: ['emerg', 'intub', 'sjd'], drugs: ['Levetiracetam 500mg PO BD', 'Labetalol 10mg IV PRN (give if SBP >160 mmHg)', 'Betaloc 25mg PO BD', 'Amlodipine 10mg PO daily'] },
   { name: '李美珍 LEE Mei Chun', shifts: ['day', 'eve', 'night'], age: 82, dx: '慢性硬腦膜下血腫術後; Subdural drainage', trait: '認知障礙', gcs: false, allergy: "Penicillin", tags: ['emerg'], drugs: ['Rocephin 1g IV Q12H', 'Levetiracetam 500mg PO BD'] },
-  { name: '黃志強 WONG Chi Keung', shifts: ['day', 'eve', 'night'], age: 56, dx: '蛛網膜下腔出血（動脈瘤已 coiling）', trait: 'Nimodipine 期間注意血壓；留意血氧', gcs: true, tags: ['intub', 'bp'], drugs: ['Nimodipine 60mg PO Q4H', 'Tramadol 50mg po Q6H PRN', 'Paracetamol 500mg PO Q4H'] },
+  { name: '黃志強 WONG Chi Keung', shifts: ['day', 'eve', 'night'], age: 56, dx: '蛛網膜下腔出血（動脈瘤已 coiling）', trait: 'Nimodipine 期間注意血壓；留意血氧', gcs: true, tags: ['intub', 'bp'], drugs: ['Nimodipine 60mg PO Q4H', 'Tramadol 50mg PO Q6H PRN', 'Paracetamol 500mg PO Q4H'] },
   { name: '張嘉怡 CHEUNG Ka Yi', shifts: ['day', 'eve', 'night'], age: 47, dx: '腦膜瘤切除術後', trait: '用 Dexamethasone，留意血糖', gcs: false, tags: ['hgt', 'kcl'], drugs: ['Dexamethasone 4mg IV', 'Paracetamol 1g PO', 'Vancomycin 500mg IV Q12H', 'Syr KCl 15mL PO stat'] },
   { name: '何國偉 HO Kwok Wai', shifts: ['day', 'eve'], age: 69, dx: '缺血性中風，頸動脈 stenting 後', trait: '雙重抗血小板治療；對水楊酸過敏', gcs: true, allergy: "Salicylic acid（水楊酸）", tags: ['bp'], drugs: ['Aspirin 80 mg PO', 'Clopidogrel 75mg PO', 'Amlodipine 5mg PO daily'] },
   { name: '林秀英 LAM Sau Ying', shifts: ['day', 'eve'], age: 61, dx: '慢性硬腦膜下血腫鑽孔術後，subdural drain 引流中', trait: 'Drain 袋要at ear level，記錄引流量', gcs: false, tags: ['sjd', 'emerg'], drugs: ['Pantaloc 40mg IV Q24H'] },
-  { name: '劉俊傑 LAU Chun Kit', shifts: ['day', 'eve', 'night'], age: 24, dx: '頭部外傷，硬腦膜外血腫術後', trait: '年輕、情緒激動，不太合作', gcs: true, tags: ['emerg', 'seiz', 'hv'], drugs: ['Levetiracetam 500mg PO BD', 'Thiamine 50mg po BD'] },
+  { name: '劉俊傑 LAU Chun Kit', shifts: ['day', 'eve', 'night'], age: 24, dx: '頭部外傷，硬腦膜外血腫術後', trait: '年輕、情緒激動，不太合作', gcs: true, tags: ['emerg', 'seiz', 'hv'], drugs: ['Levetiracetam 500mg PO BD', 'Thiamine 50mg PO BD'] },
   { name: 'Maya Gurung', shifts: ['day', 'eve', 'night'], age: 35, dx: '動脈瘤破裂（clipping 後）', trait: '尼泊爾語為主，需傳譯服務；要留意出入量', gcs: true, tags: ['bp', 'io'], drugs: ['Nimodipine 60mg PO Q4H'] },
-  { name: '周玉蘭 CHOW Yuk Lan', shifts: ['day', 'eve', 'night'], age: 74, dx: '左側大腦中動脈中風', trait: '失語；AF，INR 目標 2–3', gcs: true, bedbound: true, inr: { v: 4.0, lo: 2, hi: 3 }, tags: ['inr'], drugs: ['Digoxin 125mcg po daily', 'Warfarin 2mg PO daily', 'Atorvastatin 40mg PO daily'] },
+  { name: '周玉蘭 CHOW Yuk Lan', shifts: ['day', 'eve', 'night'], age: 74, dx: '左側大腦中動脈中風', trait: '失語；AF，INR 目標 2–3', gcs: true, bedbound: true, inr: { v: 4.0, lo: 2, hi: 3 }, tags: ['inr'], drugs: ['Digoxin 125mcg PO daily', 'Warfarin 2mg PO daily', 'Atorvastatin 40mg PO daily'] },
   { name: '吳家輝 NG Ka Fai', shifts: ['day', 'eve', 'night'], age: 52, dx: '腦膠質瘤切除術後', trait: '糖尿病，類固醇令血糖偏高; actrapid sliding scale if hstix > 14.', gcs: false, tags: ['hgt', 'res'], drugs: ['Dexamethasone 4mg IV Q6H', 'Insulin Protaphane 6U SC', 'Resonium A 15g PO stat', 'Metformin 500mg PO', 'actrapid HM SC 4 units if Hstix >14.'] },
   { name: '鄭炳坤 CHENG Ping Kwan', shifts: ['day', 'eve', 'night'], age: 83, dx: '頸椎手術後，JP drain 引流中', trait: '吞嚥困難，鼻胃喉餵食；術後 USG 下肢 DVT 陽性，用 enoxaparin，INR 目標 2–3', gcs: false, bedbound: true, inr: { v: 3.4, lo: 2, hi: 3 }, tags: ['sjd', 'inr'], enoxInd: 'positive leg USG for DVT', drugs: ['Paracetamol 1g PO Q6H', 'Enoxaparin 60 mg SC Q12H', 'IV Rocephin 2g Q24H'] },
   { name: '蘇慧玲 SO Wai Ling', shifts: ['day'], age: 66, dx: '頸動脈狹窄（待 stenting）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli2'], preop: true, drugs: ['Aspirin 80 mg PO daily', 'Clopidogrel 75mg PO Daily', 'Metformin 500mg PO BD', 'Diamicron 80mg PO daily'] },
   { name: '陳淑芬 CHAN Suk Fun', shifts: ['day'], age: 55, dx: '腦動脈瘤（待 coil embolisation）', trait: '術前，雙重抗血小板已開始', gcs: false, tags: ['emboli', 'emboli2'], preop: true, drugs: ['Aspirin 80mg PO daily', 'Clopidogrel 75mg PO daily', 'Empagliflozin 10mg PO daily', 'Actos 15mg PO daily'] },
-  { name: '姚志明 YIU Chi Ming', shifts: ['day', 'eve', 'night'], age: 51, dx: '腦垂體瘤經鼻蝶竇切除術後', trait: '術後要密切記錄出入量，留意多尿同血鈉 (懷疑尿崩症)', gcs: false, pit: true, tags: ['pit'], drugs: ['Hydrocortisone 50mg IV Q8H', 'Diamicron 80mg po BD'] },
-  { name: '何婉儀 HO Yuen Yee', shifts: ['day', 'eve'], age: 45, dx: '顱咽管瘤切除術後', trait: '術後留意內分泌同電解質', gcs: false, tags: [], drugs: ['Hydrocortisone 100mg IV Q8H', 'Metformin 500mg po BD'] },
+  { name: '姚志明 YIU Chi Ming', shifts: ['day', 'eve', 'night'], age: 51, dx: '腦垂體瘤經鼻蝶竇切除術後', trait: '術後要密切記錄出入量，留意多尿同血鈉 (懷疑尿崩症)', gcs: false, pit: true, tags: ['pit'], drugs: ['Hydrocortisone 50mg IV Q8H', 'Diamicron 80mg PO BD'] },
+  { name: '何婉儀 HO Yuen Yee', shifts: ['day', 'eve'], age: 45, dx: '顱咽管瘤切除術後', trait: '術後留意內分泌同電解質', gcs: false, tags: [], drugs: ['Hydrocortisone 100mg IV Q8H', 'Metformin 500mg PO BD'] },
   { name: '譚偉雄 TAM Wai Hung', allergy: 'Augmentin', shifts: ['day', 'eve', 'night'], age: 70, dx: '腦膿瘍引流術後', trait: '靜脈抗生素，留意發燒；對 Augmentin 過敏', gcs: true, tags: ['arrest'], drugs: ['Ceftriaxone 2g IV Q24H', 'Flagyl 500mg IV Q8H', 'Vancomycin 500mg IV Q12H'] },
   { name: '馮玉珍 FUNG Yuk Chun', shifts: ['day', 'eve'], age: 77, dx: '腦積水 VP shunt 術後', trait: '留意頭痛嘔吐同 shunt 功能（programmable shunt）', gcs: true, tags: ['shunt'], drugs: ['Pantaloc 40mg IV Q24H', 'Rocephin 2g IV Q24H'] },
   { name: 'Ali Khan', shifts: ['day', 'eve', 'night'], age: 39, dx: '外傷性蛛網膜下腔出血（保守治療）', trait: '英語溝通，要定時神經觀察', gcs: true, tags: [], drugs: ['Levetiracetam 500mg PO BD'] },
-  { name: '司徒美娟 SZETO Mei Kuen', inrKeep: [2, 3], shifts: ['day', 'eve'], age: 64, dx: '腰椎管狹窄手術後，JP drain 引流中', trait: '術後要平卧轉身，記錄引流量；Enoxaparin 適應症：USG 下肢 DVT 陽性；INR 保持 2–3', gcs: false, tags: ['sjd'], enoxInd: 'positive leg USG for DVT', drugs: ['Enoxaparin 40mg SC Q12H', 'Voltaren 100mg po daily (for 3 days)'] },
-  { name: '梁耀祖 LEUNG Yiu Cho', shifts: ['day'], age: 62, dx: '正常壓力腦積水（待腰椎穿刺 tap test）', trait: '步態不穩，要防跌；間中心跳低過 50', gcs: false, tags: ['lp'], drugs: ['Digoxin 125mcg po daily'] },
-  { name: '郭永康 KWOK Wing Hong', shifts: ['eve'], age: 54, dx: 'DSA 腦血管造影後（今早入院檢查，準備出院）', trait: '檢查後穩定，穿刺位置已止血', gcs: false, tags: ['dcdsa'], drugs: ['Amlodipine 5 mg po daily', 'Pantaloc 20mg PO daily'] },
+  { name: '司徒美娟 SZETO Mei Kuen', inrKeep: [2, 3], shifts: ['day', 'eve'], age: 64, dx: '腰椎管狹窄手術後，JP drain 引流中', trait: '術後要平卧轉身，記錄引流量；Enoxaparin 適應症：USG 下肢 DVT 陽性；INR 保持 2–3', gcs: false, tags: ['sjd'], enoxInd: 'positive leg USG for DVT', drugs: ['Enoxaparin 40mg SC Q12H', 'Voltaren 100mg PO daily (for 3 days)'] },
+  { name: '梁耀祖 LEUNG Yiu Cho', shifts: ['day'], age: 62, dx: '正常壓力腦積水（待腰椎穿刺 tap test）', trait: '步態不穩，要防跌；間中心跳低過 50', gcs: false, tags: ['lp'], drugs: ['Digoxin 125mcg PO daily'] },
+  { name: '郭永康 KWOK Wing Hong', shifts: ['eve'], age: 54, dx: 'DSA 腦血管造影後（今早入院檢查，準備出院）', trait: '檢查後穩定，穿刺位置已止血', gcs: false, tags: ['dcdsa'], drugs: ['Amlodipine 5 mg PO daily', 'Pantaloc 20mg PO daily'] },
   { name: '黎志強 LAI Chi Keung', shifts: ['eve', 'night'], age: 68, dx: '短暫腦缺血發作（TIA），入院觀察，等頸動脈超聲及 MRI', trait: '昨日右手短暫無力已完全回復；高血壓、吸煙', gcs: true, tags: ['tia'], drugs: ['Clopidogrel 75mg PO daily', 'Atorvastatin 40mg PO daily', 'Amlodipine 5mg PO daily'] },
   { name: '曾美華 TSANG Mei Wah', shifts: ['eve'], age: 67, dx: 'CT perfusion 後（短暫腦缺血發作 TIA，準備出院）', trait: '檢查後穩定，已完成造影', gcs: false, tags: ['dcctp'], drugs: ['Aspirin 80mg PO', 'Atorvastatin 40mg PO'] },
-  { name: '韓子軒 HON Tsz Hin', shifts: ['day', 'eve'], age: 27, dx: '輕微頭部創傷（GCS 15），留院觀察後準備出院', trait: '清醒，無嘔吐，CT 腦無異常', gcs: false, tags: ['dchi'], drugs: ['Paracetamol 1g PO Q6H', 'po maxalon 10mg po Q8H PRN'] },
+  { name: '韓子軒 HON Tsz Hin', shifts: ['day', 'eve'], age: 27, dx: '輕微頭部創傷（GCS 15），留院觀察後準備出院', trait: '清醒，無嘔吐，CT 腦無異常', gcs: false, tags: ['dchi'], drugs: ['Paracetamol 1g PO Q6H', 'Maxalon 10mg PO Q8H PRN'] },
   { name: '莫錦華 MOK Kam Wah', shifts: ['day', 'eve', 'night'], age: 58, dx: '頭部創傷（GCS 13）subdural drain引流中', trait: 'SDD 要按醫囑高度，記錄引流量同顏色，留意阻塞或過度引流', gcs: true, bedbound: false, tags: ['drain'], drugs: ['Pantaloc 40mg IV daily', 'Rocephin 2g IV Q24H'] },
   { name: '鍾偉明 CHUNG Wai Ming', shifts: ['eve'], age: 67, dx: '頸動脈 stenting 術後（今日上午，右股動脈穿刺）', trait: '右股動脈穿刺術後，留意穿刺位及足背脈；糖尿病，metformin 暫停中；eGFR <30（腎功能差）', gcs: true, bedbound: false, tags: ['postemb'], xlab: { 'eGFR': '24 mL/min' }, drugs: ['Aspirin 80mg PO daily', 'Clopidogrel 75mg PO daily', 'Pantoprazole 40mg PO daily'] },
   { name: '麥志雄 MAK Chi Hung', shifts: ['day', 'eve', 'night'], age: 63, dx: '腦出血術後，經口氣管插管，呼吸機支援', trait: '插喉＋呼吸機，鎮靜中；要管理氣道同吸痰；Enoxaparin 適應症：CTPA 確診肺栓塞 (PE)；BP 保持 <160mmHg', gcs: true, bedbound: true, tags: ['vent'], enoxInd: 'PE confirmed on CTPA', drugs: ['Pantaloc 40mg IV daily', 'Levetiracetam 500mg IV Q12H', 'Enoxaparin 60mg SC Q12H', 'Labetalol 10mg IV Q1H PRN (give if SBP >160 mmHg)'] },
-  { name: '陳柏林 CHAN Pak Lam', shifts: ['day'], age: 31, dx: '急性腦硬膜下血腫，術後兩天', trait: 'Subdural drain 準備移除，之後出院', gcs: false, tags: ['sdd'], drugs: ['Atorvastatin 40mg PO daily', 'Tramadol 50mg po Q6H prn', 'Maxalon 10mg po TDS prn'] },
+  { name: '陳柏林 CHAN Pak Lam', shifts: ['day'], age: 31, dx: '急性腦硬膜下血腫，術後兩天', trait: 'Subdural drain 準備移除，之後出院', gcs: false, tags: ['sdd'], drugs: ['Atorvastatin 40mg PO daily', 'Tramadol 50mg PO Q6H PRN', 'Maxalon 10mg PO TDS PRN'] },
   { name: '韋國榮 WAI Kwok Wing', shifts: ['day', 'eve', 'night'], age: 59, dx: '嚴重腦創傷後，氣管造口', trait: '氣管造口，要吸痰；備用喉管放床邊', gcs: true, bedbound: true, tags: ['trach'], drugs: ['Levetiracetam 500mg PO BD', 'Lactulose 10ml PO BD'] }
 ];
 let PATIENTS = [];
@@ -356,7 +356,11 @@ const DEFFREQ = [[/Atorvastatin|Rosuvastatin|Simvastatin/i, 'daily'], [/Aspirin|
 const HASFREQ = /Q\d+H|QID|TDS|TID|\bBD\b|BID|\bOD\b|daily|nocte|mane|stat\b|PRN|IVF|\bif\b/i;
 function withFreq(d) { if (!d || HASFREQ.test(d)) return d; const f = DEFFREQ.find(x => x[0].test(d)); return d + ' ' + (f ? f[1] : 'daily'); }
 const ALL_DRUGS = ['Aspirin 300mg PO stat', 'Metformin 500mg PO', 'Diamicron 80mg PO', 'Empagliflozin 10mg PO', 'Rocephin 1g IV Q12H', 'Labetalol 10mg IV stat (give if SBP >160 mmHg)', 'Warfarin 2mg PO', 'Aspirin 80 mg PO', 'Pantaloc 40mg IV', 'IVF 1/2 + 1/2 Q8H', 'Desmopressin (DDAVP) 4mcg IV', 'Syr KCl 15mL PO', 'Resonium A 15g PO', 'Hydrocortisone 50mg IV', 'Levetiracetam 500mg PO', 'Dexamethasone 4mg IV', 'Paracetamol 1g PO', 'Nimodipine 60mg PO', 'Omeprazole 40mg IV', 'Aspirin 100mg PO', 'Clopidogrel 75mg PO', 'Phenytoin 100mg IV', 'Enoxaparin 40mg SC', 'Labetalol 10mg IV PRN (give if SBP >160 mmHg)', 'Atorvastatin 40mg PO', 'Amlodipine 5mg PO', 'Warfarin 3mg PO', 'Insulin Actrapid 6U SC'].map(withFreq);
-const tenfold = d => { const r = d.replace(/(\d+)(mcg|mg|mL|g|U)/, (m, n, u) => (n * 10) + u); return r === d ? d.replace(/(\d+) units/, (m, n) => (n * 10) + ' units') .replace(/^(.*)$/, x => x === d ? d + ' (dose ×10)' : x) : r; };
+const tenfold = d => {   // 執錯劑量：只用合理嘅錯（2 倍或一半），唔會誇張
+  const f = n => { n = +n; return (n >= 2 && n % 2 === 0 && Math.random() < .5) ? n / 2 : n * 2; };
+  if (/\d\s?(mL|ml)\b/.test(d) && !/\d\s?(mg|mcg|g|U)\b/.test(d)) return d.replace(/(\d+)\s?(mL|ml)/, (m, n, u) => f(n) + u);
+  const r = d.replace(/(\d+)\s?(mcg|mg|g|U)\b/, (m, n, u) => f(n) + u);
+  return r === d ? d.replace(/(\d+) units/, (m, n) => f(n) + ' units') : r; };
 
 const ABN = [
   { t: 'Hypotension', v: { bp: '84/50', hr: 118, rr: 22, spo2: 94, temp: '36.8' }, S: 'BP 84/50, HR 118', A: 'I\'m worried about poor cerebral perfusion or bleeding', R: 'Please review as soon as possible. I\'ll lie the patient flat and prepare IV fluid — do you want bloods and a CT?' },
@@ -670,7 +674,7 @@ function pitFollow(pt) {
 }
 function doPitOrder(t) {
   const p = t.pat || P(t.bed);
-  if (!t.ioSet) { t.ioSet = true; t.io = Math.random() < .4 ? pick([{ tx: 'DDAVP 40mcg IV stat (Na >145 and osmolality >350)', why: 'Dose mismatch: e-doc says 4mcg, IPMOE has 40mcg (tenfold)' }, { tx: 'DDAVP 4mcg PO stat (Na >145 and osmolality >350)', why: 'Route mismatch: e-doc says IV, IPMOE has PO' }, { tx: 'DDAVP 4mcg IV stat (no criteria stated)', why: 'Missing criteria: e-doc requires Na >145 and osmolality >350, IPMOE does not state it' }]) : null; }
+  if (!t.ioSet) { t.ioSet = true; t.io = Math.random() < .4 ? pick([{ tx: 'DDAVP 8mcg IV stat (Na >145 and osmolality >350)', why: 'Dose mismatch: e-doc says 4mcg, IPMOE has 8mcg (double)' }, { tx: 'DDAVP 4mcg PO stat (Na >145 and osmolality >350)', why: 'Route mismatch: e-doc says IV, IPMOE has PO' }, { tx: 'DDAVP 4mcg IV stat (no criteria stated)', why: 'Missing criteria: e-doc requires Na >145 and osmolality >350, IPMOE does not state it' }]) : null; }
   const EDOC = 'DDAVP (desmopressin) 4mcg IV stat | give only if Na >145 mmol/L AND serum osmolality >350 mOsm/kg', IP = t.io ? t.io.tx : 'DDAVP (desmopressin) 4mcg IV stat (Na >145 and osmolality >350)';
   const GOOD = ['LRFT (including Na)', 'Serum osmolality'], BAD = shuffle(['CBC', 'Troponin I', 'HbA1c', 'Lactate', 'CRP', 'IGF-1']).slice(0, 3);
   const items = shuffle(GOOD.map(tx => ({ tx, ok: true })).concat(BAD.map(tx => ({ tx, ok: false })))), sel = new Set();
@@ -715,7 +719,7 @@ function makeLab(q, scn) {
   if (scn === 'inr') { base.inr = q.inr ? q.inr.v : 4.0; base.flag = (q.inr ? q.inr.v > q.inr.hi : true) ? 'inrHigh' : 'ok'; return base; }
   if (scn === 'kcl') { if (Math.random() < .7) { base.K = +(4.4 + Math.random() * .6).toFixed(1); base.flag = 'kclHigh'; } else { base.K = +(2.9 + Math.random() * .3).toFixed(1); base.flag = 'kclLow'; } }
   else if (scn === 'res') { if (Math.random() < .7) { base.K = +(2.8 + Math.random() * .4).toFixed(1); base.flag = 'resLow'; } else { base.K = +(5.8 + Math.random() * .5).toFixed(1); base.flag = 'resHigh'; } }
-  else { const k = pick(['na', 'hb', 'trop', 'ok', 'ok'].filter(x => x === 'ok' || !(S.labUsed || []).includes(x))); if (k === 'trop') { base.Tn = rnd(40, 300); base.flag = 'tropHigh'; } else if (k === 'na') { base.Na = rnd(126, 130); base.flag = 'na'; } else if (k === 'hb') { base.Hb = +(6.8 + Math.random() * 1.2).toFixed(1); base.flag = 'hb'; } else base.flag = 'ok'; }
+  else { const k = pick(['na', 'hb', 'trop', 'ok', 'ok'].filter(x => x === 'ok' || (!(S.labUsed || []).includes(x) && (x !== 'trop' || S.key === 'day')))); if (k === 'trop') { base.Tn = rnd(40, 300); base.flag = 'tropHigh'; } else if (k === 'na') { base.Na = rnd(126, 130); base.flag = 'na'; } else if (k === 'hb') { base.Hb = +(6.8 + Math.random() * 1.2).toFixed(1); base.flag = 'hb'; } else base.flag = 'ok'; }
   return base;
 }
 const labDoc = q => {
@@ -723,6 +727,10 @@ const labDoc = q => {
     ['Read back the order; stop Syr KCl and update the drug record; arrange a K recheck tomorrow morning; hand over to the next shift', 1, 'New orders after the MO reviews a report must be read back, documented and handed over.'],
     ['Say "OK" but still give Syr KCl tonight since it\'s prepared', 0, 'Once a new order is confirmed, a stopped drug must not be given.'],
     ['Say the doctor should explain to the patient, don\'t document', 0, 'Verbal orders must be documented at once.']] };
+  if (Math.random() < .5) { const k = (6 + Math.random() * .6).toFixed(1); return { from: 'MO call: lab report reviewed', q: `"Bed ${q.bed} ${q.name}: I've seen the K report, K is ${k}. Please give Resonium A 15g PO Q4H for 3 doses." (Lab remark on the result: sample haemolysed, please repeat the test.)`, iss: `Bed ${q.bed}: Resonium A ordered on a haemolysed K result — read back, clarified with the MO and repeat K requested`, o: [
+    ['Read back the order and point out that the lab remarked the sample is haemolysed (falsely high K): ask the MO to confirm, hold Resonium A until the repeat K is back, arrange the repeat sample and document', 1, 'A haemolysed sample can show a falsely high K — giving three doses of Resonium A could cause real hypokalaemia. Clarify with the MO and repeat the test first.'],
+    ['Read back and give Resonium A Q4H for 3 doses as ordered', 0, 'The result is flagged haemolysed — repeat the K and clarify the order before giving.'],
+    ['Say "OK", give the first dose and repeat the test tomorrow', 0, 'Don\'t give a K-lowering drug on a doubtful result — clarify and repeat first.']] }; }
   const na = rnd(127, 130);
   return { from: 'MO call: lab report reviewed', q: `"Bed ${q.bed} ${q.name}: I've seen the labs, Na is ${na}. Start normal saline 1L 12-hourly, recheck Na in 6 hours and step up neuro obs."`, iss: `Bed ${q.bed}: hyponatraemia new order — NS started, recheck Na in 6 h, closer neuro obs`, o: [
     ['Read back the order (fluid type, rate, recheck time), document and start the infusion, step up neuro obs', 1, 'Read back, document and carry out the order, watching for neuro risks of hyponatraemia.'],
@@ -1084,6 +1092,7 @@ function newGame(key) {
   if (sh.pit) { const pp = ELIG.find(x => x.tags && x.tags.includes('pit')); if (pp) need.push(pp); }
   if (key === 'day') { const lpP = ELIG.find(x => x.tags && x.tags.includes('lp')); if (lpP && !need.includes(lpP)) need.push(lpP); }
   if (key === 'day') { [/鼻胃/, /shunt/i].forEach(rx => { const ng = ELIG.find(x => rx.test((x.trait || '') + (x.dx || ''))); if (ng && !need.includes(ng)) need.push(ng); }); }
+  if (key === 'day') { const sp = ELIG.find(x => /硬腦膜下|subdural/i.test(x.dx || '') && /引流|drain/i.test(x.dx || '') && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest', 'sjd'].includes(g))); if (sp && !need.includes(sp)) { sp.tags = (sp.tags || []).concat(['sdpost']); need.push(sp); } else if (sp) sp.tags = (sp.tags || []).concat(['sdpost']); }
   if (key === 'night') { const ar = ELIG.find(x => x.tags && x.tags.includes('arrest')); if (ar && !need.includes(ar)) need.push(ar); }
   if (key === 'night' || key === 'eve') { const sp = ELIG.find(x => (x.tags || []).includes('tia')); if (sp && !need.includes(sp)) { sp.tags = sp.tags.concat(['scall']); need.unshift(sp); } }   // IA call：本身 TIA 嘅病人   // N 更 IA call 要有中風病人
   if (key === 'eve') { const sp = ELIG.find(x => /中風|缺血/.test(x.dx || '') && !(x.tags || []).some(g => DC_BAD.includes(g))); if (sp && !need.includes(sp)) { sp.tags = (sp.tags || []).concat(['dcstr']); need.unshift(sp); } }
@@ -1229,7 +1238,7 @@ function dischargePt(q, noRepl) {
   if (!noRepl && S.key === 'night') Q(() => runAdm(k2));   // 只有 N 更出院會補急症
   dirty = true;
 }
-const Q = fn => S.queue.push(fn);
+const Q = fn => { fn.qa = S.min; S.queue.push(fn); };
 const GATE_ROUT = ['meds', 'gcs', 'hgt'];
 /* ===== 任務要同病人診斷相關：適用病人篩選 ===== */
 const dxT = p => ((p && p.dx) || '') + ' ' + ((p && p.trait) || '');
@@ -1258,7 +1267,7 @@ function release() {
   S.tasks.forEach(t => { if (t.status === 'pending' && t.bed && !t.pat && !t.atLift && !['admit', 'fetch', 'phone', ...AIRS_T].includes(t.type) && !PATIENTS.some(x => x.bed === t.bed)) t.status = 'cancelled'; });
   if (!S.queue.length) return;
   const blocking = S.tasks.some(t => t.status === 'pending' && !t.late && t.type !== 'assess');
-  if (blocking) return;
+  if (blocking && S.min - (S.queue[0].qa || 0) < 25) return;   // 排隊最多等 25 分鐘，免得手上有任務時事件永遠唔出現
   S.queue.shift()();
 }
 function spawn() {
@@ -1293,8 +1302,8 @@ function spawn() {
   if ((sh.medKR || []).includes(m)) L.forEach(q => { const dd = q.drugs.find(d => /Syr KCl|Resonium/.test(d)); if (dd) addTask('meds', q.bed, { force: dd }); });
   sh.adm.forEach(a => { if (a[0] === m) Q(() => { const ks = a[1].split('|'), fr = ks.filter(k => !(S.admKinds || []).includes(k) && !(S.exUsedK || []).includes(k)); const k = pick(fr.length ? fr : ks); (S.exUsedK = S.exUsedK || []).push(k); runAdm(k); }); });
   sh.ev.concat(S.xev || []).forEach(e => {
-    if (e[1] === 'ettchk') { if (S.ettAt == null) S.ettAt = rnd(90, 150); if (m !== S.ettAt) return; } else if (e[0] !== m) return;   // ETT 班內評估：14:30–15:30 之間隨機
-    (e[1] === 'airs' ? (f => f()) : Q)(() => {   // AIRS 唔排隊：到時間即刻出現（排隊會被手上任務擋住）
+    if (e[1] === 'ettchk') { if (S.ettAt == null) S.ettAt = rnd(90, 150); if (m !== S.ettAt) return; } else if (e[1] === 'sdpost') { if (S.sdpAt == null) S.sdpAt = rnd(300, 360); if (m !== S.sdpAt) return; } else if (e[0] !== m) return;   // ETT 班內評估：14:30–15:30 之間隨機
+    (e[1] === 'airs' || /^(tubeout|tubeblk|vdesat|vdys|strokecall|seizure|deterio|sddout|csf|critct|sdpost)$/.test(e[1]) ? (f => f()) : Q)(() => {   // AIRS 唔排隊：到時間即刻出現（排隊會被手上任務擋住）
     const L = live();
     if (e[1] === 'airs') {   // AIRS 事件池：跌倒／失蹤／職場暴力／針刺，隨機一件（只揀有合資格病人嘅類型，保證一定出現）
       const okA = L.filter(x => !x.away && !x.dnr && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g)) && !S.tasks.some(t => t.bed === x.bed && t.type === 'dc' && t.status === 'pending'));
@@ -1418,6 +1427,7 @@ function spawn() {
     }
     if (e[1] === 'sddout') { const q = L.find(x => /subdural drain/i.test(x.dx || '') && !x.dnr && !(x.tags || []).includes('emerg')) || L.find(x => /subdural drain/i.test(x.dx || '') && !x.dnr) || L.find(x => /subdural drain/i.test(x.dx || '')); if (!q) return; return addTask('sddout', q.bed, { ck: 'sddout', label: 'Subdural drain dislodged: ' + q.name }); }
     if (e[1] === 'csc') { const q = L.find(x => (x.tags || []).includes('vent') && !x.away); if (!q) return; return addTask('csc', q.bed, { label: 'Change closed suction system: ' + q.name }); }
+    if (e[1] === 'sdpost') { const q = L.find(x => !x.away && !x.dnr && (x.tags || []).includes('sdpost')); if (!q) return; return addTask('postcare', q.bed, { ck: 'postcare_sdd', label: 'Post-op care (subdural drain): ' + q.name, due: S.min + 45 }); }
     if (e[1] === 'ettchk') { const q = L.find(x => (x.tags || []).includes('vent')) || L.find(x => /插管|插喉/.test(x.dx || '')); if (!q) return; return addTask('ettchk', q.bed, { ck: 'ettchk', label: 'ETT check: ' + q.name }); }
     if (e[1] === 'csf') { const V = L.filter(canTalk), q = V.find(x => isPit(x)) || V.find(x => /外傷|創傷|頭部|顱底/.test(x.dx || '')); if (!q) return; return addTask('csf', q.bed, { label: 'Call bell: clear nasal drip' }); }
     if (e[1] === 'ngchg') { const q = L.find(x => /鼻胃/.test(x.trait || '')) || L.find(x => (x.tags || []).some(g => g === 'trach' || g === 'vent')); if (!q) return; return addTask('ngchg', q.bed, { pat: q, label: 'NG tube change: ' + q.name, due: Math.max(S.min + 30, 300) }); }
@@ -1460,6 +1470,13 @@ function spawn() {
       const SC = SC0.filter(c => scOk(c, q)), c = pickNew(SC.length ? SC : SC0.slice(0, 1));
       return addTask('phone', 0, { sc: moCall(q, `${c.lab}. I've prescribed ${c.drug} — please give it today; I'll enter it in IPMOE later.`), pp: q, label: `MO call: Bed ${q.bed} new drug verbal order`,
         then: () => { c.fx(q); if (!q.drugs.includes(c.drug)) q.drugs.push(c.drug); toast('☎️ Order noted — the MO will enter it in IPMOE', 'ok'); } });
+    }
+    if (e[1] === 'phdress') {
+      const C = L.filter(x => /術後|引流|切除|clipping|coiling|stenting|膿瘍/.test(x.dx || '') && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp', 'vent', 'trach', 'intub', 'emerg'].includes(g)));
+      const q = C.length ? pickPt(C) : null; if (!q) return;
+      const site = /頸椎/.test(q.dx) ? 'neck wound' : /腰椎/.test(q.dx) ? 'lumbar wound' : 'scalp wound';
+      return addTask('phone', 0, { sc: moCall(q, `Please change the dressing of the ${site}. Prepare the dressing trolley and check the wound packing before you start.`), pp: q, label: `MO call: Bed ${q.bed} change dressing verbal order`,
+        then: () => askPt(q, 'wound dressing change', () => { addTask('stitch', q.bed, { pat: q, atDress: true, dressChg: true, site, label: 'Wound dressing change (verbal order)', due: S.min + 90 }); toast('🧰 Dressing change verbal order: go to the dressing trolley at the nurses\' station', 'warn'); }) });
     }
     if (e[1] === 'phproc') {
       const C = L.filter(x => /術後|引流|切除|clipping|coiling|stenting/.test(x.dx || '') && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp'].includes(g)));
@@ -1744,7 +1761,8 @@ function startTask(t) {
       moveTo(bedSt(t.bed), () => {
         el.replaceChildren(nurseImg()); p.away = false; p.calling = false; t.status = 'done'; S.done++;
         const d = t.late ? 8 : 15; S.score += d; hud(); toast('🏥 ' + p.name + ' back on the ward +' + d, 'ok');
-        addTask('gcs', p.bed, { rd: true, abnG: canDrop(p) && Math.random() < .3, label: 'Post-op return GCS', due: S.min + 45 }); addTask('postcare', p.bed, (p.tags || []).some(g => /^emboli/.test(g)) ? { ck: 'postcare_emb' } : {}); dirty = true; render();
+        addTask('gcs', p.bed, { rd: true, abnG: false,   // 術後返病房 GCS 轉差已取消（改為 A 更 subdural drain 術後護理）
+           label: 'Post-op return GCS', due: S.min + 45 }); addTask('postcare', p.bed, (p.tags || []).some(g => /^emboli/.test(g)) ? { ck: 'postcare_emb' } : {}); dirty = true; render();
       });
     });
   }
@@ -1799,7 +1817,7 @@ function showIntro() {
   modal(`🔄 ${prev} → you　handover at ${hhmm(sh.start)}`, h('div', {},
     h('p', {}, h('b', {}, `${sh.name}: ${WARD} ` + (PATIENTS.length >= NBED ? `All ${NBED} beds occupied (full); beds free up after discharges` : `Beds 1–${PATIENTS.length} occupied, beds ${PATIENTS.length + 1}–${NBED} empty, reserved for new admissions`))),
     bedRows(true),
-    h('div', { class: 'br' }, h('b', { class: 'bn' }, 'Expected admissions'), h('div', {}, adm.join('; '))),
+    h('div', { style: 'padding:10px 0;border-bottom:1px solid #ffffff18;line-height:1.6' }, h('b', { style: 'display:block;font-size:15px;margin-bottom:4px' }, 'Expected admissions'), h('div', { style: 'color:#cfd8e3' }, adm.join('; '))),
     h('p', {}, h('b', {}, 'How it works: '), 'Each shift runs in real time (about 8 min for day and afternoon, 10 min for night); time keeps running while you do tasks. Tap the bed badges to handle tasks; before the medication round you first fetch the drug trolley from the treatment room. Answer the phone at the nurses\' station — it hangs up if it rings too long. The toilet, lunch box and sofa restore bladder, hunger and stamina, but walking there takes time. When stamina runs out you are exhausted.'),
     h('button', { class: 'btn', onclick: closeModal }, 'Start shift ▶'),
     h('button', { class: 'btn ghost', onclick: showStart }, 'Change shift')), { closable: false, hold: true });
@@ -1912,19 +1930,21 @@ function etco2Svg(kind) {
 
 /* ===== MO 巡房（早班 09:00–10:30）：跟住醫生圖示，逐個病人處理醫囑 ===== */
 function startRound() {
-  const L = live().filter(x => !(x.tags || []).some(g => ['dcdsa', 'dcctp', 'dchi'].includes(g)));
-  let pts = shuffle(L).slice(0, 6); if (!pts.length) return;
-  const sh = pts.findIndex(x => (x.tags || []).includes('shunt'));
-  const kinds = shuffle(['med', 'blood']);
-  const ks = pts.map((_, i) => kinds[i % 2]); if (sh >= 0) ks[sh] = 'med';
-  if (!ks.includes('blood') && pts.length > 1) ks[ks.findIndex((k, i) => i !== sh)] = 'blood';
+  const L = live().filter(x => !x.away && !(x.tags || []).some(g => ['dcdsa', 'dcctp', 'dchi'].includes(g)));
+  const rest = shuffle(L), takeP = f => { const i = rest.findIndex(f); return i >= 0 ? rest.splice(i, 1)[0] : null; };
+  const bad = x => (x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest'].includes(g));
+  const sub = takeP(x => /硬腦膜下|subdural/i.test(x.dx || '') && !bad(x)), diet = takeP(x => !bad(x) && x.gcs !== false), blood = takeP(() => true), m1 = takeP(() => true), m2 = takeP(() => true);
+  let plan = [[blood, 'blood'], [m1, 'med'], [m2, 'med'], [sub, 'drain'], [diet, 'diet']].filter(x => x[0]);
+  if (!plan.length) return;
+  plan = shuffle(plan);   // MO 巡房（A 更）：輸血 1 次、核對藥物醫囑 2 次、夾 drain 醫囑 1 次、恢復飲食醫囑 1 次
+  const pts = plan.map(x => x[0]), ks = plan.map(x => x[1]);
   const endAt = Math.max(240, S.min + 90);
-  const KL = { med: 'Check new drug order', blood: 'Transfusion check' };
+  const KL = { med: 'Check new drug order', blood: 'Transfusion check', drain: 'Check MO order (drain)', diet: 'Check MO order (diet)' };
   const mk = i => {
     const p = pts[i]; if (!p) return;
     addTask('roundpt', p.bed, { pat: p, rk: ks[i], due: endAt, label: `MO round bed ${p.bed}: ${KL[ks[i]]}`, rpNo: i + 1, rpN: pts.length, then: () => setTimeout(() => mk(i + 1), 0) });
   };
-  toast('👨‍⚕️ MO round started (all patients) — follow the doctor icon bed by bed for new e-doc orders', 'warn');
+  toast('👨‍⚕️ MO round started — follow the doctor icon bed by bed and check each new order', 'warn');
   mk(0);
 }
 function roundPlan(p) {
@@ -2045,8 +2065,8 @@ function marCell(c) {
 function marHead() { return [h('div', { class: 'mar-h' }, h('span', {}, '💊 MAR | Drug Admin by Patient'), h('span', {}, dSl(gDate(0)) + '/' + gDate(0).getFullYear() + ' ' + hhmm(nowM()))), h('div', { class: 'mar-cat' }, ['ALL', 'ORAL & MISC', 'INJECTION', 'INFUSION', 'PRN/STAT', 'OVERDUE'].map((x, i) => h('span', { class: i ? '' : 'on' }, x)))]; }
 function doRoundPt(t) {
   const p = t.pat || P(t.bed); if (!p) return;
-  const k = t.rk === 'blood' ? 'blood' : 'med';
-  const go = k === 'inv' ? rpInv : k === 'med' ? rpMed : rpBlood;
+  const k = ['blood', 'drain', 'diet'].includes(t.rk) ? t.rk : 'med';
+  const go = k === 'inv' ? rpInv : k === 'med' ? rpMed : k === 'blood' ? rpBlood : rpOrder;
   modal(`👨‍⚕️ MO round ${t.rpNo || 1}/${t.rpN || 1} | Bed ${p.bed} ${p.name}`, h('div', {}, h('p', {}, `The MO reaches bed ${p.bed} and writes a new order in e-doc.` + (k === 'inv' ? 'Check the blood test / X-ray order in e-doc first, then follow up.' : k === 'med' ? 'Match the e-doc order against IPMOE and the latest labs, then decide to verify or inform the MO.' : 'The MO has ordered a transfusion — check e-doc, labs and the blood bag before transfusing.')), h('button', { class: 'btn', onclick: () => go(t, p) }, '💻 Open e-doc')), { closable: true });
 }
 /* 1) 抽血／X-ray：e-doc 同落單喺同一個介面 */
@@ -2079,12 +2099,41 @@ function rpInv(t, p) {
       finish(t, Math.max(-25, pts), ok ? '病人姓名、抽血同 X-ray 部位／角度都同 e-doc 醫囑一致。' : '同醫囑有偏差：' + L.join('; ') + '。', 10, ok, ok ? null : `${p.bed} 床 抽血／X-ray 申請同 e-doc 醫囑不符`);
     } }, '✅ 確認落單')), { closable: false });
 }
+/* 1b) MO 巡房口頭／e-doc 醫囑要澄清：夾 subdural drain（雙側）、恢復 DAT（GCS 轉差） */
+function rpOrder(t, p) {
+  const kind = t.rk, head = h('p', { class: 'mute' }, `${p.name}（${p.age} y）${DX(p)}`);
+  const sc = kind === 'drain'
+    ? { ed: ['MO order: clamp the subdural drain.', 'Patient has bilateral subdural drains (left and right).'], q: 'The order does not say which drain. What will you do?', o: [
+        ['Clarify with the MO which drain (left / right / both) is to be clamped before doing anything', 1, 'The patient has two subdural drains and the order does not specify — never guess; clarify with the MO first.'],
+        ['Clamp both drains', 0, 'Clamping both drains without clarification may be wrong — the MO may mean only one side, and a wrong clamp raises the risk of re-accumulation and raised ICP.'],
+        ['Clamp the drain on the side that has drained less', 0, 'Choosing the side yourself is guessing — clarify the order with the MO.'],
+        ['Do nothing and wait for the next MO round', 0, 'A drain order cannot wait — clarify with the MO now.']], issue: 'MO order to clamp a subdural drain was not clarified (bilateral drains)' }
+    : { ed: ['MO order: resume DAT (diet as tolerated).', 'Current neuro obs: GCS E3V3M5 (the patient was E4V5M6 on admission — condition has changed).'], q: 'What will you do about the diet order?', o: [
+        ['Withhold the diet for now and clarify with the MO: DAT is not the same as a regular diet, the patient\'s condition has changed since admission, and a speech therapist swallowing assessment is needed before any oral intake', 1, 'DAT means diet as tolerated, not a regular diet. With a GCS of E3V3M5 the swallow is unsafe — aspiration risk — so hold oral intake and ask for a speech therapist review first.'],
+        ['Resume a regular diet as ordered', 0, 'DAT is not a regular diet, and GCS E3V3M5 means a high aspiration risk — a swallowing assessment comes first.'],
+        ['Give a soft diet and feed slowly', 0, 'The swallow has not been assessed — any oral diet is unsafe until the speech therapist reviews the patient.'],
+        ['Ask the family to feed the patient small amounts', 0, 'This still risks aspiration — withhold oral intake until the swallowing assessment is done.']], issue: 'MO order to resume DAT was not clarified despite a GCS drop (aspiration risk)' };
+  modal(`👨‍⚕️ MO round ${t.rpNo || 1}/${t.rpN || 1} | Bed ${p.bed} ${p.name}`, h('div', {}, head,
+    cmsShell(p, { tabs: ['e-Documentation (e-Doc)'], body: [pnote(sc.ed, 'MO round new order')] }),
+    h('p', {}, h('b', {}, sc.q)),
+    shuffle(sc.o.slice()).map(o => h('button', { class: 'opt', onclick: () => {
+      if (o[1]) finish(t, 22, 'Correct: ' + o[2], 10, true); else finish(t, -22, o[2], 10, false, `Bed ${p.bed}: ${sc.issue}`);
+    } }, o[0]))), { closable: false });
+}
 /* 2) 新藥：e-doc vs IPMOE vs 化驗 */
 function rpMed(t, p) {
   if (!t.ms) {
     const N = { K: 4.1, PLT: 235, eGFR: 78, ALT: 28, INR: 1.1, Na: 139 };
     const base = (p.drugs && p.drugs.length) ? pick(p.drugs) : 'Paracetamol 1g PO Q6H PRN';
-    const r = Math.random(); let ed = base, ip = base, why = null, kind = 'ok', allergy = p.allergy || '冇';
+    let r = Math.random(); let ed = base, ip = base, why = null, kind = 'ok', allergy = p.allergy || '冇';
+    const SP = [
+      { id: 'adr', ed: 'Adrenaline 1:1000 6mg in 100ml NS infusion @0–30ml/hr', ip: 'Adrenaline 1:10000 6mg in 100ml NS infusion @0–30ml/hr', kind: 'dose', why: 'Concentration mismatch: e-doc says Adrenaline 1:1000 but IPMOE says 1:10000 (a ten-fold difference)' },
+      { id: 'nor', ed: 'Noradrenaline 4mg in 50ml NS infusion', ip: 'Noradrenaline 4mg in 50ml NS infusion', kind: 'lab', why: 'Diluent problem: e-doc and IPMOE both say NS, but noradrenaline is not compatible with normal saline — it should be diluted in 5% dextrose; ask the MO to correct the order' },
+      { id: 'thy', ed: 'Thyroxine 25mcg PO alternate day', ip: 'Thyroxine 25mcg PO daily', kind: 'dose', why: 'Frequency mismatch: e-doc says alternate day but IPMOE says daily' },
+      { id: 'sar', ed: 'Panadol 1g PO Q6H PRN', ip: 'Panadol 1g PO Q6H PRN', kind: 'lab', a: 'Saridon tablet', why: 'Patient is allergic to Saridon, which contains paracetamol — Panadol is paracetamol' },
+      { id: 'amp', ed: 'Rocephin 2g IV Q24H', ip: 'Rocephin 2g IV Q24H', kind: 'lab', a: 'Ampicillin', why: 'Patient is allergic to ampicillin (penicillin group) and ceftriaxone may cross-react — ask the MO to review' }];
+    S.rpUsed = S.rpUsed || [];
+    if (Math.random() < .75) { const fr = SP.filter(x => !S.rpUsed.includes(x.id)), sp = pick(fr.length ? fr : SP); S.rpUsed.push(sp.id); ed = sp.ed; ip = sp.ip; kind = sp.kind; why = sp.why; if (sp.a) allergy = sp.a; r = 9; }
     if (r < .25) { kind = 'dose'; ip = base.replace(/(\d+(\.\d+)?)(\s?)(mg|g)\b/, (m, n, d, sp, u) => (+n * 2) + sp + u); if (ip === base) { kind = 'ok'; } else why = 'Dose mismatch: e-doc and IPMOE doses differ'; }
     else if (r < .45) { kind = 'drug'; const pr = pick([['Hydralazine 25mg PO TDS', 'Hydroxyzine 25mg PO TDS'], ['Carbamazepine 200mg PO BD', 'Carvedilol 200mg PO BD'], ['Clonazepam 0.5mg PO nocte', 'Clobazam 0.5mg PO nocte'], ['Levetiracetam 500mg PO BD', 'Lamotrigine 500mg PO BD']]); ed = pr[0]; ip = pr[1]; why = 'Drug name mismatch: e-doc and IPMOE are two look-alike drugs'; }
     else if (r < .75) { kind = 'lab'; const sc = pick([
@@ -2150,6 +2199,7 @@ function rpBlood(t, p) {
 /* ===== 拆線（電話醫囑）：換藥車 → 揀病人 → 核對醫囑 → 揀程序 ===== */
 function doStitch(t) {
   const p = t.pat || P(t.bed); if (!p) return;
+  if (t.dressChg) return doDressChg(t, p);
   let pts = 0; const L = [];
   const live0 = live();
   choose('🧰 Dressing trolley | choose patient', h('div', {}, h('p', {}, 'The dressing trolley is at the nurses\' station. Which patient was the stitch removal phone order for?')), live0.map(x => ({ tx: `Bed ${x.bed} ${x.name} (${x.age} y) ${DX(x)}`, ok: x === p })), o => {
@@ -2171,7 +2221,30 @@ function doStitch(t) {
     });
   }
 }
+function doDressChg(t, p) {
+  const live0 = live();
+  choose('🧰 Dressing trolley | choose patient', h('div', {}, h('p', {}, 'The dressing trolley is at the nurses\' station. Which patient was the dressing change phone order for?')), live0.map(x => ({ tx: `Bed ${x.bed} ${x.name} (${x.age} y) ${DX(x)}`, ok: x === p })), o => {
+    let pts = 0; const L = [];
+    if (!o.ok) { pts -= 12; L.push(`Wrong patient (should be bed ${p.bed} ${p.name})`); toast('❌ Wrong patient! Corrected — please check again', 'bad'); } else pts += 6;
+    const opts = [
+      ['Stop the dressing, search the wound bed, clarify with the colleagues who did the last dressing, and inform the MO', 1, 'A retained gauze is a serious risk (infection, abscess). The record says 2 pieces of packing but only 1 came out — stop, search the wound bed, clarify with colleagues and inform the MO; consider an incident report.'],
+      ['Continue the dressing and document that 2 pieces of gauze were removed', 0, 'Documenting something that did not happen is falsification — and a piece of gauze may still be in the wound.'],
+      ['Continue the dressing and document that 1 piece was removed — no need to tell anyone', 0, 'The count does not match the last record — you must stop, search, and inform the MO.'],
+      ['Pack the wound with 2 new pieces so the count matches', 0, 'This hides a possible retained gauze — stop and search the wound bed first.']];
+    modal(`🧰 Bed ${p.bed} ${p.name} | Wound dressing change`, h('div', {}, h('div', { class: 'order' }, h('b', {}, '📞 Verbal order record'), h('div', { class: 'mono' }, `Bed ${p.bed} ${p.name}: change the dressing of the ${t.site}.`)),
+      h('p', {}, 'You open the old dressing and remove the packing gauze: ', h('b', {}, 'only 1 piece'), ' comes out. The last dressing record says ', h('b', {}, '2 pieces of gauze were packed'), ' into the wound.'),
+      h('p', {}, h('b', {}, 'What will you do?')),
+      shuffle(opts.slice()).map(x => h('button', { class: 'opt', onclick: () => {
+        S.tasks.forEach(y => { if (y === t) y.atDress = false; });
+        if (x[1]) { pts += 22; const good = !L.length; moveTo(bedSt(p.bed), () => finish(t, pts, (good ? '' : 'Note: ' + L.join('; ') + '。 ') + 'Correct: ' + x[2], 12, good, good ? null : `Bed ${p.bed}: dressing change order, wrong patient first selected`)); }
+        else { pts -= 25; moveTo(bedSt(p.bed), () => finish(t, Math.max(-35, pts), x[2], 12, false, `Bed ${p.bed}: gauze count mismatch at dressing change (possible retained gauze) not escalated`)); }
+      } }, x[0]))), { closable: false });
+  });
+}
 Object.assign(CHK, {
+  postcare_sdd: { title: '🏥 Post-op care: subdural drain', cost: 15, q: 'A patient has returned from OT after evacuation of a subdural haematoma, with a subdural drain in place. Select the nursing care:', items: [
+    ['Check patient ID and the OT handover: operation, blood loss, intake and output in OT, drain placement', 1], ['Check the wound dressing (ooze, swelling) and that the drain is patent, not kinked and the system is closed', 1], ['Keep the subdural drain on free drainage (unclamped) with the bag at the level prescribed by the MO', 1], ['Keep the head of bed at the level prescribed by the MO, head and neck midline', 1], ['Keep NPOEM with IV fluid as prescribed', 1], ['Monitor GCS, pupils, limb power and vital signs closely as ordered', 1], ['Record blood loss in OT, then intake and output', 1], ['Observe and record the drainage: nature, colour and volume; inform the MO for bright red blood, a sudden large volume, cloudy fluid or no drainage', 1], ['Watch for seizure, headache and vomiting; give analgesia as ordered', 1],
+    ['Raise the drain bag above the head to slow the drainage', 0], ['Clamp the subdural drain without an MO order', 0], ['Sit the patient up to 90° for comfort', 0], ['Start a normal diet as soon as the patient is awake', 0]] },
   vdes_out: { title: '🫁 ETT dislodged / disconnected', cost: 15, q: 'The EtCO₂ trace dropped suddenly to zero: the ETT is dislodged, disconnected or totally blocked. Select what to do now:', items: [
     ['Call for help at once (MO / anaesthesia / resus team) and send for the emergency trolley', 1], ['Check the circuit: if only disconnected, reconnect firmly; otherwise disconnect from the ventilator and hand-ventilate with an Ambu bag on 100% oxygen (by mask if the tube is out)', 1], ['Keep the head and neck in a neutral position, open the airway (jaw thrust / airway adjunct) and suction as needed', 1], ['Keep SpO₂, ECG and BP monitoring; be ready for CPR if the patient deteriorates', 1], ['Prepare the intubation set, drugs and suction for the anaesthetist / MO to reintubate', 1], ['Document, and report the event (e.g. AIRS) after the patient is stable', 1],
     ['Push the tube in deeper yourself', 0], ['Pull the tube out and reintubate on your own', 0], ['Silence the alarm and wait for SpO₂ to recover', 0], ['Wait until the next round before telling the MO', 0]] },
@@ -2291,7 +2364,7 @@ const IPSC = {
   wrongpt3: { err: 'wrongpt', drug: 'Levetiracetam 500mg PO', freq: 'BD', note: 'Seizure prophylaxis', lab: {}, ed: { patient: '{o}' }, why: 'The e-doc order is for another patient but IPMOE entered it for this patient — wrong patient' },
   allergy3: { err: 'allergy', useAllergy: true, drug: 'Aspirin 300mg PO', freq: 'stat', note: 'Ischaemic stroke', lab: {}, why: 'Patient is allergic to salicylates / aspirin, yet Aspirin is prescribed' },
   lab1: { err: 'labfit', drug: 'Syr KCl 15mL PO', freq: 'TDS', note: 'Prevent hypokalaemia', lab: { K: 5.6 }, why: 'K is already high (5.6) yet a potassium supplement is prescribed — hyperkalaemia risk' },
-  mm1: { err: 'mismatch', drug: 'Levetiracetam 5000mg PO', freq: 'BD', note: 'Seizure prophylaxis', lab: {}, ed: { drug: 'Levetiracetam 500mg PO' }, why: 'e-doc order is Levetiracetam 500mg but IPMOE has 5000mg (tenfold) — transcription error in dose' },
+  mm1: { err: 'mismatch', drug: 'Levetiracetam 1000mg PO', freq: 'BD', note: 'Seizure prophylaxis', lab: {}, ed: { drug: 'Levetiracetam 500mg PO' }, why: 'e-doc order is Levetiracetam 500mg but IPMOE has 1000mg (double) — transcription error in dose' },
   mm2: { err: 'mismatch', drug: 'Paracetamol 1g PO', freq: 'Q2H', note: 'Fever / pain', lab: {}, ed: { freq: 'Q6H' }, why: 'e-doc order is Q6H but IPMOE has Q2H — transcription error in frequency' },
   mm3: { err: 'mismatch', drug: 'Pantoprazole 40mg PO', freq: 'daily', note: 'Gastric protection', lab: {}, ed: { drug: 'Pantoprazole 40mg IV' }, why: 'e-doc order is IV but IPMOE has PO — route mismatch' },
   mm4: { err: 'mismatch', drug: 'Ceftriaxone 2g IV', freq: 'Q12H', note: 'Infection', lab: {}, ed: { drug: 'Cefazolin 2g IV' }, why: 'e-doc order is Cefazolin but IPMOE has Ceftriaxone — drug name mismatch' },
@@ -2471,7 +2544,8 @@ function courseSetup(t, p) {
   t.row0 = t.rules = true; t.dose = 1; t.mismatch = false; t.band = p.name; t.xor = 1;
 }
 /* 派藥主題：每更每款最多出一次（認錯病人、劑量錯、BP/HR、化驗、過敏、上劑太近、低血糖、胰島素過期） */
-const MEDTH = ['wrongpt', 'dose', 'vitals', 'lab', 'allergy', 'lastdose', 'hypo', 'insexp', 'indic'];
+const MEDTH_A = ['wrongpt', 'dose', 'lastdose', 'allergy', 'route'], MEDTH_PN = ['diluent', 'altday', 'dilantin', 'lab', 'indic', 'vitals', 'hypo', 'npometf', 'insexp'];
+const medThList = () => (S && S.key === 'day') ? MEDTH_A : MEDTH_PN;   // A：錯病人／錯劑量／錯時間／過敏／錯途徑；P、N：錯稀釋液／禁忌條件／每日 vs 隔日／Dilantin bolus／化驗禁忌／NPOEM 病人派二甲雙胍／過期胰島素
 const ERRP = { day: .25, eve: .5, night: .75 }, errP = () => ERRP[S.key] || .5;   // 派藥／口頭醫囑出錯比率：A 25%、P 50%、N 75%
 const BPDRUG = /Labetalol|Amlodipine|Nimodipine|Betaloc|Metoprolol|Bisoprolol|Digoxin/i, INSDRUG = /Insulin|Actrapid|Mixtard|Lantus|Insulatard/i;
 const dueOK = (p, d) => !/IVF|\bstat\b/i.test(d) && isDue(withFreq(d)) && !detTrig(p, d) && !(p.givenAt && p.givenAt[withFreq(d)] != null && S.min - p.givenAt[withFreq(d)] < 180);
@@ -2492,7 +2566,7 @@ function verbErr(q) {
   const fr = K.filter(k => !S.vbUsed.includes(k)), k = pick(fr.length ? fr : K); if (!k) return null; S.vbUsed.push(k);
   let say, prob;
   if (k === 'allergy') { if (!q.allergy) q.allergy = 'Penicillin'; const pen = /penicillin/i.test(q.allergy); say = `WBC is 18 with fever. Please start ${pen ? 'Augmentin 1.2g IV Q8H' : /sulfa/i.test(q.allergy) ? 'Septrin 960mg PO BD' : 'Aspirin 300mg PO stat'} today.`; prob = `the patient is allergic to ${q.allergy} — the drug ordered belongs to that group`; }
-  if (k === 'dose') { say = 'K is 3.0. Please give Syr KCl 200ml PO TDS today.'; prob = 'Syr KCl 200ml TDS is about ten times the usual dose (e.g. 20ml) — likely a wrong dose'; }
+  if (k === 'dose') { say = 'K is 3.0. Please give Syr KCl 40ml PO TDS today.'; prob = 'Syr KCl 40ml TDS is double the usual dose (e.g. 20ml) — likely a wrong dose'; }
   if (k === 'lab') { q.lab = { time: hm(nowM() - 40), K: 5.3 }; say = 'K is low this morning. Please give Syr KCl 20ml PO TDS today.'; prob = 'the latest K in the system is already 5.3 (high) — the MO may be looking at an old result'; }
   if (k === 'dup') { const pd = q.drugs.find(d => /Paracetamol|Panadol/i.test(d)); say = `Pain score is 6. Please give ${/Panadol/i.test(pd) ? 'Paracetamol' : 'Panadol'} 1g PO Q6H regularly.`; prob = `the patient is already on ${pd} — Panadol and Paracetamol are the same drug, so this is a duplicate order (overdose risk)`; }
   if (k === 'wrongpt') { const o = pick(others); say = `This is about ${o.name}. Please give Ceftriaxone 2g IV stat.`; prob = `the MO named ${o.name}, but bed ${q.bed} is ${q.name} — patient identity does not match`; }
@@ -2504,34 +2578,42 @@ function verbErr(q) {
 function medTheme(t, p) {
   if (t.thDone) return; t.thDone = 1;
   if (t.force || t.course || t.verbal || t.pat || t.phHgt) return;
-  if (!S.medTh) S.medTh = shuffle(MEDTH.slice());
+  if (!S.medTh) S.medTh = shuffle(medThList().slice());
   if (!t.errRoll || detTrig(p, t.drug)) return;   // 冇抽中出錯；或者揀中嘅藥本身已有化驗／過敏等問題
   const fd = re => p.drugs.find(d => re.test(d) && !/\bstat\b|IVF/i.test(d));
   const ok = {
     wrongpt: () => live().filter(x => x.bed !== p.bed).length > 0,
-    dose: () => /\d/.test(t.drug) && !/IVF/.test(t.drug),
+    dose: () => !/IVF/.test(t.drug),
+    route: () => fd(/\b(PO|IV)\b/i) && true, diluent: () => true, altday: () => true, dilantin: () => true, npometf: () => true,
     vitals: () => fd(BPDRUG) || p.age >= 50, lab: () => fd(/Warfarin|Syr KCl|Metformin|Enoxaparin|Paracetamol|Panadol/i),
-    allergy: () => !p.allergy || /penicillin|salicyl|aspirin|sulfa/i.test(p.allergy),
+    allergy: () => !p.allergy || /penicillin|ampicillin|salicyl|aspirin|sulfa/i.test(p.allergy),
     indic: () => fd(/Paracetamol|Panadol|actrapid/i),
     lastdose: () => !/\bstat\b|IVF/i.test(t.drug), hypo: () => fd(INSDRUG) || isDM(p), insexp: () => fd(INSDRUG) || isDM(p)
   };
-  const cnt = k => (S.medErr || []).filter(x => x === k).length, app = MEDTH.filter(k => ok[k]()); if (!app.length) return;
+  const cnt = k => (S.medErr || []).filter(x => x === k).length, app = medThList().filter(k => ok[k]()); if (!app.length) return;
   const fresh = S.medTh.filter(k => !medUsed(k) && app.includes(k)), th = fresh.length ? fresh[0] : app.sort((a, b) => cnt(a) - cnt(b))[0];   // 先用今更未出過嘅錯誤類型
   if (S.medTh.includes(th)) S.medTh.splice(S.medTh.indexOf(th), 1); t.th = th; t.ind = null; t.temp = null; t.hold = false; t.pre = null; t.mismatch = false; t.band = p.name;
   const add = d => { if (!p.drugs.includes(d)) p.drugs.push(d); return d; };
   if (th === 'vitals') t.drug = fd(BPDRUG) || add('Amlodipine 5mg PO daily');
   if (th === 'lab') t.drug = fd(/Warfarin|Syr KCl|Metformin|Enoxaparin/i) || fd(/Paracetamol|Panadol/i);
   if (th === 'hypo' || th === 'insexp') t.drug = fd(INSDRUG) || add('Insulin Protaphane 6U SC BD');
-  if (th === 'allergy') { const al = p.allergy || pick(['Penicillin', 'Salicylates (aspirin)', 'Sulfa drugs']); p.allergy = al; t.drug = /salicyl|aspirin/i.test(al) ? 'Aspirin 80mg PO daily' : /sulfa/i.test(al) ? 'Septrin 960mg PO BD' : 'Augmentin 625mg PO TDS'; t.newRx = true; }
+  if (th === 'dose') { const liq = !/\d/.test(t.drug) || /\d\s?(mL|ml)\b/.test(t.drug) && !/\d\s?(mg|mcg|g|U)\b/.test(t.drug); if (liq || Math.random() < .3) { t.drug = add('Morphine syrup 10mg (10ml) PO Q4H PRN'); t.prepOv = 'Morphine syrup 20ml PO Q4H PRN'; t.noFreq = true; } else if (Math.random() < .45) { t.drug = fd(/Enoxaparin/i) || add('Enoxaparin 60mg SC Q12H'); if (/60mg/.test(t.drug)) t.prepOv = t.drug.replace('60mg', '40mg'); } }
+  if (th === 'route') t.drug = fd(/\bPO\b/i) || fd(/\bIV\b/i);
+  if (th === 'diluent') { t.noFreq = 1; t.drug = 'Noradrenaline 4mg in 50ml NS IV infusion (titrate 0–30 ml/hr)'; t.info = '🗒️ e-doc and IPMOE: Noradrenaline 4mg in 50ml NS'; }
+  if (th === 'altday') { t.noFreq = 1; t.drug = 'Thyroxine 25mcg PO daily'; t.info = '🗒️ e-doc: Thyroxine 25mcg PO alternate day (IPMOE / MAR: daily)'; }
+  if (th === 'dilantin') { t.noFreq = 1; t.drug = 'Dilantin (phenytoin) 750mg IV bolus loading dose'; }
+  if (th === 'npometf') { t.noFreq = 1; t.drug = fd(/Metformin/i) || add('Metformin 500mg PO BD'); }
+  if (th === 'allergy') { const vr = !p.allergy ? pick(['std', 'saridon', 'amp', 'volt']) : /penicillin|ampicillin/i.test(p.allergy) && Math.random() < .5 ? 'amp' : 'std'; t.alVar = vr; if (vr === 'volt') { p.allergy = 'Voltaren (diclofenac, NSAID)'; t.drug = 'Aspirin 80mg PO daily'; t.newRx = true; t.noFreq = true; } else if (vr === 'saridon') { p.allergy = 'Saridon tablet'; t.drug = add('Panadol 1g PO Q6H PRN'); t.newRx = true; } else if (vr === 'amp') { p.allergy = /ampicillin/i.test(p.allergy || '') ? p.allergy : 'Ampicillin (penicillin group)'; t.drug = add('Rocephin 2g IV Q24H'); t.newRx = true; } }
+  if (th === 'allergy' && !t.alVar) { const al = p.allergy || pick(['Penicillin', 'Salicylates (aspirin)', 'Sulfa drugs']); p.allergy = al; t.drug = /salicyl|aspirin/i.test(al) ? 'Aspirin 80mg PO daily' : /sulfa/i.test(al) ? 'Septrin 960mg PO BD' : 'Augmentin 625mg PO TDS'; t.newRx = true; }
   if (th === 'lastdose') t.forceViol = true;
   if (th === 'indic') { t.drug = fd(/actrapid/i) && (!fd(/Paracetamol|Panadol/i) || Math.random() < .4) ? fd(/actrapid/i) : fd(/Paracetamol|Panadol/i); if (/Paracetamol|Panadol/i.test(t.drug)) { t.ind = 'fever'; t.temp = (36.5 + Math.random() * 1.1).toFixed(1); } }
-  t.drug = withFreq(t.drug);
+  if (!t.noFreq) t.drug = withFreq(t.drug);
 }
 function medThemePost(t, p) {
   if (!t.th || t.thPost) return; t.thPost = 1;
   const H = (pre, why) => { t.hold = true; t.mismatch = false; t.band = p.name; t.pre = pre; t.holdWhy = why; };
   if (t.th === 'wrongpt') { const o = pick(live().filter(x => x.bed !== p.bed)); t.mismatch = true; t.hold = false; t.dupHold = false; t.band = o.name; }
-  if (t.th === 'dose') { t.prep = tenfold(t.drug); H(['Prepared dose', t.prep], `The dose drawn up at the trolley (${t.prep}) does not match the MAR order (${t.drug}) — wrong dose. `); }
+  if (t.th === 'dose') { t.prep = t.prepOv || tenfold(t.drug); H(['Prepared dose', t.prep], `The dose drawn up at the trolley (${t.prep}) does not match the MAR order (${t.drug}) — wrong dose. `); }
   if (t.th === 'vitals') { const hr = /Digoxin/i.test(t.drug) || (/Labetalol|Betaloc|Metoprolol|Bisoprolol/i.test(t.drug) && Math.random() < .6); if (hr) { t.row.hr = rnd(44, 50); H(['Pre-dose HR', t.row.hr + ' /min'], `HR is only ${t.row.hr} /min — ${marParse(t.drug).name} will slow it further. `); } else { t.row.bp = rnd(82, 92) + '/' + rnd(46, 56); H(['Pre-dose BP', t.row.bp + ' mmHg'], `BP is low (${t.row.bp}) — ${marParse(t.drug).name} may drop it further and reduce cerebral perfusion. `); } }
   if (t.th === 'lab') {
     if (/Warfarin/i.test(t.drug)) { const r = p.inr || (p.inr = { v: 0, lo: 2, hi: 3 }); r.v = +(r.hi + 1.6).toFixed(1); H(['Latest INR', r.v.toFixed(1) + ' (target ' + r.lo + '–' + r.hi + ')'], `INR ${r.v.toFixed(1)} is above the target range — warfarin risks bleeding. `); }
@@ -2544,7 +2626,12 @@ function medThemePost(t, p) {
     if (/actrapid/i.test(t.drug)) { const v = +(7 + Math.random() * 5).toFixed(1); p.lastHgt = { v, at: S.min }; t.row.hgt = v; t.info = 'Order: give Actrapid only if Hstix >14 mmol/L'; H(['Bedside Hstix', v + ' mmol/L'], `Hstix is only ${v} mmol/L — the order criterion (>14) is not met, so Actrapid is not required. `); }
     else { t.row.temp = t.temp; H(['Temperature', t.temp + ' °C'], `This PRN is for fever, but the temperature is only ${t.temp}°C (not >38°C) — indication not met. `); }
   }
-  if (t.th === 'allergy') H(['Allergy', p.allergy], `Patient is allergic to ${p.allergy} — ${marParse(t.drug).name} is in the same group. `);
+  if (t.th === 'allergy') H(['Allergy', p.allergy], t.alVar === 'volt' ? 'The patient is allergic to Voltaren (an NSAID); aspirin is also an NSAID and is on the allergy record — withhold, clarify the allergy history and ask the MO to review. ' : t.alVar === 'saridon' ? 'The patient is allergic to Saridon, which contains paracetamol (with propyphenazone and caffeine) — Panadol is paracetamol. Withhold, clarify the allergy details and ask the MO to review. ' : t.alVar === 'amp' ? 'The patient is allergic to ampicillin (penicillin group) and ceftriaxone is a cephalosporin with possible cross-reactivity — withhold, clarify the allergy history and ask the MO to review. ' : `Patient is allergic to ${p.allergy} — ${marParse(t.drug).name} is in the same group. `);
+  if (t.th === 'route') { const ro = /\bPO\b/i.test(t.drug) ? 'IV' : 'IM', rn = /\bPO\b/i.test(t.drug) ? 'PO' : 'IV'; H(['Prepared route', ro + ' (order: ' + rn + ')'], `The route prepared (${ro}) does not match the order (${rn}) — wrong route. `); }
+  if (t.th === 'diluent') H(['Diluent on order', 'Normal saline (NS)'], 'Noradrenaline is not compatible with normal saline — it should be diluted in 5% dextrose (D5W) per the protocol. The e-doc and IPMOE both say NS, so withhold and ask the MO to correct the order. ');
+  if (t.th === 'altday') H(['e-doc vs MAR', 'alternate day vs daily'], 'e-doc says thyroxine 25mcg on alternate days but IPMOE / MAR says daily — a frequency mismatch. Withhold and ask the MO to correct the order. ');
+  if (t.th === 'dilantin') H(['Order route / rate', '750 mg IV bolus'], 'IV phenytoin (Dilantin) must not be given as a bolus: give it as a slow infusion over about 15 minutes (not faster than 50 mg/min) with ECG and BP monitoring — a bolus can cause arrhythmia and hypotension. Withhold and ask the MO to clarify. ');
+  if (t.th === 'npometf') { p.npo = true; H(['Diet status', 'NPOEM for urgent OT'], 'The patient is NPOEM for an operation: essential oral drugs are given with sips of water, but oral hypoglycaemics such as metformin are withheld. '); }
   if (t.th === 'hypo') { const g = (2.6 + Math.random() * .9).toFixed(1); t.row.hgt = g; p.lastHgt = { v: +g, at: S.min }; H(['Pre-dose glucose', g + ' mmol/L'], `Glucose is only ${g} mmol/L — insulin now risks severe hypoglycaemia; treat the hypo per protocol. `); }
   if (t.th === 'insexp') { const od = new Date(gDate(0).getTime() - rnd(33, 45) * 864e5); t.info = (t.info ? t.info + ' · ' : '') + `Insulin pen label: opened ${dSl(od)}`; H(['Insulin pen', 'opened ' + dSl(od) + ' (in use > 28 days)'], `The insulin pen was opened on ${dSl(od)} — more than 28 days in use, so it has expired. Don't use it; get a new pen. `); }
   if (t.hold) t.dupHold = false;
@@ -3472,7 +3559,7 @@ function showSheet() {
   const rows = Object.values(grouped).map(g => ({ m: g.born, label: `${TASKS[g.type].icon} ${TASKS[g.type].label} ${g.list.filter(t => t.status === 'done').length}/${g.list.length}`, st: g.list.some(t => t.status === 'pending' && t.late) ? 'bad' : g.list.some(t => t.status === 'pending') ? 'ing' : 'ok' }));
   S.tasks.filter(t => ['admit', 'round', 'roundpt', 'turn'].includes(t.type)).forEach(t => rows.push({ m: t.born, label: `${TASKS[t.type].icon} ${t.type === 'admit' ? 'Bed ' + t.bed + ' ' : ''}${tl(t)}`, st: t.status === 'pending' ? (t.late ? 'bad' : 'ing') : 'ok' }));
   S.shift.meds.forEach(m => { if (m > S.min) rows.push({ m, label: '💊 Scheduled medication round', st: 'wait' }); });
-  S.shift.ev.forEach(e => { if (e[0] > S.min) rows.push({ m: e[0], label: e[1] === 'lab' ? '📞 Lab call: abnormal blood result' : e[1] === 'labdoc' ? '📞 MO call: lab report reviewed' : e[1].startsWith('dc') ? '🏠 Discharge education' : e[1].startsWith('labrep') ? '🧪 New lab report (handover PC)' : e[1] === 'phmed' ? '📞 MO call: new drug order' : e[1] === 'phproc' ? '📞 MO call: stitch removal order' : (TASKS[e[1].split(':')[0]] ? TASKS[e[1].split(':')[0]].icon + ' ' + TASKS[e[1].split(':')[0]].label : '📋 ' + e[1]), st: 'wait' }); });
+  S.shift.ev.forEach(e => { if (e[0] > S.min) rows.push({ m: e[0], label: e[1] === 'lab' ? '📞 Lab call: abnormal blood result' : e[1] === 'labdoc' ? '📞 MO call: lab report reviewed' : e[1].startsWith('dc') ? '🏠 Discharge education' : e[1].startsWith('labrep') ? '🧪 New lab report (handover PC)' : e[1] === 'phmed' ? '📞 MO call: new drug order' : e[1] === 'phproc' ? '📞 MO call: stitch removal order' : e[1] === 'phdress' ? '📞 MO call: dressing change order' : (TASKS[e[1].split(':')[0]] ? TASKS[e[1].split(':')[0]].icon + ' ' + TASKS[e[1].split(':')[0]].label : '📋 ' + e[1]), st: 'wait' }); });
   S.shift.gcsAt.forEach(m => { if (m > S.min) rows.push({ m, label: '🩺 Routine vitals (auto-recorded)', st: 'wait' }); });
   S.shift.adm.forEach(a => { if (a[0] > S.min) rows.push({ m: a[0], label: '🛏️ Expected ' + admTag(a[1]) + ': ' + admLabel(a[1]), st: 'wait' }); });
   const lab = { ing: 'In progress', ok: 'Done', bad: 'Overdue', wait: 'Not yet' };
