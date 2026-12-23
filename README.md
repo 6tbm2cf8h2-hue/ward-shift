@@ -451,3 +451,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - 傷口敷料 phdress：①MO 電話唔講床號，玩家要揀病人（再睇 e-Doc：昨日 packed 10 cm ribbon gauze，Management: change dressing x 1）；②換藥車去床邊：記錄 10 cm、拆敷料只拉出 5 cm，揀「停止、問返昨日同事、通知 MO」定「照做並記錄 10 cm」。
 - p99：A 更改 4 分鐘；LP 分兩個任務：①準備（同意書、凝血、位置等）；②LP 後護理（平臥、血糖、標本核對兩個身份）＋送檢；LP 只喺 A 更出現（A 更固定出一次），A 更獨立 spid 刪除；傷口敷料 phdress 本身只喺 A 更。
 - p100：修正 bug——電話任務完成後嘅「下一步視窗」（LP／換藥揀病人）被「Done」視窗蓋走，所以電話後冇下一步；而家撳 Continue 後先彈出。
+- p101：P 更加咗兩件 AIRS（90 分鐘同 250 分鐘，一定出現，兩件類型唔同）；刪走所有獨立「LP／血樣核對身份」事件（P、N 更）同 LP 前額外揀病人步驟，淨返 A 更 LP 兩個任務（準備＋LP 後護理，標本核對喺後護理入面）。

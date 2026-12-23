@@ -247,10 +247,10 @@ const SHIFTS = {
     ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [300, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[62, 'dsa|ctp'], [85, 'tumourot|spinetum'], [310, 'pitpost']],
     desc: '07:00–14:30 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
-    klab: true, pit: 330, medKR: [300], ev: [[160, 'spid'], [20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [180, 'dc:dsa'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
+    klab: true, pit: 330, medKR: [300], ev: [[90, 'airs'], [20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [180, 'dc:dsa'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
     desc: '13:00–21:00 | Workload: moderate' },
   night: { name: 'Night shift (N)', lv: 3, wm: 0.85, start: 1260, len: 600, f: 1.5, medN: 3, meds: [3, 120, 240, 360], hgtAt: [20, 105, 200, 300, 400, 500], gcsAt: [0, 240], phone: 0, family: 0, seiz: 0, det: 0, pit: 440, ph: [330], backAt: 300,
-    ev: [[100, 'spid'], [180, 'arrest:hdu'], [30, 'vsalarm'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [140, 'lab'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [270, 'strokecall'], [280, 'phmed'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
+    ev: [[180, 'arrest:hdu'], [30, 'vsalarm'], [45, 'bell'], [55, 'io'], [60, 'phmed'], [70, 'kcourse'], [80, 'bell'], [95, 'deterio'], [110, 'vsalarm'], [120, 'ipmoe:allergy'], [140, 'lab'], [160, 'ipmoe:lab'], [170, 'csf'], [175, 'bell'], [190, 'phmed'], [200, 'vsalarm'], [205, 'ipmoe:ok'], [205, 'infdrop'], [215, 'bell'], [120, 'vdesat'], [240, 'io'], [250, 'ipmoe:ok'], [260, 'labrep'], [270, 'strokecall'], [280, 'phmed'], [310, 'labrep'], [320, 'bell'], [330, 'io'], [335, 'ptmiss'], [340, 'ipmoe:dose'], [345, 'bell'], [350, 'lab'], [370, 'hv'], [380, 'vsalarm'], [390, 'phmed'], [395, 'ipmoe:dose'], [410, 'labrep:na'], [430, 'bell'], [450, 'ipmoe:lft'], [460, 'bell'], [505, 'phmed']], adm: [[60, 'bgich'], [300, 'cspine']],
     desc: '21:00–07:00 | Workload: heavy' }
 };
 const TASKS = {
@@ -1315,8 +1315,9 @@ function spawn() {
     if (e[1] === 'airs') {   // AIRS 事件池：跌倒／失蹤／職場暴力／針刺，隨機一件（只揀有合資格病人嘅類型，保證一定出現）
       const okA = L.filter(x => !x.away && !x.dnr && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp', 'dcstr'].includes(g)) && !S.tasks.some(t => t.bed === x.bed && t.type === 'dc' && t.status === 'pending'));
       const mob = okA.filter(x => !x.bedbound && canTalk(x) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest', 'scall'].includes(g)));
-      const pl = ['ptneedle', 'ptviol'].concat(mob.length ? ['ptfall', 'ptmiss'] : []);
-      e = [e[0], pick(pl), 'airs'];
+      const pl0 = ['ptneedle', 'ptviol'].concat(mob.length ? ['ptfall', 'ptmiss'] : []), pl = pl0.filter(k => !(S.airsUsed || []).includes(k));   // 同一局兩件 AIRS 一定唔同類型
+      const ak = pick(pl.length ? pl : pl0); (S.airsUsed = S.airsUsed || []).push(ak);
+      e = [e[0], ak, 'airs'];
     }   // AIRS 事件池：跌倒／失蹤／職場暴力／針刺，隨機一件
     if (e[1] === 'dc:a' || e[1] === 'dc:str') {   // A 更 13:30 出院（輕微頭部創傷／SDH 術後／腫瘤術後）；P 更 14:00 中風出院
       const free = x => !x.away && !x.dnr && !onIVabx(x) && !S.tasks.some(t => t.status === 'pending' && t.bed === x.bed && (URGENT.includes(t.type) || t.type === 'dc' || t.type === 'admit')) && !(x.tags || []).some(g => ['vent', 'trach', 'intub', 'emerg', 'arrest', 'scall'].includes(g));
@@ -1797,7 +1798,6 @@ function startTask(t) {
     });
   }
   if (t.atPc) { dropCart(); return moveTo(ST.pc, () => openTask(t.id)); }
-  if (t.type === 'admit' && t.kind === 'lp' && !t.idOk && !t.atLift) return lpIdent(t, () => startTask(t));
   const dest = t.type === 'hand' ? ST.pc : t.bed === 0 ? ST.phone : bedSt(t.bed);
   const arrive = () => moveTo(dest, () => { if (t.bed === 0) dropCart(); openTask(t.id); });
   if (['meds', 'mannitol'].includes(t.type) && !S.trolley) moveTo(S.cartPos || ST.cart, () => { pickCart(); toast('🗄️ Pushing the drug trolley (tap the trolley to park it)', 'ok'); arrive(); });
@@ -3387,7 +3387,6 @@ function lpIdent(t, cb) {
   });
 }
 function doAdmit(t) {
-  if (t.kind === 'lp' && !t.idOk) return lpIdent(t, () => doAdmit(t));
   const a = ADM[t.kind], who = a.exist ? P(t.bed) : t.pat, items = a.items.map(([tx, ok]) => ({ tx, ok: !!ok })), cost = a.cost || 20;
   const head = h('div', {}, h('p', { class: 'mute' }, `${who.name} (${who.age} y) ${DX(who)}`), h('p', {}, h('b', {}, a.q)));
   checklist(`🛏️ ${a.tag || 'Admission'}: ${a.name}`, head, items, a.scales ? 'Next: risk assessment' : 'Done', !a.scales, r => {
