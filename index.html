@@ -2058,9 +2058,9 @@ function marRow(drug, o) {
   let c1 = '—', c2 = '—', c3 = '—';
   if (o.cells) { [c1, c2, c3] = o.cells; }
   else if (f && f.n) { c1 = tick(f.n, f.n); c2 = o.k != null ? tick(f.n, o.k) : tick(f.n, 0); c3 = tick(f.n, 0); }
-  else if (f && f.h && /PRN/i.test(drug) && !o.verbal) { const N = nowAbs(), last = N - rnd(f.h * 60 + 20, f.h * 60 + 180); c1 = 'PRN'; c2 = 'PRN'; c3 = 'PRN'; if (last < Math.floor(N / 1440) * 1440) c1 = [{ t: 'PRN', s: 'given', at: hm(last) }]; else c2 = [{ t: 'PRN', s: 'given', at: hm(last) }]; }
+  else if (f && f.h && /PRN/i.test(drug) && !o.verbal) { const N = nowAbs(), last = N - rnd(f.h * 60 + 20, f.h * 60 + 180); c1 = '—'; c3 = '—'; c2 = [{ t: 'PRN', s: 'given', at: hm(last), d: last < Math.floor(N / 1440) * 1440 ? dSl(gDate(-1)) : null }]; }
   else if (f && f.h) { c1 = '✔ ×' + Math.round(24 / f.h); c2 = o.lastAt ? 'Last ' + o.lastAt : f.nm; c3 = f.nm; }
-  else if (/\bstat\b/i.test(drug)) { c2 = o.verbal ? 'STAT (not given)' : 'STAT'; } else if (/PRN/i.test(drug)) { c1 = 'PRN'; c2 = 'PRN'; if (!o.verbal) { const N = nowAbs(), last = N - rnd(300, 560); (last < Math.floor(N / 1440) * 1440 ? (c1 = [{ t: 'PRN', s: 'given', at: hm(last) }]) : (c2 = [{ t: 'PRN', s: 'given', at: hm(last) }])); } }
+  else if (/\bstat\b/i.test(drug)) { c2 = o.verbal ? 'STAT (not given)' : 'STAT'; } else if (/PRN/i.test(drug)) { c1 = '—'; c2 = 'PRN'; if (!o.verbal) { const N = nowAbs(), last = N - rnd(300, 560); c2 = [{ t: 'PRN', s: 'given', at: hm(last), d: last < Math.floor(N / 1440) * 1440 ? dSl(gDate(-1)) : null }]; } }
   const D = [gDate(-1), gDate(0), gDate(1)];
   return h('div', { class: 'mar-row' + (inj ? ' inj' : '') },
     h('div', { class: 'mst' }, 'Start ' + dSl(gDate(o.verbal ? 0 : -(o.start != null ? o.start : 3))) + '　Reviewed by: ' + (o.verbal ? ' (verbal order — MO to enter IPMOE)' : 'Dr. ' + drName())),
@@ -2076,7 +2076,7 @@ function marCell(c) {
     if (k.s === 'fu') return h('span', { class: 'mtk' }, k.t);
     if (k.s === 'todo') return h('span', { class: 'mtk' }, k.t + ' ☐');
     const tip = 'Given ' + k.at + (k.s === 'late' ? ' (late)' : ''), lab = k.t + (k.s === 'late' ? ' (L)' : '') + ' ✔';
-    if (k.t === 'PRN' && k.s === 'given') return h('span', { class: 'mtk mg', title: tip }, 'PRN ✔ ', h('span', { style: 'font-size:12px;color:#1a4fa0;font-weight:700' }, 'last ' + k.at));
+    if (k.t === 'PRN' && k.s === 'given') return h('span', { class: 'mtk mg', title: tip }, 'PRN ✔ ', h('span', { style: 'font-size:12px;color:#1a4fa0;font-weight:700' }, 'last ' + k.at + (k.d ? ' (' + k.d + ')' : '')));
     const sp = h('span', { class: 'mtk mg' + (k.s === 'late' ? ' ml' : ''), title: tip, onclick: e => { e.stopPropagation(); sp.textContent = sp.textContent === lab ? lab + ' ' + k.at : lab; } }, lab);
     return sp;
   });
@@ -2507,8 +2507,8 @@ function lastDose(t, viol) {
   if (!sl) {   // PRN（或冇預定時間嘅 Q_H）：要隔足成個間隔
     if (viol && S.medSig.includes(nmS + '|prn')) viol = false; if (viol) S.medSig.push(nmS + '|prn');
     const iv = (f.h || 24 / (f.n || 1)) * 60, a = viol ? rnd(30, iv - 20) : rnd(iv, iv + 180), last = N - a, lab = (prn ? 'PRN ' : '') + (f0 ? f.nm : 'Q4H (PRN default)');
-    return { lastAt: hm(last), txt: (prn ? 'PRN ' : '') + (f0 ? f.nm : 'Q4H') + ' — hover / tap ✔ in the MAR to see the last administration time', hold: viol, why: viol ? `${lab}: the last dose was given at ${hm(last)} (${agoE(a)}) — too soon for another dose. ` : null,
-      cells: last < Math.floor(N / 1440) * 1440 ? [[{ t: 'PRN', s: 'given', at: hm(last) }], 'PRN', 'PRN'] : ['PRN', [{ t: 'PRN', s: 'given', at: hm(last) }], 'PRN'] };
+    return { lastAt: hm(last), txt: (prn ? 'PRN ' : '') + (f0 ? f.nm : 'Q4H') + ' — last given at ' + hm(last) + ' (' + agoE(a) + ')', hold: viol, why: viol ? `${lab}: the last dose was given at ${hm(last)} (${agoE(a)}) — too soon for another dose. ` : null,
+      cells: ['—', [{ t: 'PRN', s: 'given', at: hm(last), d: last < Math.floor(N / 1440) * 1440 ? dSl(gDate(-1)) : null }], '—'] };
   }
   const occ = occOf(sl, N), ds = occ.find(o => Math.abs(N - o) <= 90), iv = 1440 / sl.length, half = iv / 2, H = x => hm(x).slice(0, 2);
   const given = new Set(occ.filter(o => o < N - 90)), prev = occ.filter(o => o < (ds != null ? ds : N)).pop();

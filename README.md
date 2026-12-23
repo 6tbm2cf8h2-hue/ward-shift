@@ -442,3 +442,5 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - p95：A 更 07:00–14:30（450 分鐘）、只開 6 床（2 張空床，唔再自動補症）；收症只有 08:02 DSA/CT perfusion、11:00 HDU 術後 TSS、12:35 術前腫瘤（腦/脊椎）；刪除 trache transfer-in；07:00 第一輪藥所有病人都有藥；氣切病人唔再出現頭痛嘔吐 call bell。
 - A 更：出院由 12:00 開始（dc:a 12:00）、TSS 術後 transfer-in 改 12:10、DSA/CTP 08:02、術前腫瘤 08:25。
 - p96：①MO round 恢復 DAT、SDD 嘅 e-doc 改為純文字記錄（唔再剔選）；②錯途徑題顯示實際準備嘅途徑（IM／IV）；③PRN 藥已派過後，MAR 都顯示「PRN ✔ last 時間」；④TDS（08/12/17）前後 1.5 小時內可派，兩劑最少隔 3 小時（11:xx 派 12:00 嗰劑唔再誤判）。
+- PRN 藥：MAR 上面嗰行字直接寫「last given at HH:MM (x h ago)」，唔使再 hover。
+- PRN 藥 MAR：今日（TODAY）嗰格一定顯示「PRN ✔ last 時間」，如果係昨日派嘅會加（22/12）；其他格顯示 —。
