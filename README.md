@@ -439,3 +439,5 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - A 更 11:00 即時術後病人返病房（HDU transfer-in，TSS 術後），12:20 左右第二個（trache）。
 - MO round SDD 任務：正確做法改為 clarify with MO（雙側 drain 要先問清楚夾邊一側同幾時拆）。
 - SDD e-doc 修正：Management 係獨立方格，只寫「Clamp drain and off drain today」（冇講邊邊），所以答案係 clarify with MO。
+- p95：A 更 07:00–14:30（450 分鐘）、只開 6 床（2 張空床，唔再自動補症）；收症只有 08:02 DSA/CT perfusion、11:00 HDU 術後 TSS、12:35 術前腫瘤（腦/脊椎）；刪除 trache transfer-in；07:00 第一輪藥所有病人都有藥；氣切病人唔再出現頭痛嘔吐 call bell。
+- A 更：出院由 12:00 開始（dc:a 12:00）、TSS 術後 transfer-in 改 12:10、DSA/CTP 08:02、術前腫瘤 08:25。

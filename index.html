@@ -242,10 +242,10 @@ let LEN = 480;                 // 一班 8 小時 = 480 遊戲分鐘
 let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 // adm：[班內第幾分鐘, 收症類型]；seiz／det：每 10 分鐘出現抽搐／意識下降嘅機率
 const SHIFTS = {
-  day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 480, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [320], backAt: 0,
+  day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 450, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [320], backAt: 0,
     pit: 205,
-    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [190, 'spid'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [390, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[62, 'dsa|ctp'], [100, 'tumourot|spinetum'], [240, 'pitpost'], [320, 'trache']],
-    desc: '07:00–15:00 | Workload: light' },
+    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [190, 'spid'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [300, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[62, 'dsa|ctp'], [85, 'tumourot|spinetum'], [310, 'pitpost']],
+    desc: '07:00–14:30 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
     klab: true, pit: 330, medKR: [300], ev: [[160, 'spid'], [20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [180, 'dc:dsa'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
     desc: '13:00–21:00 | Workload: moderate' },
@@ -1105,6 +1105,7 @@ function newGame(key) {
   ['hgt', 'bp'].forEach(tg => { if (!need.some(x => x.tags && x.tags.includes(tg)) && need.length < NP2) { const c = ELIG.filter(x => x.tags && x.tags.includes(tg) && !need.includes(x)); if (c.length) need.push(pick(c)); } });
   for (let i = need.length - 1; i >= 0; i--) if (!need[i]) need.splice(i, 1);
   for (const tg of ['vent', 'sjd', 'dcdsa', 'dcctp', 'pit', 'shunt', 'lp', 'trach', 'arrest', 'kcl', 'inr', 'hgt', 'bp']) while (need.length > NP2) { const keep = key === 'day' ? ['dchi', 'lp', 'pit', 'trach', 'shunt', 'vent'] : key === 'eve' ? ['dcdsa', 'dcctp', 'dcstr', 'arrest', 'vent', 'trach', 'drain', 'postemb'] : ['vent', 'trach', 'sdd', 'drain', 'arrest', 'intub', 'scall'], i = need.findIndex(x => (x.tags || []).includes(tg) && !(x.tags || []).some(g => keep.includes(g))); if (i < 0) break; need.splice(i, 1); }   // A 更只得 7 床
+  if (key === 'day') while (need.length > NP2) { const k = ['sdpost', 'dchi', 'lp', 'pit', 'shunt', 'trach'], i = need.findIndex(x => !(x.tags || []).some(g => k.includes(g))), j = need.findIndex(x => !(x.tags || []).some(g => ['dchi', 'sdpost'].includes(g))); need.splice(i >= 0 ? i : j >= 0 ? j : need.length - 1, 1); }   // A 更只開 6 床、2 張空床
   const rest = shuffle(ELIG.filter(x => !need.includes(x)));
   PATIENTS = shuffle(need.concat(rest.slice(0, Math.max(0, NP2 - need.length)))).map((p, i) => Object.assign({}, p, { bed: i + 1, away: false }));
   if (!PATIENTS.some(p => p.gcs)) PATIENTS[0].gcs = true;
@@ -1299,9 +1300,9 @@ function spawn() {
     L.forEach(q => { q.chart.push(autoVit(q, false)); });
   }
   if ((sh.bloodAt || []).includes(m)) shuffle(L).slice(0, 3).forEach(q => addTask('bloods', q.bed, { ck: 'bloods', label: 'Morning bloods: ' + q.name }));
-  if (sh.meds.includes(m)) shuffle(L.filter(q => q.drugs.some(d => dueOK(q, d)))).sort((a, b) => (a.medN || 0) - (b.medN || 0)).slice(0, sh.medN).forEach(q => { q.medN = (q.medN || 0) + 1; addTask('meds', q.bed); });
+  if (sh.meds.includes(m)) shuffle(L.filter(q => q.drugs.some(d => dueOK(q, d)))).sort((a, b) => (a.medN || 0) - (b.medN || 0)).slice(0, (S.key === 'day' && m === 3) ? 99 : sh.medN).forEach(q => { q.medN = (q.medN || 0) + 1; addTask('meds', q.bed); });
   if ((sh.medKR || []).includes(m)) L.forEach(q => { const dd = q.drugs.find(d => /Syr KCl|Resonium/.test(d)); if (dd) addTask('meds', q.bed, { force: dd }); });
-  if (m > 8 && m % 4 === 0 && m < LEN - 60 && !bedsFull() && !S.vacBusy && (S.vacLast == null || m - S.vacLast >= 12) && !sh.adm.some(a => a[0] >= m && a[0] < m + 25) && !S.tasks.some(t => t.status === 'pending' && ((t.type === 'phone' && /new admission/i.test(t.label || '')) || (t.type === 'admit' && t.atLift)))) {   // 有空床：自動補一個新症入院
+  if (S.key !== 'day' && m > 8 && m % 4 === 0 && m < LEN - 60 && !bedsFull() && !S.vacBusy && (S.vacLast == null || m - S.vacLast >= 12) && !sh.adm.some(a => a[0] >= m && a[0] < m + 25) && !S.tasks.some(t => t.status === 'pending' && ((t.type === 'phone' && /new admission/i.test(t.label || '')) || (t.type === 'admit' && t.atLift)))) {   // 有空床：自動補一個新症入院
     const VP = { day: ['tumourot', 'spinetum', 'emboli2', 'tumour'], eve: ['tumourot', 'spinetum', 'stroke', 'trauma'], night: ['stroke', 'ich', 'trauma'] }[S.key] || ['tumour'], fr = VP.filter(k => !(S.admKinds || []).includes(k)), k = pick(fr.length ? fr : VP);
     S.vacLast = m; Q(() => runAdm(k));
   }
@@ -3415,10 +3416,6 @@ const nvP = p => !!p && ((p.tags || []).some(g => g === 'trach' || g === 'vent' 
 const canTalk = p => !!p && !nvP(p) && (p.gs ? p.gs.v >= 3 : true);
 const isVent = p => !!p && (p.tags || []).includes('vent');
 BELL.push(
-  { nv: true, from: 'Call bell (patient cannot speak)', hv: true, q: 'Bed {b} {n} cannot speak, presses the bell hard, holds his head, frowns and shakes his head; HR and BP are up.', o: [
-    ['Go to the bedside at once; communicate with gestures / letter board / yes-no questions; assess pain (non-verbal pain scale), GCS and pupils; inform the MO', 1, 'For patients who cannot speak, assess through expression and gestures; a suspected headache needs a neuro assessment and report.'],
-    ['He can\'t speak, ignore him', 0, 'Not speaking doesn\'t mean no distress — assess actively.'],
-    ['Give analgesia straight away without assessing', 0, 'Analgesia without a neuro assessment delays management.']] },
   { nv: true, from: 'Call bell (patient cannot speak)', q: 'Bed {b} {n} (tracheostomy) coughs hard, points to the neck, loud secretions, starting to look cyanosed.', pf: p => (p.tags || []).includes('trach'), o: [
     ['Assess airway and SpO₂ at once; suction; check tube position, ties and cuff pressure; call for help if needed', 1, 'Secretions blocking the airway need immediate suction and a tube check; call for help if needed.'],
     ['Ask the patient to cough harder', 0, 'A trache patient with blocked secretions needs suction, not just coughing.'],
