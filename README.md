@@ -447,3 +447,6 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - PRN MAR 修正：昨日派嘅 PRN 只放喺昨日格（✔，撳／hover 見時間），今日冇派就係 —；今日派過先喺今日格顯示 ✔。
 - PRN：取消黃字「last given at ...」，只靠 MAR 格 hover／撳 ✔ 睇時間。
 - Syr KCl／Resonium 療程：刪除紅字（Indication／latest K）同「Course: x of 3 doses given …」，只保留「Hover / tap ✔ in the MAR to see each time.」；NPOEM／BNO 提示仍保留。
+- p97：出院教育任務防重覆（同一床唔會同時有兩個；病人已出院就唔再開），避免出現撳唔到、自己消失、summary 冇記錄嘅幽靈任務。
+- 傷口敷料 phdress：①MO 電話唔講床號，玩家要揀病人（再睇 e-Doc：昨日 packed 10 cm ribbon gauze，Management: change dressing x 1）；②換藥車去床邊：記錄 10 cm、拆敷料只拉出 5 cm，揀「停止、問返昨日同事、通知 MO」定「照做並記錄 10 cm」。
+- p99：A 更改 4 分鐘；LP 分兩個任務：①準備（同意書、凝血、位置等）；②LP 後護理（平臥、血糖、標本核對兩個身份）＋送檢；LP 只喺 A 更出現（A 更固定出一次），A 更獨立 spid 刪除；傷口敷料 phdress 本身只喺 A 更。

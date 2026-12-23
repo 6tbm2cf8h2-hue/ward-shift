@@ -244,7 +244,7 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 const SHIFTS = {
   day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 450, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [320], backAt: 0,
     pit: 205,
-    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [190, 'spid'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [300, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[62, 'dsa|ctp'], [85, 'tumourot|spinetum'], [310, 'pitpost']],
+    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergy'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [300, 'dc:a'], [395, 'labrep'], [415, 'bell'], [432, 'vsalarm']], adm: [[62, 'dsa|ctp'], [85, 'tumourot|spinetum'], [310, 'pitpost']],
     desc: '07:00–14:30 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
     klab: true, pit: 330, medKR: [300], ev: [[160, 'spid'], [20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [180, 'dc:dsa'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [440, 'phmed']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
@@ -510,7 +510,7 @@ const ADM = {
     ['Check ID; confirm consent is signed', 1], ['Keep NPO per anaesthesia / radiology guideline', 1], ['Confirm dual antiplatelets (aspirin / clopidogrel) taken as ordered — do not stop them yourself', 1], ['Check renal function, contrast allergy, clotting and platelets', 1], ['Record baseline GCS, pupils, power (and NIHSS)', 1], ['Groin prep; mark bilateral dorsalis pedis pulses', 1], ['Set up IV access; manage metformin / anticoagulants per guideline', 1],
     ['Stop aspirin / clopidogrel yourself for fear of bleeding', 0], ['Perform baseline GCS (with pupils and limb power) after the procedure / OT, for comparison with later obs', 1], ['No need to ask about allergy', 0], ['No need to void before OT; jewellery and dentures can stay', 0]] },
   lp: { exist: true, tag: 'Prep', name: 'Lumbar puncture (LP)', win: 120, q: 'The doctor will perform an LP. Select the preparation:', items: [
-    ['Confirm consent and indication; check ID', 1], ['Confirm brain imaging (CT) reviewed to exclude raised ICP or mass lesion (doctor\'s decision)', 1], ['Check clotting and platelets; confirm when anticoagulant (e.g. enoxaparin) was held', 1], ['Prepare LP set, manometer, sterile gloves, local anaesthetic and specimen bottles', 1], ['Take blood glucose at the same time to pair with CSF glucose', 1], ['Record baseline GCS, pupils, limb power and vital signs; help into lateral curled position', 1], ['After the procedure: attach the patient label to the CSF specimen bottles at the bedside, check ID against the wristband and send', 1], ['After the procedure: bed rest and neuro obs per guideline; watch headache, leg numbness and puncture site', 1],
+    ['Confirm consent and indication; check ID', 1], ['Confirm brain imaging (CT) reviewed to exclude raised ICP or mass lesion (doctor\'s decision)', 1], ['Check clotting and platelets; confirm when anticoagulant (e.g. enoxaparin) was held', 1], ['Prepare LP set, manometer, sterile gloves, local anaesthetic and specimen bottles', 1], ['Record baseline GCS, pupils, limb power and vital signs; help into lateral curled position', 1],
     ['No need to see the CT, just do it', 0], ['Label the specimen bottles before the procedure and leave them ready on the trolley', 0], ['Continue anticoagulant at the usual dose', 0], ['No need to explain to the patient', 0]] },
   pitpost: { clin: true, pats: 'pitpost', fx: { lvl: 2, ment: 4, phys: 3, inc: 3, surg: 2, iv: true, dx2: true }, tag: 'Admission', name: 'HDU transfer-in: post pituitary surgery', cost: 30, win: 120, q: 'HDU transfers in a patient after transsphenoidal pituitary surgery. Select the admission priorities:', items: [
     ['Handover from HDU: date and type of surgery, any CSF leak, steroids and diabetes insipidus status', 1], ['Check patient ID and post-op orders (position, steroid, DDAVP, etc.)', 1], ['Record baseline GCS, pupils, visual acuity and visual fields', 1], ['Prepare the intake / output chart; confirm IV access and monitoring', 1], ['Check the nasal pack and abdominal fat-graft wound', 1],
@@ -958,8 +958,8 @@ const CHK = {
     ['Check patient ID and the post-procedure handover', 1], ['Monitor GCS, pupils, limb power and vital signs', 1], ['Check the puncture site for bleeding, haematoma or swelling; apply pressure or sandbag as ordered', 1], ['Check dorsalis pedis pulse, colour, warmth and sensation of the punctured limb', 1], ['Keep the punctured limb straight and lie flat for the ordered hours; do not flex the hip', 1], ['Encourage fluids (contrast clearance), chart I/O, watch for allergic reaction', 1],
     ['Get the patient out of bed at once, no need to lie flat', 0], ['No need to check pedal pulses if there\'s no oozing from the puncture site', 0], ['Wait for the round even if the site is swollen', 0], ['Minimise fluid intake to prevent polyuria', 0]] },
   postcare_lp: { title: '🏥 Care after lumbar puncture', cost: 15, q: 'The MO has done the LP at the bedside (CSF sent). Select the post-LP care:', items: [
-    ['Bed rest / lie flat as ordered; encourage fluids if not restricted', 1], ['Check the puncture site for CSF leak, bleeding or swelling', 1], ['Neuro obs and vital signs as per guideline; watch headache, leg numbness or weakness', 1], ['Attach the patient label to the CSF bottles after the procedure, check ID, and send them with the paired blood glucose to the lab promptly', 1], ['For a tap test: reassess gait as ordered and document', 1],
-    ['Sit up and walk around straight away', 0], ['Ignore new leg numbness — it is common', 0], ['Keep the CSF samples in the fridge until the end of the shift', 0]] },
+    ['Bed rest / lie flat as ordered; encourage fluids if not restricted', 1], ['Check the puncture site for CSF leak, bleeding or swelling', 1], ['Neuro obs and vital signs as per guideline; watch headache, leg numbness or weakness', 1], ['Take a blood glucose now to pair with the CSF glucose', 1], ['Specimen identification: label the CSF bottles at the bedside after collection, check name AND HN / HKID against the wristband (two identifiers), then send them with the paired blood sample to the lab promptly', 1], ['For a tap test: reassess gait as ordered and document', 1],
+    ['Sit up and walk around straight away', 0], ['Ignore new leg numbness — it is common', 0], ['Keep the CSF samples in the fridge until the end of the shift', 0], ['Identify the patient by the bed number only when labelling the specimen', 0], ['Label the CSF bottles before the procedure and leave them ready on the trolley', 0]] },
   dc_lp: { title: '🏠 Discharge education: after lumbar puncture (same day)', cost: 15, q: 'The patient is well and going home today after the LP. Select the correct discharge advice:', items: [
     ['Rest at home today; drink plenty of fluids if not restricted', 1], ['Mild headache that improves lying down is common; simple analgesia as advised', 1], ['Return at once for severe headache, fever, neck stiffness, leg weakness / numbness, or leakage at the puncture site', 1], ['Keep the dressing dry; remove it the next day', 1], ['Keep the follow-up for the CSF / tap test result', 1],
     ['Heavy exercise is fine tonight', 0], ['Fever and neck stiffness are normal after LP', 0]] },
@@ -1083,7 +1083,7 @@ function newGame(key) {
   try { const u0 = new SpeechSynthesisUtterance(' '); u0.volume = 0; window.speechSynthesis && speechSynthesis.speak(u0); } catch (e) { }   // iOS：撳掣開始時先解鎖語音
   const sh = SHIFTS[key];
   LEN = sh.len || 480;
-  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(({ day: 300000, eve: 300000, night: 360000 }[key] || 630000) / LEN); TICK_MS = tk;   // 早更、午更 8 分鐘、夜更 10 分鐘（現實時間）
+  const tk = (typeof window.TICK_FORCE === 'number') ? window.TICK_FORCE : Math.round(({ day: 240000, eve: 300000, night: 360000 }[key] || 630000) / LEN); TICK_MS = tk;   // 早更、午更 8 分鐘、夜更 10 分鐘（現實時間）
   const need = [], ELIG = POOL.filter(x => !x.shifts || x.shifts.includes(key));
   const NP2 = key === 'night' ? 6 : key === 'day' ? 6 : 7;   // 開更病人：A 更 6、P 更 7、N 更 6（最多 8 床）
   sh.adm.forEach(a => { const k0 = a[1].split('|')[0]; if (ADM[k0].exist && !need.some(x => x && x.tags && x.tags.includes(k0))) { const c0 = ELIG.filter(x => x.tags && x.tags.includes(k0) && !need.includes(x)), c1 = k0 === 'intub' ? c0.filter(x => x.tags.includes('sjd')) : []; need.push(pick(c1.length ? c1 : c0)); } });
@@ -1138,6 +1138,7 @@ function newGame(key) {
 const tl = t => t.label || TASKS[t.type].label;
 const ROUTINE = ['meds', 'vitals', 'gcs', 'family', 'bell', 'hgt', 'bpchk'];
 function addTask(type, bed, extra) {
+  if (type === 'dc' && ((extra && extra.pat && !PATIENTS.includes(extra.pat)) || S.tasks.some(t => t.status === 'pending' && t.type === 'dc' && t.bed === bed))) return null;   // 同一床唔會有兩個出院任務；病人已出院就唔再開
   if (bed && !(extra && extra.pat) && !['admit', 'fetch', 'phone'].includes(type) && !PATIENTS.some(x => x.bed === bed)) return null;
   const scripted = extra && (extra.sc || extra.then);
   if (type !== 'admit' && !scripted) {
@@ -1182,7 +1183,7 @@ function runAdm(kind) {
     S.exUsed = S.exUsed || [];
     const cand = L.filter(x => x.tags && x.tags.includes(kind)), q = cand.find(x => !S.exUsed.includes(x.name)) || cand[0]; if (!q) return;
     S.exUsed.push(q.name);
-    const go = () => { addTask('admit', q.bed, Object.assign({}, ex, { due: S.min + (A.win || 150) }, kind === 'intub' ? { alarm: INTUB_ALARM() } : {})); toast('📋 ' + A.name + ': ' + q.name, 'warn'); };
+    const go = () => { addTask('admit', q.bed, Object.assign({}, ex, { due: S.min + (A.win || 150) }, kind === 'intub' ? { alarm: INTUB_ALARM() } : {}, kind === 'lp' ? { pat: q, then: () => (S.lpPend = S.lpPend || []).push({ pat: q, bed: q.bed, nodc: 1 }) } : {})); toast('📋 ' + A.name + ': ' + q.name, 'warn'); };
     if (A.ot) addTask('phone', 0, { sc: otCall(q, A), pp: q, label: 'OT call: send patient to OT', then: go }); else if (kind === 'lp') addTask('phone', 0, { sc: moCall(q, 'An LP is planned today — please prepare the LP set and consent, check clotting and any anticoagulants; starting in about 30 minutes.'), pp: q, label: 'MO call: lumbar puncture (LP)', then: () => askPt(q, 'lumbar puncture (LP)', go) }); else go();
   } else {
     if (bedsFull()) return makeRoom(() => runAdm(kind));
@@ -1280,10 +1281,10 @@ function spawn() {
     const a = S.tasks.find(x => x.type === 'admit' && x.pat === e.pat); if (!a || a.status === 'pending') return;
     if (!e.at) e.at = S.min + 30;
     if (!e.done && m >= e.at) { e.done = 1; toast(`💉 Bed ${e.bed} ${e.pat.name}: the MO has done the LP at the bedside`, 'warn');
-      addTask('postcare', e.bed, { pat: e.pat, ck: 'postcare_lp', label: 'Care after LP: ' + e.pat.name, due: S.min + 40, then: () => (S.dayDc = S.dayDc || []).push({ pat: e.pat, bed: e.bed, ck: 'dc_lp', at: S.min + 60 }) }); }
+      addTask('postcare', e.bed, { pat: e.pat, ck: 'postcare_lp', label: 'Care after LP: ' + e.pat.name, due: S.min + 40, then: e.nodc ? undefined : () => (S.dayDc = S.dayDc || []).push({ pat: e.pat, bed: e.bed, ck: 'dc_lp', at: S.min + 60 }) }); }
   });
   (S.dayDc || []).forEach(e => {   // 即日入院、即日出院
-    if (e.sent || m < e.at || (S.key === 'day' && m < 300)) return; e.sent = 1;   // A 更 12:00 後先出院
+    if (e.sent || m < e.at || (S.key === 'day' && m < 300) || S.tasks.some(t => t.status === 'pending' && t.type === 'dc' && t.bed === e.bed)) return; e.sent = 1;   // A 更 12:00 後先出院
     Q(() => addTask('dc', e.bed, { pat: e.pat, ck: e.ck, label: 'Same-day discharge education: ' + e.pat.name, then: () => { const a = S.tasks.find(x => x.type === 'admit' && x.pat === e.pat); if (a) a.dischd = true; S.tasks.forEach(t => { if (t.status === 'pending' && t.bed === e.bed && t.type !== 'dc') t.status = 'cancelled'; }); PATIENTS = PATIENTS.filter(x => x !== e.pat); toast(`🏠 ${e.pat.name} discharged home today — bed ${e.bed} freed`, 'ok'); dirty = true; render(); } }));
   });
   (S.dsaPend || []).forEach(e => {
@@ -1337,7 +1338,7 @@ function spawn() {
       if (L.some(x => (x.tags || []).includes('sdd'))) opts.push('sdd');
       if (L.some(x => /鼻胃/.test(x.trait || '') || (x.tags || []).some(g => g === 'trach' || g === 'vent'))) opts.push('ngchg');
       if (L.some(x => /術後|引流|切除|clipping|coiling|stenting/.test(x.dx || '') && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp'].includes(g)))) opts.push('phproc');
-      if (!opts.length) return; const k = pick(opts); if (k === 'lp') return Q(() => runAdm('lp'));
+      if (!opts.length) return; const k = (S.key === 'day' && opts.includes('lp')) ? 'lp' : pick(opts); if (k === 'lp') return Q(() => runAdm('lp'));
       (S.xev = S.xev || []).push([S.min + 1, k]); return;
     }
     if (e[1] === 'ventct') {   // 插喉病人送 CT
@@ -1483,8 +1484,12 @@ function spawn() {
       const C = L.filter(x => /術後|引流|切除|clipping|coiling|stenting|膿瘍/.test(x.dx || '') && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp', 'vent', 'trach', 'intub', 'emerg'].includes(g)));
       const q = C.length ? pickPt(C) : null; if (!q) return;
       const site = /頸椎/.test(q.dx) ? 'neck wound' : /腰椎/.test(q.dx) ? 'lumbar wound' : 'scalp wound';
-      return addTask('phone', 0, { sc: moCall(q, `Please change the dressing of the ${site}. Prepare the dressing trolley and check the wound packing before you start.`), pp: q, label: `MO call: Bed ${q.bed} change dressing verbal order`,
-        then: () => askPt(q, 'wound dressing change', () => { addTask('stitch', q.bed, { pat: q, atDress: true, dressChg: true, site, label: 'Wound dressing change (verbal order)', due: S.min + 90 }); toast('🧰 Dressing change verbal order: go to the dressing trolley at the nurses\' station', 'warn'); }) });
+      const sc = { from: 'MO call: new order', q: `"I just saw the ${site} on the round. Please change the dressing x 1 for that patient. Prepare the dressing trolley and check the wound packing before you start."`, o: [
+        ['Read back the order and ask which patient (bed / name) the MO means; document it and prepare the dressing trolley', 1, 'The MO did not give the bed — always confirm the patient identity and read the order back before acting.'],
+        ['"OK." and don\'t document', 0, 'Read back and document so the next shift knows.'],
+        ['"Tell the patient and prepare it yourself."', 0, 'The ward nurse is responsible for preparation and coordination.']] };
+      return addTask('phone', 0, { sc, pp: q, label: 'MO call: change dressing x 1 verbal order',
+        then: () => askDressPt(q, site, () => { addTask('stitch', q.bed, { pat: q, atDress: true, dressChg: true, site, label: 'Wound dressing change (verbal order)', due: S.min + 90 }); toast('🧰 Dressing change verbal order: go to the dressing trolley at the nurses\' station', 'warn'); }) });
     }
     if (e[1] === 'phproc') {
       const C = L.filter(x => /術後|引流|切除|clipping|coiling|stenting/.test(x.dx || '') && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp'].includes(g)));
@@ -1753,6 +1758,16 @@ function askPt(q, what, cont) {
   modal('📞 MO verbal order: ' + what, h('div', {}, h('p', {}, 'Which patient is the MO asking for? Select the patient before you start:'),
     list.map(x => h('button', { class: 'opt', onclick: () => { closeModal(); if (x === q) { S.score += 3; hud(); toast('✅ Right patient: Bed ' + q.bed + ' ' + q.name, 'ok'); } else { S.score -= 8; S.mistakes++; hud(); S.issues.push({ text: `MO order (${what}): wrong patient selected (Bed ${x.bed}); the order was for Bed ${q.bed} ${q.name}` }); toast('❌ Wrong patient (-8). The order was for Bed ' + q.bed + ' ' + q.name, 'warn'); } go(); } }, 'Bed ' + x.bed + ' ' + x.name))), { closable: false });
 }
+function askDressPt(q, site, cont) {   // 電話之後揀邊個病人，再睇 e-doc 記錄
+  const list = shuffle(PATIENTS.filter(x => !x.away && x.bed)), edNote = x => x === q ? ['MO round:', `Yesterday packed 10 cm ribbon gauze to ${site}.`, 'Management', '- change dressing x 1'] : ['MO round:', 'No wound dressing order today.'];
+  modal('📞 MO verbal order: change dressing', h('div', {}, h('p', {}, 'Which patient is the MO asking for? Choose the patient, then check the e-Doc:'),
+    list.map(x => h('button', { class: 'opt', onclick: () => {
+      if (x === q) { S.score += 3; hud(); } else { S.score -= 8; S.mistakes++; hud(); S.issues.push({ text: `MO order (wound dressing change): wrong patient selected (Bed ${x.bed}); the order was for Bed ${q.bed} ${q.name}` }); }
+      closeModal(); modal(`🧾 Bed ${x.bed} ${x.name} | e-Doc`, h('div', {}, cmsShell(x, { tabs: ['e-Documentation (e-Doc)'], body: [pnotePlain(edNote(x), 'MO round')] }),
+        x === q ? null : h('p', { class: 'sc b' }, `❌ Wrong patient (-8). The order was for Bed ${q.bed} ${q.name}.`),
+        h('button', { class: 'btn', onclick: () => { closeModal(); setTimeout(cont, 0); } }, 'Continue')), { closable: false });
+    } }, 'Bed ' + x.bed + ' ' + x.name))), { closable: false });
+}
 function pickTask(ts) {
   modal('Choose a task', h('div', {}, ts.map(t => h('button', { class: 'opt', onclick: () => { closeModal(); startTask(t); } },
     `${TASKS[t.type].icon} ${tl(t)} (${Math.max(0, t.due - S.min)} min left)`))));
@@ -1826,7 +1841,7 @@ function showIntro() {
     h('p', {}, h('b', {}, `${sh.name}: ${WARD} ` + (PATIENTS.length >= NBED ? `All ${NBED} beds occupied (full); beds free up after discharges` : `Beds 1–${PATIENTS.length} occupied, beds ${PATIENTS.length + 1}–${NBED} empty, reserved for new admissions`))),
     bedRows(true),
     h('div', { style: 'padding:10px 0;border-bottom:1px solid #ffffff18;line-height:1.6' }, h('b', { style: 'display:block;font-size:15px;margin-bottom:4px' }, 'Expected admissions'), h('div', { style: 'color:#cfd8e3' }, adm.join('; '))),
-    h('p', {}, h('b', {}, 'How it works: '), 'Each shift runs in real time (about 5 min for day and afternoon, 6 min for night); time keeps running while you do tasks. Tap the bed badges to handle tasks; before the medication round you first fetch the drug trolley from the treatment room. Answer the phone at the nurses\' station — it hangs up if it rings too long. The toilet, lunch box and sofa restore bladder, hunger and stamina, but walking there takes time. When stamina runs out you are exhausted.'),
+    h('p', {}, h('b', {}, 'How it works: '), 'Each shift runs in real time (about 4 min for day, 5 min for afternoon, 6 min for night); time keeps running while you do tasks. Tap the bed badges to handle tasks; before the medication round you first fetch the drug trolley from the treatment room. Answer the phone at the nurses\' station — it hangs up if it rings too long. The toilet, lunch box and sofa restore bladder, hunger and stamina, but walking there takes time. When stamina runs out you are exhausted.'),
     h('button', { class: 'btn', onclick: closeModal }, 'Start shift ▶'),
     h('button', { class: 'btn ghost', onclick: showStart }, 'Change shift')), { closable: false, hold: true });
 }
@@ -2245,12 +2260,10 @@ function doDressChg(t, p) {
     let pts = 0; const L = [];
     if (!o.ok) { pts -= 12; L.push(`Wrong patient (should be bed ${p.bed} ${p.name})`); toast('❌ Wrong patient! Corrected — please check again', 'bad'); } else pts += 6;
     const opts = [
-      ['Stop the dressing, search the wound bed, clarify with the colleagues who did the last dressing, and inform the MO', 1, 'A retained gauze is a serious risk (infection, abscess). The record says 2 pieces of packing but only 1 came out — stop, search the wound bed, clarify with colleagues and inform the MO; consider an incident report.'],
-      ['Continue the dressing and document that 2 pieces of gauze were removed', 0, 'Documenting something that did not happen is falsification — and a piece of gauze may still be in the wound.'],
-      ['Continue the dressing and document that 1 piece was removed — no need to tell anyone', 0, 'The count does not match the last record — you must stop, search, and inform the MO.'],
-      ['Pack the wound with 2 new pieces so the count matches', 0, 'This hides a possible retained gauze — stop and search the wound bed first.']];
-    modal(`🧰 Bed ${p.bed} ${p.name} | Wound dressing change`, h('div', {}, h('div', { class: 'order' }, h('b', {}, '📞 Verbal order record'), h('div', { class: 'mono' }, `Bed ${p.bed} ${p.name}: change the dressing of the ${t.site}.`)),
-      h('p', {}, 'You open the old dressing and remove the packing gauze: ', h('b', {}, 'only 1 piece'), ' comes out. The last dressing record says ', h('b', {}, '2 pieces of gauze were packed'), ' into the wound.'),
+      ['Stop the dressing, clarify with the staff who completed yesterday\'s wound record, and inform the MO of the discrepancy', 1, 'The record says 10 cm ribbon gauze was packed but only 5 cm came out — a piece may be retained in the wound. Stop, clarify with the colleague who did the last dressing and inform the MO; consider an incident report.'],
+      ['Continue the dressing and document that 10 cm ribbon gauze was removed, then pack 10 cm ribbon gauze and record it in the wound and packing module', 0, 'Documenting 10 cm removed when only 5 cm came out is falsification — and 5 cm of gauze may still be inside the wound.']];
+    modal(`🧰 Bed ${p.bed} ${p.name} | Wound dressing change`, h('div', {}, h('div', { class: 'order' }, h('b', {}, '📞 Verbal order record'), h('div', { class: 'mono' }, `Bed ${p.bed} ${p.name}: change dressing x 1 (${t.site}).`)),
+      h('p', {}, 'The wound and packing module recorded yesterday: ', h('b', {}, '10 cm ribbon gauze packed'), ` into the ${t.site}. When you open the dressing, only `, h('b', {}, '5 cm ribbon gauze'), ' comes out.'),
       h('p', {}, h('b', {}, 'What will you do?')),
       shuffle(opts.slice()).map(x => h('button', { class: 'opt', onclick: () => {
         S.tasks.forEach(y => { if (y === t) y.atDress = false; });
