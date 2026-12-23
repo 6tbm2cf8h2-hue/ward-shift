@@ -1912,7 +1912,7 @@ function finish(t, delta, text, cost, good, issue, after) {
   t.status = 'done'; S.done++;
   if (t.late && delta > 0) delta = Math.round(delta / 2);   // 超時完成：只得一半分
   t.good = !(good === false || delta < 0);
-  if (t.then) { const th = t.then; t.then = null; th(); }
+  const th = t.then || null; t.then = null;   // then 留到撳 Continue 先行（否則 then 開嘅視窗會被「Done」視窗蓋走）
   if (delta > 0 && S.stamina < 30) delta = Math.round(delta / 2);
   if (delta < 0) S.mistakes++;
   S.score += delta; hud();
@@ -1920,7 +1920,7 @@ function finish(t, delta, text, cost, good, issue, after) {
   modal(good === false ? '⚠️ Caution' : '✅ Done', h('div', {},
     h('p', {}, text),
     h('p', { class: 'sc ' + (delta >= 0 ? 'g' : 'b') }, (delta >= 0 ? '+' : '') + delta + ' points'),
-    h('button', { class: 'btn', onclick: () => { closeModal(); dirty = true; render(); if (after) after(); } }, 'Continue')), { closable: false });
+    h('button', { class: 'btn', onclick: () => { closeModal(); if (th) th(); dirty = true; render(); if (after) after(); } }, 'Continue')), { closable: false });
 }
 function openTask(id) {
   const t = S.tasks.find(x => x.id === id);
