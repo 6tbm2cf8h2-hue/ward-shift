@@ -2036,6 +2036,9 @@ function pnote(lines, sub, who) {
     who ? h('div', { style: 'font-size:12px;margin-top:2px' }, 'Patient: ', h('b', {}, who)) : null,
     sub ? h('div', { class: 'mute', style: 'font-size:11px' }, sub) : null, h('div', { class: 'mg' }, 'Management'), lines.map(l => h('div', { class: 'li' }, l)));
 }
+function pnotePlain(lines, sub) {   // 純文字 e-doc 記錄（唔係剔選清單）
+  return h('div', { class: 'pn' }, h('div', { class: 'ph' }, 'Progress Note | Dr. ' + drName() + ' | NEU', h('small', {}, dMY(gDate(0)) + ' ' + hhmm(nowM() - 25))), sub ? h('div', { class: 'mute', style: 'font-size:11px' }, sub) : null, h('div', { style: 'white-space:pre-line;padding:4px 0;line-height:1.5' }, lines.join('\n')));
+}
 function ipmBox(title, head, rows) { return h('div', { class: 'ipm' }, h('div', { class: 'ih' }, title), h('div', { class: 'ib' }, head ? h('table', {}, h('tr', {}, head.map(k => h('th', {}, k))), rows.map(r => h('tr', {}, r.map(c => h('td', {}, c))))) : rows.map(l => h('div', { style: 'padding:2px 0;font-weight:700' }, l)))); }
 const edoc = (title, lines) => /e-doc/i.test(title) ? pnote(lines, title.replace(/^\S+\s*/, '')) : /IPMOE/.test(title) ? ipmBox(title.replace(/^\S+\s*/, ''), null, lines) : h('div', { class: 'cms-pnl' }, h('b', {}, title), lines.map(l => h('div', {}, l)));
 function genie(rows, note) {
@@ -2119,18 +2122,18 @@ function rpInv(t, p) {
 function rpOrder(t, p) {
   const kind = t.rk, head = h('p', { class: 'mute' }, `${p.name}（${p.age} y）${DX(p)}`);
   const sc = kind === 'drain'
-    ? { ed: ['Post-op day 1, bilateral burr hole with bilateral subdural drains. GCS E4V4M6.', 'Drain output — left: 50 ml blood-stained fluid; right: 10 ml blood-stained fluid.', 'Management:', '- Clamp drain and off drain today'], q: 'The e-doc Management box says "clamp drain and off drain today" but does not say which side, and the patient has bilateral drains. What will you do?', o: [
+    ? { ed: ['MO round:', 'Post-op day 1, bilateral burr hole with bilateral subdural drains. GCS E4V4M6.', 'Drain output :', 'left: 50 ml blood-stained fluid;', 'right: 10 ml blood-stained fluid.', '', 'Management:', '- Clamp drain and off drain today'], q: 'The e-doc Management box says "clamp drain and off drain today" but does not say which side, and the patient has bilateral drains. What will you do?', o: [
         ['Clarify with the MO which drain(s) to clamp and when to remove them (left only? right stays open?) before doing anything', 1, 'Correct: with bilateral drains the order must be unambiguous. Clarify with the MO (left only, right to stay on free drainage, timing of removal) before clamping, then observe GCS, pupils and the wound.'],
         ['Clamp both drains', 0, 'Not clarified — clamping both was not clearly ordered and risks re-accumulation on the right side.'],
         ['Clamp the right drain because its output is smaller', 0, 'Never choose the side yourself — clarify with the MO.'],
         ['Clamp the left drain and pull it out yourself', 0, 'Removing the drain is the MO\'s procedure, and the order needs clarifying first.']], issue: 'Bilateral subdural drains: order not clarified with the MO before clamping' }
-    : { ed: ['MO order: resume DAT (diet as tolerated).', 'Current neuro obs: GCS E3V3M5 (the patient was E4V5M6 on admission — condition has changed).'], q: 'What will you do about the diet order?', o: [
+    : { ed: ['MO round:', 'GCS E3V3M5', 'Vitals stable', 'Management:', 'resume DAT (diet as tolerated).'], q: 'What will you do about the diet order?', o: [
         ['Withhold the diet for now and clarify with the MO: DAT is not the same as a regular diet, the patient\'s condition has changed since admission, and a speech therapist swallowing assessment is needed before any oral intake', 1, 'DAT means diet as tolerated, not a regular diet. With a GCS of E3V3M5 the swallow is unsafe — aspiration risk — so hold oral intake and ask for a speech therapist review first.'],
         ['Resume a regular diet as ordered', 0, 'DAT is not a regular diet, and GCS E3V3M5 means a high aspiration risk — a swallowing assessment comes first.'],
         ['Give a soft diet and feed slowly', 0, 'The swallow has not been assessed — any oral diet is unsafe until the speech therapist reviews the patient.'],
         ['Ask the family to feed the patient small amounts', 0, 'This still risks aspiration — withhold oral intake until the swallowing assessment is done.']], issue: 'MO order to resume DAT was not clarified despite a GCS drop (aspiration risk)' };
   modal(`👨‍⚕️ MO round ${t.rpNo || 1}/${t.rpN || 1} | Bed ${p.bed} ${p.name}`, h('div', {}, head,
-    cmsShell(p, { tabs: ['e-Documentation (e-Doc)'], body: [pnote(sc.ed, 'MO round new order')] }),
+    cmsShell(p, { tabs: ['e-Documentation (e-Doc)'], body: [pnotePlain(sc.ed, 'MO round new order')] }),
     h('p', {}, h('b', {}, sc.q)),
     shuffle(sc.o.slice()).map(o => h('button', { class: 'opt', onclick: () => {
       if (o[1]) finish(t, 22, 'Correct: ' + o[2], 10, true); else finish(t, -22, o[2], 10, false, `Bed ${p.bed}: ${sc.issue}`);
@@ -2494,7 +2497,7 @@ function isDue(d) { const f = freqOf(d), sl = slotsOf(f); if (!f || !sl || /\bPR
 function lastDose(t, viol) {
   const d = t.drug, f0 = freqOf(d), N = nowAbs(), prn = /PRN/i.test(d), stat = /\bstat\b/i.test(d);
   if (!t.force && !t.newRx) { const pL = P(t.bed), gv = pL && pL.lastGive && pL.lastGive[marParse(d).name], slL = slotsOf(f0), ivL = f0 ? (slL ? 1440 / slL.length : (f0.h || 6) * 60) : 360;
-    if (gv != null && S.min - gv < ivL * 0.75) { const at = hm(N - (S.min - gv)); return { lastAt: at, txt: 'Given at ' + at + ' (' + agoE(S.min - gv) + ')', hold: true, why: `${marParse(d).name} was already given at ${at} (${agoE(S.min - gv)}) — the interval is ${f0 ? f0.nm : 'Q6H'}, so another dose is too soon. `, cells: ['—', [{ t: 'STAT', s: 'given', at }], '—'] }; } }
+    if (gv != null && S.min - gv < (prn ? ivL * 0.75 : 180)) { const at = hm(N - (S.min - gv)); return { lastAt: at, txt: 'Given at ' + at + ' (' + agoE(S.min - gv) + ')', hold: true, why: `${marParse(d).name} was already given at ${at} (${agoE(S.min - gv)}) — the interval is ${f0 ? f0.nm : 'Q6H'}, so another dose is too soon. `, cells: ['—', [{ t: prn ? 'PRN' : 'STAT', s: 'given', at }], '—'] }; } }
   if (t.force || t.newRx) return { txt: 'New order — first dose, not given yet', hold: false, cells: ['—', '☐', '—'] };
   if (stat && !prn) return { txt: 'Stat order (single dose) — not given yet', hold: false, cells: ['—', 'STAT ☐', '—'] };
   if (/IVF/.test(d)) return { txt: 'Continuous infusion — check rate and volume infused', hold: false, cells: ['IVF', 'IVF', 'IVF'] };
@@ -2524,8 +2527,8 @@ function lastDose(t, viol) {
   } else {
     if (prev != null && Math.random() < .3 && N - (prev + 75) >= 180) { last = prev + rnd(45, 100); if (N - last < 180) last = N - 180; late.set(prev, last); }
     if (N - last < 180 && prev != null && N - (prev - 60) >= 185) last = Math.min(last, N - rnd(185, 200));
-    const need = Math.max(180, iv * 0.75); if (N - last < need && prev != null && N - (prev - 60) >= need + 5) last = Math.min(last, N - rnd(need + 5, need + 25));   // 非錯誤情境：上一劑時間設定為已隔足 3 小時
-    if (N - last < Math.max(180, iv * 0.75)) { hold = true; kind = 'gap0'; why = `The last dose was given at ${hm(last)} (${agoE(N - last)}) — too soon for another dose. `; }
+    const need = 180; if (N - last < need && prev != null && N - (prev - 60) >= need + 5) last = Math.min(last, N - rnd(need + 5, need + 25));   // 非錯誤情境：上一劑時間設定為已隔足 3 小時
+    if (N - last < 180) { hold = true; kind = 'gap0'; why = `The last dose was given at ${hm(last)} (${agoE(N - last)}) — too soon for another dose. `; }
   }
   const atOf = o => late.has(o) ? late.get(o) : o === prev && kind === 'given' ? prevAt : o === prev && kind !== 'stat' ? last : (kind === 'given' && o === ds) ? last : o + (((o / 60) * 7) % 31);
   const d0 = Math.floor(N / 1440) * 1440, cell = (k, fu) => occ.filter(o => o >= d0 + 1440 * k && o < d0 + 1440 * (k + 1)).map(o => fu && o !== ds ? { t: H(o), s: 'fu' } : late.has(o) ? { t: H(o), s: 'late', at: hm(late.get(o)) } : given.has(o) ? { t: H(o), s: 'given', at: hm(atOf(o)) } : { t: H(o), s: 'todo' });
@@ -2653,7 +2656,7 @@ function medThemePost(t, p) {
     else { t.row.temp = t.temp; H(['Temperature', t.temp + ' °C'], `This PRN is for fever, but the temperature is only ${t.temp}°C (not >38°C) — indication not met. `); }
   }
   if (t.th === 'allergy') H(['Allergy', p.allergy], t.alVar === 'cortal' ? 'The patient is allergic to Cortal, which contains aspirin — the prescribed drug is aspirin. Free-text allergies are not checked by the system, so check the ingredients (Drugs Ingredient Search), withhold and ask the MO to review. ' : t.alVar === 'coltalin' ? 'The patient is allergic to Coltalin-ND, which contains paracetamol — the prescribed drug is paracetamol. Free-text allergies are not checked by the system, so check the ingredients (Drugs Ingredient Search), withhold and ask the MO to review. ' : t.alVar === 'saridon' ? 'The patient is allergic to Saridon, which contains paracetamol (with propyphenazone and caffeine) — Panadol is paracetamol (check the ingredients with Drugs Ingredient Search). Withhold, clarify the allergy details and ask the MO to review. ' : t.alVar === 'amp' ? 'The patient is allergic to ampicillin (penicillin group) and ceftriaxone is a cephalosporin with possible cross-reactivity — withhold, clarify the allergy history and ask the MO to review. ' : `Patient is allergic to ${p.allergy} — ${marParse(t.drug).name} is in the same group. `);
-  if (t.th === 'route') { const ro = /\bPO\b/i.test(t.drug) ? 'IV' : 'IM', rn = /\bPO\b/i.test(t.drug) ? 'PO' : 'IV'; H(['Prepared route', ro + ' (order: ' + rn + ')'], `The route prepared (${ro}) does not match the order (${rn}) — wrong route. `); }
+  if (t.th === 'route') { const ro = /\bPO\b/i.test(t.drug) ? 'IV' : 'IM', rn = /\bPO\b/i.test(t.drug) ? 'PO' : 'IV'; t.prep = ro + ' route (' + (ro === 'IM' ? 'intramuscular injection' : 'IV injection / line')+ ')'; H(['Prepared route', ro + ' (order: ' + rn + ')'], `The route prepared (${ro}) does not match the order (${rn}) — wrong route. `); }
   if (t.th === 'diluent') H(['Diluent on order', 'Normal saline (NS)'], 'Noradrenaline is not compatible with normal saline — it should be diluted in 5% dextrose (D5W) per the protocol. The e-doc and IPMOE both say NS, so withhold and ask the MO to correct the order. ');
   if (t.th === 'altday') H(['e-doc vs MAR', 'alternate day vs daily'], 'e-doc says thyroxine 25mcg on alternate days but IPMOE / MAR says daily — a frequency mismatch. Withhold and ask the MO to correct the order. ');
   if (t.th === 'dilantin') H(['Order route / rate', '750 mg IV bolus'], 'IV phenytoin (Dilantin) must not be given as a bolus: give it as a slow infusion over about 15 minutes (not faster than 50 mg/min) with ECG and BP monitoring — a bolus can cause arrhythmia and hypotension. Withhold and ask the MO to clarify. ');
