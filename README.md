@@ -444,3 +444,6 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - p96：①MO round 恢復 DAT、SDD 嘅 e-doc 改為純文字記錄（唔再剔選）；②錯途徑題顯示實際準備嘅途徑（IM／IV）；③PRN 藥已派過後，MAR 都顯示「PRN ✔ last 時間」；④TDS（08/12/17）前後 1.5 小時內可派，兩劑最少隔 3 小時（11:xx 派 12:00 嗰劑唔再誤判）。
 - PRN 藥：MAR 上面嗰行字直接寫「last given at HH:MM (x h ago)」，唔使再 hover。
 - PRN 藥 MAR：今日（TODAY）嗰格一定顯示「PRN ✔ last 時間」，如果係昨日派嘅會加（22/12）；其他格顯示 —。
+- PRN MAR 修正：昨日派嘅 PRN 只放喺昨日格（✔，撳／hover 見時間），今日冇派就係 —；今日派過先喺今日格顯示 ✔。
+- PRN：取消黃字「last given at ...」，只靠 MAR 格 hover／撳 ✔ 睇時間。
+- Syr KCl／Resonium 療程：刪除紅字（Indication／latest K）同「Course: x of 3 doses given …」，只保留「Hover / tap ✔ in the MAR to see each time.」；NPOEM／BNO 提示仍保留。
