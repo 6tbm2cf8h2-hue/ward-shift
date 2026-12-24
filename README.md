@@ -464,3 +464,9 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - p113：病房開放到 10 張床（9–10 號床喺左下，原本「Closed」）；開更人數 A 7、P 9、N 8；A 更加收一個 Minor head injury（約 09:55，A&E）；P／N 更只會喺病人數少過開更人數時先自動補新症，留返空床畀預定收症；中央監察向右移少少，唔遮住 10 號床；床位卡改做一行 5 張。
 - p114：A 更 Minor head injury（約 09:55，A&E）改為急症入院：響急症入院警示燈、語音同彈出提示，入院後加做基線 GCS 並通知 MO。
 - p115：P／N 更改返一有空床就自動補新症，並改為五種出血：ICH、SAH、小腦 ICH、SDH、EDH，每種有 EOT 同保守治療兩個版本，輪住出現、盡量唔重複；最後 150 分鐘只收保守治療。剩返最後一張空床時優先收預定症；暫時冇人可以出院時，新症會遲啲再試，唔會消失。SDH 緊急手術左右側而家同診斷一致。
+- p116：Subdural drain 術後護理清單刪走重複嘅 blood loss／I/O（而家只喺「Chart blood loss and I/O from OT」一項出現）；A 更 MO round 引流管個案改為雙側 EVD（ICH＋IVH 術後、用呼吸機嗰位病人），正確答案改為「Clarify with the MO which side to clamp and remove」，並固定排第一個。
+- p117：遊戲內置問卷——揀更後先做 pre-test（職級、年資＋5 題，可跳過，唔會即時俾答案）；完更或 GAME OVER 畫面做 post-test（同一組 5 題＋滿意度＋好／唔好），之後顯示前後分數同解釋。主頁有「New participant」（共用裝置）同「Organiser」匯出 CSV。答案預設只存喺裝置；`SURVEY_URL` 填上 Google Apps Script 網址就會自動傳送。
+- p118：①問卷改為 10 題（5 題 Q&S：藥物過敏、病人核對、危重轉送、醫囑不清、傷口遺留紗布；5 題神經科：顱內壓、EDH、EVD、垂體術後、急性中風），滿意度改 0–10 直尺，意見改為 areas of appreciation／improvement；post-test 只喺 N 更結束後出現；CSV 欄位同儲存 key 已更新（舊 5 題答案唔會混入）。②N 更真實時間 6 → 5 分鐘。③P 更 19:24–20:45、N 更 04:52–06:45 加任務。④N 更新增 EOT 術後 EVD 個案（賀兆麟，虛構）：開更即做 EVD 護理，約 22:05 EVD 波形變平 → Task 1 懷疑咩事 → Task 2 處理。
+- p119：問卷改為配合 A 更：post-test 喺 A 更完咗（唔使過關）就出現；題目改 6 條（Q&S：藥物過敏 Septrin／Sulfa、LP 標本病人核對、危重病人轉送；Neuro：輕微頭部創傷、subdural drain、垂體術後），全部對應 A 更每局必有任務，A 更 IPMOE 過敏情境固定為 Sulfa＋Septrin；儲存 key 更新（舊答案唔混入）。A 更最尾一小時加 13:44 IPMOE 新醫囑同 14:06 I/O 任務。
+- p120：①A 更藥物過敏任務同問卷第 1 題改為 Penicillin 過敏＋Tazocin 4.5g Q8H IV；儲存 key 更新。②MO 電話低血鈉情境：Sodium chloride tablet 由 600mg 改為 900mg（1 粒）PO TDS。③IPMOE 發現醫囑有問題嘅完成文字改為「Withhold the drug and inform the MO to correct the order」，同問卷答案一致（流程不變，唔使做 SBAR）。
+- p121：A 更保留 Septrin（Sulfa 過敏）IPMOE 任務，改喺 13:44 出現（取代 p119 加嘅劑量核對任務）；Tazocin（Penicillin 過敏）照舊約 12:10–12:35，兩個每局都有。
