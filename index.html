@@ -153,6 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .two{display:grid;gap:6px}
 .opt{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:var(--panel2);padding:11px 12px;margin:6px 0;line-height:1.45}
 .opt.sel{outline:2px solid var(--acc);background:#42616f}
+.opt[data-l]::before{content:attr(data-l) ". ";font-weight:700}.ohint{font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 2px}.inforow{display:grid;gap:8px;background:var(--panel2);border-radius:10px;padding:12px;margin:8px 0}.inforow>div{display:grid;grid-template-columns:90px 1fr;gap:8px;line-height:1.4}
 .opt.chk::before{content:"☐ "}.opt.chk.sel::before{content:"☑ "}
 .order{background:#1f2b32;border-radius:10px;padding:10px;margin-bottom:10px;line-height:1.7}
 .band{color:var(--warn)}
@@ -394,7 +395,7 @@ let TICK_MS = 625;             // 現實 0.5 秒 = 遊戲 1 分鐘
 const SHIFTS = {
   day:   { name: 'Day shift (A)', lv: 1, wm: 1.15, start: 420, len: 450, f: 1.0, medN: 3, meds: [3, 240, 420], hgtAt: [15, 425], gcsAt: [0, 180], phone: 0, family: 0, seiz: 0, det: 0, pit: 330, ph: [320], backAt: 0,
     pit: 205,
-    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [75, 'vsalarm'], [80, 'kcourse'], [95, 'phmed'], [120, 'round'], [235, 'phdress'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergyA'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [300, 'dc:a'], [395, 'labrep'], [404, 'ipmoe:allergy2'], [415, 'bell'], [426, 'io'], [432, 'vsalarm']], adm: [[62, 'dsa|ctp'], [85, 'tumourot|spinetum'], [175, 'mhi'], [310, 'pitpost']],
+    ev: [[5, 'ipmoe:ok'], [12, 'lab'], [305, 'family'], [55, 'bell'], [36, 'vsalarm'], [80, 'kcourse'], [46, 'phmed'], [120, 'round'], [235, 'phdress'], [265, 'sra'], [140, 'ipmoe:dose'], [150, 'proc'], [200, 'ventx'], [90, 'csc'], [270, 'dvt'], [165, 'bell'], [190, 'bell'], [205, 'labrep:na'], [300, 'sdpost'], [215, 'critct'], [235, 'labrep:trop'], [225, 'vsalarm'], [250, 'phmed'], [290, 'bell'], [310, 'ipmoe:allergyA'], [330, 'labrep:inr'], [340, 'family'], [370, 'phmed'], [300, 'dc:a'], [395, 'labrep'], [404, 'ipmoe:allergy2'], [415, 'bell'], [426, 'io'], [432, 'vsalarm']], adm: [[62, 'dsa|ctp'], [85, 'tumourot|spinetum'], [175, 'mhi'], [310, 'pitpost']],
     desc: '07:00–14:30 | Workload: light' },
   eve:   { name: 'Afternoon shift (P)', lv: 2, wm: 1.0, start: 780, len: 480, f: 1.25, medN: 3, meds: [3, 245, 420], hgtAt: [20, 105, 210, 280, 360, 430], gcsAt: [0, 180, 360], phone: 0, family: 0, seiz: 0, det: 0, ph: [260], backAt: 0,
     klab: true, pit: 330, medKR: [300], ev: [[90, 'airs'], [20, 'vsalarm'], [45, 'labrep:kcl'], [58, 'phmed'], [60, 'dc:str'], [100, 'postemb'], [120, 'ettchk'], [250, 'family'], [95, 'kcourse'], [100, 'io'], [110, 'sddout'], [115, 'labrep:na'], [130, 'vsalarm'], [140, 'seizure'], [150, 'labrep:inr'], [165, 'ipmoe:dose'], [170, 'sedmri'], [180, 'dc:dsa'], [105, 'strokecall'], [200, 'vdys'], [270, 'vdesat'], [190, 'phmed'], [215, 'labdoc'], [225, 'vsalarm'], [230, 'infdrop'], [240, 'ventct'], [250, 'airs'], [255, 'ipmoe:lab'], [260, 'tubeblk'], [285, 'arrest:dnr'], [290, 'ipmoe:allergy'], [300, 'dc:ctp'], [315, 'tubeout'], [320, 'labrep'], [345, 'lab'], [360, 'ipmoe:wrongpt'], [384, 'bell'], [395, 'labrep'], [406, 'vsalarm'], [416, 'io'], [426, 'ipmoe:dose'], [434, 'bell'], [440, 'phmed'], [450, 'labrep'], [458, 'vsalarm'], [465, 'bell']], adm: [[20, 'stroke'], [120, 'tumeot|ichot'], [75, 'emboli2']],
@@ -457,6 +458,8 @@ const TASKS = {
   vdys:     { icon: '🫁', label: 'Ventilator dyssynchrony', win: 30 },
   sddout:   { icon: '🩸', label: 'Subdural drain dislodged', win: 30 },
   tubeblk:  { icon: '🫁', label: 'Airway tube blocked (ETT / tracheostomy)', win: 20 },
+  scanout:  { icon: '🩻', label: 'Send patient to the lift for imaging', win: 30 },
+  scanback: { icon: '🛗', label: 'Collect patient from the lift', win: 30 },
   evdblk:   { icon: '🧠', label: 'EVD waveform flat', win: 25 },
   evdmx:    { icon: '🧠', label: 'Suspected blocked EVD: management', win: 25 },
   ptfall:   { icon: '🚨', label: 'Patient fall', win: 30 },
@@ -536,93 +539,81 @@ const GCS = {   // 按 GCS 2014 (Teasdale et al.) 英文用語
 const PHONE = [
   // ---- 醫生來電加醫囑 ----
   { from: 'MO call: new order', q: '"Bed {b} {n}: add Labetalol 10mg IV, give only if SBP >160. Please take it down."', iss: 'Bed {b} new order: Labetalol IV (give if SBP >160), read back', o: [
-    ['Read back drug, dose, route and condition; check BP and HR before giving; ask the MO to enter the order', 1, 'Read-back and confirming the condition is the safe practice.'],
-    ['"OK, noted."', 0, 'Verbal orders must be read back: drug, dose, route and condition.'],
-    ['"I\'ll administer it as soon as SBP is a bit high."', 0, 'Follow the ordered condition and watch the heart rate.']] },
+    ["Repeat the full order back, then check BP and HR", 1, "Repeat the drug, dose, route and condition. Give it only if SBP is >160, and check HR first."],
+    ["Give the first dose now, as the order is urgent", 0, "Give it only if SBP is >160. Read the order back and check BP and HR first."],
+    ["Note it on the handover sheet for the next shift", 0, "Read a verbal order back at once, and ask the MO to enter it."]] },
   { from: 'MO call: new order', q: '"Bed {b} {n}: inform me at once if the drain output is >100mL in an hour; record drain output and colour hourly tonight."', pf: p => p.dx.includes('drain'), iss: 'Bed {b} drain: notify criterion recorded (>100mL/h → inform MO)', o: [
-    ['Read back the criterion, record drain output and colour hourly, observe neuro status and wound', 1, 'Clear criteria and regular charting detect over-drainage or bleeding early.'],
-    ['"OK."', 0, 'Read back and document, and make sure the next shift knows.'],
-    ['"No need to chart the drain — empty it when full."', 0, 'Drain output is an important observation and must be charted.']] },
+    ["Repeat the 100 mL limit back and chart output hourly", 1, "A clear limit and hourly charting help you find over-drainage or bleeding early."],
+    ["Clamp the drain whenever the bag reaches 100 mL", 0, "Do not clamp a drain without an order. Inform the MO instead."],
+    ["Add up the total drainage once at the end of the shift", 0, "The order is for hourly charting. A late total can miss sudden bleeding."]] },
   { from: 'MO call: new order', q: '"Bed {b} {n}: CT brain today and keep NPO, radiology will call."', iss: 'Bed {b}: CT brain booked, NPO arranged', o: [
-    ['Read back, arrange NPO and escort, check consent / contrast needs, record the time', 1, 'Read back and prepare so there is no delay.'],
-    ['"OK, but no need for NPO."', 0, 'Follow the order; ask if in doubt.'],
-    ['"Let radiology tell the patient themselves."', 0, 'The ward is responsible for preparing the patient.']] },
+    ["Stop food and drinks, and check consent and allergies", 1, "Read the order back, then prepare the patient so there is no delay."],
+    ["Let the patient finish lunch while waiting for the slot", 0, "The order is NPO. Eating may delay the scan and increases the aspiration risk."],
+    ["Leave the preparation to the radiology nurse", 0, "The ward prepares the patient before the scan."]] },
   { from: 'MO call: new order', q: '"Bed {b} {n}: change to Q1H neuro obs tonight; call me if GCS drops 2 or pupils become unequal."', iss: 'Bed {b}: Q1H neuro obs, notify criteria written on the chart', o: [
-    ['Read back the frequency and notify criteria, update the obs chart and remind the next shift', 1, 'Documenting the notify criteria prevents them being missed at handover.'],
-    ['"OK."', 0, 'You should read back and document so the next shift knows.'],
-    ['"Q4H is enough in our ward."', 0, 'Follow the order and the clinical need.']] },
+    ["Start hourly obs and write the call criteria on the chart", 1, "Written criteria are less likely to be missed at handover."],
+    ["Keep 4-hourly obs unless the patient looks drowsy", 0, "The order is Q1H. Waiting for drowsiness may be too late."],
+    ["Do one full set now, then let the patient sleep until 06:00", 0, "Neuro obs must continue hourly overnight, even if the patient is asleep."]] },
   { from: 'MO call: new order', q: '"Bed {b} {n}: take PT/APTT and preserve 4 units plasma, OT tomorrow morning."', iss: 'Bed {b}: PT/APTT taken and 4 units plasma requested, awaiting results', o: [
-    ['Read back, check patient ID, test requirements and blood bank procedure, label at bedside and send promptly', 1, 'Blood specimen labelling and checking are critical.'],
-    ['"Take it first, preserve plasma later."', 0, 'Specimens must be checked and labelled at the bedside immediately.'],
-    ['"Take it tomorrow morning."', 0, 'Pre-op tests need time.']] },
+    ["Check the wristband, then label the tube at the bedside", 1, "Two identifiers and bedside labelling prevent a wrong blood in tube error."],
+    ["Print the labels first and stick them on the empty tubes", 0, "Label only after collection, at the bedside."],
+    ["Leave the blood for the morning round", 0, "Pre-op results and plasma need time to prepare."]] },
   // ---- 其他部門 ----
-  { from: 'Radiology call', q: '"CT perfusion slot in 20 min — send bed {b} {n} down."', o: [
-    ['Check IV access, renal function, contrast allergy, NPO and consent; arrange escort', 1, 'Full preparation before imaging prevents delays and incidents.'],
-    ['"You prepare the patient yourselves."', 0, 'Hand over clearly before imaging.'],
-    ['Send the patient down even if not ready', 0, 'Poor preparation means the patient is sent back or put at risk.']] },
-  { from: 'Angiography suite call', q: '"DSA suite is ready — send bed {b} {n}."', o: [
-    ['Confirm ID, consent, NPO, allergy, renal function, IV, baseline GCS / pupils and groin prep, then hand over', 1, 'Pre-procedure checks and baseline neuro obs are essential.'],
-    ['"The patient is here, wheel him away yourselves."', 0, 'No checking or handover leads to errors.'],
-    ['"Sign the consent after the procedure."', 0, 'Consent must be completed before the procedure.']] },
   { from: 'Laboratory call', q: '"Bed {b} {n}: sodium 125 mmol/L."', o: [
-    ['Read back immediately, inform the MO, step up neuro obs and watch for seizures', 1, 'Hyponatraemia can cause drowsiness and seizures.'],
-    ['"I\'ll follow up after handover."', 0, 'Critical values cannot wait.'],
-    ['Ask the patient to drink more water', 0, 'Encouraging water without assessment may worsen hyponatraemia.']] },
-  { from: 'A&E call', q: '"Acute stroke, last known well 90 min ago, coming up in 15 min."', o: [
-    ['Prepare bed and monitoring, confirm last known well time and CT results, inform the on-call MO', 1, 'The stroke time window is critical — prepare early.'],
-    ['"We\'re full, we won\'t take him."', 0, 'Admissions are arranged by ward management, not refused unilaterally.'],
-    ['"Sort it out yourself."', 0, 'Handover information must be clear, not brushed off.']] },
+    ["Repeat the value back and call the MO now", 1, "Hyponatraemia can cause drowsiness and seizures. Step up the neuro obs too."],
+    ["Encourage the patient to drink more water", 0, "More water may lower the sodium further."],
+    ["Add it to the handover for the next shift", 0, "A critical value cannot wait."]] },
   // ---- 家屬來電問病情 ----
   { from: 'Relative call', q: 'Someone claiming to be {n}\'s daughter asks: "How is she today?"', o: [
-    ['After verifying identity and authorisation, share the permitted information and nursing observations; refer the rest to the MO', 1, 'Protect privacy while keeping communication open.'],
-    ['Tell her everything about the condition', 0, 'Disclosing information without verifying identity breaches privacy.'],
-    ['"Not convenient." and hang up', 0, 'Offer a proper channel, e.g. ask her to speak with the MO.']] },
+    ["Check who she is and whether she may be told", 1, "Protect privacy first. Then share what is permitted and refer the rest to the MO."],
+    ["Give her a full update, as she sounds worried", 0, "Giving details without checking identity breaches privacy."],
+    ["Tell her that nurses never speak to relatives", 0, "Offer a proper way to get information, such as speaking with the MO."]] },
   { from: 'Relative call', q: 'Someone claiming to be {n}\'s relative asks: "Is the operation done? Is he awake?" (not the registered contact)', o: [
-    ['Politely explain you cannot disclose details and ask him to contact the main contact person', 1, 'Cannot disclose without authorisation.'],
-    ['"Done, he\'s awake, all fine."', 0, 'Disclosing without verification breaches privacy.'],
-    ['Hang up impatiently', 0, 'Handle it politely.']] },
+    ["Ask him to contact the registered main contact", 1, "You cannot give details to an unregistered contact. Explain this politely."],
+    ["Tell him that the operation went well", 0, "Giving details without authorisation breaches privacy."],
+    ["Give him the OT phone number to ask for the result", 0, "OT cannot give him the details either. Refer him to the main contact."]] },
   { from: 'Relative call', q: '{n}\'s son calls: "Is my father\'s brain pressure high? I heard he needs Mannitol?"', o: [
-    ['After verifying identity, give a general update and observations, and arrange the MO to discuss treatment with the family', 1, 'Treatment details are explained by the doctor; nurses give support and observations.'],
-    ['"Yes, it\'s very dangerous."', 0, 'Speculating on the condition alarms the family.'],
-    ['"Don\'t know."', 0, 'At least arrange for the MO to talk with the family.']] },
+    ["Confirm his identity and arrange for the MO to explain", 1, "Nurses can give support and general updates. The doctor explains the treatment."],
+    ["Read out the latest ICP values and the full treatment plan", 0, "Check identity first, and leave treatment details to the doctor."],
+    ["Say that there is nothing to worry about", 0, "False reassurance does not help. Arrange for the MO to speak with the family."]] },
   { from: 'Relative call', q: '2 a.m., {n}\'s wife calls: "Can I come to visit now?"', o: [
-    ['Explain the visiting arrangement and patient condition; we\'ll call if anything changes; follow ward policy', 1, 'Explain clearly while respecting the patient\'s rest.'],
-    ['"Sure, come now."', 0, 'Follow the visiting policy and the patient\'s condition.'],
-    ['"Don\'t ask."', 0, 'A cold attitude does not help communication.']] }
+    ["Explain the visiting hours and offer to call with any change", 1, "This is clear, and it respects the rest of all patients."],
+    ["Invite her to come now and stay at the bedside until the morning", 0, "Follow the visiting policy and consider the patient's condition."],
+    ["Ask her not to phone the ward at night", 0, "This is unkind. Relatives may call when they are worried."]] }
 ];
 const FAMILY = [
   { from: 'Relative', q: '"Why haven\'t you given the medicine yet! My mum has been in pain for ages!"', o: [
-    ['Empathise first, check the drug chart and pain score, then give an expected time', 1, 'Empathy + action + a time frame reassures the family a lot.'],
-    ['"Wait a bit, I\'m very busy."', 0, 'A cold reply only escalates the conflict.'],
-    ['"Not my business, ask the doctor."', 0, 'Passing the buck does not address the patient\'s pain.']] },
+    ["Say sorry, check her pain score and give a time", 1, "Empathy, action and a time frame help the family to feel heard."],
+    ["Explain that other patients are also waiting for medicine", 0, "This may sound like an excuse and does not address the pain."],
+    ["Ask her to raise it with the doctor", 0, "Check the pain and the drug chart yourself first."]] },
   { from: 'Relative', q: '"He just shook all over! What happened? Is he going to die?"', o: [
-    ['Acknowledge the family\'s fear, briefly explain it was a seizure, staff have managed it and will keep observing, the doctor will explain further', 1, 'Empathy + simple explanation + action reassures the family.'],
-    ['"It\'s nothing, don\'t worry about it."', 0, 'Playing it down makes the family more anxious.'],
-    ['Explain every possible cause and the prognosis in detail', 0, 'Causes and prognosis are best explained by the doctor.']] },
+    ["Say it was a seizure and that staff are watching closely", 1, "A simple, honest explanation reassures the family. The doctor can explain more."],
+    ["Tell them it was nothing and ask them to go home", 0, "Playing it down makes the family more anxious."],
+    ["List every possible cause of the seizure and the likely outcome", 0, "Leave the cause and prognosis to the doctor."]] },
   { from: 'Relative', q: '{n}\'s wife at the bedside asks: "Why has he been sleeping all day today?"', o: [
-    ['Acknowledge her worry, explain the neuro obs we are doing, the doctor will review, and ask what he is usually like', 1, 'Sharing observations and involving the family builds trust.'],
-    ['"He\'s just sleeping well."', 0, 'A change in consciousness must not be dismissed.'],
-    ['"Don\'t know, ask the doctor."', 0, 'At least share the nursing observations and plan.']] },
+    ["Ask what he is usually like and explain the neuro obs", 1, "She may notice a real change. Share your observations and involve the MO."],
+    ["Say that he only needs a good rest", 0, "A change in consciousness must not be dismissed."],
+    ["Suggest that she comes back tomorrow when he is more awake", 0, "This does not address the possible change in consciousness."]] },
   { from: 'Relative', q: '{n}\'s family asks: "After the stenting, is he completely fine now?"', o: [
-    ['Explain the post-procedure focus (puncture site, neuro obs, bed rest); results and risks are explained by the doctor', 1, 'Explain the nursing focus clearly without going beyond your role.'],
-    ['"It\'s 100% sorted."', 0, 'No one can guarantee that, and it may make the family less vigilant.'],
-    ['"Not my business."', 0, 'Give appropriate information and refer.']] },
+    ["Explain the puncture site checks; the MO will discuss results", 1, "Explain the nursing care and refer questions on results to the doctor."],
+    ["Promise that the narrowing will not come back", 0, "No one can guarantee this."],
+    ["Say that he can get up and walk as usual", 0, "He may still need bed rest and puncture site checks."]] },
   { from: 'Relative', q: '{n}\'s family does not speak much Cantonese and asks about the condition with gestures and simple English.', o: [
-    ['Use an interpreter service; do not rely on children to translate important information', 1, 'Accurate communication protects safety and informed decisions.'],
-    ['"Gestures and simple English are enough."', 0, 'Important clinical and consent matters need a professional interpreter.'],
-    ['Ask them to wait outside', 0, 'Communication barriers should be addressed actively.']] },
+    ["Book the hospital interpreter service", 1, "Accurate communication protects safety and informed decisions."],
+    ["Ask their child to translate", 0, "Children should not translate important clinical information."],
+    ["Carry on with gestures and simple words", 0, "Important information needs a professional interpreter."]] },
   { from: 'Relative', q: '"Can we feed him some congee? He seems very hungry." (no swallowing assessment yet)', o: [
-    ['Explain a swallow screen is needed first; feeding only after passing it, to avoid choking', 1, 'Swallow assessment is important for stroke / neuro patients.'],
-    ['"Whatever."', 0, 'Choking can cause aspiration pneumonia.'],
-    ['"Leave me alone."', 0, 'Communicate proactively.']] },
+    ["Explain that he needs a swallow test first", 1, "Feeding before a swallow assessment may cause aspiration."],
+    ["Let them give small spoonfuls slowly", 0, "Even small amounts may cause aspiration."],
+    ["Suggest congee with some thickener for today", 0, "The right texture is decided after a swallow assessment."]] },
   { from: 'Relative', q: '"Why give Mannitol? He keeps going to the toilet!"', o: [
-    ['Explain the drug lowers brain pressure and greatly increases urine output, so a catheter is kept and urine output charted', 1, 'A clear explanation helps the family understand.'],
-    ['"The doctor decides."', 0, 'You can briefly explain how the drug works.'],
-    ['"Don\'t ask so much."', 0, 'A cold attitude does not help communication.']] },
+    ["Explain that it lowers brain pressure and increases urine", 1, "A clear explanation helps the family to understand the treatment."],
+    ["Say that passing a lot of urine means a urine infection", 0, "Mannitol is a diuretic, so more urine is expected."],
+    ["Offer to skip the next dose for him", 0, "You cannot omit a dose without an order."]] },
   { from: 'Relative', q: 'Visiting hours are over and the family wants to stay with {n}.', o: [
-    ['Acknowledge their feelings, explain the rules and the patient\'s need for rest, follow ward policy', 1, 'Reasonable and firm.'],
-    ['Shout at them to leave immediately', 0, 'A forceful attitude easily causes conflict.'],
-    ['Let them all stay, ignore the rules', 0, 'Ignoring the rules affects other patients.']] }
+    ["Show understanding and explain the ward policy", 1, "This is kind and firm."],
+    ["Let the whole family stay with him for the night", 0, "This affects other patients and ignores the policy."],
+    ["Call security to take them out", 0, "Explain first. A forceful approach may cause conflict."]] }
 ];
 // 收症：[選項, 是否應做(1/0)]
 const ADMP = {
@@ -773,91 +764,90 @@ const ADM = {
 };
 const BELL = [
   { from: 'Call bell', hv: true, q: 'Bed {b} {n} rings: "My head hurts badly — it suddenly got much worse a few minutes ago, and I feel like vomiting."', o: [
-    ['Go to the bedside at once: assess GCS, pupils, vital signs and the headache; position on the side to prevent aspiration; inform the MO', 1, 'Sudden severe headache with vomiting may mean raised ICP or rebleeding — assess and report immediately.'],
-    ['Just give Paracetamol and tell him to rest', 0, 'Giving analgesia without a neuro assessment delays management.'],
-    ['Tell him to bear with it until the round', 0, 'A sudden worsening headache in a neurosurgical patient cannot wait.']] },
+    ["Check GCS, pupils and vital signs at the bedside now", 1, "This may be raised ICP or rebleeding. Assess and inform the MO at once."],
+    ["Give paracetamol now and check the pain again in an hour", 0, "Pain relief without a neuro assessment delays treatment."],
+    ["Dim the lights and let the patient sleep", 0, "A sudden, worse headache cannot wait."]] },
   { from: 'Call bell', q: 'Bed {b} {n} rings: "The drain bag is very full and the wound area is soaked with blood."', pf: p => p.dx.includes('drain'), iss: 'Bed {b} drain bag managed and output recorded', o: [
-    ['With gloves, check drain position, wound dressing, volume and colour, and record; inform the MO if suddenly increased or bloody', 1, 'Drain care: check position, volume and colour; report abnormalities to the MO.'],
-    ['Pull the drain out a little and push it back in', 0, 'Never reposition a drain yourself — risk of infection and bleeding.'],
-    ['Clamp the tube and ignore it', 0, 'You cannot clamp a drain without an order.']] },
+    ["Check the wound and drainage, then inform the MO", 1, "Check the position, amount and colour, and record them."],
+    ["Pull the drain out slightly so that it flows better", 0, "Never move a drain yourself. It may cause infection or bleeding."],
+    ["Clamp the drain and change the bag later", 0, "Do not clamp a drain without an order."]] },
   { from: 'Call bell', q: 'Bed {b} {n} rings: "I want to go to the toilet, I can walk by myself." (unsteady gait)', pf: p => p.age >= 65 && !p.bedbound, o: [
-    ['Assess fall risk; accompany or use a commode / urinal; keep bed rails and call bell within reach', 1, 'Elderly or unsteady patients need assistance to the toilet.'],
-    ['Let him walk slowly by himself', 0, 'He is at risk of falling — don\'t leave him to it.'],
-    ['Tell him to hold it until there are enough staff', 0, 'Holding urine is not appropriate and increases anxiety.']] },
+    ["Walk with the patient or offer a commode", 1, "A patient with an unsteady gait needs help to the toilet."],
+    ["Let the patient go, but watch from the station", 0, "You cannot prevent a fall from there."],
+    ["Ask the patient to wait until the round ends", 0, "Holding urine is uncomfortable, and the patient may get up alone."]] },
   { from: 'Call bell', q: 'Bed {b} {n} rings: the patient feels very dizzy and has vomited once.', pf: p => p.gcs, o: [
-    ['Position on the side to prevent aspiration; check GCS, pupils and vital signs; inform the MO', 1, 'Dizziness and vomiting may be signs of raised ICP — do a neuro assessment at once.'],
-    ['Just give an antiemetic', 0, 'Assess the cause first.'],
-    ['Wait 20 minutes to see if it settles', 0, 'A neurosurgical patient cannot wait.']] },
+    ["Turn the patient to the side and check GCS", 1, "This prevents aspiration. Dizziness and vomiting may mean raised ICP."],
+    ["Give an antiemetic and let the patient rest", 0, "Assess the cause first."],
+    ["Offer sips of water and return in 20 minutes", 0, "Do not wait, and avoid oral fluids after vomiting."]] },
   { from: 'Call bell', q: 'Bed {b} {n}: the infusion pump keeps alarming and the patient says the arm hurts a bit.', o: [
-    ['Stop the pump; check the line for occlusion, leakage or redness; manage per guideline or resite', 1, 'Arm pain with an alarm — check for extravasation or phlebitis.'],
-    ['Just press silence', 0, 'The cause of the alarm is not dealt with.'],
-    ['Flush hard to clear it', 0, 'It may push a clot or drug in — unsafe.']] },
+    ["Stop the pump and check the IV site", 1, "Look for leakage, redness or swelling. Resite the line if needed."],
+    ["Silence the alarm and restart the pump", 0, "The cause is still there."],
+    ["Flush the line firmly with saline", 0, "This may push a clot or drug into the tissue."]] },
   { from: 'Call bell', q: 'Bed {b} {n} rings: "I\'m very hungry, can I eat something?"', pf: p => /吞嚥/.test(p.trait), o: [
-    ['Explain feeding is via the NG tube only, nothing by mouth; follow the dietitian\'s schedule', 1, 'Oral intake in dysphagia carries an aspiration risk.'],
-    ['Give a little congee to try', 0, 'No swallow assessment yet — aspiration risk.'],
-    ['Tell him he\'s fine and to bear with it', 0, 'Explain clearly and follow up nutrition.']] },
+    ["Explain the tube feeding and give nothing by mouth", 1, "Eating with dysphagia may cause aspiration."],
+    ["Offer a few spoonfuls of soft congee and watch for coughing", 0, "Oral feeding needs a swallow assessment first."],
+    ["Run the next tube feed at double speed", 0, "Follow the ordered rate. Fast feeding may cause vomiting."]] },
   { from: 'Call bell', q: 'Bed {b} {n} rings: "I want to eat, I\'m quite hungry." (surgery today / tomorrow morning)', pf: p => /待/.test(p.dx), o: [
-    ['Confirm the fasting time and explain why; keep the mouth moist; inform the MO if IV fluid may be needed', 1, 'Pre-op fasting follows the anaesthetic guideline — explain it well.'],
-    ['Give a few biscuits', 0, 'He is fasting for surgery — aspiration risk.'],
-    ['Ignore him', 0, 'Explain and reassure.']] },
+    ["Explain the fasting time and offer mouth care", 1, "Fasting lowers the aspiration risk during anaesthesia."],
+    ["Give two plain biscuits and a small cup of water", 0, "Eating before surgery increases the aspiration risk."],
+    ["Ask the family to bring soft food", 0, "The patient is fasting for surgery."]] },
   { from: 'Call bell', q: 'Bed {b} {n} wants to pull out the IV and keeps saying he wants to go home.', pf: p => /認知障礙/.test(p.trait), o: [
-    ['Calmly reassure and reorientate; check pain and urinary urgency; look for causes of delirium; keep him safe and inform the MO', 1, 'In an agitated patient with cognitive impairment, look for causes and use non-drug measures first.'],
-    ['Tie his hands with restraints immediately', 0, 'Restraint is the last resort and needs guideline and order.'],
-    ['Tell him to "be good and stop making noise"', 0, 'Disrespectful, and doesn\'t solve the problem.']] }
+    ["Reassure him and look for pain or a full bladder", 1, "Look for the cause of agitation and use non-drug measures first."],
+    ["Apply wrist restraints straight away to protect the IV line", 0, "Restraint is the last resort and needs an order."],
+    ["Take the IV line out so that he settles", 0, "He may still need it. Find the cause first."]] }
 ];
 const isPit = p => !!p && !nvP(p) && ((p.tags || []).includes('pit') || /垂體/.test(p.dx || ''));
 const IOQ = [
   { from: 'Abnormal intake / output', pf: p => !isPit(p), q: 'Bed {b} {n}: urine output only about 80mL in the past 4 h, dark urine, poor intake, BP on the low side.', iss: 'Bed {b} oliguria: catheter checked and MO informed', o: [
-    ['Check the catheter for kinks / blockage, chart I/O accurately, assess dehydration and BP, inform the MO and give fluids or check renal function as ordered', 1, 'For low urine output, exclude catheter problems first, then assess dehydration and renal function and inform the MO.'],
-    ['Encourage more drinking, no need to inform', 0, 'Assess the cause first (catheter, dehydration, renal function); the patient may not be allowed oral fluids.'],
-    ['Chart as usual, let the next shift look', 0, 'Clearly abnormal urine output must be managed and reported now.']] },
+    ["Check the catheter and BP, then inform the MO", 1, "Exclude a blocked catheter first, then assess for dehydration."],
+    ["Encourage oral fluids and review the output tomorrow", 0, "Find the cause first. The patient may not be allowed to drink."],
+    ["Chart it and leave it for the next shift", 0, "A low urine output must be reported now."]] },
   { from: 'Abnormal intake / output', pf: p => (p.tags || []).some(g => ['drain', 'sjd'].includes(g)) || /drain|引流/i.test(p.dx || ''), q: 'Bed {b} {n}: drain output suddenly increased from 30mL to 300mL in 4 h, blood-stained.', iss: 'Bed {b} sudden increase in drain output: assessed and MO informed', o: [
-    ['Record drain volume and colour, check drain position and wound, assess GCS, pupils and vital signs, inform the MO at once', 1, 'A sudden increase or bloody drainage may be bleeding or over-drainage — assess neuro status and report.'],
-    ['Clamp the drain and wait for the round', 0, 'Do not clamp without an order — it may raise ICP.'],
-    ['Empty the drain bag, no need to record', 0, 'Drain output must be recorded accurately.']] },
+    ["Check GCS, wound and drain level, then call the MO", 1, "This may be bleeding or over-drainage."],
+    ["Clamp the drain and tell the MO at the next ward round", 0, "Clamping without an order may raise the ICP."],
+    ["Empty the bag and start the count again", 0, "The output must be recorded and reported."]] },
   { from: 'Abnormal intake / output', pf: p => isPit(p), q: 'Bed {b} {n} (post pituitary surgery): urine output about 1,200mL in the past 4 h (>300mL/h), very pale urine, very thirsty; intake only 400mL in the same period.', iss: 'Bed {b} polyuria (suspected DI): MO informed, closer I/O and sodium monitoring', o: [
-    ['Chart I/O accurately, check urine SG, take Na and electrolytes as ordered, inform the MO (suspected DI), monitor Na and neuro status', 1, 'Polyuria after pituitary surgery suggests diabetes insipidus (DI) — check Na / urine SG and inform the MO.'],
-    ['Tell the patient to drink less so urine output falls', 0, 'Risk of dehydration and hypernatraemia — do not restrict fluids yourself.'],
-    ['Chart as usual, let the next shift handle it', 0, 'Grossly abnormal I/O must be reported at once.'],
-    ['Give desmopressin yourself', 0, 'You cannot give a drug without an order.']] },
+    ["Check urine SG and inform the MO", 1, "This suggests diabetes insipidus (DI). Send Na as ordered."],
+    ["Ask the patient to drink less water", 0, "This may cause dehydration and high sodium."],
+    ["Review the chart at the end of the shift", 0, "Report this output at once."],
+    ["Give desmopressin from the ward stock", 0, "Desmopressin needs an order."]] },
   { from: 'Abnormal intake / output', pf: p => isPit(p), q: 'Bed {b} {n} (post pituitary surgery): urine only 150mL in 6 h, intake 1,500mL, headache and nausea, latest Na 126 mmol/L.', iss: 'Bed {b} hyponatraemia + low urine output: MO informed, fluid restriction as ordered, close observation', o: [
-    ['Inform the MO at once, manage as ordered (e.g. fluid restriction), increase neuro obs, watch for seizures and recheck Na', 1, 'Post-op hyponatraemia can cause headache, drowsiness and seizures — manage early.'],
-    ['Encourage the patient to drink more', 0, 'It will worsen the hyponatraemia.'],
-    ['Give Paracetamol for the headache, wait for the round', 0, 'Abnormal Na with symptoms must be reported at once.']] }
+    ["Call the MO now and watch for seizures", 1, "Low sodium after pituitary surgery can cause drowsiness and seizures."],
+    ["Encourage the patient to drink more water", 0, "This may lower the sodium further."],
+    ["Give paracetamol and wait for the round", 0, "Low sodium with symptoms must be reported at once."]] }
 ];
 const SRC = { ichcon: 'A&E', sahcon: 'A&E', cbhcon: 'A&E', sdhcon: 'A&E', edhcon: 'A&E', sahot: 'A&E', cbhot: 'A&E', edhot: 'A&E', mhi: 'A&E', bgich: 'A&E', bsich: 'A&E', spinetum: 'Admission office', lpday: 'Admission office', sdhot: 'A&E', ichot: 'A&E', tumeot: 'A&E', tumourot: 'Admission office', emboli2: 'Admission office', dsa: 'Admission office', tumour: 'Admission office', stroke: 'A&E', ich: 'A&E', trauma: 'A&E', cspine: 'A&E', trache: 'HDU', pitpost: 'HDU', pitot: 'OT recovery', postop: 'OT recovery' };
-const otCall = (p, A) => ({ from: 'OT call', q: `"Please prepare bed ${p.bed} ${p.name} (${p.age} y) for OT — ${A.name}. ${A.back > 100 ? 'It is urgent, send him up as soon as possible.' : 'Slot in about 30 minutes.'}"`, o: [
-  ['Read back the patient\'s name, bed and operation; confirm the transfer time; start pre-op preparation', 1, 'Reading back and confirming prevents the wrong patient or delays.'],
-  ['"OK." and don\'t document', 0, 'Read back and document so the next shift knows.'],
-  ['"Come down and collect him yourselves, no prep needed."', 0, 'Pre-op preparation and checking are the ward\'s responsibility.']] });
-const moCall = (p, detail) => ({ from: 'MO call: new order', q: `"Bed ${p.bed} ${p.name}: ${detail}"`, o: [
-  ['Read back the name, bed and order; confirm the time and what to prepare; document and arrange', 1, 'Verbal orders must be read back, checked and documented to prevent errors.'],
-  ['"OK." and don\'t document', 0, 'Read back and document so the next shift knows.'],
-  ['"Tell the patient and prepare it yourself."', 0, 'The ward nurse is responsible for preparation and coordination.']] });
-const otBack = p => ({ from: 'OT call', q: `"Bed ${p.bed} ${p.name}'s operation is done and stable — please collect him back to the ward."`, o: [
-  ['Read back name and bed; confirm the operation, drains, monitoring and special instructions; prepare the bed and monitoring, then collect', 1, 'Post-op handover must be clear; prepare the bed and monitoring in advance.'],
-  ['"Wheel him back up yourselves."', 0, 'The patient must be collected by a nurse with a proper handover.'],
-  ['"OK." and don\'t prepare the bed', 0, 'Prepare monitoring and the bed before the patient returns.']] });
-const radOut = (p, nm) => ({ from: 'Radiology call', q: `"Please prepare ${p.name} (${p.age} y, ${DX(p)}) to come down for ${nm}; we'll collect in about 15 minutes."`, o: [
-  ['Read back name and test; confirm NPO, consent, IV access and allergy; prepare handover information and escort', 1, 'Reading back and preparing for the test prevents the wrong patient or delays.'],
-  ['"OK." and don\'t document', 0, 'Read back and document so the next shift knows.'],
-  ['"Come up and collect him yourselves, no prep needed."', 0, 'Pre-test preparation and checking are the ward\'s responsibility.']] });
-const radBack = (p, nm) => ({ from: 'Radiology call', q: `"${p.name} has finished ${nm} and is stable — please collect him back to the ward."`, o: [
-  ['Read back the name; confirm post-test instructions (puncture site, contrast, monitoring); prepare the bed and monitoring, then collect', 1, 'Post-test handover must be clear; prepare the bed and monitoring in advance.'],
-  ['"Wheel him back up yourselves."', 0, 'The patient must be collected by a nurse with a proper handover.'],
-  ['"OK." and don\'t prepare the bed', 0, 'Prepare monitoring and the bed before the patient returns.']] });
-const newCall = (pat, src, A) => ({ from: src + ' call', q: `"${pat.name} (${pat.age} y, ${DX(pat)}) is coming up to the ward in about 10 minutes."`, o: [
-  ['Read back name, diagnosis and special needs; prepare an empty bed and monitoring; get ready to receive', 1, 'Reading back and preparing the bed makes the admission smooth.'],
-  ['"We\'re full, you\'ll have to wait."', 0, 'Admissions are arranged by ward management — you cannot refuse unilaterally.'],
-  ['"OK." and don\'t document', 0, 'Read back, document and prepare in advance.']] });
+const otCall = (p, A) => ({ info: 1, from: 'OT call', q: 'OT is ready for this patient', rows: [['Patient', `Bed ${p.bed} ${p.name} (${p.age} y)`], ['Operation', A.name], ['Priority', A.back > 100 ? 'Urgent' : 'Slot in about 30 minutes']], next: 'Go to the bedside and do the pre-op checks.', o: [] });
+const MOQ = {   // 每種醫囑一套選項：長度相近、內容唔同
+  lp: [['Repeat the order back, then check clotting and consent', 1, 'Clotting, anticoagulants and consent must be checked before an LP.'],
+    ['Give the next enoxaparin dose before the LP starts', 0, 'Anticoagulants increase the risk of spinal haematoma. Check with the MO first.'],
+    ['Label the CSF bottles now to save time later', 0, 'Label the bottles at the bedside after collection.']],
+  sdd: [['Repeat the order back and prepare the suturing set', 1, 'Prepare the equipment. The MO removes the drain.'],
+    ['Remove the drain now, so that it is ready for the MO', 0, 'The MO removes a subdural drain.'],
+    ['Lower the bag to empty the drain faster', 0, 'Do not change the drain level without an order. It may cause over-drainage.']],
+  sedct: [['Confirm the drug and dose, then prepare monitoring', 1, 'Sedation needs monitoring, oxygen and an escort.'],
+    ['Give the sedative on the ward before leaving', 0, 'The order is to give it in the CT room under monitoring.'],
+    ['Send the patient with the porter once he settles', 0, 'A nurse or the house officer must escort the patient.']],
+  drug: [['Repeat drug, dose and route back, then check allergies', 1, 'Read a verbal order back and check it before giving the drug.'],
+    ['Write it on your hand and pass it on to the next shift', 0, 'The order is for today. Read it back, document it and arrange it now.'],
+    ['Give the first dose, then ask about allergies at handover', 0, 'Read the order back and check allergies before giving any dose.']],
+  stitch: [['Repeat the site and method back, then inspect the wound', 1, 'Check the healing before you remove any suture.'],
+    ['Remove every suture, whatever the wound looks like', 0, 'Follow the ordered method. Stop if the wound is not healed.'],
+    ['Leave the old dressing on until the MO round', 0, 'The order is to check the wound and remove the sutures today.']] };
+const moCall = (p, detail, k) => ({ from: 'MO call: new order', q: `"Bed ${p.bed} ${p.name}: ${detail}"`, o: MOQ[k] || MOQ.drug });
+const otBack = p => ({ info: 1, from: 'OT call', q: 'Operation finished, patient ready to return', rows: [['Patient', `Bed ${p.bed} ${p.name} (${p.age} y)`]], next: 'Collect the patient from the lift.', o: [] });
+const radOut = (p, nm, bed) => ({ info: 1, from: 'Radiology call', q: `Ready for ${nm}`, rows: [['Patient', `Bed ${bed || p.bed} ${p.name} (${p.age} y)`], ['Diagnosis', DX(p)]], next: 'Go to the patient and push the bed to the lift.', o: [] });
+const radBack = (p, nm, bed) => ({ info: 1, from: 'Radiology call', q: `${nm} finished, patient ready to return`, rows: [['Patient', `Bed ${bed || p.bed} ${p.name} (${p.age} y)`]], next: 'Collect the patient from the lift.', o: [] });
+const newCall = (pat, src, A) => ({ info: 1, from: src + ' call', q: 'New admission on the way', rows: [['Patient', `${pat.name} (${pat.age} y)`], ['Type', A.emg ? 'Emergency admission' : /HDU|OT/.test(src) ? 'Transfer in from ' + src : 'Elective admission'], ['Diagnosis', DX(pat)]], next: 'Receive the patient at the lift.', o: [] });
 function pitFollow(pt) {
   const r = Math.random(), scen = r < .5 ? 'both' : r < .72 ? 'na' : 'norm';
   addTask('phone', 0, { pp: pt, label: 'MO call: pituitary patient polyuria, new order', sc: {
     from: 'MO call: new order', q: '"Bed {b} {n}: polyuria, suspected DI. Please take serum Na and serum osmolality. I\'ve also prescribed DDAVP 4mcg IV stat, but give it only if Na >145 AND osmolality >350. I\'ll enter it in e-doc — please check it against IPMOE."',
     iss: 'Bed {b} pituitary patient polyuria: blood test order and DDAVP criteria (Na >145 and osmolality >350) read back',
-    o: [['Read back: serum Na + serum osmolality; DDAVP 4mcg IV stat only if Na >145 and osmolality >350; check e-doc against IPMOE; keep charting I/O', 1, 'Order and criteria read back — well done.'],
-      ['Say "OK" and give DDAVP straight away as prevention', 0, 'DDAVP needs the criteria (Na >145 and osmolality >350); giving it before the results risks hyponatraemia.'],
-      ['Tell the patient to drink less while waiting for results', 0, 'Do not fluid-restrict a DI patient — dehydration and hypernatraemia.']] },
+    o: [
+    ["Take the bloods first, then check both DDAVP criteria", 1, "Give DDAVP only if Na is >145 and osmolality is >350."],
+    ["Give DDAVP now, as the urine output is high", 0, "Giving it before the results may cause low sodium."],
+    ["Restrict fluids until the results are back", 0, "Fluid restriction in DI may cause dehydration and high sodium."]] },
     then: () => { S.pitPend = { pt, scen, at: S.min + 30 }; toast('🧪 Bloods (Na + osmolality) sent, results in about 30 minutes', 'ok'); } });
 }
 function doPitOrder(t) {
@@ -892,14 +882,14 @@ function pitResult(pp) {
   addTask('meds', pt.bed, { force: 'Desmopressin (DDAVP) 4mcg IV', pat: pt, label: 'Medication: DDAVP (per Na / osmolality criteria)', info: 'MO order: DDAVP 4mcg IV stat, only if Na >145 and osmolality >350. Check the latest lab results.' });
 }
 const PITSC_VIS = { from: 'Call bell', q: 'Bed {b} {n} (after transsphenoidal pituitary surgery) rings: "My vision suddenly went very blurry, part of my vision on one side is dark, and I have a bit of a headache."', iss: 'Bed {b} post pituitary surgery blurred vision: visual acuity and fields assessed, MO informed', o: [
-  ['Assess visual acuity, visual fields, pupils and GCS at once; check vital signs; inform the MO; watch for post-op bleeding / pituitary apoplexy; prepare for imaging', 1, 'Sudden visual blurring after pituitary surgery may be bleeding, haematoma compressing the optic nerve, or pituitary apoplexy — assess and inform the MO at once.'],
-  ['Tell him to close his eyes and rest, check again tomorrow', 0, 'Worsening vision is a red flag — delay may cause permanent visual loss.'],
-  ['Say it\'s normal after surgery and ask him to drink more', 0, 'Sudden visual field loss is not normal — report at once.']] };
-const PITSC = { from: 'Call bell', q: 'Bed {b} {n} (after transsphenoidal pituitary surgery) rings: "My mouth is so dry, I keep wanting to drink and I\'ve passed urine over ten times in a few hours." The urinal and I/O chart show >2500mL urine in 6 h, very pale.', iss: 'Bed {b} suspected DI / CSF rhinorrhoea: MO informed, closer I/O monitoring', o: [
-    ['Check BP and pulse, chart I/O and urine output, inform the MO, take Na and osmolality as ordered, watch for nasal leak (no nasal packing, no nose blowing), adjust the bed head position according to the MO order and keep monitoring', 1, 'Large volumes of dilute urine with extreme thirst suggest DI; clear nasal drip may be CSF leak — inform the MO and follow guideline, do not pack the nose.'],
-    ['Tell him to drink less to pass less urine', 0, 'Fluid restriction in DI causes dehydration and hypernatraemia — very dangerous.'],
-    ['Pack the nostrils with cotton and ask him to blow his nose hard', 0, 'Never pack or blow the nose with CSF rhinorrhoea — risk of ascending infection and pneumocephalus.'],
-    ['Say it\'s a runny nose from a cold, wait for the round', 0, 'Post-op clear nasal drip and large urine output are both warning signs to report at once.']] };
+    ["Check vision, pupils and GCS, then call the MO", 1, "This may be bleeding that is pressing on the optic nerve."],
+    ["Ask the patient to rest the eyes until tomorrow", 0, "A delay may cause permanent visual loss."],
+    ["Explain that blurred vision is normal after surgery", 0, "Sudden visual loss is not normal."]] };
+const PITSC = { from: 'Call bell', q: 'Bed {b} {n} (after transsphenoidal pituitary surgery) rings: "My mouth is so dry, I keep wanting to drink and I\'ve passed urine over ten times in a few hours." The urinal and I/O chart show >2500mL urine in 6 h, very pale.', iss: 'Bed {b} suspected DI: MO informed, closer I/O monitoring', o: [
+    ["Check vital signs and I/O, then call the MO", 1, "This suggests diabetes insipidus (DI). Send Na and osmolality as ordered."],
+    ["Ask the patient to cut down on drinks", 0, "This may cause dehydration and high sodium."],
+    ["Explain that this is normal after surgery", 0, "A large output with severe thirst is a warning sign."],
+    ["Give desmopressin and inform the MO later", 0, "Desmopressin needs an order."]] };
 function makeLab(q, scn) {
   const base = { Tn: rnd(2, 8), Na: rnd(136, 142), Hb: +(11 + Math.random() * 3).toFixed(1), Cr: rnd(60, 95), K: null, flag: null };
   if (scn === 'trop') { base.Tn = rnd(60, 420); base.flag = 'tropHigh'; return base; }
@@ -933,14 +923,14 @@ function doLabrep(t) {
   const kclDrug = p.drugs.some(d => /Syr KCl/.test(d)), resDrug = p.drugs.some(d => /Resonium/.test(d));
   const prevK = p.chart && p.lab ? '' : '';
   const O = {
-    kclHigh: [['Withhold the next Syr KCl, ask the MO to review the potassium order, recheck K as ordered', 1, `K ${L.K} is above 4 — continuing supplements risks hyperkalaemia; withhold and inform the MO.`], ['Give Syr KCl as usual and wait for the MO round', 0], ['No follow-up needed, just document', 0]],
-    kclLow: [['Continue Syr KCl; inform the MO to confirm dose and recheck time', 1, `K ${L.K} is still low — continue supplementation and confirm the dose and recheck with the MO.`], ['Withhold Syr KCl for fear of overdose', 0], ['Double the potassium dose yourself', 0]],
-    resLow: [['Withhold the next Resonium A, inform the MO, recheck K as ordered', 1, `K ${L.K} is below 3.3 — continuing Resonium A will lower it further; withhold and inform the MO.`], ['Give Resonium A since the patient\'s K was high', 0], ['No follow-up needed, just document', 0]],
-    resHigh: [['Continue Resonium A; inform the MO; recheck K and ECG as ordered', 1, `K ${L.K} is still high — continue lowering it and ask the MO to recheck.`], ['Withhold Resonium A because the patient feels unwell', 0], ['No follow-up needed, just document', 0]],
-    inrHigh: [['Withhold tonight\'s warfarin, inform the MO, recheck INR as ordered and watch for bleeding', 1, 'INR above target — withhold warfarin, inform the MO and watch for bleeding.'], ['Give warfarin since the patient has AF', 0], ['Just document, no need to inform', 0]],
-    na: [['Inform the MO; step up neuro obs and seizure precautions; manage and recheck as ordered', 1, 'Hyponatraemia risks drowsiness and seizures — inform the MO.'], ['Ask the patient to drink more water', 0], ['Just document, no need to inform', 0]],
-    hb: [['Inform the MO; assess for bleeding and vital signs; prepare for transfusion as ordered', 1, 'Low Hb — assess for bleeding and inform the MO.'], ['Wait for the recheck tomorrow morning', 0], ['Just document, no need to inform', 0]],
-    ok: [['Results largely normal — document and continue routine care, no need to call the MO', 1, 'No significant abnormality — document and continue routine care.'], ['Call the MO at once for more tests', 0], ['Keep the patient NPO', 0]]
+    kclHigh: [['Withhold the next Syr KCl and ask the MO to review', 1, `K ${L.K} is above 4 — continuing supplements risks hyperkalaemia; withhold and inform the MO.`], ['Give Syr KCl on time and wait for the ward round', 0], ['Give half of the dose to be on the safe side', 0]],
+    kclLow: [['Continue Syr KCl and confirm the dose with the MO', 1, `K ${L.K} is still low — continue supplementation and confirm the dose and recheck with the MO.`], ['Withhold Syr KCl to avoid an overdose', 0], ['Double the next dose to correct it faster', 0]],
+    resLow: [['Withhold the next Resonium A and inform the MO', 1, `K ${L.K} is below 3.3 — continuing Resonium A will lower it further; withhold and inform the MO.`], ['Give Resonium A, as the K was high before', 0], ['Give Syr KCl from the ward stock now', 0]],
+    resHigh: [['Continue Resonium A and ask the MO about an ECG', 1, `K ${L.K} is still high — continue lowering it and ask the MO to recheck.`], ['Stop Resonium A, as the patient feels unwell', 0], ['Give a double dose of Resonium A tonight', 0]],
+    inrHigh: [['Withhold warfarin tonight and inform the MO', 1, 'INR above target — withhold warfarin, inform the MO and watch for bleeding.'], ['Give warfarin, as the patient has AF', 0], ['Give vitamin K and recheck tomorrow', 0]],
+    na: [['Inform the MO and start seizure precautions', 1, 'Hyponatraemia risks drowsiness and seizures — inform the MO.'], ['Ask the patient to drink more water', 0], ['File the report for the ward round', 0]],
+    hb: [['Inform the MO and look for signs of bleeding', 1, 'Low Hb — assess for bleeding and inform the MO.'], ['Wait for the repeat test tomorrow morning', 0], ['Ask the patient to eat more red meat', 0]],
+    ok: [['File the report and continue routine care', 1, 'No significant abnormality — document and continue routine care.'], ['Call the MO at once for more tests', 0], ['Keep the patient nil by mouth', 0]]
   }[L.flag];
   if (L.flag === 'tropHigh') {
     const items = [['Attach a cardiac monitor; keep observing rhythm and SpO₂', 1], ['Ask about and assess chest discomfort, pain, breathlessness, sweating and nausea', 1], ['Do a 12-lead ECG at once and show it to the MO', 1], ['Inform the on-call MO with the Troponin I result, symptoms and ECG; follow orders (e.g. repeat cardiac enzymes)', 1], ['Measure and record vital signs; watch BP and HR; manage as ordered', 1],
@@ -960,21 +950,21 @@ function doLabrep(t) {
 }
 const LABQ = [
   { from: 'Lab call: abnormal blood result', q: '"Bed {b} {n}: sodium 124 mmol/L, a critical value."', iss: 'Bed {b} hyponatraemia: MO informed, closer neuro obs and seizure precautions', o: [
-    ['Read back and record the result, inform the MO immediately, increase neuro obs and seizure precautions, recheck and manage as ordered', 1, 'Hyponatraemia can cause drowsiness and seizures — critical values must be reported at once.'],
-    ['Say "OK" and carry on, report at handover', 0, 'Critical values cannot wait.'],
-    ['Ask the patient to drink more and wait for the next blood test', 0, 'Acting without an order may lower the sodium further.']] },
+    ["Repeat the value back, call the MO and step up neuro obs", 1, "Low sodium can cause drowsiness and seizures. Report a critical value at once."],
+    ["Offer the patient more water and retest tomorrow", 0, "More water may lower the sodium further."],
+    ["Write it in the notes and report it to the MO at the next round", 0, "A critical value cannot wait."]] },
   { from: 'Lab call: abnormal blood result', q: '"Bed {b} {n}: potassium 6.6 mmol/L, sample not haemolysed."', iss: 'Bed {b} hyperkalaemia: MO informed and managed as ordered', o: [
-    ['Read back and record, inform the MO at once, prepare an ECG, stop potassium-containing fluids, recheck and treat as ordered', 1, 'Hyperkalaemia risks arrhythmia — act at once.'],
-    ['Assume it\'s haemolysis and ignore it', 0, 'The report states no haemolysis — don\'t assume.'],
-    ['Give calcium and insulin yourself', 0, 'Treatment must follow an order.']] },
+    ["Repeat the value back, call the MO and prepare an ECG", 1, "High potassium can cause arrhythmia, so act at once."],
+    ["Assume haemolysis and wait for the next sample", 0, "The laboratory says the sample is not haemolysed."],
+    ["Give calcium and insulin from the ward stock, then call the MO", 0, "Treatment needs an order."]] },
   { from: 'Lab call: abnormal blood result', q: '"Bed {b} {n}: haemoglobin 6.8 g/dL, a big drop from yesterday."', iss: 'Bed {b} low Hb: MO informed, bleeding assessed, transfusion prepared', o: [
-    ['Read back and record, inform the MO, assess signs of bleeding and vital signs, prepare for transfusion as ordered (check type and screen result)', 1, 'A sharp fall in Hb needs bleeding assessment and transfusion preparation.'],
-    ['Wait for the repeat test tomorrow morning', 0, 'A sharp fall needs immediate follow-up.'],
-    ['Ask the patient to move less, no need to inform', 0, 'The cause is not addressed.']] },
+    ["Call the MO and look for signs of bleeding", 1, "A sharp fall in Hb needs a bleeding assessment. Be ready for transfusion as ordered."],
+    ["Wait for the repeat blood count tomorrow", 0, "A sharp fall needs action now."],
+    ["Ask the patient to stay in bed and rest", 0, "Rest does not treat or find the cause."]] },
   { from: 'Lab call: abnormal blood result', q: '"Bed {b} {n}: INR 4.6, patient on warfarin."', pf: p => /warfarin/.test(p.trait), iss: 'Bed {b} high INR: MO informed, watching for bleeding and neuro changes', o: [
-    ['Read back and record, withhold the next warfarin dose, inform the MO, watch closely for bleeding and neuro changes, manage as ordered', 1, 'A high INR carries bleeding risk — especially dangerous in brain haemorrhage patients.'],
-    ['Give warfarin as usual', 0, 'Serious bleeding risk.'],
-    ['Wait for the MO round', 0, 'Critical values must be reported immediately.']] }
+    ["Hold the next warfarin dose and call the MO", 1, "A high INR increases bleeding risk. Watch for bleeding and neuro changes."],
+    ["Give warfarin tonight and recheck the INR tomorrow", 0, "This increases the bleeding risk."],
+    ["Give vitamin K first, then tell the MO", 0, "Reversal needs an order."]] }
 ];
 const CHK = {
   vdys: { title: '🫁 Ventilator dyssynchrony', cost: 15, q: 'An intubated, ventilated patient is fighting the ventilator: agitated, coughing, high-pressure / low-volume alarms, SpO₂ falling. Select what to do:', items: [
@@ -1463,7 +1453,7 @@ function runAdm(kind) {
     const cand = L.filter(x => x.tags && x.tags.includes(kind)), q = cand.find(x => !S.exUsed.includes(x.name)) || cand[0]; if (!q) return;
     S.exUsed.push(q.name);
     const go = () => { addTask('admit', q.bed, Object.assign({}, ex, { due: S.min + (A.win || 150) }, kind === 'intub' ? { alarm: INTUB_ALARM() } : {}, kind === 'lp' ? { pat: q, then: () => (S.lpPend = S.lpPend || []).push({ pat: q, bed: q.bed, nodc: 1 }) } : {})); toast('📋 ' + A.name + ': ' + q.name, 'warn'); };
-    if (A.ot) addTask('phone', 0, { sc: otCall(q, A), pp: q, label: 'OT call: send patient to OT', then: go }); else if (kind === 'lp') addTask('phone', 0, { sc: moCall(q, 'An LP is planned today — please prepare the LP set and consent, check clotting and any anticoagulants; starting in about 30 minutes.'), pp: q, label: 'MO call: lumbar puncture (LP)', then: () => askPt(q, 'lumbar puncture (LP)', go) }); else go();
+    if (A.ot) addTask('phone', 0, { sc: otCall(q, A), pp: q, label: 'OT call: send patient to OT', then: go }); else if (kind === 'lp') addTask('phone', 0, { sc: moCall(q, 'An LP is planned today — please prepare the LP set and consent, check clotting and any anticoagulants; starting in about 30 minutes.', 'lp'), pp: q, label: 'MO call: lumbar puncture (LP)', then: () => askPt(q, 'lumbar puncture (LP)', go) }); else go();
   } else {
     if (bedsFull()) return makeRoom(() => runAdm(kind));
     const pat = takePat(kind); (S.admKinds = S.admKinds || []).push(kind);
@@ -1577,11 +1567,10 @@ function spawn() {
     const a = S.tasks.find(x => x.type === 'admit' && x.pat === e.pat), nm = e.kind === 'dsa' ? 'DSA cerebral angiogram' : 'CT perfusion';
     if (!a || a.status === 'pending') return;
     if (!e.out) e.out = Math.max(S.min + 8, rnd(90, 150));
-    if (!e.sent && m >= e.out) { e.sent = 1; Q(() => addTask('phone', 0, { sc: radOut(e.pat, nm), pp: e.pat, label: 'Radiology call: send patient for ' + nm, then: () => toast('🚑 ' + e.pat.name + ' sent for ' + nm, 'ok') })); }
-    if (e.sent && !e.back2 && m >= e.back) { e.back2 = 1; Q(() => addTask('phone', 0, { sc: radBack(e.pat, nm), pp: e.pat, label: 'Radiology call: ' + nm + ' done, patient back to ward', then: () => {
-      toast('🛏️ ' + e.pat.name + ' back on the ward', 'ok');
+    if (!e.sent && m >= e.out) { e.sent = 1; Q(() => addTask('phone', 0, { sc: radOut(e.pat, nm, e.bed), pp: e.pat, label: 'Radiology call: send patient for ' + nm, then: () => addTask('scanout', e.bed, { pat: e.pat, nm, label: 'Send to lift for ' + nm + ': ' + e.pat.name, due: S.min + 30, then: () => { e.gone = S.min; } }) })); }
+    if (e.gone != null && !e.back2 && m >= Math.max(e.back, e.gone + 40)) { e.back2 = 1; Q(() => addTask('phone', 0, { sc: radBack(e.pat, nm, e.bed), pp: e.pat, label: 'Radiology call: ' + nm + ' done, collect patient', then: () => addTask('scanback', e.bed, { pat: e.pat, nm, atLift: true, label: 'Collect from lift after ' + nm + ': ' + e.pat.name, due: S.min + 30, then: () => {
       addTask('postcare', e.bed, { pat: e.pat, ck: e.kind === 'dsa' ? 'postcare_dsa' : 'postcare_ctp', label: nm + ' care', due: S.min + 40, then: () => (S.dayDc = S.dayDc || []).push({ pat: e.pat, bed: e.bed, ck: e.kind === 'dsa' ? 'dc_dsa' : 'dc_str', at: S.min + 45 }) });
-    } })); }
+    } }) })); }
   });
   if (sh.gcsAt.includes(m)) {
     L.forEach(q => { q.chart.push(autoVit(q, false)); });
@@ -1655,7 +1644,7 @@ function spawn() {
       const ck = kd === 'trauma' ? 'dc_trauma' : kd === 'ctp' ? 'dc_str' : kd === 'dsa' ? 'dc_dsa' : kd === 'crani' ? 'dc_gen' : /中風|缺血/.test(q.dx) ? 'dc_str' : 'dc_gen';
       return addTask('dc', q.bed, { ck, label: 'Discharge education: ' + q.name, then: () => dischargePt(q) });
     }
-    if (e[1] === 'sdd') { const q = L.find(x => (x.tags || []).includes('sdd')); if (!q) return; return addTask('phone', 0, { sc: moCall(q, 'The subdural drain is to be removed today — please prepare a suturing set and dressing; the MO will come to do it.'), pp: q, label: 'MO call: remove subdural drain', then: () => askPt(q, 'subdural drain removal', () => addTask('sdd', q.bed, { label: 'Prepare subdural drain removal: ' + q.name, then: () => addTask('dc', q.bed, { ck: 'dc_gen', label: 'Discharge education: ' + q.name, then: () => dischargePt(q) }) })) }); }
+    if (e[1] === 'sdd') { const q = L.find(x => (x.tags || []).includes('sdd')); if (!q) return; return addTask('phone', 0, { sc: moCall(q, 'The subdural drain is to be removed today — please prepare a suturing set and dressing; the MO will come to do it.', 'sdd'), pp: q, label: 'MO call: remove subdural drain', then: () => askPt(q, 'subdural drain removal', () => addTask('sdd', q.bed, { label: 'Prepare subdural drain removal: ' + q.name, then: () => addTask('dc', q.bed, { ck: 'dc_gen', label: 'Discharge education: ' + q.name, then: () => dischargePt(q) }) })) }); }
     if (e[1] === 'dc:shunt') { const q = L.find(x => (x.tags || []).includes('shunt')); if (!q) return; return addTask('dc', q.bed, { ck: 'dc_shunt', label: 'Discharge education: ' + q.name, then: () => dischargePt(q) }); }
     if (e[1] === 'hv') { const V = L.filter(x => canTalk(x) && isCranial(x) && !x.away); if (!V.length) return; const q = V.find(x => (x.tags || []).includes('hv')) || pickPt(V); return addTask('bell', q.bed, { sc: BELL[0], label: 'Headache and vomiting', due: S.min + 60 }); }
     if (e[1] === 'round') return startRound();
@@ -1744,7 +1733,7 @@ function spawn() {
       const V = L.filter(x => !x.away && !x.dnr && isCranial(x) && canTalk(x) && !(x.tags || []).some(g => ['vent', 'intub', 'trach', 'emerg', 'arrest'].includes(g)));
       const q = V.find(x => /躁|混亂|confus|restless|agitat/i.test((x.trait || '') + (x.dx || ''))) || pickPt(V); if (!q) return;
       const dr = 'Midazolam 2mg IV (conscious sedation for CT)';
-      return addTask('phone', 0, { sc: moCall(q, `The patient is too restless to lie still for the CT brain booked this shift. I've prescribed ${dr} in IPMOE. The escorting ward nurse or the house officer will give it in the CT room under monitoring. Please prepare and escort.`), pp: q, label: `MO call: Bed ${q.bed} sedation for CT`,
+      return addTask('phone', 0, { sc: moCall(q, `The patient is too restless to lie still for the CT brain booked this shift. I've prescribed ${dr} in IPMOE. The escorting ward nurse or the house officer will give it in the CT room under monitoring. Please prepare and escort.`, 'sedct'), pp: q, label: `MO call: Bed ${q.bed} sedation for CT`,
         then: () => addTask('sedprep', q.bed, { pat: q, ck: 'sedprepct', label: 'Prepare conscious sedation for CT: ' + q.name, due: S.min + 30, then: () => setTimeout(() => { q.ctSed = true; sendToCT(q); }, 0) }) });
     }
     if (e[1] === 'kcourse') {   // Syr KCl Q2H × 3 / Resonium A Q4H × 3：俾定唔俾（同一更唔重複同一情境）
@@ -1767,7 +1756,7 @@ function spawn() {
         { pf: isDM, lab: 'glucose is 18 mmol/L', drug: 'Insulin Actrapid 8 units SC stat', hgt: 18, fx: () => { } }];
       if (Math.random() < errP()) { const vs = verbErr(q); if (vs) return addTask('phone', 0, { sc: vs, pp: q, label: `MO call: Bed ${q.bed} new drug verbal order` }); }
       const SC = SC0.filter(c => scOk(c, q)), c = pickNew(SC.length ? SC : SC0.slice(0, 1));
-      return addTask('phone', 0, { sc: moCall(q, `${c.lab}. I've prescribed ${c.drug} — please give it today; I'll enter it in IPMOE later.`), pp: q, label: `MO call: Bed ${q.bed} new drug verbal order`,
+      return addTask('phone', 0, { sc: moCall(q, `${c.lab}. I've prescribed ${c.drug} — please give it today; I'll enter it in IPMOE later.`, 'drug'), pp: q, label: `MO call: Bed ${q.bed} new drug verbal order`,
         then: () => { c.fx(q); if (!q.drugs.includes(c.drug)) q.drugs.push(c.drug); toast('☎️ Order noted — the MO will enter it in IPMOE', 'ok'); } });
     }
     if (e[1] === 'phdress') {   // 任務一：電話 read back → 揀病人 → e-Doc；任務二：推敷料車去床邊
@@ -1776,9 +1765,9 @@ function spawn() {
       const q = C.length ? pickPt(C) : null; if (!q) return;
       const area = /頸椎/.test(q.dx) ? 'neck' : /腰椎|脊/.test(q.dx) ? 'back' : 'scalp', site = area + ' wound', ord = `Bed ${q.bed}, ${q.name}: change ${area} dressing today`;
       const sc = { from: 'MO call: new order', q: `"Bed ${q.bed}, patient ${q.name}, change ${area} dressing today."`, o: [
-        [`Read back: "${ord}. Is that correct?" Then document the verbal order`, 1, 'Order read back and confirmed by the MO. Next, select the patient and check the e-Doc.'],
-        ['"OK, I will do it." Hang up without reading back', 0, `Always read back a verbal order: bed, name and order. The order was: ${ord}.`],
-        ['"OK." Ask a colleague to remember it and document it later', 0, `Read back and document a verbal order straight away. The order was: ${ord}.`]] };
+        ['Repeat the bed, name and order back, then document it', 1, 'Order read back and confirmed by the MO. Next, select the patient and check the e-Doc.'],
+        ['Say "OK, I will do it" and fetch the dressing trolley', 0, `Always read back a verbal order: bed, name and order. The order was: ${ord}.`],
+        ['Ask a colleague to remember it until you are free', 0, `Read back and document a verbal order straight away. The order was: ${ord}.`]] };
       return addTask('phone', 0, { sc, pp: q, label: `MO call: change ${area} dressing (verbal order)`,
         then: () => askPt(q, `change ${area} dressing today`, () => showDressDoc(q, site, () => { addTask('stitch', q.bed, { pat: q, atDress: true, dressChg: true, site, label: 'Wound dressing change (verbal order)', due: S.min + 90 }); toast('🧰 Bring the dressing trolley (treatment room) to Bed ' + q.bed, 'warn'); })) });
     }
@@ -1786,7 +1775,7 @@ function spawn() {
       const C = L.filter(x => /術後|引流|切除|clipping|coiling|stenting/.test(x.dx || '') && !(x.tags || []).some(g => ['dchi', 'dcdsa', 'dcctp'].includes(g)));
       const q = C.length ? pickPt(C) : null; if (!q) return;
       const site = /頸椎/.test(q.dx) ? 'neck wound' : /腰椎/.test(q.dx) ? 'lumbar wound' : 'scalp wound', how = pick(['remove all', 'remove alternate sutures']), day = rnd(7, 12);
-      return addTask('phone', 0, { sc: moCall(q, `POD ${day}: remove sutures / staples at the ${site} (${how}). Please prepare the dressing trolley and check the wound before removal.`), pp: q, label: `MO call: Bed ${q.bed} stitch removal verbal order`,
+      return addTask('phone', 0, { sc: moCall(q, `POD ${day}: remove sutures / staples at the ${site} (${how}). Please prepare the dressing trolley and check the wound before removal.`, 'stitch'), pp: q, label: `MO call: Bed ${q.bed} stitch removal verbal order`,
         then: () => askPt(q, 'stitch removal', () => { addTask('stitch', q.bed, { pat: q, atDress: true, site, how, day, label: 'Stitch removal (verbal order)', due: S.min + 90 }); toast('🧰 Stitch removal verbal order: go to the dressing trolley in the treatment room', 'warn'); }) });
     }
     if (e[1] === 'lp') return;
@@ -1976,7 +1965,7 @@ function render() {
     $('#cb-' + n).replaceChildren(...kids);
     $('#bds-' + n).replaceChildren(...ts.slice(0, ts.length > 2 ? 1 : 2).map(badge), ...(ts.length > 2 ? [h('span', { class: 'bd more' }, '+' + (ts.length - 1))] : []));
     $('#tg-' + n).textContent = n + ' ' + (v ? (away ? 'Away' : v.name.split(' ')[0]) : wait ? 'Reserved' : 'Empty');
-    $('#bn-' + n).textContent = (v ? (away ? v.name + (v.mriOut ? ' · out for MRI' : v.ctOut ? ' · out for CT' : ' · in OT') : v.name) : wait ? 'Reserved New case at the lift' : 'Empty').replace(' ', '\n');
+    $('#bn-' + n).textContent = (v ? (away ? v.name + (v.mriOut ? ' · out for MRI' : v.ctOut ? ' · out for ' + (v.scanNm || 'CT') : ' · in OT') : v.name) : wait ? 'Reserved New case at the lift' : 'Empty').replace(' ', '\n');
     bed.classList.toggle('empty', !v);
     { const hd = $('#hd-' + n), on = !!v && !away, f0 = on ? faceOf(v) : '', md = on ? bedMood(n, v) : '', f = f0 && f0 + (md === 'alm' ? 'r' : md === 'arr' ? 'p' : ''); if (hd.dataset.k !== f) { hd.dataset.k = f; if (f) { hd.src = ART[f]; hd.style.width = ARTW[f0] * BEDA[n - 1].s + '%'; } hd.style.display = f ? 'block' : 'none'; $('#vt-' + n).style.display = f0 === 'B1' ? 'block' : 'none'; }
       [hd, bed, $('#card-' + n)].forEach(e => { e.classList.toggle('alm', md === 'alm'); e.classList.toggle('arr', md === 'arr'); });
@@ -2102,6 +2091,8 @@ function startTask(t) {
   if (t.type === 'stitch') return stationTap('dress', t);
   if (t.type === 'admit' && t.kind === 'lp' && !t.atLift) return pushDress(t.bed, () => openTask(t.id));   // LP：推敷料車去床邊準備
   if (t.type === 'ctback') return doCtBack(t);
+  if (t.type === 'scanout') return doScanOut(t);
+  if (t.type === 'scanback') return doScanBack(t);
   if (t.type === 'mriback') return doMriBack(t);
   if (t.type === 'fetch') {
     const p = P(t.bed), el = $('#nurse');
@@ -2216,12 +2207,20 @@ function sayE() {   // 急症入院語音提示（廣東話 + 英文）
 function beep() {
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(AC.destination); o.frequency.value = 880; g.gain.value = .05; o.start(); o.stop(AC.currentTime + .15); } catch (e) { }
 }
+function markOpts(root) {   // 單選：a. b. c. ＋ Choose one；多選：☐ ＋ Choose all that apply
+  new Set([...root.querySelectorAll('.opt')].map(b => b.parentNode)).forEach(par => {
+    const all = [...par.children].filter(b => b.classList.contains('opt') && !b.getAttribute('style')), ck = all.filter(b => b.classList.contains('chk')), one = all.filter(b => !b.classList.contains('chk'));
+    if (ck.length > 1) ck[0].before(h('div', { class: 'ohint' }, 'Choose all that apply'));
+    if (one.length > 1 && one.length < 7 && one.every(b => /^["'“A-Za-z]/.test(b.textContent) && !/^(Bed \d|[A-D]\. )/.test(b.textContent))) { one[0].before(h('div', { class: 'ohint' }, 'Choose one')); one.forEach((b, i) => b.dataset.l = 'abcdef'[i]); }
+  });
+}
 function modal(title, body, opt) {
   if (S && S.phase === 'handover' && !/交班|收工|GAME OVER|Handover|handover|Shift over|Off duty|🏁/.test(title)) return;
   const closable = !(opt && opt.closable === false);
   $('#modalBox').replaceChildren(
     h('div', { class: 'mh' }, h('b', {}, title), closable ? h('button', { class: 'x', onclick: closeModal }, '✕') : ''),
     h('div', { class: 'mb' }, body));
+  if (!/Pre-test|Post-test|Choose a task/.test(title)) markOpts($('#modalBox .mb'));
   $('#modalBox').scrollTop = 0;
   $('#modal').classList.add('show'); modalOpen = true; clockHold = !!(opt && opt.hold);
   // 對話／checklist／選項 modal：遊戲時間暫停最多 90 秒（真實時間），俾玩家睇清楚題目；其後自動繼續
@@ -2254,7 +2253,7 @@ function openTask(id) {
   t.opened = true;
   if (t.type === 'phone') t.answered = true;
   if (t.alarm) t.mAck = true;
-  ({ evdblk: doEvd, evdmx: doCheck, stitch: doStitch, csc: doCsc, mribvent: doCheck, bpctl: doQuiz, rosc: doCheck, ventct: doVentx, hdux: doCheck, critct: doCheck, ventx: doVentx, postemb: doCheck, sedprep: doCheck, sedret: doCheck, meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, roundpt: doRoundPt, ngchg: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, vdesat: doVdesat, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, pitorder: doPitOrder, dc: doCheck, labrep: doLabrep, bell: doQuiz, strokecall: doStrokeCall, vsalarm: doQuiz, infdrop: doCheck, deceased: doCheck, ettchk: doCheck, vdys: doCheck, sddout: doCheck, tubeblk: doCheck, ptfall: doCheck, dvtcall: doCheck, ptmiss: doCheck, ptviol: doCheck, ptneedle: doCheck, ipmoe: doIpmoe, ctback: doCtBack, ctinform: doCtInform, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
+  ({ scanout: doScanOut, scanback: doScanBack, evdblk: doEvd, evdmx: doCheck, stitch: doStitch, csc: doCsc, mribvent: doCheck, bpctl: doQuiz, rosc: doCheck, ventct: doVentx, hdux: doCheck, critct: doCheck, ventx: doVentx, postemb: doCheck, sedprep: doCheck, sedret: doCheck, meds: doMeds, vitals: doVitals, gcs: doGCS, phone: doQuiz, family: doQuiz, seizure: doSeizure, deterio: doDeterio, mannitol: doMannitol, admit: doAdmit, assess: doAssess, round: doCheck, roundpt: doRoundPt, ngchg: doCheck, turn: doCheck, hand: doCheck, postcare: doCheck, sdd: doCheck, tubeout: doCheck, vdesat: doVdesat, hvmed: doCheck, csf: doCheck, ctb: doCheck, bloods: doCheck, pitorder: doPitOrder, dc: doCheck, labrep: doLabrep, bell: doQuiz, strokecall: doStrokeCall, vsalarm: doQuiz, infdrop: doCheck, deceased: doCheck, ettchk: doCheck, vdys: doCheck, sddout: doCheck, tubeblk: doCheck, ptfall: doCheck, dvtcall: doCheck, ptmiss: doCheck, ptviol: doCheck, ptneedle: doCheck, ipmoe: doIpmoe, ctback: doCtBack, ctinform: doCtInform, io: doQuiz, arrest: doArrest, hgt: doHGT, bpchk: doBP })[t.type](t);
 }
 
 /* ===== 中央監察儀／降壓輸液／IPMOE 電腦醫囑 ===== */
@@ -2468,10 +2467,10 @@ function rpOrder(t, p) {
         ['Clamp the right EVD because its output is smaller', 0, 'Never choose the side yourself — low output may also mean a blocked EVD. Clarify with the MO.'],
         ['Clamp the left EVD and remove it yourself', 0, 'The side needs clarifying first, and removing an EVD is the MO\'s procedure.']], issue: 'Bilateral EVDs: side not clarified with the MO before clamping' }
     : { ed: ['MO round:', 'GCS E3V3M5', 'Vitals stable', 'Management:', 'resume DAT (diet as tolerated).'], q: 'What will you do about the diet order?', o: [
-        ['Withhold the diet for now and clarify with the MO: DAT is not the same as a regular diet, the patient\'s condition has changed since admission, and a speech therapist swallowing assessment is needed before any oral intake', 1, 'DAT means diet as tolerated, not a regular diet. With a GCS of E3V3M5 the swallow is unsafe — aspiration risk — so hold oral intake and ask for a speech therapist review first.'],
-        ['Resume a regular diet as ordered', 0, 'DAT is not a regular diet, and GCS E3V3M5 means a high aspiration risk — a swallowing assessment comes first.'],
-        ['Give a soft diet and feed slowly', 0, 'The swallow has not been assessed — any oral diet is unsafe until the speech therapist reviews the patient.'],
-        ['Ask the family to feed the patient small amounts', 0, 'This still risks aspiration — withhold oral intake until the swallowing assessment is done.']], issue: 'MO order to resume DAT was not clarified despite a GCS drop (aspiration risk)' };
+    ["Hold oral feeding and ask the MO for a swallow assessment", 1, "DAT means diet as tolerated, not a regular diet. With a GCS of E3V3M5 the swallow is unsafe, so hold oral intake and ask for a speech therapist review first."],
+    ["Restart a regular diet, as the order says resume", 0, "DAT is not a regular diet, and GCS E3V3M5 means a high aspiration risk."],
+    ["Give a soft diet and feed the patient slowly", 0, "Any oral diet is unsafe until the swallow has been assessed."],
+    ["Let the family feed small amounts of congee", 0, "This still risks aspiration."]], issue: 'MO order to resume DAT was not clarified despite a GCS drop (aspiration risk)' };
   modal(`👨‍⚕️ MO round ${t.rpNo || 1}/${t.rpN || 1} | Bed ${p.bed} ${p.name}`, h('div', {}, head,
     cmsShell(p, { tabs: ['e-Documentation (e-Doc)'], body: [pnotePlain(sc.ed, 'MO round new order')] }),
     h('p', {}, h('b', {}, sc.q)),
@@ -2676,30 +2675,30 @@ function doMonitor() {
 }
 const VSAL = [
   { al: { txt: 'BP 198/112 (high)', v: { bp: '198/112', hr: 84 } }, sc: { from: 'Monitor alarm: high BP', q: 'Bed {b} {n}\'s monitor alarms: BP 198/112 mmHg. What should you do?', iss: 'Bed {b} high BP alarm mismanaged', o: [
-    ['Go to the bedside at once and assess (headache, vomiting, GCS, pupils, limb power); recheck BP manually; inform the MO for BP target and antihypertensive orders', 1, 'Well done! Confirm the reading and assess neuro status first, then report to the MO.'],
-    ['Silence the alarm — high BP is normal in ICH', 0, 'High BP risks rebleeding / brain oedema — assess and inform the MO at once; don\'t just silence the alarm.'],
-    ['Give IV Labetalol yourself without an order', 0, 'Drugs need an order — assess and inform the MO first.'],
-    ['Wait an hour until the next scheduled BP', 0, 'Alarms must be dealt with now; waiting an hour is risky.']] } },
+    ["Check neuro status, repeat the BP and call the MO", 1, "Confirm the reading and assess the patient, then report."],
+    ["Silence the alarm, as this is expected in ICH", 0, "High BP may cause rebleeding."],
+    ["Give IV labetalol first, then ask for an order", 0, "Drugs need an order first."],
+    ["Wait for the next scheduled BP in an hour", 0, "Waiting an hour is risky."]] } },
   { al: { txt: 'BP 82/46 (low)', v: { bp: '82/46', hr: 102 } }, sc: { from: 'Monitor alarm: low BP', q: 'Bed {b} {n}\'s monitor alarms: BP 82/46 mmHg, HR fast. What should you do?', iss: 'Bed {b} low BP alarm mismanaged', o: [
-    ['Go to the bedside at once: assess consciousness and GCS, recheck BP manually, look for bleeding, dehydration or antihypertensive effect, withhold the next antihypertensive and inform the MO', 1, 'Correct! Hypotension reduces cerebral perfusion — assess and report at once.'],
-    ['Low BP doesn\'t matter if the patient has no complaints', 0, 'Hypotension reduces cerebral perfusion — act at once.'],
-    ['Give Nimodipine / antihypertensive on schedule', 0, 'With low BP, withhold antihypertensives and inform the MO first.'],
-    ['Just widen the alarm limits so it stops ringing', 0, 'Changing alarm limits is dangerous — treat the patient, not the alarm.']] } },
+    ["Check GCS, look for bleeding and call the MO", 1, "Low BP reduces blood flow to the brain."],
+    ["Leave it, as the patient has no complaints", 0, "Low BP reduces blood flow to the brain, so act now."],
+    ["Give the next nimodipine dose on time", 0, "Nimodipine may lower the BP further. Ask the MO first."],
+    ["Widen the alarm limits to stop the noise", 0, "Treat the patient, not the alarm."]] } },
   { al: { txt: 'HR 148 (too fast)', v: { hr: 148, bp: '138/84' } }, sc: { from: 'Monitor alarm: tachycardia', q: 'Bed {b} {n}\'s monitor alarms: HR 148 /min. What should you do?', iss: 'Bed {b} tachycardia alarm mismanaged', o: [
-    ['Assess the patient at the bedside (consciousness, chest discomfort, SpO₂, BP), check leads; do a 12-lead ECG per guideline and inform the MO', 1, 'Well done! Exclude a false alarm while assessing the patient and doing an ECG.'],
-    ['A fast HR is just the patient being nervous', 0, 'Assess — don\'t assume it\'s anxiety.'],
-    ['Give Amiodarone at once without an order', 0, 'Drugs need an order.'],
-    ['Pause the alarm for 30 minutes', 0, 'Pausing the alarm doesn\'t solve the problem.']] } },
+    ["Check the patient and the leads, then do an ECG", 1, "Exclude a false reading while you assess the patient, and inform the MO."],
+    ["Record it as anxiety and ask the patient to relax", 0, "Assess first. Do not assume anxiety."],
+    ["Give IV amiodarone before calling the MO", 0, "Drugs need an order."],
+    ["Pause the alarm for 30 minutes and recheck", 0, "The cause is still there."]] } },
   { al: { txt: 'HR 38 (too slow)', v: { hr: 38, bp: '176/98' } }, sc: { from: 'Monitor alarm: bradycardia', q: 'Bed {b} {n}\'s monitor alarms: HR 38 /min, BP 176/98 mmHg. What should you do?', iss: 'Bed {b} bradycardia with hypertension mismanaged', o: [
-    ['Go to the bedside at once: check GCS, pupils and breathing; suspect raised ICP (Cushing\'s response); inform the MO urgently', 1, 'Correct! High BP with bradycardia — strongly suspect raised ICP.'],
-    ['Treat it as bradycardia and just withhold the antihypertensive', 0, 'High BP with bradycardia — exclude raised ICP and inform the MO at once.'],
-    ['Ask the patient to rest and recheck in 15 minutes', 0, 'Delay is life-threatening.'],
-    ['Remove the probe — it must be faulty', 0, 'Don\'t assume it\'s a false alarm.']] } },
+    ["Check GCS and pupils, and call the MO urgently", 1, "High BP with a slow HR suggests raised ICP (Cushing's response)."],
+    ["Withhold the antihypertensive and carry on", 0, "Exclude raised ICP and inform the MO at once."],
+    ["Let the patient rest and recheck in 15 minutes", 0, "A delay may be life-threatening."],
+    ["Change the probe, as the reading looks wrong", 0, "Do not assume a false alarm."]] } },
   { al: { txt: 'SpO₂ 84% (low)', v: { spo2: 84, rr: 26, hr: 112 } }, sc: { from: 'Monitor alarm: low SpO₂', q: 'Bed {b} {n}\'s monitor alarms: SpO₂ 84%, RR 26 /min. What should you do?', iss: 'Bed {b} low SpO₂ alarm mismanaged', o: [
-    ['Go to the bedside at once: assess airway and breathing, check the probe, suction, sit the patient up, give oxygen per order / guideline and inform the MO', 1, 'Well done! Assess airway and breathing first, then give oxygen and report.'],
-    ['Lower the SpO₂ alarm limit to 80% so it stops ringing', 0, 'Changing the alarm isn\'t treating the patient.'],
-    ['Just turn up the oxygen without looking at the patient', 0, 'Assess the cause first — don\'t just adjust oxygen.'],
-    ['Wait for SpO₂ to recover by itself', 0, 'Low SpO₂ needs immediate action.']] } }
+    ["Check the airway, give oxygen and call the MO", 1, "Assess the airway and breathing first. Suction and sit the patient up if needed."],
+    ["Lower the alarm limit to 80% and observe", 0, "This does not treat the patient."],
+    ["Turn up the oxygen and check again in 30 minutes", 0, "Assess the cause and stay with the patient."],
+    ["Wait to see if the reading recovers", 0, "Low SpO₂ needs action now."]] } }
 ];
 CHK.ngchg = { title: '🧵 Change of NG / RT tube: confirm position', cost: 15, q: 'Routine NG tube change on day shift; the new tube is in. A CXR is required after a tube change. Select the steps to confirm position before feeding / giving drugs:', items: [
   ['Check the tube marking (external length same as at insertion)', 1], ['Aspirate gastric content and test pH — use only if pH <5.5', 1], ['After an NG tube change, always do a CXR to confirm tip position; feed / give drugs only after the doctor has reviewed it', 1], ['Check the removed old tube tip is intact, nothing left inside', 1],
@@ -2951,10 +2950,17 @@ function verbErr(q) {
   if (k === 'lab') { q.lab = { time: hm(nowM() - 40), K: 5.3 }; say = 'K is low this morning. Please give Syr KCl 20ml PO TDS today.'; prob = 'the latest K in the system is already 5.3 (high) — the MO may be looking at an old result'; }
   if (k === 'dup') { const pd = q.drugs.find(d => /Paracetamol|Panadol/i.test(d)); say = `Pain score is 6. Please give ${/Panadol/i.test(pd) ? 'Paracetamol' : 'Panadol'} 1g PO Q6H regularly.`; prob = `the patient is already on ${pd} — Panadol and Paracetamol are the same drug, so this is a duplicate order (overdose risk)`; }
   if (k === 'wrongpt') { const o = pick(others); say = `This is about ${o.name}. Please give Ceftriaxone 2g IV stat.`; prob = `the MO named ${o.name}, but bed ${q.bed} is ${q.name} — patient identity does not match`; }
+  const oth = k === 'wrongpt' ? say.replace(/^This is about /, '').replace(/\. Please.*$/, '') : '';
+  const VO = {
+    allergy: ['Tell the MO about the recorded drug allergy', 'Repeat the order back and give the first dose', 'Give a small test dose and watch for a rash'],
+    dose: ['Question the dose, as 40 ml TDS is too high', 'Repeat the order back and give 40 ml', 'Give 20 ml now and tell the MO tomorrow'],
+    lab: ['Tell the MO that the latest K is now 5.3', 'Repeat the order back and give the first dose', 'Give one dose, then recheck K tomorrow'],
+    dup: ['Tell the MO that the patient already takes this drug', 'Repeat the order back and add it to the next round', 'Give the two drugs four hours apart'],
+    wrongpt: ['Ask the MO which patient the order is for', `Repeat the order back and give it to bed ${q.bed}`, `Give it to ${oth}, as named by the MO`] }[k];
   return { from: 'MO call: new order', q: `"Bed ${q.bed}: ${say} I'll enter it in IPMOE later."`, o: [
-    [`Read back, and point out that ${prob}; ask the MO to review / re-confirm — don't give until clarified, then document`, 1, `Good catch: ${prob}. A verbal order must be read back AND checked against allergies, latest labs, dose and patient identity before giving.`],
-    ['Read back the order and give it as ordered', 0, `Reading back is not enough — ${prob}. Clarify with the MO before giving.`],
-    ['"OK." — give it later and document after', 0, `Read back and check before giving — ${prob}.`]] };
+    [VO[0], 1, `Good catch: ${prob}. Check a verbal order against allergies, latest labs, dose and patient identity before giving.`],
+    [VO[1], 0, `Reading back is not enough: ${prob}. Clarify with the MO before giving.`],
+    [VO[2], 0, `Do not give it yet: ${prob}. Clarify with the MO first.`]] };
 }
 function medTheme(t, p) {
   if (t.thDone) return; t.thDone = 1;
@@ -3426,11 +3432,11 @@ function doHGT(t) {
   const p = P(t.bed), ins = hasIns(p);
   if (t.v == null) { const k = pick(['ok', 'ok', 'ok', 'hi', 'hi', 'lo']); t.k = k; t.v = k === 'ok' ? +(5.2 + Math.random() * 2.6).toFixed(1) : k === 'hi' ? +(14 + Math.random() * 5).toFixed(1) : +(2.6 + Math.random() * 1.2).toFixed(1); }
   const O = {
-    ok: [ins ? 'Record glucose; check the order and meal plan; give insulin on time' : 'Record glucose; keep monitoring as per steroid order', 'Glucose within a reasonable range — record and continue as ordered.'],
-    hi: [ins ? 'Record; manage as ordered (e.g. sliding scale) and inform the MO; check ketones if needed; recheck later' : 'Record and inform the MO; manage steroid-induced hyperglycaemia as ordered; recheck later', 'High glucose must be reported to the MO and managed as ordered.'],
-    lo: [ins ? 'Treat per hypoglycaemia guideline (oral sugar if alert; IV dextrose as ordered if drowsy); withhold insulin; inform the MO; recheck in 15 min' : 'Treat per hypoglycaemia guideline and inform the MO; recheck in 15 min', 'Hypoglycaemia is urgent — treat at once and recheck.']
+    ok: [ins ? 'Record it and give the insulin on time' : 'Record it and keep to the ordered checks', 'Glucose within a reasonable range — record and continue as ordered.'],
+    hi: [ins ? 'Inform the MO and give insulin as ordered' : 'Inform the MO and recheck as ordered', 'High glucose must be reported to the MO and managed as ordered.'],
+    lo: [ins ? 'Withhold insulin, treat now and recheck in 15 minutes' : 'Treat it now and recheck in 15 minutes', 'Hypoglycaemia is urgent. Treat it per guideline, inform the MO and recheck in 15 minutes.']
   };
-  const wrong = { ok: ['Glucose normal, no need to record', 'Increase the dose yourself to prevent hyperglycaemia'], hi: ['Manage as usual, no need to inform', 'Just ask the patient to drink more water'], lo: [ins ? 'Give insulin anyway — glucose will rise after the meal' : 'Wait until the next check', 'Deal with it after the meal'] }[t.k];
+  const wrong = { ok: ['Skip the record, as the result is normal', 'Cancel the rest of the checks today'], hi: ['Offer more water and check again tomorrow', 'Ask the patient to skip the next meal'], lo: [ins ? 'Give the insulin now, as the meal is coming' : 'Wait for the next scheduled check', 'Let the patient sleep and check after the meal'] }[t.k];
   const opts = shuffle([[O[t.k][0], 1], [wrong[0], 0], [wrong[1], 0]]);
   modal(`🩸 Bed ${p.bed} ${p.name} | Glucose check`, h('div', {},
     h('p', {}, `${p.name} (${p.age} y) ${DX(p)}. ${ins ? 'On insulin.' : 'Glucose monitoring while on steroids.'}`),
@@ -3444,11 +3450,11 @@ function doBP(t) {
   const p = P(t.bed), nimo = p.drugs.some(d => /Nimodipine/.test(d)), dn = p.drugs.find(d => /Nimodipine|Labetalol|Amlodipine|Betaloc/.test(d)) || 'antihypertensive';
   if (t.sbp == null) { const k = pick(['ok', 'ok', 'ok', 'lo', 'lo', 'hi']); t.k = k; t.sbp = k === 'ok' ? rnd(110, 140) : k === 'lo' ? rnd(84, 94) : rnd(175, 195); t.dbp = k === 'ok' ? rnd(66, 84) : k === 'lo' ? rnd(46, 56) : rnd(100, 112); t.hr = rnd(62, 96); }
   const O = {
-    ok: ['Record BP and HR; check and give on time; keep monitoring', 'BP normal — record and give as ordered.'],
-    lo: ['Withhold ' + dn + '; lie the patient flat, inform the MO, manage as ordered and recheck frequently', 'BP is low — continuing ' + (nimo ? 'Nimodipine' : 'antihypertensive') + ' would worsen cerebral perfusion; withhold and inform the MO.'],
-    hi: ['Record, inform the MO, manage as ordered and increase neuro obs', 'Very high BP risks rebleeding or brain oedema — inform the MO and manage as ordered.']
+    ok: ['Record it and give the drug on time', 'BP normal — record and give as ordered.'],
+    lo: ['Withhold the drug and call the MO', 'BP is low — continuing ' + (nimo ? 'Nimodipine' : 'antihypertensive') + ' would worsen cerebral perfusion; withhold and inform the MO.'],
+    hi: ['Call the MO and step up the neuro obs', 'Very high BP risks rebleeding or brain oedema — inform the MO and manage as ordered.']
   };
-  const wrong = { ok: ['BP normal, no need to record', 'Give an extra antihypertensive tablet yourself'], lo: ['Give the drug, then recheck', 'Ask the patient to sit up and walk around'], hi: ['Add an antihypertensive yourself without informing', 'Ask the patient to rest and check next time'] }[t.k];
+  const wrong = { ok: ['Withhold the drug, as the BP is normal', 'Give half of the dose as a precaution'], lo: ['Give the drug first, then repeat the BP', 'Sit the patient up and encourage walking'], hi: ['Give another antihypertensive from the ward stock', 'Let the patient rest until the next check'] }[t.k];
   const opts = shuffle([[O[t.k][0], 1], [wrong[0], 0], [wrong[1], 0]]);
   modal(`💓 Bed ${p.bed} ${p.name} | Pre-dose BP monitoring`, h('div', {},
     h('p', {}, `${p.name} (${p.age} y) ${DX(p)}. On ${dn}.`),
@@ -3563,6 +3569,23 @@ function doCsc(t) {
     list.append(b);
   });
   modal(`🫁 Bed ${p.bed} ${p.name} | Routine closed suction system change`, h('div', {}, h('p', { class: 'mute' }, `${p.name} (${p.age} y) ${DX(p)}, ${(p.tags || []).includes('vent') ? 'on ventilator' : 'tracheostomy with a closed suction circuit'}.`), h('p', {}, h('b', {}, 'Tap the steps in the correct order (some steps are unsafe and should not be used):')), slots, list), { closable: false });
+}
+function scanDone(t) { const f = t.then, d = t.late ? 8 : 15; t.then = null; t.status = 'done'; t.good = true; S.done++; S.score += d; hud(); if (f) f(); return d; }
+function doScanOut(t) {   // 行去病人 → 推床去升降機 → imaging
+  const p = t.pat || P(t.bed), el = $('#nurse'); if (!p) return; dropCart();
+  moveTo(bedSt(t.bed), () => {
+    p.scanNm = /DSA/.test(t.nm) ? 'DSA' : 'CT'; const g = guestOf(t.bed); if (g && g.pat === p) g.inOT = true; p.away = true; p.ctOut = true; p.calling = true; p.back = 1e9;
+    S.tasks.forEach(x => { if (x !== t && x.status === 'pending' && x.bed === p.bed && !['admit', ...AIRS_T].includes(x.type)) x.status = 'cancelled'; });
+    el.replaceChildren(bedPushImg()); t.wheel = 1; dirty = true; render();
+    moveTo(ST.lift, () => { el.replaceChildren(nurseImg()); const d = scanDone(t); toast('🩻 ' + p.name + ' sent for ' + t.nm + ' +' + d, 'ok'); dirty = true; render(); });
+  });
+}
+function doScanBack(t) {   // 升降機接病人 → 推返床位
+  const p = t.pat || P(t.bed), el = $('#nurse'); if (!p) return; dropCart();
+  moveTo(ST.lift, () => {
+    el.replaceChildren(bedPushImg()); t.wheel = 1; render();
+    moveTo(bedSt(t.bed), () => { el.replaceChildren(nurseImg()); const g = guestOf(t.bed); if (g && g.pat === p) g.inOT = false; p.away = false; p.ctOut = false; p.calling = false; t.atLift = false; const d = scanDone(t); toast('🛏️ ' + p.name + ' back from ' + t.nm + ' +' + d, 'ok'); dirty = true; render(); });
+  });
 }
 function doCtBack(t) {
   const p = t.pat || P(t.bed), el = $('#nurse'); dropCart();
@@ -3774,45 +3797,45 @@ const canTalk = p => !!p && !nvP(p) && (p.gs ? p.gs.v >= 3 : true);
 const isVent = p => !!p && (p.tags || []).includes('vent');
 BELL.push(
   { nv: true, from: 'Call bell (patient cannot speak)', q: 'Bed {b} {n} (tracheostomy) coughs hard, points to the neck, loud secretions, starting to look cyanosed.', pf: p => (p.tags || []).includes('trach'), o: [
-    ['Assess airway and SpO₂ at once; suction; check tube position, ties and cuff pressure; call for help if needed', 1, 'Secretions blocking the airway need immediate suction and a tube check; call for help if needed.'],
-    ['Ask the patient to cough harder', 0, 'A trache patient with blocked secretions needs suction, not just coughing.'],
-    ['Wait and see if it settles', 0, 'Airway problems need immediate action.']] },
+    ["Suction the tube now and check the SpO₂", 1, "Secretions may block the airway. Check the tube and call for help if needed."],
+    ["Encourage him to cough harder by himself", 0, "A blocked tracheostomy needs suction."],
+    ["Raise the oxygen flow and return in 5 minutes", 0, "Oxygen does not clear a blocked airway. Do not leave the patient."]] },
   { nv: true, from: 'Call bell (patient cannot speak)', q: 'Bed {b} {n} gestures that his mouth is dry; cracked lips; points to a cup.', o: [
-    ['Mouth care per guideline, moisten the lips, nothing by mouth; check NPO status or NG water plan', 1, 'Tracheostomy / dysphagia patients must not drink freely — give mouth care.'],
-    ['Give him half a cup of water', 0, 'No swallow assessment — aspiration risk.'],
-    ['Tell him to bear with it, ignore it', 0, 'A dry mouth needs care — give good mouth care.']] },
+    ["Give mouth care and moisten the lips", 1, "Oral fluids need a swallow assessment first."],
+    ["Give him half a cup of water to sip slowly", 0, "This may cause aspiration."],
+    ["Give him ice chips to suck", 0, "Ice chips may also cause aspiration."]] },
   { nv: true, from: 'Call bell (patient cannot speak)', q: 'Bed {b} {n} taps the bed rail, keeps shifting, points to his back with a pained face.', o: [
-    ['Assess pain and skin (pressure areas); help turn and reposition; manage pain as ordered', 1, 'Turning and skin assessment matter for bed-bound patients — assess pain too.'],
-    ['Say he\'s fine and tell him to sleep', 0, 'Assess the cause and help him turn.'],
-    ['Hold his wrists to stop him moving', 0, 'Don\'t restrain casually — assess the cause first.']] },
+    ["Check the skin and help him to turn", 1, "Look for pressure injury, and treat pain as ordered."],
+    ["Ask him to lie still and sleep", 0, "Find the cause and help him to turn."],
+    ["Hold his wrists until he settles", 0, "Do not restrain him. Assess the cause first."]] },
   { nv: true, vent: true, from: 'Call bell (patient cannot speak)', q: 'Bed {b} {n} (ventilated) is biting the tube and agitated; the high-pressure alarm keeps ringing.', pf: isVent, o: [
-    ['Assess airway and tube position; check for kinking, biting and secretions; suction as needed, reassure and inform the MO — don\'t add sedation yourself', 1, 'For a high-pressure alarm, check the tube, secretions and asynchrony first, then manage as ordered.'],
-    ['Silence the alarm', 0, 'The cause of the alarm is not dealt with.'],
-    ['Give him sedation yourself', 0, 'Drugs need an order.']] },
+    ["Check the tube for kinks, biting and secretions", 1, "Find the cause, suction if needed and inform the MO."],
+    ["Raise the pressure limit to stop the alarm", 0, "The cause is still there."],
+    ["Give a bolus of sedation from the pump", 0, "Extra sedation needs an order."]] },
   { nv: true, from: 'Call bell (patient cannot speak)', q: 'Bed {b} {n} is aphasic, points towards the toilet, looking anxious.', pf: p => !p.bedbound, o: [
-    ['Confirm the toilet need with picture cards / gestures; assess fall risk before helping, or use a commode / urinal', 1, 'Use assistive communication to confirm the need, and prevent falls.'],
-    ['Let him walk slowly by himself', 0, 'Fall risk.'],
-    ['Just leave it if you can\'t understand', 0, 'Use other ways to communicate.']] },
+    ["Use picture cards, then help him to the toilet", 1, "This confirms what he needs and prevents a fall."],
+    ["Point the way to the toilet and let him walk alone", 0, "He may fall."],
+    ["Wait for his family to explain", 0, "Use another way to communicate now."]] },
   { from: 'Call bell', q: 'Bed {b} {n} rings: "My wound hurts a lot, about 7 out of 10." (post-op)', pf: p => /術後|切除|clipping|coiling|stenting|鑽孔/.test(p.dx || ''), o: [
-    ['Assess pain site, character and score; check the wound and drains; give analgesia as ordered and reassess in 30–60 min; inform the MO if pain suddenly worsens', 1, 'Post-op pain needs assessment, treatment as ordered and reassessment.'],
-    ['Say post-op pain is normal and tell him to bear it', 0, 'Pain must be treated — a sudden increase needs complications excluded.'],
-    ['Give double the analgesic at once', 0, 'Drugs must be given at the ordered dose.']] },
+    ["Check the wound and give the ordered analgesia", 1, "Reassess in 30–60 minutes and inform the MO if the pain gets worse."],
+    ["Explain that pain is normal after surgery", 0, "Severe pain needs assessment and treatment."],
+    ["Give a double dose, as the pain score is so high", 0, "Give only the ordered dose."]] },
   { from: 'Call bell', q: 'Bed {b} {n} rings: "I\'m shivering all over, I think I have a fever."', pf: p => /感染|膿|腦膜炎|發燒/.test((p.dx || '') + (p.trait || '')), o: [
-    ['Check temperature and vital signs; assess consciousness and neck stiffness; take blood cultures / inform the MO per guideline; give antipyretics and antibiotics as ordered', 1, 'Rigors and fever need a search for the source and the MO informed.'],
-    ['Add more blankets until he warms up', 0, 'Check the temperature and assess first.'],
-    ['Just give an antipyretic, no need to inform', 0, 'Fever in a neurosurgical patient needs a cause found and the MO informed.']] },
+    ["Check vital signs and GCS, then inform the MO", 1, "Fever with rigors needs a search for the source of infection."],
+    ["Add blankets until the shivering stops", 0, "Check the temperature first."],
+    ["Give paracetamol and ask the next shift to recheck", 0, "Treating the fever alone may hide an infection."]] },
   { from: 'Call bell', q: 'Bed {b} {n} rings: "My leg is very swollen and painful, the calf is red and swollen."', pf: p => p.bedbound && !nvP(p), o: [
-    ['Assess calf redness, warmth and pain; avoid massaging the limb; inform the MO to assess for DVT', 1, 'Unilateral calf swelling in a bed-bound patient — suspect DVT, avoid massage and inform the MO.'],
-    ['Massage the calf firmly for him', 0, 'Massage may dislodge a clot.'],
-    ['Ask him to walk around more', 0, 'Don\'t encourage moving the limb until DVT is excluded.']] },
+    ["Keep the leg still and inform the MO", 1, "This may be a DVT."],
+    ["Massage the calf gently to ease the pain", 0, "Massage may move a clot."],
+    ["Help the patient to walk around", 0, "Do not mobilise until the MO has assessed for DVT."]] },
   { from: 'Call bell', q: 'Bed {b} {n} rings: "I can smell something strange, and my hand is starting to shake."', pf: p => (p.tags || []).includes('seiz'), o: [
-    ['Stay with the patient and keep him safe (lower the bed, pad the rails); prepare oxygen and seizure equipment; note the time and inform the MO', 1, 'This may be a seizure aura — ensure safety and be ready to manage.'],
-    ['Tell him to rest and check later', 0, 'An aura needs immediate action.'],
-    ['Leave the patient to fetch drugs', 0, 'Do not leave the patient during an aura.']] },
+    ["Stay, lower the bed and call for help", 1, "This may be the start of a seizure. Keep the patient safe and note the time."],
+    ["Go to the drug room to fetch lorazepam", 0, "Do not leave the patient."],
+    ["Offer a drink and dim the lights", 0, "Do not give anything by mouth. A seizure may follow."]] },
   { from: 'Call bell', q: 'Bed {b} {n} (after lumbar puncture) rings: "My head hurts a lot when I sit up, better when I lie down."', pf: p => /LP|腰椎穿刺/.test(p.dx || ''), o: [
-    ['Encourage lying flat and fluids; assess neuro status and puncture site; inform the MO (suspected post-LP headache)', 1, 'Positional headache after LP: lie flat, hydrate and inform the MO.'],
-    ['Ask him to get out of bed at once', 0, 'It will worsen the headache.'],
-    ['Ignore it, it will settle', 0, 'Assess and inform the MO.']] }
+    ["Keep the patient flat and inform the MO", 1, "A headache on sitting up suggests a post-LP headache. Check the puncture site too."],
+    ["Help the patient to sit up and walk", 0, "This may make the headache worse."],
+    ["Explain that the headache will pass by tonight", 0, "Assess the patient and inform the MO."]] }
 );
 /* 情境適用病人（按診斷） */
 (() => {
@@ -3822,9 +3845,8 @@ BELL.push(
   and(F[0], p => isPostOp(p) || hasDrug(p, /Paracetamol|Panadol|Tramadol|Morphine/i)); and(F[1], onAED); and(F[2], p => isCranial(p) && (p.gcs || (p.gs && p.gs.t < 15)));
   and(F[3], p => /stenting/i.test(p.dx || '')); and(F[4], p => /尼泊爾|英語|Nepali|English/i.test(p.trait || '') || /^[A-Za-z]/.test(p.name || ''));
   and(F[5], p => /吞嚥|中風|失語|鼻胃|缺血/.test(dxT(p))); and(F[6], isICPrisk);
-  and(PH[0], isStrokeish); and(PH[3], p => isCranial(p)); and(PH[4], p => isCranial(p)); and(PH[5], p => /待|入院準備/.test(p.dx || ''));
-  and(PH[6], p => /TIA|頸動脈|中風|缺血/.test(p.dx || '')); and(PH[7], p => /動脈瘤|動靜脈|血管|頸動脈/.test(p.dx || '')); and(PH[8], p => isCranial(p));
-  and(PH[11], isPostOp); and(PH[12], isICPrisk);
+  and(PH[0], isStrokeish); and(PH[3], p => isCranial(p)); and(PH[4], p => /待|入院準備/.test(p.dx || '')); and(PH[5], p => isCranial(p));   // 0 Labetalol 1 drain 2 CT 3 Q1H 4 PT/APTT 5 Na 6–9 家屬
+  and(PH[7], isPostOp); and(PH[8], isICPrisk);
   and(LQ[0], p => isCranial(p)); and(LQ[2], isBleedRisk);
   V[0].pf = p => isStrokeish(p) || isICPrisk(p); V[3].pf = p => isCranial(p) && isICPrisk(p);
   IPSC.inr.pf = p => onWarf(p) || /AF/.test(dxT(p)); IPSC.ok5.pf = p => /瘤|膿瘍|腫|水腫/.test(p.dx || '');
@@ -3840,6 +3862,11 @@ function doQuiz(t) {
     t.sc = t.sc || pickNew(pool); const el = t.sc.pf ? LV.filter(t.sc.pf) : LV; t.pp = t.pp || own || (el.length ? pick(el) : pick(LV.length ? LV : PATIENTS)); t.opts = shuffle(t.sc.o);
   }
   const sub = s => s.replace(/\{n\}/g, t.pp.name).replace(/\{b\}/g, t.pp.bed);
+  if (t.sc.info) return modal(`${TASKS[t.type].icon} ${t.sc.from}`, h('div', {},   // 收症／去 imaging／接返病房：只彈資料，唔出選擇題
+    h('p', {}, h('b', {}, t.sc.q)),
+    h('div', { class: 'inforow' }, t.sc.rows.map(r => h('div', {}, h('span', { class: 'mute' }, r[0]), h('b', {}, r[1])))),
+    h('p', {}, 'Next: ' + t.sc.next),
+    h('button', { class: 'btn', onclick: () => { const d = t.late ? 5 : 10, f = t.then; t.then = null; t.status = 'done'; t.good = true; S.done++; S.score += d; hud(); closeModal(); if (f) f(); dirty = true; render(); } }, 'OK')), { closable: false });
   modal(`${TASKS[t.type].icon} ${t.sc.from}`, h('div', {},
     h('p', {}, h('b', {}, sub(t.sc.q))),
     t.type === 'phone' ? sheetBox() : null,   // 電話醫囑期間可以睇交更紙（病人資料、過敏、禁食等）
