@@ -475,3 +475,7 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - p124：N 更故事線重排：開更 7 位病人；冇出院（只有離世或者轉出 HDU），亦唔再自動補新症。21:35 ICH EOT → 22:15 EDH（入院 GCS 15）→ 約 45 分鐘後頭痛嘔吐、GCS 跌 → Mannitol → CTB → EOT → 23:45 懷疑頸椎創傷 → 00:30 非 DNR 病人心臟停頓、搶救後轉 HDU → 01:50 DNR 病人離世、last offices → 02:45 自發性 SAH → 03:15 HDU 轉入 IVH 術後第 7 日＋EVD → EVD 護理 → 2–3 小時後 EVD 塞。手術名：可能放 EVD 就寫「+/- EVD」（PPP、同意書、OT list 一致）。
 - p125：90 份多選清單重寫，每個選項只講一件事（啱嘅平均 12.4 → 7.0 字，錯嘅 7.6 字）；內容集中喺 `CKI` 表，改選項只需改嗰度。中風、Mannitol、GCS 下降、嘔吐清單一齊縮短。
 - p126：Mannitol 流程唔再要求睇化驗同用 filter，只睇生命表徵，加返用藥後監察 BP／GCS／瞳孔；嘔吐同 GCS 下降情景刪走管飼選項；Aspirin／水楊酸過敏改為 Voltaren 過敏（交叉反應要自己認出）；缺血性中風收症刪走 CT／CTA 選項；翌日手術收症由「確認禁食時間」改為確認 type and screen 同化驗結果齊備。
+- p127：術後返病房只做 GCS 評估，唔再問通唔通知 MO，診斷同時改寫為術後；CT／MRI 鎮靜錯誤選項改為「with the porter only」；LP 改為做 baseline 步態同認知評估、lateral decubitus (curled) position；刪走重複嘅「on ventilator」；Q_H 藥上一劑遲咗要由實際俾藥時間起計（TDS／QID 唔適用）；A 更 10:00 新增 Vancomycin Q12H stat 後半個間隔情景。
+- p128：刪走 A 更 10:00 Vancomycin stat 後半個間隔任務；LP 兩張清單刪走「Assess the gait only after the LP」選項。
+- p129：Q_H 藥上一劑遲咗，下一劑最早可以早 1.5 小時俾（03:24 → 09:24，最早 07:54）；病房突發中風保留 CT brain + CTA，新增「Call the stroke nurse to activate the tPA call」。
+- p130：Q2H 同 Q4H 冇 1.5 小時寬限，一定要隔足 2 小時／4 小時先俾下一劑；1.5 小時寬限只適用於 Q6H、Q8H、Q12H。

@@ -450,7 +450,7 @@ const TASKS = {
   roundpt:  { icon: '👨‍⚕️', label: 'MO round: follow the doctor', win: 90 },
   round:    { icon: '👨‍⚕️', label: 'MO round',           win: 90 },
   turn:     { icon: '🔄', label: 'Turn patient',           win: 90 },
-  strokecall: { icon: '🔔', label: 'IA call: suspected acute stroke (stroke call / rtPA)', win: 30 },
+  strokecall: { icon: '🔔', label: 'IA call: suspected acute stroke (stroke call / tPA)', win: 30 },
   vsalarm:  { icon: '🖥️', label: 'Monitor alarm', win: 30 },
   infdrop:  { icon: '💉', label: 'Antihypertensive infusion: BP drop', win: 30 },
   ipmoe:    { icon: '🖥️', label: 'IPMOE new order', win: 90 },
@@ -718,7 +718,7 @@ const BELL = [
     ["Explain the tube feeding and give nothing by mouth", 1, "Eating with dysphagia may cause aspiration."],
     ["Offer a few spoonfuls of soft congee and watch for coughing", 0, "Oral feeding needs a swallow assessment first."],
     ["Run the next tube feed at double speed", 0, "Follow the ordered rate. Fast feeding may cause vomiting."]] },
-  { from: 'Call bell', q: 'Bed {b} {n} rings: "I want to eat, I\'m quite hungry." (surgery today / tomorrow morning)', pf: p => /待/.test(p.dx), o: [
+  { from: 'Call bell', q: 'Bed {b} {n} rings: "I want to eat, I\'m quite hungry." (surgery today / tomorrow morning)', pf: p => !p.dxPost && /待/.test(p.dx), o: [
     ["Explain the fasting time and offer mouth care", 1, "Fasting lowers the aspiration risk during anaesthesia."],
     ["Give two plain biscuits and a small cup of water", 0, "Eating before surgery increases the aspiration risk."],
     ["Ask the family to bring soft food", 0, "The patient is fasting for surgery."]] },
@@ -1885,7 +1885,7 @@ function startTask(t) {
       moveTo(bedSt(t.bed), () => {
         el.replaceChildren(nurseImg()); p.away = false; p.calling = false; t.status = 'done'; S.done++;
         const d = t.late ? 8 : 15; S.score += d; hud(); toast('🏥 ' + p.name + ' back on the ward +' + d, 'ok');
-        addTask('gcs', p.bed, { rd: true, abnG: false,   // 術後返病房 GCS 轉差已取消（改為 A 更 subdural drain 術後護理）
+        p.dxPost = postDx(DX(p)); addTask('gcs', p.bed, { postop: 1, abnG: false,   // 術後返病房 GCS 轉差已取消（改為 A 更 subdural drain 術後護理）
            label: 'Post-op return GCS', due: S.min + 45 }); addTask('postcare', p.bed, (p.tags || []).some(g => /^emboli/.test(g)) ? { ck: 'postcare_emb' } : {}); dirty = true; render();
       });
     });
@@ -2131,7 +2131,8 @@ const DXE = {"頸動脈 stenting 術後（今日上午，右股動脈穿刺）":
 const TRE = {"入院前服 warfarin；血壓偏高但心跳偏慢": "On warfarin before admission; BP high but HR slow", "認知障礙": "Cognitive impairment", "Nimodipine 期間注意血壓；留意血氧": "Watch BP while on Nimodipine; watch SpO₂", "用 Dexamethasone，留意血糖": "On dexamethasone — watch glucose", "雙重抗血小板治療；對 Voltaren 過敏": "Dual antiplatelet therapy; allergic to Voltaren", "Drain 袋要at ear level，記錄引流量": "Drain bag at ear level; record drain output", "年輕、情緒激動，不太合作": "Young, agitated, not very cooperative", "尼泊爾語為主，需傳譯服務；要留意出入量": "Speaks mainly Nepali — needs interpreter; watch I/O", "失語；AF，INR 目標 2–3": "Aphasic; AF, INR target 2–3", "糖尿病，類固醇令血糖偏高; actrapid sliding scale if hstix > 14.": "Diabetic, steroid-induced hyperglycaemia; Actrapid sliding scale if Hstix > 14", "吞嚥困難，鼻胃喉餵食；術後 USG 下肢 DVT 陽性，用 enoxaparin，INR 目標 2–3": "Dysphagia, NG tube feeding; post-op leg USG positive for DVT, on enoxaparin, INR target 2–3", "術前，雙重抗血小板已開始": "Pre-op, dual antiplatelets started", "術後要密切記錄出入量，留意多尿同血鈉 (懷疑尿崩症)": "Strict post-op I/O; watch for polyuria and Na (suspected DI)", "術後留意內分泌同電解質": "Watch endocrine function and electrolytes post-op", "靜脈抗生素，留意發燒": "IV antibiotics; watch for fever", "留意頭痛嘔吐同 shunt 功能（programmable shunt）": "Watch for headache, vomiting and shunt function (programmable shunt)", "英語溝通，要定時神經觀察": "Communicates in English; regular neuro obs", "術後要平卧轉身，記錄引流量；Enoxaparin 適應症：USG 下肢 DVT 陽性": "Post-op: lie flat and log-roll; record drain output; enoxaparin indication: leg USG positive for DVT", "步態不穩，要防跌": "Unsteady gait — fall precautions", "檢查後穩定，穿刺位置已止血": "Stable after the test; puncture site haemostasis achieved", "檢查後穩定，已完成造影": "Stable after the test; imaging completed", "清醒，無嘔吐，CT 腦無異常": "Alert, no vomiting, CT brain normal", "SDD 要按醫囑高度，記錄引流量同顏色，留意阻塞或過度引流": "SDD at the ordered height; record output and colour; watch for blockage or over-drainage", "插喉＋呼吸機，鎮靜中；要管理氣道同吸痰；Enoxaparin 適應症：CTPA 確診肺栓塞 (PE)": "Intubated + ventilated, sedated; airway management and suction; enoxaparin indication: PE confirmed on CTPA", "Subdural drain 準備移除，之後出院": "Subdural drain to be removed, then discharge", "氣管造口，要吸痰；備用喉管放床邊": "Tracheostomy, needs suction; spare tube at bedside", "DNRNOTE": "Poor condition; DNACPR (Do Not Attempt Cardiopulmonary Resuscitation) agreed with patient / family and signed"};
 const TRSEG = {"右股動脈穿刺術後，留意穿刺位及足背脈": "Right femoral puncture: watch the puncture site and pedal pulses", "糖尿病，metformin 暫停中": "Diabetic, metformin on hold", "eGFR <30（腎功能差）": "eGFR <30 (poor renal function)", "對 Augmentin 過敏": "Allergic to Augmentin", "INR 保持 2–3": "INR kept at 2–3", "間中心跳低過 50": "Intermittent HR below 50", "BP 保持 <160mmHg": "BP kept below 160 mmHg", "昨日右手短暫無力已完全回復": "Brief right-hand weakness yesterday, fully resolved", "高血壓、吸煙": "Hypertension, smoker", "入院前服 warfarin": "On warfarin before admission", "血壓偏高但心跳偏慢": "BP high but HR slow", "認知障礙": "Cognitive impairment", "Nimodipine 期間注意血壓": "Watch BP while on nimodipine", "留意血氧": "Watch SpO₂", "用 Dexamethasone，留意血糖": "On dexamethasone — watch glucose", "雙重抗血小板治療": "Dual antiplatelet therapy", "對 Voltaren 過敏": "Allergic to Voltaren", "Drain 袋要at ear level，記錄引流量": "Drain bag at ear level; record drain output", "年輕、情緒激動，不太合作": "Young, agitated, not very cooperative", "尼泊爾語為主，需傳譯服務": "Speaks mainly Nepali — needs interpreter", "要留意出入量": "Watch intake / output", "失語": "Aphasia", "AF，INR 目標 2–3": "AF, INR target 2–3", "糖尿病，類固醇令血糖偏高": "Diabetic; steroids raising glucose", "吞嚥困難，鼻胃喉餵食": "Dysphagia, NG tube feeding", "術後 USG 下肢 DVT 陽性，用 enoxaparin，INR 目標 2–3": "Post-op leg USG positive for DVT, on enoxaparin, INR target 2–3", "術前，雙重抗血小板已開始": "Pre-op, dual antiplatelets started", "術後要密切記錄出入量，留意多尿同血鈉 (懷疑尿崩症)": "Post-op: strict I/O, watch for polyuria and sodium (suspected DI)", "術後留意內分泌同電解質": "Post-op: watch endocrine and electrolytes", "靜脈抗生素，留意發燒": "IV antibiotics, watch for fever", "留意頭痛嘔吐同 shunt 功能（programmable shunt）": "Watch headache, vomiting and shunt function (programmable shunt)", "英語溝通，要定時神經觀察": "Communicates in English; regular neuro obs", "術後要平卧轉身，記錄引流量": "Post-op: log-roll, record drain output", "Enoxaparin 適應症：USG 下肢 DVT 陽性": "Enoxaparin indication: positive leg USG for DVT", "步態不穩，要防跌": "Unsteady gait — fall precautions", "檢查後穩定，穿刺位置已止血": "Stable after the procedure, puncture site haemostasis achieved", "檢查後穩定，已完成造影": "Stable after the procedure, angiogram completed", "清醒，無嘔吐，CT 腦無異常": "Alert, no vomiting, CT brain normal", "SDD 要按醫囑高度，記錄引流量同顏色，留意阻塞或過度引流": "SDD at the ordered height; record output and colour; watch for blockage or over-drainage", "插喉＋呼吸機，鎮靜中": "Intubated on ventilator, sedated", "要管理氣道同吸痰": "Airway management and suction needed", "Enoxaparin 適應症：CTPA 確診肺栓塞 (PE)": "Enoxaparin indication: PE confirmed on CTPA", "Subdural drain 準備移除，之後出院": "Subdural drain to be removed, then discharge", "氣管造口，要吸痰": "Tracheostomy — needs suction", "備用喉管放床邊": "Spare tube at the bedside"};
 const TR = p => { const t = String((p && p.trait) || ''); if (TRE[t]) return TRE[t]; return t.split(/；|; /).filter(Boolean).map(x => TRE[x] || TRSEG[x] || x).join('; '); };
-const DX = p => { const b = (p && DXE[p.dx]) || (p && p.dx) || ''; return b.replace(/GCS (\d{1,2})(?![\dV])/g, (m, n) => 'GCS ' + (p.gs ? gcsS(p.gs) : gcsT(+n))); };   // GCS 一律顯示 E/V/M
+const postDx = tx => tx.replace(/, (?:e-admission, )?(?:for|plan) (emergency [^,(]*?(?:, clot evacuation \+ EVD)?)(?: \(EOT\))?$/, ', after $1').replace(/, (?:admitted )?(?:for|awaiting) ((?:elective )?(?:carotid )?(?:stenting|embolisation|coiling))[^,]*$/i, ', after $1');   // 手術後返病房：診斷改寫為術後
+const DX = p => { const b = (p && p.dxPost) || (p && DXE[p.dx]) || (p && p.dx) || ''; return b.replace(/GCS (\d{1,2})(?![\dV])/g, (m, n) => 'GCS ' + (p.gs ? gcsS(p.gs) : gcsT(+n))); };   // GCS 一律顯示 E/V/M
 /* ===== 模擬臨床系統（CMS 款式）介面元件 ===== */
 const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function gDate(off) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + Math.floor((S.shift.start + S.min) / 1440) + (off || 0)); return d; }
@@ -2609,17 +2610,22 @@ const inrKeep = p => { const r = enoxInr(p); return `keep INR ${r.lo}–${r.hi};
 /* 派藥時間規則：
    regular 藥跟預定時間：daily 08；BD 08/17；TDS 08/12/17；QID 08/12/17/20；Q4H 00/04/08/12/16/20；Q6H 08/14/20/02；Q8H 08/16/00；Q12H 08/20。
    可以喺預定時間前後 1.5 小時內俾；兩劑 regular 之間最少隔 3 小時。
+   Q_H（Q4H／Q6H／Q8H／Q12H）上一劑遲咗：由實際俾藥時間起計足一個間隔，例如 Q6H 03:24 → 09:24。TDS／QID／BD／daily 唔適用，照鐘數。
+   遲咗嗰劑：到期時間前 1.5 小時內可以俾，例如 09:24 到期，最早 07:54；再早就要 withhold。
+   Q2H 同 Q4H 冇 1.5 小時寬限：一定要隔足 2 小時／4 小時先俾下一劑。
    PRN（Q_H）要隔足成個間隔；冇寫間隔嘅 PRN 當 Q4H（隔 4 小時）。
    俾完 stat dose 之後，下一劑 regular 最少要隔半個給藥間隔。 */
 const hm = m => hhmm(((Math.round(m) % 1440) + 1440) % 1440), agoE = a => (a >= 60 ? Math.floor(a / 60) + ' h ' : '') + (a % 60) + ' min ago';
 const nowAbs = () => S.shift.start + S.min;
 function slotsOf(f) { if (!f) return null; if (f.n) return { 1: [480], 2: [480, 1020], 3: [480, 720, 1020], 4: [480, 720, 1020, 1200] }[f.n] || null; return { 4: [0, 240, 480, 720, 960, 1200], 6: [120, 480, 840, 1200], 8: [0, 480, 960], 12: [480, 1200], 24: [480] }[f.h] || null; }
 function occOf(sl, N) { const d0 = Math.floor(N / 1440) * 1440, o = []; for (let k = -1; k <= 1; k++) sl.forEach(x => o.push(d0 + 1440 * k + x)); return o.sort((a, b) => a - b); }
-function isDue(d) { const f = freqOf(d), sl = slotsOf(f); if (!f || !sl || /\bPRN\b|\bstat\b/i.test(d)) return true; const N = nowAbs(), occ = occOf(sl, N), ds = occ.find(o => Math.abs(N - o) <= 90); if (ds == null) return false; const pv = occ.filter(o => o < ds).pop(); return pv == null || N - pv >= 180; }
+const strictQ = f => !!(f && f.h && f.h <= 4);   // Q2H／Q4H：要隔足成個間隔，唔可以早俾
+function isDue(d) { const f = freqOf(d), sl = slotsOf(f); if (!f || !sl || /\bPRN\b|\bstat\b/i.test(d)) return true; const N = nowAbs(), occ = occOf(sl, N), ds = occ.find(o => strictQ(f) ? N >= o && N - o <= 90 : Math.abs(N - o) <= 90); if (ds == null) return false; const pv = occ.filter(o => o < ds).pop(); return pv == null || N - pv >= 180; }
+const sqHl = (last, iv, f) => [`${f.nm}: next dose at ${hm(last + iv)}`, `Leave the full ${f.h} hours: ${hm(last)} + ${f.h} h = ${hm(last + iv)}.`, 'Q2H and Q4H drugs cannot be given early.'];
 function lastDose(t, viol) {
   const d = t.drug, f0 = freqOf(d), N = nowAbs(), prn = /PRN/i.test(d), stat = /\bstat\b/i.test(d);
   if (!t.force && !t.newRx) { const pL = P(t.bed), gv = pL && pL.lastGive && pL.lastGive[marParse(d).name], slL = slotsOf(f0), ivL = f0 ? (slL ? 1440 / slL.length : (f0.h || 6) * 60) : 360;
-    if (gv != null && S.min - gv < (prn ? ivL * 0.75 : 180)) { const at = hm(N - (S.min - gv)); return { lastAt: at, txt: 'Given at ' + at + ' (' + agoE(S.min - gv) + ')', hold: true, why: `${marParse(d).name} was already given at ${at} (${agoE(S.min - gv)}) — the interval is ${f0 ? f0.nm : 'Q6H'}, so another dose is too soon. `, cells: ['—', [{ t: prn ? 'PRN' : 'STAT', s: 'given', at }], '—'] }; } }
+    if (gv != null && S.min - gv < (strictQ(f0) ? ivL : prn ? ivL * 0.75 : f0 && f0.h ? Math.max(180, ivL - 90) : 180)) { const at = hm(N - (S.min - gv)); return { lastAt: at, txt: 'Given at ' + at + ' (' + agoE(S.min - gv) + ')', hold: true, why: `${marParse(d).name} was already given at ${at} (${agoE(S.min - gv)}) — the interval is ${f0 ? f0.nm : 'Q6H'}, so another dose is too soon. `, cells: ['—', [{ t: prn ? 'PRN' : 'STAT', s: 'given', at }], '—'] }; } }
   if (t.force || t.newRx) return { txt: 'New order — first dose, not given yet', hold: false, cells: ['—', '☐', '—'] };
   if (stat && !prn) return { txt: 'Stat order (single dose) — not given yet', hold: false, cells: ['—', 'STAT ☐', '—'] };
   if (/IVF/.test(d)) return { txt: 'Continuous infusion — check rate and volume infused', hold: false, cells: ['IVF', 'IVF', 'IVF'] };
@@ -2632,22 +2638,25 @@ function lastDose(t, viol) {
     return { lastAt: hm(last), txt: (prn ? 'PRN ' : '') + (f0 ? f.nm : 'Q4H') + ' — hover / tap ✔ in the MAR to see the last administration time', hold: viol, why: viol ? `${lab}: the last dose was given at ${hm(last)} (${agoE(a)}) — too soon for another dose. ` : null,
       cells: last < Math.floor(N / 1440) * 1440 ? [[{ t: 'PRN', s: 'given', at: hm(last) }], '—', '—'] : ['—', [{ t: 'PRN', s: 'given', at: hm(last) }], '—'] };
   }
-  const occ = occOf(sl, N), ds = occ.find(o => Math.abs(N - o) <= 90), iv = 1440 / sl.length, half = iv / 2, H = x => hm(x).slice(0, 2);
+  const sq = strictQ(f), occ = occOf(sl, N), ds = occ.find(o => sq ? N >= o && N - o <= 90 : Math.abs(N - o) <= 90), iv = 1440 / sl.length, half = iv / 2, H = x => hm(x).slice(0, 2), hr = !!f.h;
   const given = new Set(occ.filter(o => o < N - 90)), prev = occ.filter(o => o < (ds != null ? ds : N)).pop();
-  let last = prev + rnd(-20, 30); const prevAt = last; let hold = false, why = null, kind = null, extra = null;
+  let last = prev + (sq && ds == null ? rnd(Math.max(-20, N - prev - 230), 30) : rnd(-20, hr && ds != null ? Math.max(-20, Math.min(30, N - ds + (sq ? 0 : 85))) : 30)); const prevAt = last; let hold = false, why = null, kind = null, extra = null;
   const late = new Map();   // 遲咗派嘅劑量：MAR 顯示「08 (L) 09:45」
   if (ds == null) {
     const nx = occ.find(o => o > N); hold = true;
     why = `This ${f.nm} drug is not due at this time. `;
+    if (sq) { why = `The last dose was given at ${hm(last)} (${agoE(N - last)}). It is too early for the next dose. `; t.hl = sqHl(last, iv, f); }
   } else if (viol) {
-    const gLo = Math.max(prev + 45, N - 170), gHi = Math.min(N - 30, prev + 150);
-    const kp = ['given', 'stat'].concat(sl.length > 1 && gLo <= gHi ? ['gap', 'gap', 'gap'] : []), kq = kp.filter(k => !S.medSig.includes(nmS + '|' + k)), kn = kq.filter(k => !S.medSig.some(x => x.endsWith('|' + k)));
+    const sLo = hr ? Math.max(N, ds) - half + (sq ? 10 : 95) : -1e9, gLo = Math.max(prev + 45, hr ? N - iv + (sq ? 10 : 95) : N - 170), gHi = Math.min(N - 30, prev + 150);
+    const kp = ['given'].concat(sLo <= N - 30 ? ['stat'] : [], sl.length > 1 && gLo <= gHi ? ['gap', 'gap', 'gap'] : []), kq = kp.filter(k => !S.medSig.includes(nmS + '|' + k)), kn = kq.filter(k => !S.medSig.some(x => x.endsWith('|' + k)));
     kind = pick(kn.length ? kn : kq.length ? kq : kp); S.medSig.push(nmS + '|' + kind); hold = true;
     if (kind === 'given') { last = N - rnd(15, 60); given.add(ds); why = `The ${hm(ds)}${ds >= Math.floor(N / 1440) * 1440 + 1440 ? ' (' + dSl(gDate(1)) + ')' : ''} dose was already given at ${hm(last)} (${agoE(N - last)}) — giving it again would be a double dose. `; }
-    if (kind === 'gap') { last = rnd(gLo, gHi); given.add(prev); late.set(prev, last); why = `The ${hm(prev)} dose was given late at ${hm(last)} (shown as "${H(prev)} (L)" in the MAR) — only ${agoE(N - last)} ago, too soon after the previous dose. `; }
-    if (kind === 'stat') { last = N - rnd(30, Math.max(40, half - 20)); extra = { t: 'STAT', s: 'given', at: hm(last) }; why = `A STAT dose was given at ${hm(last)} (${agoE(N - last)}). The next regular dose is too soon after a stat dose. `; }
+    if (kind === 'gap') { last = rnd(gLo, gHi); given.add(prev); late.set(prev, last); why = `The ${hm(prev)} dose was given late at ${hm(last)} (shown as "${H(prev)} (L)" in the MAR) — only ${agoE(N - last)}, too soon after the previous dose. `;
+      if (hr) { why = `The ${hm(prev)} dose was given late at ${hm(last)} (shown as "${H(prev)} (L)" in the MAR). It is too early for the next dose. `; t.hl = sq ? sqHl(last, iv, f) : [`Late last dose: next dose at ${hm(last + iv)}`, `This is a ${f.nm} drug, so count ${f.h} hours from the time it was given: ${hm(last)} + ${f.h} h = ${hm(last + iv)}.`, `You can give it up to 1.5 hours early: from ${hm(last + iv - 90)}.`, 'This does not apply to TDS and QID drugs, which follow the usual times.']; } }
+    if (kind === 'stat') { last = hr ? rnd(sLo, N - 30) : N - rnd(30, Math.max(40, half - 20)); extra = { t: 'STAT', s: 'given', at: hm(last) }; why = `A STAT dose was given at ${hm(last)} (${agoE(N - last)}). The next regular dose is too soon after a stat dose. `;}
   } else {
-    if (prev != null && Math.random() < .3 && N - (prev + 75) >= 180) { last = prev + rnd(45, 100); if (N - last < 180) last = N - 180; late.set(prev, last); }
+    if (hr) { const hi = Math.min(prev + 100, N - iv + (sq ? 0 : 85)); if (Math.random() < .3 && hi >= prev + 45 && N - hi >= 180) { last = rnd(prev + 45, hi); late.set(prev, last); if (!t.hl && !t.hold) t.hl = ['Late last dose: the time is right', `This is a ${f.nm} drug: ${hm(last)} + ${f.h} h = ${hm(last + iv)}, ${sq ? `and the full ${f.h} hours have passed` : `and you can give it from ${hm(last + iv - 90)} (1.5 hours early)`}.`]; } }
+    else if (prev != null && Math.random() < .3 && N - (prev + 75) >= 180) { last = prev + rnd(45, 100); if (N - last < 180) last = N - 180; late.set(prev, last); }
     if (N - last < 180 && prev != null && N - (prev - 60) >= 185) last = Math.min(last, N - rnd(185, 200));
     const need = 180; if (N - last < need && prev != null && N - (prev - 60) >= need + 5) last = Math.min(last, N - rnd(need + 5, need + 25));   // 非錯誤情境：上一劑時間設定為已隔足 3 小時
     if (N - last < 180) { hold = true; kind = 'gap0'; why = `The last dose was given at ${hm(last)} (${agoE(N - last)}) — too soon for another dose. `; }
@@ -2699,7 +2708,7 @@ const MEDTH_A = ['wrongpt', 'dose', 'lastdose', 'allergy', 'route'], MEDTH_PN = 
 const medThList = () => (S && S.key === 'day') ? MEDTH_A : MEDTH_PN;   // A：錯病人／錯劑量／錯時間／過敏／錯途徑；P、N：錯稀釋液／禁忌條件／每日 vs 隔日／Dilantin bolus／化驗禁忌／NPOEM 病人派二甲雙胍／過期胰島素
 const ERRP = { day: .25, eve: .5, night: .75 }, errP = () => ERRP[S.key] || .5;   // 派藥／口頭醫囑出錯比率：A 25%、P 50%、N 75%
 const BPDRUG = /Labetalol|Amlodipine|Nimodipine|Betaloc|Metoprolol|Bisoprolol|Digoxin/i, INSDRUG = /Insulin|Actrapid|Mixtard|Lantus|Insulatard/i;
-const dueOK = (p, d) => !/IVF|\bstat\b/i.test(d) && isDue(withFreq(d)) && !detTrig(p, d) && !(p.givenAt && p.givenAt[withFreq(d)] != null && S.min - p.givenAt[withFreq(d)] < 180);
+const dueOK = (p, d) => !/IVF|\bstat\b/i.test(d) && isDue(withFreq(d)) && !detTrig(p, d) && !(p.givenAt && p.givenAt[withFreq(d)] != null && S.min - p.givenAt[withFreq(d)] < (strictQ(freqOf(withFreq(d))) ? 240 : 180));
 const detTrig = (p, d) => !!((p.fix && /Labetalol|Betaloc|Digoxin/.test(d)) || (p.inr && p.inr.v > p.inr.hi && /Warfarin|Enoxaparin/.test(d)) || (p.preop && /Metformin|Diamicron|Actos|Empagliflozin|Dapagliflozin|Canagliflozin/i.test(d))
   || (p.allergy && ((/penicillin/i.test(p.allergy) && /Rocephin|Ceftriaxone|Amoxi|Augmentin/i.test(d)) || (/salicyl|aspirin|NSAID|naproxen|diclofenac|voltaren|cortal/i.test(p.allergy) && /Aspirin|Cortal|Ibuprofen|Naproxen|Diclofenac|Voltaren/i.test(d)) || (/paracetamol|panadol|saridon|coltalin/i.test(p.allergy) && /Panadol|Paracetamol|Saridon|Coltalin/i.test(d)) || (/sulfa/i.test(p.allergy) && /Septrin|Bactrim/i.test(d))))
   || (p.lab && ((/Syr KCl/.test(d) && p.lab.K > 4) || (/Resonium/.test(d) && p.lab.K < 3.3))));
@@ -2862,7 +2871,7 @@ function doMeds(t) {
     if (L) { t.last = t.verbal ? 'New verbal order — first dose, not yet given' : L.txt; t.cells = L.cells; t.lastAt = L.lastAt; if (L.hold) { t.hold = true; t.dupHold = true; t.pre = ['Last dose', L.txt]; t.holdWhy = L.why; } }
   }
   if (!t.xor) { t.xor = 1; if (t.mismatch && t.hold) { t.mismatch = false; t.band = p.name; } }
-  medThemePost(t, p); medMark(t);
+  medThemePost(t, p); medMark(t); if (t.hl && /time is right/.test(t.hl[0]) && (t.hold || t.mismatch)) t.hl = null;
   const issue = tx => `Bed ${p.bed} ${tx}`;
   const G = genie(labRows(p, t.row)), reds = alerts(p).some(a => a.red);
   const extra = h('div', { class: 'ex' }, t.ind ? h('div', {}, t.ind === 'fever' ? 'Indication: fever (PRN) — give only if temp >38°C' : 'Indication: pain (PRN)') : null, t.info ? h('div', { class: 'badl' }, '📝 ' + t.info) : null, t.last ? h('div', {}, '🕘 ' + t.last) : null, t.prep ? h('div', { class: 'badl' }, '🧪 Drawn up at the trolley: ' + t.prep) : null);
@@ -2991,7 +3000,7 @@ function reportStep(t, p, tot, base, txt, good) {
   const why = need ? (lv && lv.abn ? 'Abnormal vital signs (' + lv.bp + ', HR ' + lv.hr + ', SpO₂ ' + lv.spo2 + '%, Temp ' + lv.temp + ')' : `GCS ${gcsS(t.g)}, lower than ${gcsS(p.gs)} at handover`) : 'No significant change in vital signs or GCS';
   modal(`📣 Bed ${p.bed} ${p.name} | Report to the MO?`, h('div', {},
     sheetBox(),
-    h('p', {}, `GCS ${gcsS(t.g)}.` + (lv ? `Latest vital signs: BP ${lv.bp}, HR ${lv.hr}, RR ${lv.rr}, SpO₂ ${lv.spo2}%, Temp ${lv.temp}°C.` : '')),
+    h('p', {}, `GCS ${gcsS(t.g)}. ` + (lv ? `Latest vital signs: BP ${lv.bp}, HR ${lv.hr}, RR ${lv.rr}, SpO₂ ${lv.spo2}%, Temp ${lv.temp}°C.` : '')),
     h('button', { class: 'btn', onclick: () => callDoctor(t, p, { S: `GCS ${gcsS(t.g)}` + (lv ? `, BP ${lv.bp}, HR ${lv.hr}, RR ${lv.rr}, SpO₂ ${lv.spo2}%, Temp ${lv.temp}°C` : ''), A: need ? 'I\'m worried the patient\'s condition has changed: ' + why : 'I\'m a little worried and want to check with you; no obvious deterioration yet', R: 'Please see the patient — any extra tests or orders?' }, errs => { const pen = errs * 3; need ? finish(t, base + 10 - pen, txt + `Reported to the MO by phone: ${why} — appropriate.` + (errs ? ` SBAR order errors: ${errs}.` : ''), 10, good, `Bed ${p.bed}: reported to MO — ${why}`) : finish(t, Math.max(0, base - 3 - pen), txt + 'Actually ' + why + ', no need to report specifically — but being cautious is OK.', 10, good); }) }, 'Report to the MO (by phone)'),
     h('button', { class: 'btn ghost', onclick: () => { closeModal(); need ? finish(t, -15, txt + `But ${why} — you should report to the MO!`, 10, false, `Bed ${p.bed}: ${why}, not reported, needs follow-up`) : finish(t, base + 5, txt + `${why} — document and keep monitoring: correct judgement.`, 10, good); } }, 'Not now — document and keep monitoring')), { closable: false });
 }
@@ -3024,7 +3033,7 @@ function baseLimb0(p, kind) {
 }
 function doGCS(t) {
   const p = t.pat ? ensurePat(t.pat, t.bed, t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind) : P(t.bed);
-  if (!t.g) t.g = { E: p.gs.e, V: p.gs.v === 0 ? 0 : Math.max(1, p.gs.v - (p.gcs && canDrop(p) && Math.random() < .15 ? 1 : 0)), M: p.gs.m };
+  if (!t.g) t.g = { E: p.gs.e, V: p.gs.v === 0 ? 0 : Math.max(1, p.gs.v - (p.gcs && !t.postop && canDrop(p) && Math.random() < .15 ? 1 : 0)), M: p.gs.m };
   if (t.abnG && !t.dropped) { t.dropped = true; t.scn = pick(['icp', 'cushing', 'limb', 'seizure']); { const lv1 = p.chart[p.chart.length - 1]; if (lv1 && t.scn === 'cushing') { lv1.bp = rnd(182, 204) + '/' + rnd(98, 114); lv1.hr = rnd(46, 54); lv1.rr = rnd(8, 10); lv1.abn = true; } } t.g.V = t.g.V === 0 ? 0 : Math.max(1, t.g.V - 1); t.g.M = Math.max(1, t.g.M - 1); if (t.g.E > 2 && t.g.E + t.g.V + t.g.M > 10) t.g.E--; }
   if (!p.lp) p.lp = baseLimb(p, t.kind);
   if (!t.lp) { t.lp = capLimb(Object.assign({}, p.lp), t.g); if (t.abnG) { const sd = pick(['R', 'L']), d = rnd(1, 2); ['A', 'L'].forEach(x => { t.lp[sd + x] = Math.max(0, t.lp[sd + x] - d); }); t.limbDrop = LIMBS.some(([k]) => t.lp[k] < p.lp[k]); } }
@@ -3047,6 +3056,7 @@ function doGCS(t) {
     { tx: "Give sips of water to settle the stomach", ok: false }, { tx: "Wait for the next routine obs", ok: false }, { tx: "Give a sedative to keep the patient quiet", ok: false }, { tx: "Restart the diet once the vomiting stops", ok: false }],
         'Done', false, r => finish(t, Math.max(5, base + r.good * 2 - r.wrong * 4 - r.missed * 3), (c === 3 ? 'Accurate assessment! ' : `${3 - c} GCS component(s) wrong. `) + ans + '; ' + lpAns + '. Vomiting with a lower GCS: repeat GCS closely and keep the airway safe.' + (r.missedList.length ? ' Missed: ' + r.missedList.join('; ') + '.' : '') + (r.wrongList.length ? ' Should not: ' + r.wrongList.join('; ') + '.' : ''), 10, c === 3 && r.wrong === 0 && r.missed === 0, r.wrong ? `Bed ${p.bed} ${p.name}: unsafe care for vomiting with a lower GCS` : null));
     }
+    if (t.postop) return finish(t, Math.max(0, c * 5 + cL + (c === 3 && cL === 4 ? 5 : 0)), (c === 3 ? 'Accurate assessment! ' : `${3 - c} GCS component(s) wrong. `) + ans + '; ' + lpAns + '. Post-op GCS documented.', 10, c === 3 && cL === 4, c === 3 ? null : `Bed ${p.bed} ${p.name}: post-op GCS recorded inaccurately`);   // 術後返病房：做完 GCS 就得，唔使再問通唔通知 MO
     if (t.admGcs) return finish(t, Math.max(0, c * 5 + cL + (c === 3 && cL === 4 ? 5 : 0)), (c === 3 ? 'Accurate assessment!' : `${3 - c} GCS component(s) wrong.`) + ans + '; ' + lpAns + '. Admission GCS documented as the baseline.', 8, c === 3 && cL === 4, c === 3 ? null : `Bed ${p.bed} ${p.name}: admission GCS recorded inaccurately`);   // 收症（包括急症）唔使 SBAR
     const trIn = t.admGcs && ['trache', 'pitpost', 'pitot', 'postop'].includes(t.kind || (S.tasks.find(x => x.type === 'admit' && x.pat === t.pat) || {}).kind);
     if (trIn && !(tot <= LT || tot < p.gs.t || t.limbDrop)) {
@@ -3147,12 +3157,12 @@ function doStrokeCall(t) {
   checklist(`🔔 Bed ${p.bed} ${p.name} | Suspected acute stroke`, h('div', {},
     h('div', { class: 'order' }, h('div', {}, `Patient rings: "My ${t.side} hand feels weak and my speech is slurred."`), h('div', {}, `At the bedside: ${t.side} facial droop with mouth deviation, cannot lift the ${t.side} arm and leg; slurred speech; eyes deviated to the ${gz} (gaze deviation).`), h('div', {}, `Last known well: about ${t.hh}`), h('div', {}, `Bedside BP ${t.bp}　glucose ${t.bg} mmol/L`)),
     h('p', {}, 'Suspected acute stroke — time is brain. Select what to do immediately:')), [
-    { tx: "Record the last known well time", ok: true }, { tx: "Do BE-FAST and GCS", ok: true }, { tx: "Inform the MO and activate the stroke call", ok: true }, { tx: "Arrange an urgent CT brain and CTA", ok: true }, { tx: "Set up a large-bore IV and take bloods", ok: true }, { tx: "Confirm the body weight for rtPA dosing", ok: true }, { tx: "Check BP and rtPA contraindications", ok: true }, { tx: "Keep the patient NPO", ok: true },
+    { tx: "Record the last known well time", ok: true }, { tx: "Do BE-FAST and GCS", ok: true }, { tx: "Inform the MO at once", ok: true }, { tx: "Call the stroke nurse to activate the tPA call", ok: true }, { tx: "Arrange an urgent CT brain and CTA", ok: true }, { tx: "Set up a large-bore IV and take bloods", ok: true }, { tx: "Confirm the body weight for tPA dosing", ok: true }, { tx: "Check BP and tPA contraindications", ok: true }, { tx: "Keep the patient NPO", ok: true },
     { tx: "Give aspirin 300 mg before the CT brain", ok: false }, { tx: "Give a sip of water to test swallowing", ok: false }, { tx: "Recheck at the next routine obs", ok: false }, { tx: "Lower the BP quickly before calling the MO", ok: false }],
-    'Next: call the MO (stroke call)', false, r => {
+    'Next: call the MO', false, r => {
       let pen = r.wrong * 4 + r.missed * 3;
-      callDoctor(t, p, { S: `Bed ${p.bed} ${p.name}: sudden ${t.side} limb weakness, slurred speech, eyes deviated to the ${gz}; last known well about ${t.hh}; BP ${t.bp}`, B: `Patient aged ${p.age}, ${DX(p)}.`, A: 'I suspect an acute ischaemic stroke and want to activate a stroke call', R: 'Please review at once, activate the stroke call, arrange urgent CT / CTA and assess suitability for rtPA' },
-        errs => { pen += errs * 3; finish(t, Math.max(10, 45 - pen), 'Stroke call activated at once; IV set up, bloods taken and CT / CTA arranged; the MO will assess for rtPA.' + (r.missedList.length ? ' Missed: ' + r.missedList.join('; ') + '。' : '') + (r.wrongList.length ? ' Should not: ' + r.wrongList.join('; ') + '。' : ''), 15, true, `Bed ${p.bed}: suspected acute stroke, stroke call activated, awaiting CT / CTA and rtPA assessment`, () => addTask('ctb', t.bed, { label: 'Urgent CT brain + CTA (stroke call)' })); });
+      callDoctor(t, p, { S: `Bed ${p.bed} ${p.name}: sudden ${t.side} limb weakness, slurred speech, eyes deviated to the ${gz}; last known well about ${t.hh}; BP ${t.bp}`, B: `Patient aged ${p.age}, ${DX(p)}.`, A: 'I suspect an acute ischaemic stroke and the stroke nurse has been called to activate the tPA call', R: 'Please review at once, order an urgent CT brain and CTA, and assess suitability for tPA' },
+        errs => { pen += errs * 3; finish(t, Math.max(10, 45 - pen), 'Stroke nurse called and tPA call activated; IV set up, bloods taken and CT brain + CTA arranged; the MO will assess for tPA.' + (r.missedList.length ? ' Missed: ' + r.missedList.join('; ') + '。' : '') + (r.wrongList.length ? ' Should not: ' + r.wrongList.join('; ') + '。' : ''), 15, true, `Bed ${p.bed}: suspected acute stroke, tPA call activated, awaiting CT brain + CTA and tPA assessment`, () => addTask('ctb', t.bed, { label: 'Urgent CT brain + CTA (tPA call)' })); });
     });
 }
 
@@ -3343,7 +3353,7 @@ function doCsc(t) {
     } }, it.tx);
     list.append(b);
   });
-  modal(`🫁 Bed ${p.bed} ${p.name} | Routine closed suction system change`, h('div', {}, h('p', { class: 'mute' }, `${p.name} (${p.age} y) ${DX(p)}, ${(p.tags || []).includes('vent') ? 'on ventilator' : 'tracheostomy with a closed suction circuit'}.`), h('p', {}, h('b', {}, 'Tap the steps in the correct order (some steps are unsafe and should not be used):')), slots, list), { closable: false });
+  modal(`🫁 Bed ${p.bed} ${p.name} | Routine closed suction system change`, h('div', {}, h('p', { class: 'mute' }, `${p.name} (${p.age} y) ${DX(p)}${/ventilator/i.test(DX(p)) ? '' : (p.tags || []).includes('vent') ? ', on ventilator' : ', closed suction circuit in use'}.`), h('p', {}, h('b', {}, 'Tap the steps in the correct order (some steps are unsafe and should not be used):')), slots, list), { closable: false });
 }
 function scanDone(t) { const f = t.then, d = t.late ? 8 : 15; t.then = null; t.status = 'done'; t.good = true; S.done++; S.score += d; hud(); if (f) f(); return d; }
 function doScanOut(t) {   // 行去病人 → 推床去升降機 → imaging
@@ -3750,10 +3760,10 @@ const CKI = {
     ["Go with a nurse escort only, as the patient is settled", "Take the ward transport ventilator into the scanner room", "Leave EtCO₂ off, as SpO₂ monitoring is enough", "Accept a half-full cylinder for the MRI trip"]],
   'CHK.sedprep': [
     ["Check the patient identity and the MO order", "Check that the IV cannula is patent", "Complete the MRI safety screening and remove metal", "Bring the conscious sedation kit", "Label the sedation syringe and the NS flush", "Bring MRI-compatible oxygen and monitoring", "Escort the patient with the DDA and IPMOE printout", "Give the sedation in the MRI suite under monitoring"],
-    ["Ask the MRI radiographer to inject the sedation", "Give the sedation on the ward before leaving", "Send the patient with the porter and MRI staff", "Leave the syringe unlabelled, as it is used soon", "Take a steel oxygen cylinder into the scanner room"]],
+    ["Ask the MRI radiographer to inject the sedation", "Give the sedation on the ward before leaving", "Send the patient with the porter only", "Leave the syringe unlabelled, as it is used soon", "Take a steel oxygen cylinder into the scanner room"]],
   'CHK.sedprepct': [
     ["Check the patient identity and the MO order", "Check that the IV cannula is patent", "Check contrast allergy and renal function if needed", "Bring the conscious sedation kit", "Label the sedation syringe and the NS flush", "Bring portable oxygen and monitoring", "Escort the patient with the DDA and IPMOE printout", "Give the sedation in the CT suite under monitoring"],
-    ["Ask the CT radiographer to inject the sedation", "Give the sedation on the ward before leaving", "Send the patient with the porter and CT staff", "Leave the syringe unlabelled, as it is used soon", "Leave the CT room straight after the injection"]],
+    ["Ask the CT radiographer to inject the sedation", "Give the sedation on the ward before leaving", "Send the patient with the porter only", "Leave the syringe unlabelled, as it is used soon", "Leave the CT room straight after the injection"]],
   'CHK.sedret': [
     ["Record the amount injected in the DDA book now", "Discard unused midazolam into the ward sharps box", "Ask a second nurse to countersign the discard", "Monitor sedation level, RR and SpO₂ until awake", "Check and restock the sedation kit"],
     ["Keep the leftover midazolam for a later dose", "Discard the leftover at the MRI department", "Complete the DDA book at the end of the shift", "Give a drink while the patient is still drowsy"]],
@@ -3902,8 +3912,8 @@ const CKI = {
     ["Check the patient ID and signed consent", "Keep NPO as per guideline", "Confirm that dual antiplatelets were taken", "Check renal function and contrast allergy", "Record baseline GCS, pupils and limb power", "Mark both dorsalis pedis pulses", "Withhold oral diabetic drugs while fasting"],
     ["Stop aspirin and clopidogrel to prevent bleeding", "Skip the allergy check, as it is one dose", "Leave dentures and jewellery on for OT", "Continue SGLT2 inhibitors while fasting"]],
   'ADM.lp': [
-    ["Check the patient ID and the consent", "Check that the doctor has reviewed the CT brain", "Check clotting, platelets and anticoagulants", "Prepare the LP set, manometer and bottles", "Record baseline GCS and limb power", "Help the patient into a curled side position"],
-    ["Start without checking the CT brain", "Label the bottles before the procedure", "Give anticoagulants at the usual time", "Explain the procedure after it is done"]],
+    ["Check the patient ID and the consent", "Perform baseline gait and cognitive assessment before LP", "Check clotting, platelets and anticoagulants", "Prepare the LP set, manometer and bottles", "Record baseline GCS and limb power", "Help the patient into the lateral decubitus (curled) position"],
+    ["Label the bottles before the procedure", "Give anticoagulants at the usual time", "Explain the procedure after it is done"]],
   'ADM.pitpost': [
     ["Take the HDU handover: surgery, CSF leak and DI", "Check the patient ID and post-op orders", "Check visual acuity and visual fields", "Record baseline GCS and pupils", "Start an intake / output chart", "Check the nasal pack and abdominal wound"],
     ["Wait for the MO before taking the handover", "Check vision only if the patient complains", "Chart intake / output only if thirsty", "Ask the patient to blow the nose to clear it"]],
@@ -3977,8 +3987,8 @@ const CKI = {
     ["Check ID, consent and the spinal level", "Record limb power, sensation and gait", "Check bladder and bowel function", "Check that type and screen and lab results are ready", "Check when anticoagulants were stopped", "Prepare the MRI spine images"],
     ["Skip the bladder check before spine surgery", "Give breakfast before going to OT", "Leave the sensory level for the surgeon"]],
   'ADM.lpday': [
-    ["Check the patient ID and the consent", "Check that the doctor has reviewed the CT / MRI", "Check that anticoagulants were held", "Prepare the LP set, manometer and bottles", "Record baseline GCS and gait", "Label the CSF bottles at the bedside afterwards"],
-    ["Start without checking the brain images", "Give anticoagulants at the usual time", "Label the bottles before the procedure"]],
+    ["Check the patient ID and the consent", "Perform baseline gait and cognitive assessment before LP", "Check that anticoagulants were held", "Prepare the LP set, manometer and bottles", "Record baseline GCS and limb power", "Label the CSF bottles at the bedside afterwards"],
+    ["Give anticoagulants at the usual time", "Label the bottles before the procedure"]],
   'ADM.tumourot': [
     ["Check ID, consent, operation name and side", "Check that the operation site is marked", "Check that type and screen and lab results are ready", "Check steroid and antiepileptic orders", "Check when anticoagulants were stopped", "Record baseline GCS, limb power and vision", "Prepare the navigation MRI and notes"],
     ["Give breakfast before going to OT", "Skip the site mark, as OT will check the MRI", "Stop the steroid today"]],
