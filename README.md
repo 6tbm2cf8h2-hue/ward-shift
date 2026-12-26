@@ -479,3 +479,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - p128：刪走 A 更 10:00 Vancomycin stat 後半個間隔任務；LP 兩張清單刪走「Assess the gait only after the LP」選項。
 - p129：Q_H 藥上一劑遲咗，下一劑最早可以早 1.5 小時俾（03:24 → 09:24，最早 07:54）；病房突發中風保留 CT brain + CTA，新增「Call the stroke nurse to activate the tPA call」。
 - p130：Q2H 同 Q4H 冇 1.5 小時寬限，一定要隔足 2 小時／4 小時先俾下一劑；1.5 小時寬限只適用於 Q6H、Q8H、Q12H。
+- p131：pre-test／post-test 答案自動傳去 Google 試算表「Answers」分頁（SURVEY_URL 已填），每部機一行。

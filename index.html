@@ -4006,7 +4006,7 @@ const CKI = {
     ["Wait for a stable GCS before calling OT", "Give anticoagulants as usual", "Lie the patient flat for easier care", "Leave the side check for the OT team"]]
 };
 Object.keys(CKI).forEach(k => { const [t, n] = k.split('.'), c = (t === 'CHK' ? CHK : ADM)[n]; c.items = CKI[k][0].map(x => [x, 1]).concat(CKI[k][1].map(x => [x, 0])); });
-const SURVEY_URL = '';   // 想自動收集答案：貼上 Google Apps Script 網址；留空 = 只存喺呢部機
+const SURVEY_URL = 'https://script.google.com/macros/s/AKfycbxJCW1oj2GgCuuekSQ2XUfFFWbVy02Nfw8GpNhdPG0gyVUGXFSoy40qRiPPitC5ZBeKWg/exec';   // 答案自動傳去呢個 Google Apps Script；留空 = 只存喺呢部機
 const QZ = [   // [範疇, 題目, 選項, 答案（0 起）, 解釋]；頭 3 題 Q&S，後 3 題神經科；全部對應 A 更每局必有嘅任務
   ['Medication safety', 'Tazocin 4.5 g Q8H IV is ordered for a patient whose record shows a penicillin allergy. What should you do?', ['Give it, because Tazocin is not a penicillin', 'Give it and observe for a rash', 'Withhold it and inform the MO', 'Give half the dose first'], 2, 'Tazocin contains piperacillin, which is a penicillin.'],
   ['Patient identification', 'CSF has just been collected by lumbar puncture. How should you label the specimen bottles?', ['At the bedside after collection, checking name and HN / HKID against the wristband', 'Before the procedure, so the labels are ready on the trolley', 'At the nurses\' station, using the bed number and the handover sheet', 'At the bedside after collection, checking the patient\'s name only'], 0, 'Label at the bedside after collection and check two identifiers.'],
