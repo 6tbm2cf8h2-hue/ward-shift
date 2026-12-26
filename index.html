@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .two{display:grid;gap:6px}
 .opt{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:var(--panel2);padding:11px 12px;margin:6px 0;line-height:1.45}
 .opt.sel{outline:2px solid var(--acc);background:#42616f}
-.opt[data-l]::before{content:attr(data-l) ". ";font-weight:700}.hlbox{background:#ffe9a8;color:#3a2a00;border-left:6px solid #e08a00;border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.45}.hlbox p{margin:6px 0 0}.ptlab{margin:6px 0}.ptlab .two{margin:0 0 6px}.ohint{font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 2px}.inforow{display:grid;gap:8px;background:var(--panel2);border-radius:10px;padding:12px;margin:8px 0}.inforow>div{display:grid;grid-template-columns:90px 1fr;gap:8px;line-height:1.4}
+.opt[data-l]::before{content:attr(data-l) ". ";font-weight:700}.hlbox{background:#ffe9a8;color:#3a2a00;border-left:6px solid #e08a00;border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.45}.hlbox p{margin:6px 0 0}.ptlab{margin:6px 0}.ptlab .two{margin:0 0 6px}.ohint{font-size:13px;font-weight:800;color:#06222c;background:#9fd8ec;border-radius:8px;padding:6px 10px;margin:10px 0 6px;line-height:1.35}.ohint.tk{background:#b5e3a8;color:#12300a}.ohint.sq{background:#ffd58a;color:#3a2400}.inforow{display:grid;gap:8px;background:var(--panel2);border-radius:10px;padding:12px;margin:8px 0}.inforow>div{display:grid;grid-template-columns:90px 1fr;gap:8px;line-height:1.4}
 .opt.chk::before{content:"☐ "}.opt.chk.sel::before{content:"☑ "}
 .order{background:#1f2b32;border-radius:10px;padding:10px;margin-bottom:10px;line-height:1.7}
 .band{color:var(--warn)}
@@ -339,6 +339,12 @@ body{background:#e9f5f3}
 #todo .th{padding:6px 10px}#todo .tl{padding:0 10px 7px}
 #todo .tl div{padding:3px 0;border-bottom:1px solid #e3eeec}#todo .tl .u{color:#cc3345}
 #toasts{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));flex-direction:column-reverse}
+#coach{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0 auto;max-width:480px;background:#fff4cf;color:#2a2000;border:3px solid #ffb703;border-radius:14px;padding:10px 12px;box-shadow:0 8px 30px #000a;z-index:18}
+#coach h3{margin:0 0 2px;font-size:16px}#coach p{margin:0;font-size:14px;line-height:1.4}#coach .tb{display:flex;gap:8px;align-items:center;margin-top:6px}#coach .tn{font-size:12px;margin-right:auto;font-weight:700}
+#coach button,.tskip{border:1px solid #b98a1a;background:transparent;color:inherit;border-radius:99px;padding:7px 14px;font-size:13px;min-height:36px}.tskip{display:block;margin:10px auto 0;border-color:#7f95a3}
+.tglow{outline:4px solid #ffb703!important;outline-offset:2px;border-radius:12px;animation:tgl .8s infinite}@keyframes tgl{50%{outline-color:#fff3;outline-offset:7px}}
+.thint{background:#fff4cf;color:#2a2000;border-left:5px solid #ffb703;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:14px;line-height:1.4}.tfb{min-height:20px;margin:8px 0 0;font-size:14px;line-height:1.4;font-weight:700}
+.opt.no{opacity:.45;text-decoration:line-through}body.trial .hbtns{opacity:.25;pointer-events:none}body.trial .card.empty,body.trial #todo{display:none}body.trial #toasts{bottom:calc(150px + env(safe-area-inset-bottom))}.gtri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.gtri .opt{margin:0;padding:8px 6px;font-size:14px;text-align:center}.gtri .ohint{display:none}.gtri .opt[data-l]::before{content:none}
 </style>
 </head>
 <body>
@@ -1098,7 +1104,7 @@ function doAct(k) {   // 播完動畫先計恢復
     e.className = ''; e.replaceChildren(); nu.style.visibility = ''; $('#map').classList.remove('acting'); $('#st-eat .em').style.visibility = '';
     if (S !== g) return; moving = false;
     const done = () => { if (S !== g || S.phase !== 'play') return; if (modalOpen) return setTimeout(done, 300); need(a.need); }; done();
-  }, a.ms);
+  }, S.trial ? a.ms * .6 : a.ms);
 }
 const nurseImg = cls => cls ? h('img', { class: cls, src: NURSE_SRC, alt: 'Nurse' }) : h('img', { class: 'nimg', src: S && S.dt ? ART.push : S && S.trolley ? ART.pushd : ART.nurse, alt: 'Nurse', style: 'width:100%' });
 const NW = { nurse: 11, push: 12.5, pushd: 14.4, bed: 13.5 };
@@ -1337,7 +1343,7 @@ function spawn() {
     L.forEach(q => { q.chart.push(autoVit(q, false)); });
   }
   if ((sh.bloodAt || []).includes(m)) shuffle(L).slice(0, 3).forEach(q => addTask('bloods', q.bed, { ck: 'bloods', label: 'Morning bloods: ' + q.name }));
-  if (sh.meds.includes(m)) shuffle(L.filter(q => q.drugs.some(d => dueOK(q, d)))).sort((a, b) => (a.medN || 0) - (b.medN || 0)).slice(0, (S.key === 'day' && m === 3) ? 99 : sh.medN).forEach(q => { q.medN = (q.medN || 0) + 1; addTask('meds', q.bed); });
+  if (sh.meds.includes(m)) shuffle(L.filter(q => q.drugs.some(d => dueOK(q, d)))).sort((a, b) => (a.medN || 0) - (b.medN || 0)).slice(0, (S.key === 'day' && m === 3) ? 3 : sh.medN).forEach((q, i) => { q.medN = (q.medN || 0) + 1; addTask('meds', q.bed, S.key === 'day' && m === 3 && i === 0 ? { errRoll: true } : {}); });   // A 更 07:00：只派 3 個病人，其中最少 1 個有錯
   if ((sh.medKR || []).includes(m)) L.forEach(q => { const dd = q.drugs.find(d => /Syr KCl|Resonium/.test(d)); if (dd) addTask('meds', q.bed, { force: dd }); });
   if (S.key === 'eve' && m > 8 && m % 4 === 0 && m < LEN - 60 && !bedsFull() && !S.vacBusy && (S.vacLast == null || m - S.vacLast >= 12) && !sh.adm.some(a => a[0] >= m && a[0] < m + 25 && !(S.admEarly || []).includes(a)) && !S.tasks.some(t => t.status === 'pending' && ((t.type === 'phone' && /new admission/i.test(t.label || '')) || (t.type === 'admit' && t.atLift)))) {   // P／N 更：一有空床就自動補急症（ICH／SAH／小腦 ICH／SDH／EDH）
     const nx = freeN() === 1 && sh.adm.find(a => a[0] > m && !(S.admEarly || []).includes(a));   // 剩一張空床：優先收未到嘅預定症
@@ -1797,7 +1803,7 @@ function dropCart() {
 function pickCart() { S.trolley = true; S.cartPos = null; updateCart(); }
 let cartTap = 0, cartTm = null;
 function tapCart() {
-  if (!S || S.phase !== 'play' || modalOpen) return;
+  if (!S || S.phase !== 'play' || modalOpen || S.trial) return;
   const nw = Date.now();
   if (nw - cartTap < 380) { clearTimeout(cartTm); cartTap = 0; if (moving) return; S.trolley = false; S.cartPos = null; updateCart(); return toast('🗄️ Trolley returned to the treatment room', 'ok'); }
   cartTap = nw; clearTimeout(cartTm); cartTm = setTimeout(cartTap1, 380);
@@ -1837,7 +1843,7 @@ function moveTo(st, cb) {
     if (i >= pts.length) { nurse.room = st.room; moving = false; el.classList.remove('walk'); if (cb) cb(); updateCart(); return; }
     const [x, y] = pts[i++], d = Math.hypot(x - nurse.x, y - nurse.y);
     if (d < 0.5) return go();
-    const ms = Math.max(WALK_MIN, d / (WALK_SPEED * Math.max(.4, pushRate() * (needBad().length ? .5 : 1))) * 1000);   // 推車／推床會慢啲（PUSH_RATE）
+    const ms = Math.max(WALK_MIN, d / (WALK_SPEED * Math.max(.4, pushRate() * (needBad().length ? .5 : 1) * (S && S.trial ? 1.9 : 1))) * 1000);   // 推車／推床會慢啲（PUSH_RATE）
     if (Math.abs(x - nurse.x) > 1) el.classList.toggle('flip', x < nurse.x);
     el.style.transition = `left ${ms}ms linear, top ${ms}ms linear`; el.style.left = x + '%'; el.style.top = y + '%';
     if (S && S.trolley) { const tr = $('#trolley'); tr.style.transition = el.style.transition; tr.style.left = x + '%'; tr.style.top = y + '%'; }
@@ -1850,6 +1856,7 @@ const bedSt = n => bedPos(n);
 function canAct() { return S && S.phase === 'play' && !modalOpen && !moving; }
 function tapBed(n) {
   if (!canAct()) return;
+  if (S.trial) return S.trial.tap('bed-' + n);
   const pp = P(n);
   const ts = pend(n);
   if (pp && pp.away && !ts.length) return toast('Patient is in OT — wait for the call to collect', 'warn');
@@ -1905,6 +1912,7 @@ function startTask(t) {
 }
 function stationTap(k, t0) {
   if (!canAct()) return;
+  if (S.trial && !S.trial.pass) return S.trial.tap('st-' + k);
   if (k === 'wc') { if (S.bladder < 15) return toast('No urge yet, no need to go', 'warn'); dropCart(); return moveTo(ST.wc, useToilet); }
   if (k === 'eat') { if (S.hunger < 15) return toast('Not hungry yet', 'warn'); dropCart(); return moveTo(ST.eat, () => doAct('eat')); }
   if (k === 'sofa') { dropCart(); return moveTo(ST.sofa, () => doAct('sofa')); }
@@ -1948,6 +1956,7 @@ function showIntro() {
 }
 
 function toast(msg, cls) {
+  if (S && S.trial) { if (!/^(✅|👉)/.test(msg)) return; $('#toasts').replaceChildren(); }   // 試玩：只顯示試玩提示
   const e = h('div', { class: 'toast ' + (cls || '') }, msg); $('#toasts').append(e);
   setTimeout(() => e.remove(), 1700);
 }
@@ -1991,11 +2000,12 @@ function sayE() {   // 急症入院語音提示（廣東話 + 英文）
 function beep() {
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(AC.destination); o.frequency.value = 880; g.gain.value = .05; o.start(); o.stop(AC.currentTime + .15); } catch (e) { }
 }
-function markOpts(root) {   // 單選：a. b. c. ＋ Choose one；多選：☐ ＋ Choose all that apply
+function markOpts(root) {   // 三種題目各有清楚標示：單選 a. b. c.／多選剔格／排次序
+  { const c = root.querySelectorAll('.chip'); if (c.length > 1) { const L = c[0].parentNode, sl = L.previousElementSibling; (sl && sl.classList.contains('slots') ? sl : L).before(h('div', { class: 'ohint sq' }, '🔢 PUT IN ORDER: tap step 1 first, then 2, 3…')); } }
   new Set([...root.querySelectorAll('.opt')].map(b => b.parentNode)).forEach(par => {
     const all = [...par.children].filter(b => b.classList.contains('opt') && !b.getAttribute('style')), ck = all.filter(b => b.classList.contains('chk')), one = all.filter(b => !b.classList.contains('chk'));
-    if (ck.length > 1) ck[0].before(h('div', { class: 'ohint' }, 'Choose all that apply'));
-    if (one.length > 1 && one.length < 7 && one.every(b => /^["'“A-Za-z]/.test(b.textContent) && !/^(Bed \d|[A-D]\. )/.test(b.textContent))) { one[0].before(h('div', { class: 'ohint' }, 'Choose one')); one.forEach((b, i) => b.dataset.l = 'abcdef'[i]); }
+    if (ck.length > 1) ck[0].before(h('div', { class: 'ohint tk' }, '☑️ TICK BOXES: tick ALL the right options, in any order'));
+    if (one.length > 1 && one.length < 7 && one.every(b => /^["'“A-Za-z]/.test(b.textContent) && !/^(Bed \d|[A-D]\. )/.test(b.textContent))) { one[0].before(h('div', { class: 'ohint' }, '🔘 ONE ANSWER: tap the best option')); one.forEach((b, i) => b.dataset.l = 'abcdef'[i]); }
   });
 }
 function modal(title, body, opt) {
@@ -2034,6 +2044,7 @@ function finish(t, delta, text, cost, good, issue, after) {
 function openTask(id) {
   const t = S.tasks.find(x => x.id === id);
   if (!t || t.status !== 'pending' || S.phase !== 'play') return;
+  if (S.trial) return S.trial.open(t);
   t.opened = true;
   if (t.type === 'phone') t.answered = true;
   if (t.alarm) t.mAck = true;
@@ -2442,7 +2453,7 @@ function doMonitor() {
   const cols = [['bp', 'BP'], ['hr', 'HR'], ['rr', 'RR'], ['spo2', 'SpO₂']];
   const rows = live().map(p => {
     const a = al.find(t => t.bed === p.bed), lr = p.chart[p.chart.length - 1] || {}, v = Object.assign({}, lr, a ? a.alarm.v : {});
-    return h('tr', { style: a ? 'background:#fde4e7;font-weight:700' : '' }, h('td', {}, p.bed + 'Bed ' + p.name), cols.map(([k]) => h('td', { style: vsAbn(k, v[k]) ? 'color:#c0182f;font-weight:700' : '' }, v[k] != null ? String(v[k]) : '-')));
+    return h('tr', { style: a ? 'background:#fde4e7;color:#222;font-weight:700' : '' }, h('td', {}, p.bed + 'Bed ' + p.name), cols.map(([k]) => h('td', { style: vsAbn(k, v[k]) ? 'color:#c0182f;font-weight:700' : '' }, v[k] != null ? String(v[k]) : '-')));
   });
   modal('🖥️ Central monitor', h('div', {},
     al.length ? h('div', {}, al.map(t => h('div', { class: 'badl', style: 'margin:4px 0' }, '🔴 ' + t.bed + ' Bed ' + (P(t.bed) ? P(t.bed).name : '') + ': ' + t.alarm.txt, h('div', {}, h('button', { class: 'btn', onclick: () => { closeModal(); startTask(t); } }, '🏃 Go to bed ' + t.bed + ' '))))) : h('p', { class: 'mute' }, 'No alarms — all patients within range.'),
@@ -2969,7 +2980,7 @@ function sbar(t, abn, done, who) {
   const parts = [
     { k: 'S', txt: `I'm the ${WARD} nurse, bed ${p.bed} ${p.name}: ${abn.S}.` },
     { k: 'B', txt: abn.B || `Patient aged ${p.age}, ${DX(p)}; drugs given as charted today.` },
-    { k: 'A', txt: abn.A + '。' },
+    { k: 'A', txt: abn.A + '.' },
     { k: 'R', txt: abn.R }];
   const order = ['S', 'B', 'A', 'R']; let next = 0, errs = 0;
   const slots = h('div', { class: 'slots' }), list = h('div', {});
@@ -3660,6 +3671,7 @@ function doQuiz(t) {
 /* ===== 需要：廁所、食嘢、休息 ===== */
 function need(kind) {
   if (!S || S.phase !== 'play' || modalOpen) return;
+  if (S.trial) return S.trial.need(kind);
   if (kind === 'wc') { if (S.bladder < 15) return toast('No urge yet, no need to go', 'warn'); S.bladder = 0; toast('🚻 Relieved', 'ok'); advance(4); }
   if (kind === 'eat') { if (S.hunger < 15) return toast('Not hungry yet', 'warn'); S.hunger = 0; S.stamina = Math.min(100, S.stamina + 12); toast('🍙 Had a few bites', 'ok'); advance(1); }
   if (kind === 'rest') { S.stamina = Math.min(100, S.stamina + 15); S.bladder = Math.min(100, S.bladder + 6); toast('💧 Sat down and drank some water', 'ok'); advance(1); }
@@ -3736,6 +3748,82 @@ function startDemo() {
     card.style.top = mid > innerHeight * 0.5 ? '12px' : ''; card.style.bottom = mid > innerHeight * 0.5 ? '' : '12px';
   };
   show();
+}
+/* ===== 試玩：4 張床、每次一個任務，親手做一次；唔計分、唔計時、唔入排行榜。內容避開 pre-test 六題 ===== */
+function startTrial(k) {
+  document.body.classList.remove('trial'); newGame('day'); clearInterval(timer); closeModal();
+  const mkP = (bed, name, age, dx, drugs, gs) => ({ bed, name, age, dx, trait: '', drugs, gs, tags: [], tag: 'Stable', allergy: '', gcs: false, away: false, npo: false, chart: [Object.assign({ time: '06:00' }, normalVitals(), { gcs: gcsS(gs), hgt: '6.2' })] });
+  const ok = { e: 4, v: 5, m: 6, t: 15 };
+  PATIENTS = [mkP(1, '陳大文 CHAN Tai Man', 55, 'Day 2 after ICH surgery', [], ok), mkP(2, '李國強 LEE Kwok Keung', 68, 'Meningioma, back from CT brain', ['Levetiracetam 500mg PO BD'], ok),
+    mkP(3, '張志明 CHEUNG Chi Ming', 72, 'Lumbar spine surgery, hypertension', ['Metoprolol 50mg PO stat'], ok), mkP(4, '何永康 HO Wing Hong', 40, 'Epilepsy, for observation', [], ok)];
+  Object.assign(S, { tasks: [], popups: [], queue: [], score: 0, stamina: 90, bladder: 20, hunger: 20, min: 60 });
+  const T0 = Date.now(), T = S.trial = { i: -1 }, g = S, bar = h('div', { id: 'coach', role: 'status' }), old = $('#coach'); if (old) old.remove();
+  document.body.append(bar); document.body.classList.add('trial');
+  const add1 = (type, bed, x) => { addTask(type, bed, Object.assign({ then: () => 0 }, x)); return T.t = S.tasks[S.tasks.length - 1]; };
+  const real = f => { T.pass = true; try { f(); } finally { T.pass = false; } };
+  const still = f => { const w = () => S !== g ? 0 : moving ? setTimeout(w, 80) : f(); w(); };
+  const once = f => { const n = T.i; return (...a) => { if (S === g && T.i === n) f(...a); }; };
+  const next = () => { closeModal(); T.i++; show(); };
+  const good = tx => { toast('✅ ' + tx, 'ok'); next(); };
+  const deco = hint => { const b = $('#modalBox .mb'); $('#toasts').replaceChildren(); b.prepend(h('div', { class: 'thint' }, '💡 ' + hint)); b.append(h('div', { class: 'tfb', role: 'status' }), h('button', { class: 'tskip', onclick: once(() => { T.skip = 1; next(); }) }, 'Skip this step')); };
+  const fb = tx => { const e = $('#modalBox .tfb'); if (e) { e.textContent = tx; e.scrollIntoView({ block: 'nearest' }); } };
+  const ask = (title, head, opts, hint, done) => {   // 單選：揀錯會講原因，可以再揀
+    modal(title, h('div', {}, head, opts.map(o => { const b = h('button', { class: 'opt', onclick: once(() => { if (o[1]) return good(done); b.classList.add('no'); fb('❌ ' + o[2]); }) }, o[0]); return b; })), { closable: false, hold: true }); deco(hint);
+  };
+  const STEPS = [
+    { on: ['st-lift'], t: '🛗 Pick up a patient', x: 'A patient is back from CT. Tap the glowing lift. You will push the bed to Bed 2.',
+      pre: () => { PATIENTS[1].away = true; PATIENTS[1].ctOut = true; add1('scanback', 2, { pat: PATIENTS[1], atLift: true, nm: 'CT', label: 'Back from CT', then: once(() => setTimeout(once(() => next()), 500)) }); },
+      go: () => real(() => startTask(T.t)) },
+    { on: ['st-mon'], t: '🚨 Critical alarm', x: 'Bed 1 is alarming. Tap the monitor, then tap "Go to bed 1".',
+      pre: () => add1('vsalarm', 1, { alarm: { txt: 'HR 48, BP 188/104', v: { hr: 48, bp: '188/104' } } }),
+      go: () => { dropCart(); moveTo(ST.mon, once(() => { doMonitor(); { const x = $('#modalBox .x'); if (x) x.remove(); } deco('The red row is the patient in danger. Tap "Go to bed 1".'); })); },
+      open: () => {
+        const want = { E: 2, V: 2, M: 4 }, got = {}, f = { E: 'He opens his eyes only when you press his nail bed.', V: 'He only moans.', M: 'He pulls his hand away from the pain.' }, NMS = { E: 'Eyes', V: 'Voice', M: 'Movement' }, CH = { E: [3, 2, 1], V: [4, 3, 2], M: [6, 5, 4] };
+        modal('🧠 Bed 1: check the GCS', h('div', {}, ['E', 'V', 'M'].map(q => h('div', {}, h('p', {}, h('b', {}, NMS[q] + ': '), f[q]), h('div', { class: 'gtri' }, CH[q].map(n => { const b = h('button', { class: 'opt', onclick: once(() => {
+          if (got[q]) return; if (n !== want[q]) { b.classList.add('no'); return fb('❌ Not this one. Read the finding again.'); }
+          got[q] = 1; b.classList.add('sel'); fb('✅ ' + q + n + ' is right.'); if (got.E && got.V && got.M) { fb('GCS E2V2M4 = 8. It was 15. Call the MO now.'); setTimeout(once(() => next()), 1300); } }) }, q + n + ' ' + GCS[q][n][0].replace(/^\d+ /, '')); return b; }))))), { closable: false, hold: true }); deco('Match each finding to one score.'); } },
+    { on: [], t: '☎️ Put in order: SBAR report', x: 'Walking to the phone to call the MO.', auto: 1,
+      go: () => moveTo(ST.phone, once(() => { sbar({ bed: 1 }, { S: 'GCS dropped from 15 to 8', B: 'Day 2 after ICH surgery', A: 'HR 48 and BP 188/104. I think the ICP is raised', R: 'Please come now. Shall I prepare for an urgent CT brain?' }, once(() => good('Good SBAR report')), PATIENTS[0]); deco('Put them in order: who and what (S), history (B), what you think (A), what you need (R).'); })) },
+    { on: ['st-phone'], t: '📞 Check a phone order', x: 'The phone is ringing. Tap the phone.', pre: () => add1('phone', 0, { label: 'Phone call' }),
+      go: () => { T.t.answered = true; moveTo(ST.phone, once(() => ask('📞 MO phone order', h('p', {}, '"Bed 3, CHEUNG Chi Ming: give metoprolol 50 mg orally now."'), [
+        ['Say "OK" and hang up', 0, 'You may have heard it wrong. Read the order back.'], ['Read back the patient, drug, dose, route and time', 1], ['Read back the drug name only', 0, 'The dose, route or patient may still be wrong.']], 'Phone orders are easy to mishear.', 'Order read back'))); } },
+    { on: ['bed-3', 'card-3'], t: '💊 Give medication', x: 'Tap Bed 3. You will fetch the drug trolley first, then go to the bed.', pre: () => add1('meds', 3, { label: 'Metoprolol' }), go: () => real(() => startTask(T.t)),
+      open: () => { const p = PATIENTS[2], row = { time: '08:00', bp: '104/60', hr: 46, temp: 36.7, spo2: 97, rr: 16, hgt: '6.0' }, G = genie(labRows(p, row));
+        ask(`💊 Bed 3 ${p.name} | Medication`, h('div', {}, cmsShell(p, { tabs: ['Drug Admin by Patient'], tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('📈', 'Vital Signs', () => pnl('vsBox'))], body: marHead().concat([marRow('Metoprolol 50mg PO stat', { cells: ['—', 'STAT ☐', '—'], start: 0 })]) }),
+          h('div', { class: 'wbd' }, '🪪 Bedside wristband: ', h('b', {}, p.name)), h('div', { id: 'vsBox', class: 'pnl cms-pnl', style: 'display:none' }, vsTable(p, row)), G),
+        [['✅ Proceed to administer', 0, 'HR is 46. Metoprolol slows the heart further.'], ['⏸ Withhold / clarify with MO', 1]], 'Tap 📈 Vital Signs before you decide. Is the heart rate safe for this drug?', 'HR 46: withhold and tell the MO'); const v = [...document.querySelectorAll('.cms-tool')].find(x => /Vital/.test(x.textContent)); if (v) v.classList.add('tglow'); } },
+    { on: ['bed-2', 'card-2'], t: '👨‍⚕️ MO round', x: 'The MO has written a new order for Bed 2. Tap Bed 2.', pre: () => add1('roundpt', 2, { label: 'MO round' }), go: () => { S.trolley = false; S.cartPos = null; updateCart(); real(() => startTask(T.t)); },
+      open: () => { const p = PATIENTS[1]; ask(`👨‍⚕️ MO round | Bed 2 ${p.name}`, h('div', {}, cmsShell(p, { tabs: ['e-Documentation (e-Doc)', 'IPMOE'], body: [pnote(['Levetiracetam 500mg PO BD'], 'MO round new order'), ipmBox('🖥️ IPMOE | order entered', null, ['Levetiracetam 1000mg PO BD'])] })),
+        [['✅ Proceed with the order', 0, 'The doses do not match: 500 mg and 1000 mg.'], ['⏸ Do not proceed — clarify with MO', 1]], 'Compare the e-Doc with the IPMOE order: drug, dose, route and frequency.', 'Dose mismatch: clarify with the MO'); } },
+    { on: ['bed-4', 'card-4'], t: '✔️ Tick the right actions', x: 'Bed 4 is having a seizure. Tap Bed 4, then tick every right action.', pre: () => add1('seizure', 4), go: () => real(() => startTask(T.t)),
+      open: () => { checklist('⚡ Bed 4: seizure', h('p', {}, 'What will you do now?'), [{ tx: 'Turn the patient on the side', ok: true }, { tx: 'Give oxygen and call for help', ok: true }, { tx: 'Time the seizure', ok: true }, { tx: 'Hold the arms and legs down', ok: false }, { tx: 'Put a spoon in the mouth', ok: false }], 'Done', false, once(r => {
+        if (!r.wrong && !r.missed) return good('All correct'); fb('❌ ' + (r.wrongList.length ? 'Take out: ' + r.wrongList.join('; ') + '. ' : '') + (r.missedList.length ? 'You missed ' + r.missedList.length + '.' : '')); })); clockHold = true; deco('Three are right. Tick all of them, then tap Done.'); } },
+    { on: ['st-wc'], bar: '#mBla', t: '🚽 Go to the toilet', x: 'Bladder is 80% (top of the screen). Tap the toilet on the right.', pre: () => { S.bladder = 80; }, go: () => { dropCart(); moveTo(ST.wc, useToilet); } },
+    { on: ['st-eat'], bar: '#mHun', t: '🍱 Eat', x: 'Hunger is 80%. Tap the lunch box in the pantry, bottom right.', pre: () => { S.hunger = 80; }, go: () => moveTo(ST.eat, () => doAct('eat')) },
+    { on: ['st-sofa'], bar: '#mSta', t: '🛋️ Rest', x: 'Stamina is 35%. Tap the sofa. Below 30% you earn only half the points.', pre: () => { S.stamina = 35; }, go: () => moveTo(ST.sofa, () => doAct('sofa')) }];
+  const glow = L => { document.querySelectorAll('.tglow').forEach(e => e.classList.remove('tglow')); L.forEach(q => { const e = $(q); if (e) e.classList.add('tglow'); }); };
+  const exit = () => still(() => { glow([]); bar.remove(); document.body.classList.remove('trial'); S.trial = null; S.phase = 'over'; S.tasks = []; closeModal(); });
+  function show() {
+    const st = STEPS[T.i]; S.tasks = []; S.score = 0; T.t = null; S.trolley = false; S.cartPos = null; $('#nurse').replaceChildren(nurseImg()); Object.assign(PATIENTS[1], { away: false, ctOut: false, calling: false });
+    if (!st) return end();
+    if (st.pre) st.pre(); render(); hud(); updateCart(); glow(st.on.map(q => '#' + q)); if (st.bar) { const m = $(st.bar).closest('.bi'); if (m) m.classList.add('tglow'); }
+    bar.replaceChildren(h('h3', {}, st.t), h('p', {}, st.x), h('div', { class: 'tb' }, h('span', { class: 'tn' }, 'Practice ' + (T.i + 1) + ' / ' + STEPS.length + ' (no score)'), h('button', { onclick: once(() => { if (!moving) { T.skip = 1; next(); } }) }, 'Skip step'), h('button', { onclick: () => { exit(); still2(); } }, 'Exit')));
+    const e = st.on[0] && $('#' + st.on[0]); if (e) { try { e.scrollIntoView({ block: 'center' }); } catch (x) { } }
+    if (st.auto) st.go();
+  }
+  const still2 = () => { const w = () => { if (document.body.classList.contains('trial')) return setTimeout(w, 80); k ? newGame(k) : showStart(); }; w(); };
+  T.tap = id => { const st = STEPS[T.i]; if (!st || moving) return; if (st.on.includes(id)) { glow([]); return st.go(); } toast('👉 Tap the glowing one', 'warn'); };
+  T.open = t => { t.mAck = true; const st = STEPS[T.i]; if (st && st.open) st.open(t); };
+  T.need = q => { if (q === 'wc') S.bladder = 0; if (q === 'eat') { S.hunger = 0; S.stamina = Math.min(100, S.stamina + 12); } if (q === 'rest') S.stamina = Math.min(100, S.stamina + 15); hud(); good({ wc: 'Bladder is back to 0%', eat: 'Hunger is back to 0%', rest: 'Stamina is up' }[q]); };
+  function end() {
+    const sec = Math.round((Date.now() - T0) / 1000); exit();
+    modal('🎉 Practice done', h('div', {}, h('p', {}, (T.skip ? 'You can practise the skipped steps again at any time.' : 'You have tried every main task (' + sec + ' seconds).') + ' In the real shift, several tasks come at the same time:'),
+      ['🚨 Red alarms first. Then phone, call bells and routine work.', '⏱ The clock pauses while you read a question.', '🚽 Use the toilet, eat and rest in quiet moments.'].map(x => h('p', {}, x)),
+      h('button', { class: 'btn', onclick: () => k ? newGame(k) : qStartShift('day') }, '▶ Start the ' + SHIFTS[k || 'day'].name),
+      h('button', { class: 'btn ghost', onclick: () => startTrial(k) }, '🔁 Practise again'), h('button', { class: 'btn ghost', onclick: showStart }, 'Back to home'),
+      h('p', { class: 'mute' }, 'For education only — follow your department\'s protocol.')), { closable: false, hold: true });
+  }
+  next();
 }
 /* ===== 問卷：玩之前 pre-test（6 題：3 題 Q&S＋3 題神經科）、A 更完咗 post-test（同一組題＋滿意度＋意見） ===== */
 /* ===== 多選清單內容（CHK＝護理任務，ADM＝收症）：[啱嘅做法, 錯嘅做法]。改選項只需改呢度；每項一件事、長度相近 ===== */
@@ -4080,7 +4168,7 @@ function qStartShift(k) {   // 揀咗更：未做 pre-test 就先做
   modal('📝 Before you start', h('div', {},
     h('p', {}, 'Please answer ' + NQ + ' short questions first (about 2 minutes): 3 on quality and safety, 3 on neurosurgery. You will see the same questions after you finish the Day shift (A), so we can tell whether the game helps learning.'),
     h('p', { class: 'mute' }, 'Please do not look up the answers. The correct answers are shown after the post-test.'), qPriv(),
-    h('button', { class: 'btn', onclick: () => qRun('pre', () => modal('✅ Pre-test done', h('div', {}, h('p', {}, 'Thank you. Your score and the answers will be shown after the post-test.'), h('button', { class: 'btn', onclick: () => newGame(k) }, '▶ Start the ' + SHIFTS[k].name)), { closable: false }), () => qStartShift(k)) }, 'Start the pre-test'),
+    h('button', { class: 'btn', onclick: () => qRun('pre', () => modal('✅ Pre-test done', h('div', {}, h('p', {}, 'Thank you. Your score and the answers will be shown after the post-test.'), h('button', { class: 'btn', onclick: () => newGame(k) }, '▶ Start the ' + SHIFTS[k].name), h('button', { class: 'btn ghost', onclick: () => startTrial(k) }, '🎮 Quick practice first')), { closable: false }), () => qStartShift(k)) }, 'Start the pre-test'),
     h('button', { class: 'btn ghost', onclick: () => { qSkip = true; newGame(k); } }, 'Skip and play'),
     h('button', { class: 'btn ghost', onclick: showStart }, 'Back')), { closable: false });
 }
@@ -4126,7 +4214,8 @@ function showStart() {
   modal('🧠 NeuroNurse Rush: Neurosurgical Shift', h('div', {},
     h('div', { class: 'big' }, nurseImg('nbig')),
     h('p', {}, 'You are a nurse on the ' + WARD + '. Give medications, do neuro obs, manage seizures and deteriorating consciousness, give Mannitol, admit DSA / stenting / stroke / ICH cases — and keep an eye on your stamina, toilet breaks and meals. Each shift runs in real time; time keeps running while you do tasks.'),
-    h('button', { class: 'btn ghost', onclick: () => startDemo() }, '📖 How to play (demo)'),
+    h('button', { class: 'btn', onclick: () => startTrial() }, '🎮 Try it first: quick practice'),
+    h('button', { class: 'btn ghost', onclick: () => startDemo() }, '📖 Screen guide (read only)'),
     h('p', { class: 'mute' }, 'Choose a shift to start:'),
     LVK.map(k => { const ok = pgUnlocked(k), pv = LVK[LVK.indexOf(k) - 1], best = pgBest(k);
       return h('button', { class: 'btn ghost', style: ok ? '' : 'opacity:.55', onclick: () => ok ? qStartShift(k) : toast('🔒 First score ' + passOf(pv) + '+ in the ' + SHIFTS[pv].name + ' with errors < ' + (maxErr(pv) + 1) + ' (missed tasks not counted)', 'warn') },
