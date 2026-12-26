@@ -343,7 +343,7 @@ body{background:#e9f5f3}
 #coach h3{margin:0 0 2px;font-size:16px}#coach p{margin:0;font-size:14px;line-height:1.4}#coach .tb{display:flex;gap:8px;align-items:center;margin-top:6px}#coach .tn{font-size:12px;margin-right:auto;font-weight:700}
 #coach button,.tskip{border:1px solid #b98a1a;background:transparent;color:inherit;border-radius:99px;padding:7px 14px;font-size:13px;min-height:36px}.tskip{display:block;margin:10px auto 0;border-color:#7f95a3}
 .tglow{outline:4px solid #ffb703!important;outline-offset:2px;border-radius:12px;animation:tgl .8s infinite}@keyframes tgl{50%{outline-color:#fff3;outline-offset:7px}}
-.thint{background:#fff4cf;color:#2a2000;border-left:5px solid #ffb703;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:14px;line-height:1.4}.tfb{min-height:20px;margin:8px 0 0;font-size:14px;line-height:1.4;font-weight:700}
+.thint{background:#fff4cf;color:#2a2000;border-left:5px solid #ffb703;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:14px;line-height:1.4}.tck{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.tck span{border:1px solid #b98a1a;border-radius:99px;padding:3px 9px;font-size:13px;font-weight:700}.tck .ok{background:#2f7d3b;color:#fff;border-color:#2f7d3b}.cms .tglow{border-radius:6px;outline-offset:-3px;outline-width:3px!important;animation:tgi .8s infinite}@keyframes tgi{50%{outline-color:#ffb70344}}.tfb{min-height:20px;margin:8px 0 0;font-size:14px;line-height:1.4;font-weight:700}
 .opt.no{opacity:.45;text-decoration:line-through}body.trial .hbtns{opacity:.25;pointer-events:none}body.trial .card.empty,body.trial #todo{display:none}body.trial #toasts{bottom:calc(150px + env(safe-area-inset-bottom))}.gtri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.gtri .opt{margin:0;padding:8px 6px;font-size:14px;text-align:center}.gtri .ohint{display:none}.gtri .opt[data-l]::before{content:none}
 </style>
 </head>
@@ -2892,7 +2892,7 @@ function doMeds(t) {
       body: marHead().concat([marRow(t.drug, { cells: t.cells, lastAt: t.lastAt, verbal: t.verbal, start: (t.course || t.newRx) ? 0 : rnd(1, 8), extra })]) }),
     h('div', { class: 'wbd' }, '🪪 Bedside wristband: ', h('b', {}, t.band)),
     h('div', { id: 'vsBox', class: 'pnl cms-pnl', style: 'display:none' }, vsTable(p, t.row)),
-    h('p', { class: 'mute' }, 'Check the rights: patient, drug, dose, route and time. Tap 🧪 Lab Result, 📈 Vital Signs and Alert to review, then decide:'),
+    h('p', { class: 'mute' }, 'Check the rights: patient, drug, dose, route and time. Tap Alert, 🧪 Lab Result, 📈 Vital Signs and ✔ (last dose time). Check the wristband and any red words, then decide:'),
     h('button', { class: 'opt', onclick: () => {
       if (t.mismatch) finish(t, -30, `The wristband reads "${t.band}", which does not match the ordered patient — and you gave the drug! Stop and verify identity first.`, 15, false, issue('medication identity check error, report needed'));
       else if (t.hold) finish(t, -25, t.holdWhy + 'You should withhold and inform the MO.', 15, false, issue('drug given despite abnormal values, report and observe'));
@@ -2993,7 +2993,7 @@ function sbar(t, abn, done, who) {
     } }, pt.txt);
     list.append(b);
   });
-  modal('☎ Call the MO: SBAR report', h('div', {}, h('p', { class: 'mute' }, 'Tap each sentence in order: Situation → Background → Assessment → Recommendation'), slots, list), { closable: false });
+  modal('☎ Call the MO: SBAR report', h('div', {}, h('p', { class: 'mute' }, 'Tap each sentence in order: Situation → Background → Assessment → Recommendation'), sheetBox(), slots, list), { closable: false });
 }
 
 /* ===== GCS ===== */
@@ -3705,7 +3705,7 @@ function startDemo() {
     { sel: '#cb-1', t: 'Task badges', x: 'A round badge on a bed is a task for that patient (for example Meds, GCS, Call bell). The ring is the time left. When the ring is nearly empty it blinks; when it turns red the task is overdue. Tap the bed, then the task, to do it.' },
     { sel: '#todo', t: 'To-do box', x: 'Every pending task is listed here, most urgent first. Red lines are urgent or nearly due. When anything urgent or overdue exists, the box and the ward frame flash red — find the red badge and deal with it first.' },
     { sel: SB('phone'), t: 'Phone and call bells', x: 'Phone calls from the MO, lab or radiology and patient call bells ring. Answer promptly: if nobody answers within 15 minutes it rings again and you only get half marks. Read back orders and use SBAR when you report.' },
-    { sel: SB('cart'), t: 'Giving medication', x: 'Medication rounds start at the drug trolley in the treatment room. Tap it to take the trolley (you walk slower while pushing a trolley or a bed), push it to the bed, and check the right patient, drug, dose, time, route and allergy against the MAR. Withhold (omit) when the order criteria are not met. Double-tap the trolley to send it back to the treatment room.' },
+    { sel: SB('cart'), t: 'Giving medication', x: 'Medication rounds start at the drug trolley in the treatment room. Tap it to take the trolley (you walk slower while pushing a trolley or a bed), push it to the bed, and check the right patient, drug, dose, time, route and allergy against the MAR. Tap Alert, Lab Result, Vital Signs and ✔ (last dose time), and check the wristband and any red words. Withhold (omit) when the order criteria are not met. Double-tap the trolley to send it back to the treatment room.' },
     { sel: SB('dress'), t: '🧰 Dressing trolley: stitch removal', x: 'The dressing trolley is used for stitch removal. When the MO phones to ask for stitches to be removed, go to the dressing trolley and choose the right patient.' },
     { sel: SB('lift'), t: 'The lift: pick up patients', x: 'Patients come back to the ward by lift — new admissions, patients returning from OT, CT, MRI or DSA. When someone is waiting, a bed appears in front of the lift with a badge. The red alarm light above the lift flashes for an emergency admission. Tap the lift, your nurse goes to collect the patient and takes them to the bed. Patients you send out for CT or MRI also leave from here.' },
     { sel: SB('pc'), t: 'Handover PC and IPMOE orders', x: 'New IPMOE orders and lab reports are checked at the PC. Tap it when a badge appears. Next, a look at the IPMOE screen.' },
@@ -3713,7 +3713,7 @@ function startDemo() {
     { sel: '.cms-tools', pre: () => demoIpmoe(), t: 'IPMOE screen', x: 'Compare the e-Doc (MO\'s order) with the IPMOE entry: patient name, drug, route, dose and frequency. The tool buttons on top open the patient\'s lab results and vital signs.' },
     { sel: '.genie', pre: () => demoIpmoe('lab'), t: '🧪 Lab Result', x: 'Tap Lab Result to see the latest blood results. Abnormal values are marked in red with a warning sign — check them against the order (for example K, Na, INR, creatinine, ALT).' },
     { sel: '#vsBox', pre: () => demoIpmoe('vs'), t: '📈 Vital Signs (auto-recorded)', x: 'BP, pulse, SpO₂, temperature, RR, MEWS and HGT are recorded automatically at the routine times, so you never measure them — just read them here. You only perform GCS and power in some situations: new admissions, returns, deterioration or an MO request. '+ 'Tap Vital Signs to see the observation chart: BP, HR, temperature, SpO₂, RR and glucose. Use these with the labs to decide if the order is safe. If something is wrong, use the error button and tell the MO (SBAR).' },
-    { sel: SB('mon'), t: '🖥️ Central monitor alarm', x: 'When a monitor alarm sounds, a red badge appears on the central monitor and the ward frame flashes. Tap the monitor, check the bed and act at once. If an alarm is left unattended for 45 minutes the patient goes into cardiac arrest, and if the arrest is not attended within 15 minutes the patient dies — GAME OVER (DNACPR patients excepted).' },
+    { sel: SB('mon'), t: '🖥️ Central monitor alarm', x: 'When a monitor alarm sounds, a red badge appears on the central monitor and the ward frame flashes. Tap the monitor to see which bed it is, or tap the red patient directly, and act at once. If an alarm is left unattended for 45 minutes the patient goes into cardiac arrest, and if the arrest is not attended within 15 minutes the patient dies — GAME OVER (DNACPR patients excepted).' },
     { sel: SB('wc'), t: '🚽 Toilet', x: 'Tap the toilet when Bladder is high. It resets Bladder and takes a few minutes of shift time.' },
     { sel: SB('eat'), t: '🍱 Lunch box', x: 'Tap the lunch box when Hunger is high. Eating lowers Hunger and gives back some Stamina, and takes about 6 minutes.' },
     { sel: SB('sofa'), t: '🛋️ Sofa: rest', x: 'Tap the sofa to sit down, drink water and recover some Stamina. Low stamina halves the points you earn, so take short breaks in quiet moments.' },
@@ -3755,8 +3755,9 @@ function startTrial(k) {
   const mkP = (bed, name, age, dx, drugs, gs) => ({ bed, name, age, dx, trait: '', drugs, gs, tags: [], tag: 'Stable', allergy: '', gcs: false, away: false, npo: false, chart: [Object.assign({ time: '06:00' }, normalVitals(), { gcs: gcsS(gs), hgt: '6.2' })] });
   const ok = { e: 4, v: 5, m: 6, t: 15 };
   PATIENTS = [mkP(1, '陳大文 CHAN Tai Man', 55, 'Day 2 after ICH surgery', [], ok), mkP(2, '李國強 LEE Kwok Keung', 68, 'Meningioma, back from CT brain', ['Levetiracetam 500mg PO BD'], ok),
-    mkP(3, '張志明 CHEUNG Chi Ming', 72, 'Lumbar spine surgery, hypertension', ['Metoprolol 50mg PO stat'], ok), mkP(4, '何永康 HO Wing Hong', 40, 'Epilepsy, for observation', [], ok)];
+    mkP(3, '張志明 CHEUNG Chi Ming', 72, 'Lumbar spine surgery, hypertension', ['Metoprolol 50mg PO BD'], ok), mkP(4, '何永康 HO Wing Hong', 40, 'Epilepsy, for observation', [], ok)];
   Object.assign(S, { tasks: [], popups: [], queue: [], score: 0, stamina: 90, bladder: 20, hunger: 20, min: 60 });
+  PATIENTS[2].lab = { time: '06:15', K: 4.1 };
   const T0 = Date.now(), T = S.trial = { i: -1 }, g = S, bar = h('div', { id: 'coach', role: 'status' }), old = $('#coach'); if (old) old.remove();
   document.body.append(bar); document.body.classList.add('trial');
   const add1 = (type, bed, x) => { addTask(type, bed, Object.assign({ then: () => 0 }, x)); return T.t = S.tasks[S.tasks.length - 1]; };
@@ -3766,32 +3767,38 @@ function startTrial(k) {
   const next = () => { closeModal(); T.i++; show(); };
   const good = tx => { toast('✅ ' + tx, 'ok'); next(); };
   const deco = hint => { const b = $('#modalBox .mb'); $('#toasts').replaceChildren(); b.prepend(h('div', { class: 'thint' }, '💡 ' + hint)); b.append(h('div', { class: 'tfb', role: 'status' }), h('button', { class: 'tskip', onclick: once(() => { T.skip = 1; next(); }) }, 'Skip this step')); };
-  const fb = tx => { const e = $('#modalBox .tfb'); if (e) { e.textContent = tx; e.scrollIntoView({ block: 'nearest' }); } };
-  const ask = (title, head, opts, hint, done) => {   // 單選：揀錯會講原因，可以再揀
-    modal(title, h('div', {}, head, opts.map(o => { const b = h('button', { class: 'opt', onclick: once(() => { if (o[1]) return good(done); b.classList.add('no'); fb('❌ ' + o[2]); }) }, o[0]); return b; })), { closable: false, hold: true }); deco(hint);
+  const fb = tx => { const e = $('#modalBox .tfb'); if (e) { e.textContent = tx; if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); } };
+  const ask = (title, head, opts, hint, done, gate) => {   // 單選：揀錯會講原因，可以再揀
+    modal(title, h('div', {}, head, opts.map(o => { const b = h('button', { class: 'opt', onclick: once(() => { const g0 = gate && gate(); if (g0) return fb('✋ Check first: ' + g0 + '.'); if (o[1]) return good(done); b.classList.add('no'); fb('❌ ' + o[2]); }) }, o[0]); return b; })), { closable: false, hold: true }); deco(hint);
   };
   const STEPS = [
     { on: ['st-lift'], t: '🛗 Pick up a patient', x: 'A patient is back from CT. Tap the glowing lift. You will push the bed to Bed 2.',
       pre: () => { PATIENTS[1].away = true; PATIENTS[1].ctOut = true; add1('scanback', 2, { pat: PATIENTS[1], atLift: true, nm: 'CT', label: 'Back from CT', then: once(() => setTimeout(once(() => next()), 500)) }); },
       go: () => real(() => startTask(T.t)) },
-    { on: ['st-mon'], t: '🚨 Critical alarm', x: 'Bed 1 is alarming. Tap the monitor, then tap "Go to bed 1".',
+    { on: ['st-mon', 'bed-1', 'card-1'], t: '🚨 Critical alarm', x: 'Bed 1 is alarming (red face). Tap the monitor, or tap Bed 1 to go straight to the patient.',
       pre: () => add1('vsalarm', 1, { alarm: { txt: 'HR 48, BP 188/104', v: { hr: 48, bp: '188/104' } } }),
-      go: () => { dropCart(); moveTo(ST.mon, once(() => { doMonitor(); { const x = $('#modalBox .x'); if (x) x.remove(); } deco('The red row is the patient in danger. Tap "Go to bed 1".'); })); },
+      go: id => { if (id !== 'st-mon') return real(() => startTask(T.t)); dropCart(); moveTo(ST.mon, once(() => { doMonitor(); { const x = $('#modalBox .x'); if (x) x.remove(); } deco('The red row is the patient in danger. Tap "Go to bed 1". Next time you can also tap the patient directly.'); })); },
       open: () => {
         const want = { E: 2, V: 2, M: 4 }, got = {}, f = { E: 'He opens his eyes only when you press his nail bed.', V: 'He only moans.', M: 'He pulls his hand away from the pain.' }, NMS = { E: 'Eyes', V: 'Voice', M: 'Movement' }, CH = { E: [3, 2, 1], V: [4, 3, 2], M: [6, 5, 4] };
         modal('🧠 Bed 1: check the GCS', h('div', {}, ['E', 'V', 'M'].map(q => h('div', {}, h('p', {}, h('b', {}, NMS[q] + ': '), f[q]), h('div', { class: 'gtri' }, CH[q].map(n => { const b = h('button', { class: 'opt', onclick: once(() => {
           if (got[q]) return; if (n !== want[q]) { b.classList.add('no'); return fb('❌ Not this one. Read the finding again.'); }
           got[q] = 1; b.classList.add('sel'); fb('✅ ' + q + n + ' is right.'); if (got.E && got.V && got.M) { fb('GCS E2V2M4 = 8. It was 15. Call the MO now.'); setTimeout(once(() => next()), 1300); } }) }, q + n + ' ' + GCS[q][n][0].replace(/^\d+ /, '')); return b; }))))), { closable: false, hold: true }); deco('Match each finding to one score.'); } },
     { on: [], t: '☎️ Put in order: SBAR report', x: 'Walking to the phone to call the MO.', auto: 1,
-      go: () => moveTo(ST.phone, once(() => { sbar({ bed: 1 }, { S: 'GCS dropped from 15 to 8', B: 'Day 2 after ICH surgery', A: 'HR 48 and BP 188/104. I think the ICP is raised', R: 'Please come now. Shall I prepare for an urgent CT brain?' }, once(() => good('Good SBAR report')), PATIENTS[0]); deco('Put them in order: who and what (S), history (B), what you think (A), what you need (R).'); })) },
+      go: () => moveTo(ST.phone, once(() => { sbar({ bed: 1 }, { S: 'GCS dropped from 15 to 8', B: 'Day 2 after ICH surgery', A: 'HR 48 and BP 188/104. I think the ICP is raised', R: 'Please come now. Shall I prepare for an urgent CT brain?' }, once(() => good('Good SBAR report')), PATIENTS[0]); deco('Put them in order: who and what (S), history (B), what you think (A), what you need (R). Forgot the case? Tap 📋 View handover sheet.'); })) },
     { on: ['st-phone'], t: '📞 Check a phone order', x: 'The phone is ringing. Tap the phone.', pre: () => add1('phone', 0, { label: 'Phone call' }),
-      go: () => { T.t.answered = true; moveTo(ST.phone, once(() => ask('📞 MO phone order', h('p', {}, '"Bed 3, CHEUNG Chi Ming: give metoprolol 50 mg orally now."'), [
+      go: () => { T.t.answered = true; moveTo(ST.phone, once(() => ask('📞 MO phone order', h('p', {}, '"Bed 4, HO Wing Hong: give paracetamol 1 g orally now."'), [
         ['Say "OK" and hang up', 0, 'You may have heard it wrong. Read the order back.'], ['Read back the patient, drug, dose, route and time', 1], ['Read back the drug name only', 0, 'The dose, route or patient may still be wrong.']], 'Phone orders are easy to mishear.', 'Order read back'))); } },
     { on: ['bed-3', 'card-3'], t: '💊 Give medication', x: 'Tap Bed 3. You will fetch the drug trolley first, then go to the bed.', pre: () => add1('meds', 3, { label: 'Metoprolol' }), go: () => real(() => startTask(T.t)),
       open: () => { const p = PATIENTS[2], row = { time: '08:00', bp: '104/60', hr: 46, temp: 36.7, spo2: 97, rr: 16, hgt: '6.0' }, G = genie(labRows(p, row));
-        ask(`💊 Bed 3 ${p.name} | Medication`, h('div', {}, cmsShell(p, { tabs: ['Drug Admin by Patient'], tools: [cmsTool('🧪', 'Lab Result', () => gShow(G)), cmsTool('📈', 'Vital Signs', () => pnl('vsBox'))], body: marHead().concat([marRow('Metoprolol 50mg PO stat', { cells: ['—', 'STAT ☐', '—'], start: 0 })]) }),
+        const CK = { al: '⚠ Alert', vs: '📈 Vital Signs', lab: '🧪 Lab Result', ld: '🕘 Last dose time' }, seen = {}, chip = {};
+        const mark = q => { seen[q] = 1; chip[q].classList.add('ok'); chip[q].textContent = '✅ ' + CK[q].replace(/^\S+ /, ''); const e = $('#modalBox [data-tk="' + q + '"]'); if (e) e.classList.remove('tglow'); if (Object.keys(CK).every(x => seen[x])) fb('All checked. Now decide.'); };
+        ask(`💊 Bed 3 ${p.name} | Medication`, h('div', {}, cmsShell(p, { tabs: ['Drug Admin by Patient'], alertOn: () => mark('al'), tools: [cmsTool('🧪', 'Lab Result', () => { gShow(G); mark('lab'); }), cmsTool('📈', 'Vital Signs', () => { pnl('vsBox'); mark('vs'); })],
+          body: marHead().concat([marRow('Metoprolol 50mg PO BD', { cells: [[{ t: '08', s: 'given', at: '08:05' }, { t: '17', s: 'given', at: '17:10' }], [{ t: '08', s: 'todo' }, { t: '17', s: 'todo' }], [{ t: '08', s: 'fu' }, { t: '17', s: 'fu' }]], start: 3, extra: h('div', { class: 'ex' }, h('div', { class: 'badl' }, '📝 Withhold if HR is below 50'), h('div', {}, '🕘 Tap ✔ in the MAR to see administration times')) })]) }),
           h('div', { class: 'wbd' }, '🪪 Bedside wristband: ', h('b', {}, p.name)), h('div', { id: 'vsBox', class: 'pnl cms-pnl', style: 'display:none' }, vsTable(p, row)), G),
-        [['✅ Proceed to administer', 0, 'HR is 46. Metoprolol slows the heart further.'], ['⏸ Withhold / clarify with MO', 1]], 'Tap 📈 Vital Signs before you decide. Is the heart rate safe for this drug?', 'HR 46: withhold and tell the MO'); const v = [...document.querySelectorAll('.cms-tool')].find(x => /Vital/.test(x.textContent)); if (v) v.classList.add('tglow'); } },
+        [['✅ Proceed to administer', 0, 'HR is 46, and the red words say withhold below 50.'], ['⏸ Withhold / clarify with MO', 1]], 'Tap the 4 glowing places:', 'HR 46: withhold and tell the MO', () => Object.keys(CK).filter(q => !seen[q]).map(q => CK[q]).join(', '));
+        const M = $('#modalBox'), tag = (q, e) => { if (e) { e.dataset.tk = q; e.classList.add('tglow'); } }, tl0 = [...M.querySelectorAll('.cms-tool')], gv = [...M.querySelectorAll('.mg')].pop();
+        tag('al', M.querySelector('.cms-ban .al')); tag('lab', tl0[0]); tag('vs', tl0[1]); tag('ld', gv); if (gv) gv.addEventListener('click', () => mark('ld'));
+        $('#modalBox .thint').append(h('div', { class: 'tck' }, Object.keys(CK).map(q => chip[q] = h('span', {}, CK[q]))), h('div', {}, '👀 Also check the name on the wristband 🪪 and any ', h('b', { style: 'color:#c0182f' }, 'red words'), ' in IPMOE.')); } },
     { on: ['bed-2', 'card-2'], t: '👨‍⚕️ MO round', x: 'The MO has written a new order for Bed 2. Tap Bed 2.', pre: () => add1('roundpt', 2, { label: 'MO round' }), go: () => { S.trolley = false; S.cartPos = null; updateCart(); real(() => startTask(T.t)); },
       open: () => { const p = PATIENTS[1]; ask(`👨‍⚕️ MO round | Bed 2 ${p.name}`, h('div', {}, cmsShell(p, { tabs: ['e-Documentation (e-Doc)', 'IPMOE'], body: [pnote(['Levetiracetam 500mg PO BD'], 'MO round new order'), ipmBox('🖥️ IPMOE | order entered', null, ['Levetiracetam 1000mg PO BD'])] })),
         [['✅ Proceed with the order', 0, 'The doses do not match: 500 mg and 1000 mg.'], ['⏸ Do not proceed — clarify with MO', 1]], 'Compare the e-Doc with the IPMOE order: drug, dose, route and frequency.', 'Dose mismatch: clarify with the MO'); } },
@@ -3812,13 +3819,13 @@ function startTrial(k) {
     if (st.auto) st.go();
   }
   const still2 = () => { const w = () => { if (document.body.classList.contains('trial')) return setTimeout(w, 80); k ? newGame(k) : showStart(); }; w(); };
-  T.tap = id => { const st = STEPS[T.i]; if (!st || moving) return; if (st.on.includes(id)) { glow([]); return st.go(); } toast('👉 Tap the glowing one', 'warn'); };
+  T.tap = id => { const st = STEPS[T.i]; if (!st || moving) return; if (st.on.includes(id)) { glow([]); return st.go(id); } toast('👉 Tap the glowing one', 'warn'); };
   T.open = t => { t.mAck = true; const st = STEPS[T.i]; if (st && st.open) st.open(t); };
   T.need = q => { if (q === 'wc') S.bladder = 0; if (q === 'eat') { S.hunger = 0; S.stamina = Math.min(100, S.stamina + 12); } if (q === 'rest') S.stamina = Math.min(100, S.stamina + 15); hud(); good({ wc: 'Bladder is back to 0%', eat: 'Hunger is back to 0%', rest: 'Stamina is up' }[q]); };
   function end() {
     const sec = Math.round((Date.now() - T0) / 1000); exit();
     modal('🎉 Practice done', h('div', {}, h('p', {}, (T.skip ? 'You can practise the skipped steps again at any time.' : 'You have tried every main task (' + sec + ' seconds).') + ' In the real shift, several tasks come at the same time:'),
-      ['🚨 Red alarms first. Then phone, call bells and routine work.', '⏱ The clock pauses while you read a question.', '🚽 Use the toilet, eat and rest in quiet moments.'].map(x => h('p', {}, x)),
+      ['🚨 Red alarms first. Then phone, call bells and routine work.', '📋 Forgot a patient\'s condition? Tap ☰ at the top right, then Handover sheet. You can also tap the bed, or the PC when it has no task.', '⏱ The clock pauses while you read a question.', '🚽 Use the toilet, eat and rest in quiet moments.'].map(x => h('p', {}, x)),
       h('button', { class: 'btn', onclick: () => k ? newGame(k) : qStartShift('day') }, '▶ Start the ' + SHIFTS[k || 'day'].name),
       h('button', { class: 'btn ghost', onclick: () => startTrial(k) }, '🔁 Practise again'), h('button', { class: 'btn ghost', onclick: showStart }, 'Back to home'),
       h('p', { class: 'mute' }, 'For education only — follow your department\'s protocol.')), { closable: false, hold: true });

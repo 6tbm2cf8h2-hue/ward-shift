@@ -481,3 +481,4 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - p130：Q2H 同 Q4H 冇 1.5 小時寬限，一定要隔足 2 小時／4 小時先俾下一劑；1.5 小時寬限只適用於 Q6H、Q8H、Q12H。
 - p131：pre-test／post-test 答案自動傳去 Google 試算表「Answers」分頁（SURVEY_URL 已填），每部機一行。
 - p132：主頁新增「🎮 Try it first: quick practice」親手試玩（10 步、4 張床、每次一個任務，唔計分）：升降機接病人、嚴重警報＋GCS、SBAR、電話醫囑、派藥、MO round、剔選正確處理、洗手間、進食、梳化休息；做完 pre-test 後亦可以先試玩。內容避開 pre-test 六題。舊示範改名「Screen guide (read only)」。另外修正中央監察儀警報行字色。三種題目加咗顏色標示：單選（ONE ANSWER）、剔格（TICK BOXES）、排次序（PUT IN ORDER）。A 更 07:00 派藥由 7 個病人減至 3 個，其中最少 1 個有錯。
+- p133：試玩派藥一步要先撳 Alert、Vital Signs、Lab Result 同 ✔（上一劑時間）先可以決定，並提示核對手帶同 IPMOE 紅字；試玩警報可以撳中央監察儀或者直接撳病人；真遊戲派藥提示句同 Screen guide 一齊更新。忘記個案可以睇交更紙：試玩完結頁有提示，所有 SBAR 視窗加咗「📋 View handover sheet」掣。
