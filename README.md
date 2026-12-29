@@ -482,3 +482,8 @@ Repository → **Settings → Pages** → Source 選 `Deploy from a branch`，Br
 - p131：pre-test／post-test 答案自動傳去 Google 試算表「Answers」分頁（SURVEY_URL 已填），每部機一行。
 - p132：主頁新增「🎮 Try it first: quick practice」親手試玩（10 步、4 張床、每次一個任務，唔計分）：升降機接病人、嚴重警報＋GCS、SBAR、電話醫囑、派藥、MO round、剔選正確處理、洗手間、進食、梳化休息；做完 pre-test 後亦可以先試玩。內容避開 pre-test 六題。舊示範改名「Screen guide (read only)」。另外修正中央監察儀警報行字色。三種題目加咗顏色標示：單選（ONE ANSWER）、剔格（TICK BOXES）、排次序（PUT IN ORDER）。A 更 07:00 派藥由 7 個病人減至 3 個，其中最少 1 個有錯。
 - p133：試玩派藥一步要先撳 Alert、Vital Signs、Lab Result 同 ✔（上一劑時間）先可以決定，並提示核對手帶同 IPMOE 紅字；試玩警報可以撳中央監察儀或者直接撳病人；真遊戲派藥提示句同 Screen guide 一齊更新。忘記個案可以睇交更紙：試玩完結頁有提示，所有 SBAR 視窗加咗「📋 View handover sheet」掣。
+- p134：pre-test 同 post-test 各加一題自評「How would you rate your own competence to work in Neurosurgery now?」（0–5 尺，喺知識題之前）；試算表最尾加兩欄 Pre / Post competence（Y、Z 欄），已有標題行嘅試算表要自己補標題。
+- p135：新增低血糖情景（參考 KCC Nursing Quality and Safety Newsletter 第 68 期，2026 年 12 月）。A 更 08:45 吳家輝清醒可吞嚥：H'stix 3.2 → 15 g 糖 → 3.6 再俾 → 5.4 後複合碳水、通知醫生。P 更 19:10 蔡國棟（新虛構病人）GCS 跌、不能吞嚥：H'stix 2.1 → SBAR → D50 40 mL IV 慢推＋dextrose infusion → 6.8。部門冇 glucagon，所以冇提。低血糖界線統一 <3.9；A、P 更各刪一個 call bell；A 更吳家輝代替 VP shunt 病人，P 更蔡國棟代替莫錦華（同樣有 subdural drain）。
+- p136：P 更固定有一位 VP shunt 病人（馮玉珍，GCS 15，口服藥）做出院教育，代替 CT perfusion 出院個案；低血糖兩位病人當更唔會再被安排出院。
+- p137：出院個案重新分配。A 更：輕微頭部創傷（韓子軒 12:00）＋ TIA（曾美華 12:18）；P 更：DSA（郭永康）、VP shunt（馮玉珍）、開顱術後（張嘉怡）。A 更曾美華代替氣管造口病人；P 更周玉蘭固定出現，並接手低血鉀情景。
+- p138：TSS 情景重新分配。A 更只留 HDU 術後轉入（12:10），刪走口乾／DI 同視力模糊；P 更新增 HDU 轉入 TSS 術後（約 16:05，用張嘉怡出院嘅床，佢出院由 18:00 提早到約 16:05），約 18:05 突然視力下降；N 更固定口乾多尿（DI，04:20），CSF leak 保留。DI 出入量題只喺 N 更口乾之後先出，刪走低血鈉出入量題（同 DI 劇情矛盾）。A 更 10:35 緊急 CT 改由 Ali Khan（代替姚志明）；自殺風險改由梁耀祖，小腿腫痛改由莫錦華（唔再係準備出院嘅病人）。修正：兩張收症電話撞埋時兩位病人入同一張床；自動補症同預定收症爭床。
